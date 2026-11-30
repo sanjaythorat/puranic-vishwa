@@ -2,9 +2,9 @@
 
 Three interactive pages, all plain static HTML:
 
-- `vamshavali.html` – the Puranic family tree
 - `nakshatra-map.html` – rashis and nakshatras in the real sky
 - `milky-way.html` – the Milky Way across the zodiac
+- `vamshavali.html` – family tree of gods, sages, asuras and kings
 
 Hosted with GitHub Pages; no build step needed.
 
