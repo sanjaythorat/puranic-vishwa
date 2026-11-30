@@ -1,9 +1,10 @@
 # पुराण आणि आकाश · Puranic lineages and the sky
 
-Three interactive pages, all plain static HTML:
+Four interactive pages, all plain static HTML:
 
 - `nakshatra-map.html` – rashis and nakshatras in the real sky
 - `milky-way.html` – the Milky Way across the zodiac
+- `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
 
 Hosted with GitHub Pages; no build step needed.

@@ -77,7 +77,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html" aria-current="page">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html" aria-current="page">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>आकाशातील राशी आणि नक्षत्रे<small>The 12 rashis and 27 nakshatras in the real sky</small></h1>
 <p class="lead">सूर्य, चंद्र आणि ग्रह आकाशात एकाच पट्ट्यातून फिरतात. The Sun, Moon and planets all travel along the dashed white line. That path is divided into <b style="color:#E07A10">12 rashis</b> of 30° each and <b style="color:#0E9DB0">27 nakshatras</b> of 13°20′ each, so every rashi holds exactly 2¼ nakshatras. The pale gold stick figures are the real star patterns, and pink marks show the best-known galaxies, star clusters and nebulae, drawn from star positions.</p>
@@ -186,6 +186,9 @@ function selectObj(k){if(!window.OBJECTS||!OBJECTS[k])return;
     list.sort((x,y)=>x[0]-y[0]).forEach(([,t])=>svg.appendChild(t));});})();
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gonak]");if(g){e.preventDefault();select("n",+g.dataset.gonak,true);return;}
   const o=e.target.closest("[data-obj]");if(o)selectObj(o.getAttribute("data-obj"));});
+function openFromHash(){const m=location.hash.match(/^#o-(.+)$/);if(!m||!window.OBJECTS)return;const k=decodeURIComponent(m[1]);if(!OBJECTS[k])return;
+  selectObj(k);const t=svgOf(orient).querySelector(`text.obj[data-obj="${k}"]`);if(t)setTimeout(()=>{t.scrollIntoView({block:"nearest",inline:"center"});$("#box").scrollIntoView({block:"start"});},60);}
+window.addEventListener("load",openFromHash);window.addEventListener("hashchange",openFromHash);
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-obj]")){e.preventDefault();selectObj(e.target.getAttribute("data-obj"));}});
 function select(kind,idx,scroll){CUR=[kind,idx];document.querySelectorAll("text.obj.sel").forEach(t=>t.classList.remove("sel"));
   document.querySelectorAll(".hit.sel").forEach(g=>g.classList.remove("sel"));

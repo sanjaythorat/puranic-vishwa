@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>तेजस्वी, महाकाय तारे आणि दूरस्थ वस्तू · Bright, Giant and Deep-Sky Tables</title>
+<meta name="description" content="Reference tables of the brightest and largest stars, and the brightest galaxies, nebulae and star clusters, with when and how high each rises over Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a stargazer's reference card
+   IDEA a planetarium wall chart (the poster the user photographed): deep night-blue board, colour-banded rows
+   PICTURE stars drawn to true relative size as domes on a horizon, from the Sun's speck to VY Canis Majoris
+   COLOUR night navy ground, starlight ink, gold accent; each star's dot in its real colour
+   TYPE Mukta, the site font, for Latin and Devanagari
+   LAYOUT title and jump links across the top, size picture full width beneath, then four tables stacked */
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--row:#FFFDF7;--row2:#F7F2E6;--ink:#1B2242;--mute:#5D6482;--line:#D8CFB5;--gold:#B5650E;--sky:#0E7FA0;--chip:#ECE4CF;--low:#B23B2E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--row:#171E42;--row2:#131A3A;--ink:#EEF0FA;--mute:#A6AECB;--line:#2C3566;--gold:#F2C14E;--sky:#4FD8E8;--chip:#222B5A;--low:#FF9F80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--row:#171E42;--row2:#131A3A;--ink:#EEF0FA;--mute:#A6AECB;--line:#2C3566;--gold:#F2C14E;--sky:#4FD8E8;--chip:#222B5A;--low:#FF9F80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+a.in{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+a.in:hover{color:var(--sky)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font:700 clamp(32px,4.6vw,50px)/1.05 Mukta,"Noto Sans Devanagari",sans-serif;margin:0 0 10px}
+h2{font:700 clamp(22px,2.6vw,30px)/1.1 Mukta,"Noto Sans Devanagari",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+h3{font:700 19px/1.2 Mukta,"Noto Sans Devanagari",sans-serif;margin:26px 0 10px;color:var(--gold)}
+a.map{color:var(--sky);font-size:12px;font-weight:500;margin-left:8px;text-decoration:none;white-space:nowrap}
+a.map:hover{text-decoration:underline}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:999px;font-weight:500}
+nav.jump a:hover{border-color:var(--gold);color:var(--gold)}
+.hero{padding-top:0}
+.fig{position:relative;height:clamp(200px,34vw,400px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{color:var(--mute);font-size:13px;margin-top:8px}
+section{border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 16px;max-width:80ch}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13.5px;width:max-content;min-width:100%}
+th{background:var(--chip);color:var(--ink);text-align:left;font-weight:600;padding:10px 10px;white-space:nowrap;position:relative;vertical-align:bottom}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(odd) td{background:var(--row)}
+tbody tr:nth-child(even) td{background:var(--row2)}
+tbody tr:hover td{background:var(--chip)}
+.first{position:sticky;left:0;z-index:1;min-width:170px;box-shadow:1px 0 0 var(--line)}
+th.first{z-index:2;background:var(--chip)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.dv{font-family:Mukta,"Noto Sans Devanagari",sans-serif}
+.rank{color:var(--gold);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+.name{font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(90,100,140,.45)}
+.bar{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bar i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--gold));flex:none}
+.wide{min-width:200px;max-width:280px}
+.low{color:var(--low)}
+.notes{color:var(--mute);font-size:13.5px;margin:12px 0 0;padding-left:18px;max-width:100ch}
+.notes li{margin:4px 0}
+footer{color:var(--mute);font-size:13.5px}
+footer a{color:var(--sky)}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html" aria-current="page">तारे-सारणी · Star tables</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="band"><div class="wrap">
+  <h1>तेजस्वी तारे, महाकाय तारे आणि दूरस्थ वस्तू<small style="display:block;font-size:.5em;font-weight:400;color:var(--mute);margin-top:6px">Bright stars, giant stars and deep-sky objects: a reference for stargazing from Pune</small></h1>
+  <p class="lede">Reference tables built from the "20 Bright Stars" poster. They add star type, size, mass and brightness, plus when and how high each object climbs over Pune (18.5° N). Names with a dotted underline open that object on this site's <a class="in" href="nakshatra-map.html">sky map</a>, with its details and stories. <b>map ↗</b> opens it on the external sky-map.org.</p>
+  <nav class="jump">
+    <a href="#bright">20 brightest stars</a>
+    <a href="#nakedeye">20 largest naked-eye stars</a>
+    <a href="#known">20 largest known stars</a>
+    <a href="#dso">20 brightest deep-sky objects</a>
+    <a href="#gng">Galaxies, nebulae &amp; globulars</a>
+  </nav>
+</div></div>
+
+<div class="band hero"><div class="wrap">
+  <div class="fig" id="fig"></div>
+  <p class="figcap" id="cap">Diameters to scale. On this scale the Sun is a speck smaller than one pixel, at the far left.</p>
+</div></div>
+
+<section class="band" id="bright"><div class="wrap">
+  <h2>The 20 brightest stars</h2>
+  <p class="sub">Transcribed from the poster: names, magnitudes and distances are as printed. Columns from Type onward are added, and their values are approximate.</p>
+  <div class="scroll"><table id="t1"></table></div>
+  <ul class="notes">
+    <li>Sun distance: sunlight takes 8.3 minutes to reach us. Regulus's last two cells were partly hidden on the poster; other sources give −0.52 and 79 ly.</li>
+    <li>Capella is two giant stars together, at combined magnitude 0.08 (6th brightest). The poster's 0.71 is for one star of the pair only.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="nakedeye"><div class="wrap">
+  <h2>The 20 largest stars you can see without a telescope</h2>
+  <p class="sub">Ranked by radius, most values from Wikipedia's "List of largest stars". Supergiant sizes vary a lot between studies, so treat these as ballpark figures.</p>
+  <div class="scroll"><table id="t2"></table></div>
+  <ul class="notes">
+    <li>Mira, Chi Cygni and R Doradus change brightness a lot. You can see them easily near their brightest, but they fade below naked-eye visibility for months.</li>
+    <li>Two stars just miss the list because they are at the edge of naked-eye visibility: HR 5171 A (~1,100× Sun, mag 6.1–7.5) and 6 Geminorum (~820×, mag 6.4). Gacrux (~73×) ties with Canopus.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="known"><div class="wrap">
+  <h2>The 20 largest known stars in our galaxy</h2>
+  <p class="sub">Wikipedia's Milky Way ranking by radius. Almost none of them can be seen with the naked eye. Many sit behind thick dust and are known only from infrared images, so many cells are blank (—).</p>
+  <div class="scroll"><table id="t3"></table></div>
+  <ul class="notes">
+    <li>WOH G64 (~1,540× Sun) is left out because it lies in the Large Magellanic Cloud, outside our galaxy. Rankings change as new measurements come in. For example, a 2023 study gives AH Scorpii 1,227×.</li>
+    <li>RSGC1 and Stephenson 2 are clusters of red supergiants about 19,000–21,000 light years away, toward Scutum.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="dso"><div class="wrap">
+  <h2>The 20 brightest deep-sky objects</h2>
+  <p class="sub">Star clusters, nebulae and galaxies ranked by total brightness, mainly using Astronomy magazine's 2025 list. Individual stars are excluded. A big, loose cluster can have a bright total magnitude yet look spread out.</p>
+  <div class="scroll"><table id="t4"></table></div>
+  <ul class="notes">
+    <li>Melotte 186 in Ophiuchus (mag 3.0) ties for 20th. Next in line: Beehive M44 (3.1), Andromeda Galaxy M31 (3.4), Omega Centauri (3.7), Double Cluster (3.7), Orion Nebula M42 (4.0).</li>
+    <li>The two Magellanic Clouds are too far south to rise above Pune's horizon in any useful way.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="gng"><div class="wrap">
+  <h2>Brightest galaxies, nebulae and globular clusters</h2>
+  <p class="sub">Open clusters dominate the list above, so here are the 10 brightest of each of these other kinds. Magnitudes for spread-out objects differ between catalogues by a few tenths. Because their light is spread over a large area, they look fainter than a star of the same magnitude.</p>
+  <h3>Galaxies</h3>
+  <div class="scroll"><table id="t5"></table></div>
+  <ul class="notes"><li>Next brightest: Sombrero Galaxy M104 (8.0, Virgo), Whirlpool Galaxy M51 (8.4, Canes Venatici). The LMC's magnitude is given as 0.1 to 0.9 depending on the source.</li></ul>
+  <h3>Nebulae</h3>
+  <div class="scroll"><table id="t6"></table></div>
+  <ul class="notes"><li>Next brightest: Crab Nebula M1 (8.4, supernova remnant, Taurus), Ring Nebula M57 (8.8, planetary, Lyra). The Tarantula Nebula (8.0) sits in the LMC and never rises from Pune. The magnitudes of large emission nebulae are rough figures.</li></ul>
+  <h3>Globular clusters</h3>
+  <div class="scroll"><table id="t7"></table></div>
+  <ul class="notes"><li>Next brightest: M55 (6.3), M92 (6.4), M2 (6.5). Omega Centauri is the best globular visible from Pune: it gets 24° above the southern horizon in May evenings.</li></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Values are approximate and drawn from published estimates; see the notes under each table.</p>
+  <p><b>Sky map links</b> open <a href="https://www.sky-map.org/">sky-map.org</a> (WikiSky) centred on the object, with a box marking it. The stars with no known coordinates (CD−34 11794, IRC −30312, IRC −10414, V517 Mon) are looked up by name instead, which may not always find them.</p>
+  <p><b>How the Pune columns are worked out.</b> "Best evening" is the month an object is highest in the sky around 9 pm. "Max altitude" is the height it reaches at its highest point (90° − |18.5° − declination|). Anything under 10° needs a clear, flat horizon.</p>
+  <p>Sources: the "20 Bright Stars" poster (photo); <a href="https://en.wikipedia.org/wiki/List_of_largest_stars">Wikipedia, List of largest stars</a>; <a href="https://www.astronomy.com/observing/observe-the-brightest-deep-sky-objects/">Astronomy, Observe the brightest deep-sky objects (2025)</a>; <a href="https://go-astronomy.com/star-clusters.php">Go-Astronomy, Brightest star clusters</a>; <a href="https://astrobackyard.com/brightest-nebulae-in-the-sky/">AstroBackyard, Brightest nebulae</a>. Other physical values are standard published estimates, rounded.</p>
+</div></footer>
+
+<script>
+{
+const LAT=18.52;
+const COL={"Blue":"#8fb0ff","Blue-white":"#b4c8ff","White":"#f4f6ff","Yellow-white":"#fff1d6","Yellow":"#ffe08a","Orange":"#ffb366","Orange-red":"#ff8f55","Red-orange":"#ff8a4c","Red":"#ff5f45","Deep red":"#e8433a"};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function month(ra){if(ra==null)return"—";const d=new Date(Date.UTC(2026,8,21));d.setUTCDate(d.getUTCDate()+Math.round(((ra-21+24)%24)*15.22));return MON[d.getUTCMonth()]}
+function alt(dec){if(dec==null)return"—";const a=90-Math.abs(LAT-dec);if(a<=0)return'<span class="low">Never rises</span>';const t=Math.round(a)+"°";return a<10?`<span class="low">${t} (very low)</span>`:a<20?`${t} (low, S)`:t}
+function bar(v,label){if(!v)return esc(label);const w=Math.max(3,Math.log10(v)/Math.log10(1600)*90);return`<span class="bar"><i style="width:${w}px"></i>${esc(label)}</span>`}
+const SITE={"Sirius":"star:sirius","Arcturus":"star:arcturus","Rigel":"star:rigel","Procyon":"star:procyon","Betelgeuse":"star:betelgeuse","Capella [A]":"star:capella","Altair":"star:altair","Aldebaran":"star:aldebaran","Spica":"star:spica","Antares":"star:antares","Pollux":"star:pollux","Fomalhaut":"star:fomalhaut","Regulus":"star:regulus","Hyades":"dso:hyades","Orion's Belt Cluster":"star:orions-belt","Pleiades":"dso:pleiades","Coma Star Cluster":"dso:coma-cluster","Andromeda Galaxy":"dso:andromeda","Triangulum Galaxy":"dso:triangulum","Orion Nebula":"dso:orion-nebula","Lagoon Nebula":"dso:lagoon","Eagle Nebula":"dso:omega-eagle","Omega (Swan) Nebula":"dso:omega-eagle","Helix Nebula":"dso:helix","Omega Centauri":"dso:omega-centauri","M15":"dso:m15"};
+function nm(n){const k=SITE[n];return k?`<a class="name in" href="nakshatra-map.html#o-${encodeURIComponent(k)}" title="Open on the sky map">${esc(n)}</a>`:`<span class="name">${esc(n)}</span>`;}
+function maplink(name,ra,de,z){
+  let q;
+  if(ra!=null&&de!=null)q=`ra=${ra}&de=${de}&zoom=${z||7}&show_box=1&box_width=40&box_height=40&box_color=%23FFD166`;
+  else if(name)q=`object=${encodeURIComponent(name)}&zoom=${z||7}&show_box=1`;
+  else return"";
+  return`<a class="map" href="https://www.sky-map.org/?${q}" target="_blank" rel="noopener">map ↗</a>`;
+}
+function dot(c){return`<span class="nw"><span class="dot" style="background:${COL[c]||"#ccc"};color:${COL[c]||"#ccc"}"></span>${esc(c)}</span>`}
+const starHead=["Star","ताऱ्याचे नाव","Constellation","तारका समूह","App. mag","Abs. mag","Distance (ly)","Type","Spectral class","Colour","Surface temp (K)","Diameter × Sun","Mass × Sun","Luminosity × Sun","Best evening (Pune)","Max altitude (Pune)"];
+function starTable(id,rows){
+  const h="<thead><tr>"+starHead.map((x,i)=>`<th class="${i==0?"first":""}${/ता|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${r.n??i+1}</span>${nm(r.s)}${r.ra==null&&r.s==="The Sun"?"":maplink(r.ra==null?r.s.replace(/−/g,"-"):null,r.ra,r.de,8)}</td><td class="dv nw">${esc(r.mr||"—")}</td><td class="nw">${esc(r.c)}</td><td class="dv nw">${esc(r.cm||"—")}</td><td class="num">${esc(r.am)}</td><td class="num">${esc(r.ab||"—")}</td><td class="num">${esc(r.d)}</td><td class="wide">${esc(r.ty)}</td><td class="nw">${esc(r.sp)}</td><td>${dot(r.col)}</td><td class="num">${esc(r.t||"—")}</td><td>${bar(r.dn,r.dia)}</td><td class="num">${esc(r.m||"—")}</td><td class="num">${esc(r.l||"—")}</td><td class="nw">${month(r.ra)}</td><td class="nw">${alt(r.de)}</td></tr>`).join("");
+  document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
+}
+
+const T1=[
+{n:"–",s:"The Sun",mr:"सूर्य",c:"–",cm:"–",am:"−27",ab:"4.83",d:"8.3 light-min",ty:"Main-sequence (yellow dwarf)",sp:"G2 V",col:"Yellow-white",t:"5,770",dia:"1",dn:1,m:"1",l:"1",ra:null,de:null},
+{s:"Sirius",mr:"व्याध",c:"Canis Major",cm:"बृहल्लुब्धक",am:"−1.46",ab:"1.43",d:"8.6",ty:"Main-sequence; white-dwarf companion",sp:"A1 V",col:"White",t:"9,940",dia:"1.7",dn:1.7,m:"2.1",l:"25",ra:6.752,de:-16.72},
+{s:"Canopus",mr:"अगस्ती",c:"Carina",cm:"नौकातल",am:"−0.72",ab:"−5.64",d:"310",ty:"Bright giant",sp:"A9 II",col:"White",t:"7,350",dia:"71",dn:71,m:"~8",l:"~10,700",ra:6.399,de:-52.70},
+{s:"Arcturus",mr:"स्वाती",c:"Bootes",cm:"भूतप",am:"−0.04",ab:"−0.29",d:"37",ty:"Red giant",sp:"K1.5 III",col:"Orange",t:"4,290",dia:"25",dn:25,m:"~1.1",l:"170",ra:14.261,de:19.18},
+{s:"Rigil Kentaurus",mr:"मित्र",c:"Centaurus",cm:"नरतुरंग",am:"−0.01",ab:"4.38",d:"4.4",ty:"Main-sequence; triple system with Proxima",sp:"G2 V",col:"Yellow",t:"5,790",dia:"1.2",dn:1.2,m:"1.1",l:"1.5",ra:14.660,de:-60.83},
+{s:"Vega",mr:"अभिजीत",c:"Lyra",cm:"स्वरमंडळ",am:"0.03",ab:"0.58",d:"25",ty:"Main-sequence, fast rotator",sp:"A0 V",col:"Blue-white",t:"9,600",dia:"2.4",dn:2.4,m:"2.1",l:"40",ra:18.616,de:38.78},
+{s:"Rigel",mr:"राजन्य",c:"Orion",cm:"मृग",am:"0.12",ab:"−6.75",d:"770",ty:"Blue supergiant",sp:"B8 Ia",col:"Blue-white",t:"12,100",dia:"79",dn:79,m:"~21",l:"~120,000",ra:5.242,de:-8.20},
+{s:"Procyon",mr:"प्रश्वा",c:"Canis Minor",cm:"लघुलुब्धक",am:"0.34",ab:"2.65",d:"11",ty:"Subgiant; white-dwarf companion",sp:"F5 IV–V",col:"Yellow-white",t:"6,530",dia:"2.0",dn:2,m:"1.5",l:"7",ra:7.655,de:5.22},
+{s:"Betelgeuse",mr:"काक्षी",c:"Orion",cm:"मृग",am:"0.42",ab:"−6.05",d:"640",ty:"Red supergiant, variable",sp:"M1–2 Ia",col:"Red-orange",t:"3,600",dia:"~760",dn:760,m:"~17",l:"~100,000",ra:5.919,de:7.41},
+{s:"Achernar",mr:"अग्रनद",c:"Eridanus",cm:"यमुना",am:"0.50",ab:"−2.77",d:"140",ty:"Be star, flattened by fast spin",sp:"B6 Vep",col:"Blue-white",t:"15,000",dia:"7–9",dn:8,m:"6.7",l:"3,500",ra:1.629,de:-57.24},
+{s:"Hadar",mr:"मित्रक",c:"Centaurus",cm:"नरतुरंग",am:"0.60",ab:"−5.42",d:"530",ty:"Blue giant, triple system",sp:"B1 III",col:"Blue",t:"25,000",dia:"8.6",dn:8.6,m:"~12",l:"~41,000",ra:14.064,de:-60.37},
+{s:"Capella [A]",mr:"ब्रह्महृदय",c:"Auriga",cm:"सारथी",am:"0.71",ab:"0.35",d:"42",ty:"Yellow giant (pair of giants)",sp:"G8 III",col:"Yellow",t:"4,970",dia:"12",dn:12,m:"2.6",l:"79",ra:5.278,de:46.0},
+{s:"Altair",mr:"श्रवण",c:"Aquila",cm:"गरुड",am:"0.77",ab:"2.21",d:"17",ty:"Main-sequence, fast rotator",sp:"A7 V",col:"White",t:"7,700",dia:"1.8",dn:1.8,m:"1.9",l:"11",ra:19.846,de:8.87},
+{s:"Aldebaran",mr:"रोहिणी",c:"Taurus",cm:"वृषभ",am:"0.85",ab:"−0.63",d:"65",ty:"Orange giant",sp:"K5 III",col:"Orange",t:"3,900",dia:"44",dn:44,m:"1.2",l:"440",ra:4.599,de:16.51},
+{s:"Spica",mr:"चित्रा",c:"Virgo",cm:"कन्या",am:"1.04",ab:"−3.55",d:"260",ty:"Blue giant, close binary",sp:"B1 III–IV",col:"Blue",t:"22,400",dia:"7.5",dn:7.5,m:"11",l:"~20,500",ra:13.420,de:-11.16},
+{s:"Antares",mr:"ज्येष्ठा",c:"Scorpius",cm:"वृश्चिक",am:"1.09",ab:"−5.28",d:"600",ty:"Red supergiant",sp:"M1.5 Iab",col:"Red",t:"3,660",dia:"~680",dn:680,m:"~12",l:"~76,000",ra:16.490,de:-26.43},
+{s:"Pollux",mr:"प्लक्ष",c:"Gemini",cm:"मिथुन",am:"1.15",ab:"1.09",d:"34",ty:"Orange giant, has a planet",sp:"K0 III",col:"Orange",t:"4,670",dia:"9",dn:9,m:"1.9",l:"33",ra:7.755,de:28.03},
+{s:"Fomalhaut",mr:"मीनास्य",c:"Piscis Austrinus",cm:"दक्षिणमत्स्य",am:"1.16",ab:"1.73",d:"25",ty:"Main-sequence with a dust ring",sp:"A3 V",col:"White",t:"8,590",dia:"1.8",dn:1.8,m:"1.9",l:"17",ra:22.961,de:-29.62},
+{s:"Deneb",mr:"हंसपुच्छ",c:"Cygnus",cm:"हंस",am:"1.25",ab:"−8.73",d:"1,550",ty:"White supergiant",sp:"A2 Ia",col:"White",t:"8,500",dia:"~200",dn:200,m:"~19",l:"~196,000",ra:20.690,de:45.28},
+{s:"Becrux (Mimosa)",mr:"मिमोसा",c:"Crux",cm:"त्रिशंकु",am:"1.30",ab:"−3.92",d:"350",ty:"Blue giant",sp:"B0.5 III",col:"Blue",t:"27,000",dia:"8.4",dn:8.4,m:"16",l:"~34,000",ra:12.795,de:-59.69},
+{s:"Regulus",mr:"मघा",c:"Leo",cm:"सिंह",am:"1.40",ab:"−0.7*",d:"77*",ty:"Main-sequence, fast rotator",sp:"B8 IVn",col:"Blue-white",t:"12,460",dia:"4.3",dn:4.3,m:"3.8",l:"290",ra:10.139,de:11.97}];
+
+const T2=[
+{s:"VV Cephei A",c:"Cepheus",cm:"वृषपर्वा",am:"4.9",d:"~5,000",ty:"Red supergiant; eclipsing binary with a hot blue star",sp:"M2 Iae",col:"Red",t:"3,800",dia:"~1,015 (other est. ~660)",dn:1015,m:"~18",ra:21.947,de:63.63},
+{s:"Psi¹ Aurigae",c:"Auriga",cm:"सारथी",am:"4.9",d:"~4,000",ty:"Red supergiant",sp:"K5–M0 Iab",col:"Orange-red",t:"~3,900",dia:"934–1,004",dn:960,ra:6.413,de:49.29},
+{s:"Betelgeuse",mr:"काक्षी",c:"Orion",cm:"मृग",am:"0.42 (0.0–1.6)",ab:"−6.05",d:"640",ty:"Red supergiant, variable",sp:"M1–2 Ia",col:"Red-orange",t:"3,600",dia:"~764 (640–782)",dn:764,m:"~17",l:"~100,000",ra:5.919,de:7.41},
+{s:"Mu Cephei (Garnet Star)",c:"Cepheus",cm:"वृषपर्वा",am:"4.0 (3.4–5.1)",ab:"~−7.6",d:"~3,000",ty:"Red supergiant",sp:"M2 Ia",col:"Deep red",t:"3,750",dia:"762 (est. up to ~1,260)",dn:762,m:"~19",l:"~270,000",ra:21.725,de:58.78},
+{s:"Antares",mr:"ज्येष्ठा",c:"Scorpius",cm:"वृश्चिक",am:"1.09",ab:"−5.28",d:"600",ty:"Red supergiant",sp:"M1.5 Iab",col:"Red",t:"3,660",dia:"~680",dn:680,m:"~12",l:"~76,000",ra:16.490,de:-26.43},
+{s:"Rho Cassiopeiae",c:"Cassiopeia",cm:"शर्मिष्ठा",am:"4.5 (4.1–6.2)",ab:"~−7.5",d:"~3,400",ty:"Yellow hypergiant",sp:"G2 0–Ia",col:"Yellow",t:"~6,000 (varies)",dia:"564–700",dn:632,m:"~40",l:"~300,000",ra:23.906,de:57.50},
+{s:"CE Tauri (119 Tau, Ruby Star)",c:"Taurus",cm:"वृषभ",am:"4.3",d:"~1,800",ty:"Red supergiant",sp:"M2 Iab",col:"Red",t:"~3,800",dia:"587–593",dn:590,ra:5.541,de:18.59},
+{s:"V509 Cassiopeiae",c:"Cassiopeia",cm:"शर्मिष्ठा",am:"5.0 (4.6–5.6)",d:"~4,600",ty:"Yellow hypergiant",sp:"G4 0–Ia",col:"Yellow-white",t:"~7,900",dia:"~449 (390–910)",dn:449,m:"~25",ra:23.002,de:56.95},
+{s:"Mira (Omicron Ceti)",c:"Cetus",cm:"तिमिंगल",am:"2–10 (variable)",d:"~300",ty:"Red giant (Mira variable)",sp:"M5–M9 IIIe",col:"Red",t:"~3,000",dia:"332–402",dn:367,m:"~1.2",l:"~9,000",ra:2.322,de:-2.98},
+{s:"Chi Cygni",c:"Cygnus",cm:"हंस",am:"3.3–14 (variable)",d:"~550",ty:"Red giant, S-type Mira variable",sp:"S6–S10e",col:"Red",t:"~2,600",dia:"~350",dn:350,m:"~2",ra:19.843,de:32.91},
+{s:"R Doradus",c:"Dorado",am:"4.8–6.6",d:"180",ty:"Red giant (semi-regular variable)",sp:"M8 IIIe",col:"Red",t:"~2,700",dia:"298",dn:298,m:"~1",l:"~6,500",ra:4.615,de:-62.08},
+{s:"Rasalgethi (α Her A)",c:"Hercules",cm:"शौरी",am:"3.35 (2.7–4.0)",d:"~360",ty:"Red bright giant, variable",sp:"M5 Ib–II",col:"Red",t:"~3,200",dia:"284 (264–303)",dn:284,ra:17.244,de:14.39},
+{s:"Pi Puppis",c:"Puppis",am:"2.7",d:"~800",ty:"Orange supergiant",sp:"K3 Ib",col:"Orange",t:"~4,000",dia:"~235",dn:235,ra:7.286,de:-37.10},
+{s:"Suhail (λ Velorum)",c:"Vela",am:"2.21",ab:"−3.99",d:"545",ty:"Orange supergiant / bright giant",sp:"K4 Ib–IIa",col:"Orange",t:"~4,000",dia:"211",dn:211,m:"~7",l:"~10,000",ra:9.133,de:-43.43},
+{s:"Deneb",mr:"हंसपुच्छ",c:"Cygnus",cm:"हंस",am:"1.25",ab:"−8.73",d:"1,550",ty:"White supergiant",sp:"A2 Ia",col:"White",t:"8,500",dia:"~200 (107–203)",dn:200,m:"~19",l:"~196,000",ra:20.690,de:45.28},
+{s:"Wezen (δ Canis Majoris)",c:"Canis Major",cm:"बृहल्लुब्धक",am:"1.83",ab:"−6.87",d:"~1,600",ty:"Yellow-white supergiant",sp:"F8 Ia",col:"Yellow-white",t:"6,100",dia:"188",dn:188,m:"~17",l:"~50,000",ra:7.140,de:-26.39},
+{s:"Enif (ε Pegasi)",c:"Pegasus",cm:"महाश्व",am:"2.39",ab:"−4.2",d:"690",ty:"Orange supergiant",sp:"K2 Ib",col:"Orange",t:"4,340",dia:"~185",dn:185,m:"~12",l:"~12,000",ra:21.736,de:9.88},
+{s:"Sadr (γ Cygni)",c:"Cygnus",cm:"हंस",am:"2.23",ab:"−6.12",d:"~1,800",ty:"Yellow-white supergiant",sp:"F8 Iab",col:"Yellow-white",t:"5,790",dia:"~150",dn:150,m:"~12",l:"~33,000",ra:20.370,de:40.26},
+{s:"Rigel",mr:"राजन्य",c:"Orion",cm:"मृग",am:"0.12",ab:"−6.75",d:"770",ty:"Blue supergiant",sp:"B8 Ia",col:"Blue-white",t:"12,100",dia:"74–79",dn:79,m:"~21",l:"~120,000",ra:5.242,de:-8.20},
+{s:"Canopus",mr:"अगस्ती",c:"Carina",cm:"नौकातल",am:"−0.72",ab:"−5.64",d:"310",ty:"Bright giant",sp:"A9 II",col:"White",t:"7,350",dia:"71–73",dn:72,m:"~8",l:"~10,700",ra:6.399,de:-52.70}];
+
+const T3=[
+{s:"RSGC1-F01",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~21,000",ty:"Red supergiant",sp:"M-type I",col:"Red",t:"~3,500",dia:"1,530",dn:1530,ra:18.63,de:-6.9},
+{s:"VX Sagittarii",c:"Sagittarius",cm:"धनु",am:"6.5–14",d:"~5,000",ty:"Red hypergiant, pulsating variable",sp:"M4e–M10e Ia",col:"Red",t:"~3,000",dia:"1,456–1,556",dn:1506,m:"~12",l:"~200,000",ra:18.135,de:-22.22},
+{s:"RSGC1-F04",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~21,000",ty:"Red supergiant",sp:"M-type I",col:"Red",t:"~3,500",dia:"1,422",dn:1422,ra:18.63,de:-6.9},
+{s:"VY Canis Majoris",c:"Canis Major",cm:"बृहल्लुब्धक",am:"6.5–9.6",d:"~3,900",ty:"Red hypergiant",sp:"M3–M4.5 Ia+",col:"Red",t:"3,490",dia:"1,420",dn:1420,m:"~17",l:"~270,000",ra:7.381,de:-25.77},
+{s:"AH Scorpii",c:"Scorpius",cm:"वृश्चिक",am:"6.5–9.6",d:"~7,400",ty:"Red supergiant, variable",sp:"M4–M5 Ia–Iab",col:"Red",t:"~3,600",dia:"1,411 (2023: 1,227)",dn:1411,ra:17.19,de:-32.32},
+{s:"CD−34 11794",c:"—",am:"—",d:"—",ty:"Dust-shrouded (OH/IR) red supergiant",sp:"M-type",col:"Red",dia:"1,409",dn:1409,ra:null,de:null},
+{s:"RSGC1-F06",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~21,000",ty:"Red supergiant",sp:"M-type I",col:"Red",t:"~3,500",dia:"1,382",dn:1382,ra:18.63,de:-6.9},
+{s:"S Persei",c:"Perseus",cm:"ययाति",am:"7.9–12",d:"~7,900",ty:"Red hypergiant",sp:"M3–M4 Iae",col:"Red",t:"~3,500",dia:"1,364",dn:1364,ra:2.381,de:58.59},
+{s:"Stephenson 2 DFK 2",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~19,000",ty:"Red supergiant",sp:"M-type I",col:"Red",dia:"~1,300",dn:1300,ra:18.65,de:-6.0},
+{s:"Stephenson 2 DFK 49",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~19,000",ty:"Post-red supergiant",sp:"K-type",col:"Orange-red",dia:"~1,300",dn:1299,ra:18.65,de:-6.0},
+{s:"HD 143183 (V558 Nor)",c:"Norma",am:"—",d:"—",ty:"Red supergiant",sp:"M-type I",col:"Red",dia:"1,261",dn:1261,ra:16.02,de:-54.0},
+{s:"PZ Cassiopeiae",c:"Cassiopeia",cm:"शर्मिष्ठा",am:"8.2–10.2",d:"~9,200",ty:"Red hypergiant",sp:"M3 Ia",col:"Red",t:"3,600",dia:"1,259–1,336",dn:1259,m:"~25",l:"~240,000",ra:23.73,de:61.79},
+{s:"RSGC1-F10",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~21,000",ty:"Red supergiant",sp:"M-type I",col:"Red",t:"~3,500",dia:"1,246",dn:1246,ra:18.63,de:-6.9},
+{s:"V354 Cephei",c:"Cepheus",cm:"वृषपर्वा",am:"~10.8",d:"~9,000",ty:"Red supergiant",sp:"M2.5 Iab",col:"Red",t:"~3,600",dia:"1,245",dn:1245,ra:22.36,de:58.4},
+{s:"Westerlund 1 W237",c:"Ara",am:"Not visible (dust)",d:"~13,000",ty:"Red supergiant",sp:"M3 Ia",col:"Red",t:"~3,600",dia:"1,241 (alt. 888)",dn:1241,ra:16.785,de:-45.85},
+{s:"ST Cephei",c:"Cepheus",cm:"वृषपर्वा",am:"~8 (variable)",d:"—",ty:"Red supergiant",sp:"M2–M3 Iab",col:"Red",dia:"1,218",dn:1218,ra:22.50,de:57.0},
+{s:"IRC −30312",c:"—",am:"—",d:"—",ty:"Red supergiant (infrared source)",sp:"M-type",col:"Red",dia:"1,204",dn:1204,ra:null,de:null},
+{s:"IRC −10414",c:"—",am:"—",d:"—",ty:"Red supergiant with a bow shock",sp:"M-type",col:"Red",dia:"~1,200",dn:1200,ra:null,de:null},
+{s:"V517 Monocerotis",c:"Monoceros",cm:"एकशृंग",am:"—",d:"—",ty:"Red supergiant",sp:"M-type",col:"Red",dia:"1,196–1,208",dn:1199,ra:null,de:null},
+{s:"RSGC1-F05",c:"Scutum",cm:"ढाल",am:"Not visible (dust)",d:"~21,000",ty:"Red supergiant",sp:"M-type I",col:"Red",t:"~3,500",dia:"1,185",dn:1185,ra:18.63,de:-6.9}];
+
+const T4=[
+["Large Magellanic Cloud","मोठा मॅगेलनिक मेघ","—","Satellite galaxy","Dorado / Mensa","—","0.1","9° × 11°","~160,000",5.38,-69.75,"Our largest companion galaxy"],
+["Hyades","—","Melotte 25, Caldwell 41","Open cluster","Taurus","वृषभ","0.5","5°","153",4.45,15.87,"V-shaped face of the Bull; Aldebaran is a foreground star"],
+["Orion's Belt Cluster","—","Collinder 70","Open cluster","Orion","मृग","0.6","~3°","~1,200",5.58,-1.1,"Includes the three Belt stars"],
+["Collinder 173","—","Cr 173","Loose open cluster","Vela / Puppis","—","0.6","6°","~1,400",8.17,-46.5,"Very spread out; best in binoculars"],
+["Carina Nebula","—","NGC 3372","Emission nebula + clusters","Carina","नौकातल","1.0","2°","~8,500",10.75,-59.87,"Holds Eta Carinae; low in the south from Pune"],
+["Upper Scorpius Association","—","—","Stellar association","Scorpius","वृश्चिक","1.0","8°","~470",16.17,-23.0,"Young stars spread around Antares"],
+["Alpha Persei Cluster","—","Melotte 20, Collinder 39","Open cluster","Perseus","ययाति","1.2","5–6°","570",3.45,49.0,"Lovely in binoculars"],
+["Pleiades","कृत्तिका","M45, Melotte 22","Open cluster","Taurus","वृषभ","1.6","2°","444",3.79,24.12,"Best seen Nov–Jan"],
+["Coma Star Cluster","—","Melotte 111, Collinder 256","Open cluster","Coma Berenices","—","1.8","2–4.5°","280",12.42,26.0,"Needs a dark sky"],
+["Southern Pleiades","—","IC 2602, Caldwell 102","Open cluster","Carina","नौकातल","1.9","~1°","490",10.72,-64.4,"Barely clears Pune's southern horizon"],
+["Pi Puppis Cluster","—","Collinder 135","Open cluster","Puppis","—","2.1","—","~1,000",7.29,-36.8,"Around the orange supergiant Pi Puppis"],
+["Omicron Velorum Cluster","—","IC 2391, Caldwell 85","Open cluster","Vela","—","2.5","~1°","490",8.67,-53.0,""],
+["Lost Jewel of Orion","—","NGC 1980","Open cluster + nebula","Orion","मृग","2.5","—","~1,300",5.59,-5.9,"Just south of the Orion Nebula"],
+["Collinder 121","—","Cr 121","Open cluster","Canis Major","बृहल्लुब्धक","2.6","30′","~3,500",6.9,-24.6,""],
+["Northern Jewel Box","—","NGC 6231, Caldwell 76","Open cluster","Scorpius","वृश्चिक","2.6","15′","5,100",16.9,-41.8,"Below the Scorpion's tail"],
+["Small Magellanic Cloud","लहान मॅगेलनिक मेघ","NGC 292","Satellite galaxy","Tucana","—","2.7","5° × 3°","~200,000",0.88,-72.8,"Never visible from Pune"],
+["Lambda Orionis Cluster","—","Collinder 69","Open cluster","Orion","मृग","2.8","~1°","~1,300",5.58,9.93,"Orion's head (मृगशीर्ष)"],
+["NGC 2451","—","NGC 2451","Open cluster","Puppis","—","2.8","45′","620",7.75,-37.97,""],
+["Wishing Well Cluster","—","NGC 3532, Caldwell 91","Open cluster","Carina","नौकातल","3.0","50′–1°","1,540",11.09,-58.75,""],
+["Collinder 65","—","Cr 65","Loose open cluster","Orion / Taurus","मृग","3.0","3.5°","—",5.43,15.7,"Ties with Melotte 186"]];
+
+starTable("t1",T1);starTable("t2",T2);starTable("t3",T3);
+const T5=[
+["Large Magellanic Cloud","मोठा मॅगेलनिक मेघ","—","Irregular / barred spiral galaxy","Dorado / Mensa","—","0.1–0.9","9° × 11°","~160,000",5.38,-69.75,"Never usefully visible from Pune",3],
+["Small Magellanic Cloud","लहान मॅगेलनिक मेघ","NGC 292","Dwarf irregular galaxy","Tucana","—","2.7","5° × 3°","~200,000",0.88,-72.8,"Never rises from Pune",4],
+["Andromeda Galaxy","देवयानी आकाशगंगा","M31, NGC 224","Spiral galaxy","Andromeda","देवयानी","3.4","3° × 1°","~2.5 million",0.712,41.27,"Farthest naked-eye object; good from a dark site",5],
+["Triangulum Galaxy","—","M33, NGC 598","Spiral galaxy","Triangulum","त्रिकोण","5.7","73′ × 45′","~2.7 million",1.564,30.66,"Needs a very dark sky",6],
+["Centaurus A","—","NGC 5128","Lenticular / elliptical galaxy with a dust lane","Centaurus","नरतुरंग","6.8","25′ × 20′","~12 million",13.425,-43.02,"Strong radio source",7],
+["Bode's Galaxy","—","M81, NGC 3031","Spiral galaxy","Ursa Major","सप्तर्षी","6.9","27′ × 14′","~12 million",9.926,69.07,"Pairs with the Cigar Galaxy M82",6],
+["Sculptor Galaxy","—","NGC 253, Caldwell 65","Spiral (starburst) galaxy","Sculptor","—","7.1","27′ × 7′","~11 million",0.793,-25.29,"Good in binoculars from Pune",7],
+["Southern Pinwheel","—","M83, NGC 5236","Barred spiral galaxy","Hydra","वासुकी","7.5","13′ × 12′","~15 million",13.617,-29.87,"",7],
+["NGC 55","—","NGC 55, Caldwell 72","Barred irregular galaxy","Sculptor","—","7.9","32′ × 6′","~6.5 million",0.249,-39.2,"Seen edge-on",7],
+["Pinwheel Galaxy","—","M101, NGC 5457","Spiral galaxy, face-on","Ursa Major","सप्तर्षी","7.9","29′","~21 million",14.054,54.35,"Large but faint surface brightness",7]];
+
+const T6=[
+["Carina Nebula","—","NGC 3372","Emission nebula (H II region)","Carina","नौकातल","1.0","2°","~8,500",10.75,-59.87,"Contains Eta Carinae",5],
+["Orion Nebula","—","M42, NGC 1976","Emission nebula (star-forming)","Orion","मृग","4.0","85′ × 60′","1,344",5.588,-5.39,"Best nebula for Pune; in the sword below the Belt",6],
+["North America Nebula","—","NGC 7000","Emission nebula","Cygnus","हंस","4.0","2° × 1.7°","~2,200",20.98,44.33,"Needs dark skies; next to Deneb",5],
+["Lagoon Nebula","—","M8, NGC 6523","Emission nebula + cluster","Sagittarius","धनु","6.0","90′ × 40′","~4,100",18.06,-24.38,"Naked-eye glow above the Teapot",6],
+["Eagle Nebula","—","M16, NGC 6611","Emission nebula + cluster","Serpens","सर्प","6.0","35′","~5,700",18.31,-13.78,"Home of the Pillars of Creation",7],
+["Omega (Swan) Nebula","—","M17, NGC 6618","Emission nebula","Sagittarius","धनु","6.0","11′","~5,500",18.346,-16.17,"",7],
+["Trifid Nebula","—","M20, NGC 6514","Emission + reflection nebula","Sagittarius","धनु","6.3","28′","~4,100",18.04,-23.03,"Just north of the Lagoon",7],
+["Veil Nebula","—","NGC 6960 / 6992","Supernova remnant","Cygnus","हंस","7.0","3°","~2,400",20.85,30.7,"Needs an OIII filter",5],
+["Dumbbell Nebula","—","M27, NGC 6853","Planetary nebula","Vulpecula","—","7.5","8′ × 6′","~1,360",19.994,22.72,"Brightest planetary nebula in the north",8],
+["Helix Nebula","—","NGC 7293, Caldwell 63","Planetary nebula","Aquarius","कुंभ","7.6","25′","~650",22.494,-20.84,"Nearest bright planetary nebula; large and faint",7]];
+
+const T7=[
+["Omega Centauri","—","NGC 5139, Caldwell 80","Globular cluster","Centaurus","नरतुरंग","3.7","36′","~17,000",13.447,-47.48,"Largest and brightest globular; naked-eye",7],
+["47 Tucanae","—","NGC 104, Caldwell 106","Globular cluster","Tucana","—","4.1","31′","~15,000",0.401,-72.08,"Never rises from Pune",7],
+["M22","—","M22, NGC 6656","Globular cluster","Sagittarius","धनु","5.1","32′","~10,600",18.607,-23.9,"Best northern-sky globular from Pune",7],
+["NGC 6752","—","NGC 6752, Caldwell 93","Globular cluster","Pavo","मयूर","5.4","20′","~13,000",19.18,-59.98,"Very low from Pune",7],
+["M4","—","M4, NGC 6121","Globular cluster","Scorpius","वृश्चिक","5.6","36′","~7,200",16.393,-26.53,"Next to Antares; one of the nearest",7],
+["M5","—","M5, NGC 5904","Globular cluster","Serpens","सर्प","5.6","23′","~24,500",15.31,2.08,"",7],
+["NGC 6397","—","NGC 6397, Caldwell 86","Globular cluster","Ara","—","5.7","31′","~7,800",17.68,-53.67,"Among the nearest globulars",7],
+["Hercules Cluster","—","M13, NGC 6205","Globular cluster","Hercules","शौरी","5.8","20′","~22,200",16.695,36.46,"Famous northern globular",7],
+["M3","—","M3, NGC 5272","Globular cluster","Canes Venatici","—","6.2","18′","~33,900",13.703,28.38,"",7],
+["M15","—","M15, NGC 7078","Globular cluster","Pegasus","महाश्व","6.2","18′","~33,600",21.5,12.17,"Very dense core",7]];
+
+const DZ=[4,7,7,4,6,4,6,4,4,6,6,6,6,7,7,6,4,6,6,4];
+function dsoTable(id,rows,zs){
+  const hd=["Object","मराठी नाव","Catalogue","Type","Constellation","तारका समूह","Mag","Apparent size","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","Notes"];
+  const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${maplink(null,r[9],r[10],r[12]||(zs&&zs[i])||6)}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="num">${esc(r[6])}</td><td class="nw">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="wide">${esc(r[11])}</td></tr>`).join("");
+  document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
+}
+dsoTable("t4",T4,DZ);dsoTable("t5",T5);dsoTable("t6",T6);dsoTable("t7",T7);
+
+/* size picture: domes sharing a left edge on a horizon line */
+const F=[["VY Canis Majoris",1420,"Red"],["VV Cephei A",1015,"Red"],["Betelgeuse",764,"Red-orange"],["Antares",680,"Red"],["Rho Cassiopeiae",632,"Yellow"],["Deneb",200,"White"],["Rigel",79,"Blue-white"],["Aldebaran",44,"Orange"],["Arcturus",25,"Orange"]];
+const s=document.getElementById("fig");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,m=8,base=H-2;
+  const k=Math.min((W-2*m)/(2*1420),(H-30)/1420*1.6);
+  let g="",lab="";
+  F.forEach(([n,r,c],i)=>{
+    const R=r*k,cx=m+R,col=COL[c];
+    g+=`<circle cx="${cx}" cy="${base}" r="${R}" fill="${col}" fill-opacity="${0.05+i*0.018}" stroke="${col}" stroke-width="1.5"/>`;
+  });
+  const big=F.filter(([,r])=>r*k>40).reverse();
+  big.forEach(([n,r,c],row)=>{
+    const R=r*k,cx=m+R,col=COL[c],dy=12+row*19,t=`${n} ${r.toLocaleString()}×`,tw=t.length*7.4;
+    let x=cx+Math.sqrt(Math.max(0,R*R-dy*dy))-6;x=Math.max(x,m+tw);
+    lab+=`<text x="${x}" y="${base-dy+4}" text-anchor="end" fill="${COL[c]}" font-size="13.5" font-weight="600">${esc(t)}</text>`;
+  });
+  const small=F.filter(([,r])=>r*k<=40).map(([n,r])=>`${n} ${r}×`).join(" · ");
+  document.getElementById("cap").textContent=`Diameters to scale (× Sun). Too small to label here: ${small}. On this scale the Sun is a speck smaller than one pixel at the far left.`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Star diameters to scale"><defs><radialGradient id="sky" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#13224f"/><stop offset="1" stop-color="#07102a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${g}<g style="paint-order:stroke;stroke:#07102a;stroke-width:4px">${lab}</g></svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
