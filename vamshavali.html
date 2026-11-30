@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vamshavali: Lineages of the Mahabharata and Puranas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFE4; --panel:#F7F8F1; --ink:#1F2A44; --muted:#5B6478; --line:#B8963E; --accent:#A3192F; --hl:#F3DE9A;
+  --c-creator:#B8860B; --c-rishi:#C2621B; --c-deva:#2F6FB0; --c-daitya:#7A2E8E; --c-danava:#9C3D5C; --c-rakshasa:#5E2A2A;
+  --c-creature:#3C8A6E; --c-manu:#6C7A2A; --c-solar:#D08A00; --c-lunar:#5A7FA8; --c-yadu:#1E7F9A; --c-kuru:#8A5A2B; --c-pandava:#2E7D32; --c-kaurava:#B23B3B; --c-other:#6B6B7B;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141B2E; --panel:#1C2540; --ink:#ECE6D3; --muted:#A3A9BC; --line:#8C7535; --accent:#E06A7A; --hl:#4A3F1A;
+    --c-creator:#E2B23F; --c-rishi:#E58A45; --c-deva:#6FA8E6; --c-daitya:#B77AD0; --c-danava:#D37A98; --c-rakshasa:#C46A6A;
+    --c-creature:#62BE9A; --c-manu:#A9B85A; --c-solar:#F2B33A; --c-lunar:#93B4DA; --c-yadu:#4DB6D3; --c-kuru:#C99A63; --c-pandava:#6CC070; --c-kaurava:#E07373; --c-other:#A0A0B4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141B2E; --panel:#1C2540; --ink:#ECE6D3; --muted:#A3A9BC; --line:#8C7535; --accent:#E06A7A; --hl:#4A3F1A;
+  --c-creator:#E2B23F; --c-rishi:#E58A45; --c-deva:#6FA8E6; --c-daitya:#B77AD0; --c-danava:#D37A98; --c-rakshasa:#C46A6A;
+  --c-creature:#62BE9A; --c-manu:#A9B85A; --c-solar:#F2B33A; --c-lunar:#93B4DA; --c-yadu:#4DB6D3; --c-kuru:#C99A63; --c-pandava:#6CC070; --c-kaurava:#E07373; --c-other:#A0A0B4;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{max-width:860px;margin:0 auto;padding:28px 18px 8px}
+h1{font:400 clamp(2.1rem,7vw,3.2rem)/1.05 "Marcellus",Georgia,serif;margin:0;letter-spacing:.01em}
+.sub{color:var(--muted);margin:.5rem 0 0;max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar-in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--panel);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);background:transparent;font-size:15px}
+.btn:focus-visible,.name:focus-visible,.crumb:focus-visible,.jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:6px 18px 120px}
+.jumps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.jump{flex:0 0 auto;border:none;background:color-mix(in srgb,var(--line) 18%,transparent);border-radius:999px;padding:6px 12px;font-size:15px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:6px 0 12px;font-size:15px;color:var(--muted)}
+.crumb{background:none;border:none;padding:2px 4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.crumbs .sep{color:var(--line)}
+.tree-wrap{overflow-x:auto}
+ul.tree{list-style:none;margin:0;padding:0}
+ul.tree ul{list-style:none;margin:0 0 0 9px;padding:0 0 0 12px;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+li{margin:0}
+.row{display:flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap}
+.tog{width:26px;height:26px;border:none;background:none;padding:0;display:grid;place-items:center;color:var(--line);flex:0 0 26px;font-size:13px;transition:transform .15s}
+.tog[aria-expanded="true"]{transform:rotate(90deg)}
+.tog.leaf{visibility:hidden}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.name{border:none;background:none;padding:3px 4px;border-radius:6px;font-size:17px;text-align:left}
+.name.root{font-family:"Marcellus",Georgia,serif;font-size:19px}
+.name mark{background:var(--hl);color:inherit;border-radius:3px}
+.cnt{color:var(--muted);font-size:13px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:transparent}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin:14px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.note-src{font-size:14px;color:var(--muted);margin-top:24px;max-width:62ch}
+/* detail sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:72vh;overflow-y:auto;background:var(--panel);border-top:2px solid var(--line);border-radius:16px 16px 0 0;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .22s ease;box-shadow:0 -8px 30px rgba(20,27,46,.18)}
+.sheet.open{transform:none}
+@media (min-width:900px){.sheet{left:auto;right:20px;bottom:20px;top:auto;width:380px;border-radius:16px;border:2px solid var(--line);max-height:80vh}}
+.sheet h2{font:400 1.7rem/1.15 "Marcellus",Georgia,serif;margin:0 32px 4px 0}
+.grp{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.close{position:absolute;top:10px;right:12px;border:none;background:none;font-size:24px;line-height:1;color:var(--muted);padding:6px}
+.sheet p{margin:.6rem 0}
+.sheet h3{font:500 15px/1.3 "Alegreya Sans",sans-serif;color:var(--muted);margin:14px 0 4px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lk{border:1px solid color-mix(in srgb,var(--line) 60%,transparent);background:transparent;border-radius:999px;padding:4px 10px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.lk small{color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.path{font-size:14px;color:var(--muted);line-height:1.6}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cat{font-family:"Marcellus",Georgia,serif;font-style:italic}
+.catkey{font-family:"Marcellus",Georgia,serif}
+.sym{width:16px;text-align:center;color:var(--accent);flex:0 0 16px;font-size:15px}
+.grp-row{min-height:30px}
+.grp-row .name{font-size:15px;color:var(--muted)}
+li.grp>ul{border-left-style:dashed}
+.ref .name{color:var(--muted);font-style:italic}
+.goto{border:none;background:none;color:var(--accent);padding:2px 6px;font-size:15px}
+.goto:focus-visible{outline:2px solid var(--accent)}
+.fam{margin:8px 0 10px}
+.fam-h{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:var(--accent)}
+:root{--c-celestial:#C2408A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-celestial:#E57AB8}}
+:root[data-theme="dark"]{--c-celestial:#E57AB8}
+[hidden]{display:none!important}
+.tabs{max-width:860px;margin:0 auto;padding:8px 18px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:0 0 auto;padding:8px 12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;font-size:16px}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.intro{color:var(--muted);max-width:62ch;margin:12px 0 4px}
+.sec h2{font:400 1.6rem/1.2 "Marcellus",Georgia,serif;margin:30px 0 4px}
+.sec .sec-sub{color:var(--muted);margin:0 0 12px;max-width:62ch;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:12px;padding:12px 14px 12px 16px;border-left:4px solid var(--cc);min-width:0}
+.card h3{font:400 1.3rem/1.2 "Marcellus",Georgia,serif;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.card h3 button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--line) 60%,transparent);text-underline-offset:4px}
+.card h3 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card .kind{font:400 14px/1.3 "Alegreya Sans",sans-serif;color:var(--muted)}
+.card .obj{color:var(--accent);font-weight:500;margin:2px 0 0}
+.card p{margin:6px 0;font-size:16px}
+.card .fam{margin:4px 0;font-size:15px}
+.card .fam button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.card .fam button:focus-visible{outline:2px solid var(--accent)}
+.card .lin{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+.card .totree{border:none;background:none;color:var(--accent);padding:4px 0 0;font-size:14px}
+</style>
+<style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="vamshavali.html" aria-current="page">वंशावळी · Family tree</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a></nav>
+<header>
+  <h1>Vamshavali</h1>
+  <p class="sub">The lineages of gods, sages, asuras and kings in the Mahabharata, Ramayana and Puranas, traced from Brahma. Open a person to see each spouse and the children born to each. Groups like the Adityas, Vasus, Rudras, gandharvas and apsaras appear under their parents. Tap a name for details.</p>
+</header>
+<div class="bar"><nav class="tabs" aria-label="Views"><a href="#tree" data-view="tree">Family tree</a><a href="#mahabharata" data-view="mahabharata">Mahabharata figures</a><a href="#sky" data-view="sky">Planets and stars</a></nav><div class="bar-in" id="treebar">
+  <input class="search" id="q" type="search" placeholder="Search a name, e.g. Yayati, Shukra, Kubera" aria-label="Search names">
+  <button class="btn" id="expand">Open all</button>
+  <button class="btn" id="collapse">Close all</button>
+</div></div>
+<main id="view-tree" class="view">
+  <div class="jumps" id="jumps" aria-label="Quick jumps"></div>
+  <nav class="crumbs" id="crumbs" aria-label="Current branch"></nav>
+  <div class="tree-wrap"><ul class="tree" id="tree"></ul></div>
+  <div class="legend" id="legend"></div>
+  <p class="note-src">Genealogies differ between the Mahabharata, Ramayana, Vishnu, Bhagavata, Vayu and other Puranas. This follows the most commonly told versions; “…” marks skipped generations, and only key figures of long royal lines are shown.</p>
+</main>
+<main id="view-mahabharata" class="view" hidden>
+  <p class="intro">The people of the Mahabharata on one page, with their parents, spouses and line of descent. Tap a name for full details, or go to their place in the tree.</p>
+  <div id="mbh"></div>
+</main>
+<main id="view-sky" class="view" hidden>
+  <p class="intro">Many celestial bodies are members of these families. The Moon’s 27 wives are the nakshatras, Jupiter is the devas’ guru and Venus the asuras’, and the Great Bear is seven of Brahma’s sons. Star identifications follow common modern usage; older texts sometimes differ.</p>
+  <div id="sky"></div>
+</main>
+<aside class="sheet" id="sheet" aria-live="polite"></aside>
+
+<script>
+const GROUPS={creator:"Creator",rishi:"Rishi (sage)",deva:"Deva",daitya:"Daitya (child of Diti)",danava:"Danava (child of Danu)",rakshasa:"Rakshasa",creature:"Naga, bird or vanara",celestial:"Gandharva or apsara",manu:"Manu line",solar:"Solar dynasty (Suryavamsha)",lunar:"Lunar dynasty (Chandravamsha)",yadu:"Yadava",kuru:"Kuru / Puru line",pandava:"Pandava",kaurava:"Kaurava",other:"Other kings and figures"};
+const S=x=>[x,"Spouse","Spouse"], M=x=>[x,"Mother","Child"], F=x=>[x,"Divine father","Child (divine father)"], AV=["vishnu","Avatar of","Avatar"];
+const CATS=new Set(["adityas","maruts","rudras","vasus","ashvins","sadhyas","vishvadevas","gandharvas","apsaras","nagas","kaurava_rest","yakshas","kimpurushas","aditya_note","nakshatras"]);
+const SKY={"ashvini": "β and γ Arietis", "bharani": "35, 39 and 41 Arietis", "krittika": "The Pleiades", "rohini": "Aldebaran", "mrigashira": "λ Orionis (Orion’s head)", "ardra": "Betelgeuse", "punarvasu": "Castor and Pollux", "pushya": "γ and δ Cancri", "ashlesha": "ε Hydrae (head of Hydra)", "magha": "Regulus", "purvaphalguni": "δ and θ Leonis", "uttaraphalguni": "Denebola", "hasta": "Corvus", "chitra": "Spica", "svati": "Arcturus", "vishakha": "α and β Librae", "anuradha": "δ Scorpii", "jyeshtha": "Antares", "mula": "Shaula, tail of Scorpius", "purvaashadha": "δ and ε Sagittarii", "uttaraashadha": "σ and ζ Sagittarii", "shravana": "Altair", "dhanishtha": "Delphinus", "shatabhisha": "γ Aquarii", "purvabhadrapada": "Markab and Scheat (Pegasus)", "uttarabhadrapada": "Algenib and Alpheratz", "revati": "ζ Piscium", "abhijit": "Vega", "vivasvan": "The Sun", "chandra": "The Moon", "mangala": "Mars", "budha": "Mercury", "brihaspati": "Jupiter", "shukra": "Venus", "shani": "Saturn", "rahu": "Ascending lunar node, the eclipse point", "ketu": "Descending lunar node; also comets", "marichi": "Alkaid (η Ursae Majoris)", "vasishtha": "Mizar (ζ Ursae Majoris)", "angiras": "Alioth (ε Ursae Majoris)", "atri": "Megrez (δ Ursae Majoris)", "pulastya": "Phecda (γ Ursae Majoris)", "pulaha": "Merak (β Ursae Majoris)", "kratu": "Dubhe (α Ursae Majoris)", "arundhati": "Alcor, beside Mizar", "dhruva": "Polaris, the Pole Star", "agastya": "Canopus", "trishanku": "Crux, the Southern Cross (a name given by S. B. Dikshit in 1892)", "yayati": "Perseus", "devayani": "Andromeda; the Andromeda Galaxy (M31) is the Devayani galaxy in Marathi", "sharmishtha": "Cassiopeia, the W next to Andromeda", "vrishaparva": "Cepheus, beside his daughter Cassiopeia", "krishna": "Hercules, under the name Shauri", "yami": "Eridanus, as the river Yamuna"};
+// [id, parentId, name, group, note, relations]
+const RAW=[
+["brahma",null,"Brahma","creator","The creator. Every lineage here begins with his mind-born sons, the Manus, and beings he brought forth."],
+["manu0","brahma","Svayambhuva Manu","manu","The first Manu; with Shatarupa he began humankind.",[S("shatarupa")]],
+["shatarupa","brahma","Shatarupa","manu","The first woman, made by Brahma from himself.",[S("manu0")]],
+["priyavrata","manu0","Priyavrata","manu","Elder son; ruled the seven continents.",[M("shatarupa")]],
+["uttanapada","manu0","Uttanapada","manu","Younger son; father of Dhruva.",[M("shatarupa")]],
+["dhruva","uttanapada","Dhruva","manu","Child devotee of Vishnu, raised to become the Pole Star."],
+["akuti","manu0","Akuti","manu","Daughter; married the sage Ruchi; mother of Yajna.",[M("shatarupa")]],
+["devahuti","manu0","Devahuti","manu","Daughter; married the sage Kardama.",[S("kardama"),M("shatarupa")]],
+["prasuti","manu0","Prasuti","manu","Daughter; married Daksha and bore his many daughters.",[S("daksha"),M("shatarupa")]],
+["marichi","brahma","Marichi","rishi","Mind-born son of Brahma; father of Kashyapa."],
+["atri","brahma","Atri","rishi","Mind-born son; one of the Saptarishis.",[S("anasuya")]],
+["angiras","brahma","Angiras","rishi","Mind-born son; ancestor of the Angirasa clan."],
+["pulastya","brahma","Pulastya","rishi","Mind-born son; grandfather of Kubera and Ravana."],
+["pulaha","brahma","Pulaha","rishi","Mind-born son; one of the Saptarishis."],
+["kratu","brahma","Kratu","rishi","Mind-born son; father of the thumb-sized Valakhilya sages."],
+["vasishtha","brahma","Vasishtha","rishi","Mind-born son; royal priest of the Ikshvakus and rival of Vishvamitra. Owner of the wish-cow Nandini.",[S("arundhati")]],
+["bhrigu","brahma","Bhrigu","rishi","Mind-born son; founder of the Bhargava clan. Had three wives.",[S("khyati"),S("puloma_b"),S("kavyamata")]],
+["daksha","brahma","Daksha Prajapati","rishi","Born from Brahma’s thumb; his daughters mothered devas, asuras, nagas, gandharvas and creatures.",[S("prasuti")]],
+["dharma","brahma","Dharma","deva","Righteousness personified, born from Brahma’s right breast; married ten or more of Daksha’s daughters. Often identified with Yama, the Dharma who fathered Yudhishthira.",[S("vasu_m"),S("sadhya_m"),S("vishva_m"),S("murti"),["yama","Often identified with","Often identified with"]]],
+["narada","brahma","Narada","rishi","Wandering divine sage and devotee of Vishnu; messenger between worlds."],
+["kardama","brahma","Kardama","rishi","Sage born of Brahma’s shadow.",[S("devahuti")]],
+["shiva","brahma","Rudra / Shiva","deva","In several Puranas Rudra emerges from Brahma’s anger; elsewhere Shiva is self-born and beyond any lineage.",[S("sati"),S("parvati")]],
+["ahalya","brahma","Ahalya","other","Fashioned by Brahma as the most beautiful woman; wife of Gautama.",[S("gautama")]],
+["heti","brahma","Heti","rakshasa","One of the first rakshasas, created by Brahma to guard the waters."],
+["anasuya","kardama","Anasuya","rishi","Daughter of Kardama and Devahuti; famed for chastity.",[S("atri"),M("devahuti")]],
+["arundhati","kardama","Arundhati","rishi","Daughter of Kardama; seen as a star beside Vasishtha.",[S("vasishtha"),M("devahuti")]],
+["kapila","kardama","Kapila","rishi","Founder of Samkhya; counted as an avatar of Vishnu. Burned Sagara’s 60,000 sons.",[M("devahuti")]],
+// Daksha's daughters
+["aditi","daksha","Aditi","deva","Mother of the Adityas.",[S("kashyapa"),M("prasuti")]],
+["diti","daksha","Diti","daitya","Mother of the Daityas and the Maruts.",[S("kashyapa"),M("prasuti")]],
+["danu","daksha","Danu","danava","Mother of the Danavas.",[S("kashyapa"),M("prasuti")]],
+["vinata","daksha","Vinata","creature","Mother of Garuda and Aruna; enslaved by her sister Kadru after a wager.",[S("kashyapa"),M("prasuti")]],
+["kadru","daksha","Kadru","creature","Mother of the thousand Nagas.",[S("kashyapa"),M("prasuti")]],
+["surabhi","daksha","Surabhi","deva","Mother of cows and, in several Puranas, of the eleven Rudras.",[S("kashyapa"),M("prasuti")]],
+["muni","daksha","Muni","celestial","Mother of sixteen Devagandharvas (Mahabharata).",[S("kashyapa"),M("prasuti")]],
+["pradha","daksha","Pradha","celestial","Mother of apsaras and further gandharvas (Mahabharata).",[S("kashyapa"),M("prasuti")]],
+["sati","daksha","Sati","deva","Wife of Shiva; gave up her body at Daksha’s yajna. Reborn as Parvati.",[S("shiva"),M("prasuti")]],
+["khyati","daksha","Khyati","rishi","Wife of Bhrigu.",[S("bhrigu"),M("prasuti")]],
+["svaha","daksha","Svaha","deva","Wife of Agni; offerings are made with her name.",[S("agni"),M("prasuti")]],
+["vasu_m","daksha","Vasu","deva","Daughter of Daksha; wife of Dharma and mother of the eight Vasus.",[S("dharma")]],
+["sadhya_m","daksha","Sadhya","deva","Wife of Dharma; mother of the Sadhyas.",[S("dharma")]],
+["vishva_m","daksha","Vishva","deva","Wife of Dharma; mother of the Vishvadevas.",[S("dharma")]],
+["murti","daksha","Murti","deva","Wife of Dharma; mother of Nara and Narayana.",[S("dharma"),M("prasuti")]],
+["nakshatras","daksha","The 27 Nakshatras","deva","Daughters of Daksha married to Chandra; each is a lunar mansion the Moon visits on one night of its monthly round.",[S("chandra"),M("prasuti")]],
+["ashvini","nakshatras","Ashvini","deva","Lunar mansion number 1.",[["ashvins","Presiding deity","Presides over the nakshatra"]]],
+["bharani","nakshatras","Bharani","deva","Lunar mansion number 2.",[["yama","Presiding deity","Presides over the nakshatra"]]],
+["krittika","nakshatras","Krittika","deva","Lunar mansion number 3. The six Krittikas nursed the infant Kartikeya, who is named after them.",[["agni","Presiding deity","Presides over the nakshatra"],["kartikeya","Fostered","Fostered by"]]],
+["rohini","nakshatras","Rohini","deva","Lunar mansion number 4. Chandra’s favourite wife; his partiality brought Daksha’s curse of waning. Presided over by Prajapati.",[["brahma","Presiding deity","Presides over the nakshatra"]]],
+["mrigashira","nakshatras","Mrigashira","deva","Lunar mansion number 5. The deer’s head of Orion; Prajapati as a deer chasing Rohini.",[["chandra","Presiding deity","Presides over the nakshatra"]]],
+["ardra","nakshatras","Ardra","deva","Lunar mansion number 6. The tear of Rudra; presided over by Rudra.",[["shiva","Presiding deity","Presides over the nakshatra"]]],
+["punarvasu","nakshatras","Punarvasu","deva","Lunar mansion number 7.",[["aditi","Presiding deity","Presides over the nakshatra"]]],
+["pushya","nakshatras","Pushya","deva","Lunar mansion number 8.",[["brihaspati","Presiding deity","Presides over the nakshatra"]]],
+["ashlesha","nakshatras","Ashlesha","deva","Lunar mansion number 9.",[["nagas","Presiding deity","Presides over the nakshatra"]]],
+["magha","nakshatras","Magha","deva","Lunar mansion number 10. Presided over by the Pitris (ancestors).",[["None","Presiding deity","Presides over the nakshatra"]]],
+["purvaphalguni","nakshatras","Purva Phalguni","deva","Lunar mansion number 11.",[["bhaga","Presiding deity","Presides over the nakshatra"]]],
+["uttaraphalguni","nakshatras","Uttara Phalguni","deva","Lunar mansion number 12.",[["aryaman","Presiding deity","Presides over the nakshatra"]]],
+["hasta","nakshatras","Hasta","deva","Lunar mansion number 13.",[["savita","Presiding deity","Presides over the nakshatra"]]],
+["chitra","nakshatras","Chitra","deva","Lunar mansion number 14.",[["tvashta","Presiding deity","Presides over the nakshatra"]]],
+["svati","nakshatras","Svati","deva","Lunar mansion number 15.",[["vayu","Presiding deity","Presides over the nakshatra"]]],
+["vishakha","nakshatras","Vishakha","deva","Lunar mansion number 16.",[["indra","Presiding deity","Presides over the nakshatra"]]],
+["anuradha","nakshatras","Anuradha","deva","Lunar mansion number 17.",[["mitra","Presiding deity","Presides over the nakshatra"]]],
+["jyeshtha","nakshatras","Jyeshtha","deva","Lunar mansion number 18.",[["indra","Presiding deity","Presides over the nakshatra"]]],
+["mula","nakshatras","Mula","deva","Lunar mansion number 19. Presided over by Nirriti, goddess of dissolution.",[["None","Presiding deity","Presides over the nakshatra"]]],
+["purvaashadha","nakshatras","Purva Ashadha","deva","Lunar mansion number 20.",[["apa","Presiding deity","Presides over the nakshatra"]]],
+["uttaraashadha","nakshatras","Uttara Ashadha","deva","Lunar mansion number 21.",[["vishvadevas","Presiding deity","Presides over the nakshatra"]]],
+["shravana","nakshatras","Shravana","deva","Lunar mansion number 22.",[["vishnu","Presiding deity","Presides over the nakshatra"]]],
+["dhanishtha","nakshatras","Dhanishtha","deva","Lunar mansion number 23.",[["vasus","Presiding deity","Presides over the nakshatra"]]],
+["shatabhisha","nakshatras","Shatabhisha","deva","Lunar mansion number 24.",[["varuna","Presiding deity","Presides over the nakshatra"]]],
+["purvabhadrapada","nakshatras","Purva Bhadrapada","deva","Lunar mansion number 25. Presided over by Aja Ekapada, one of the Rudras.",[["rudras","Presiding deity","Presides over the nakshatra"]]],
+["uttarabhadrapada","nakshatras","Uttara Bhadrapada","deva","Lunar mansion number 26. Presided over by Ahirbudhnya, one of the Rudras.",[["rudras","Presiding deity","Presides over the nakshatra"]]],
+["revati","nakshatras","Revati (nakshatra)","deva","Lunar mansion number 27.",[["pushan","Presiding deity","Presides over the nakshatra"]]],
+["abhijit","nakshatras","Abhijit","deva","A 28th lunar mansion used in older lists; presided over by Brahma.",[["brahma","Presiding deity","Presides over the nakshatra"]]],
+// Dharma's children
+["vasus","dharma","The 8 Vasus","deva","Elemental gods. Cursed by Vasishtha for stealing his cow Nandini, all eight were born to Ganga; she drowned seven at birth, and the eighth lived as Bhishma.",[M("vasu_m")]],
+["dhara","vasus","Dhara","deva","Vasu of the earth."],
+["anala","vasus","Anala","deva","Vasu of fire; identified with Agni.",[["agni","Identified with","Also counted as the Vasu"]]],
+["anila","vasus","Anila","deva","Vasu of wind; identified with Vayu.",[["vayu","Identified with","Also counted as the Vasu"]]],
+["apa","vasus","Apa (Aha)","deva","Vasu of water."],
+["dhruva_v","vasus","Dhruva","deva","Vasu of the pole star (not the child devotee Dhruva)."],
+["soma_v","vasus","Soma","deva","Vasu of the moon."],
+["pratyusha","vasus","Pratyusha","deva","Vasu of dawn."],
+["prabhasa","vasus","Prabhasa (Dyaus)","deva","Vasu of light. It was his wife who wanted Nandini; he took the full curse and was born as Bhishma.",[["bhishma","Reborn as","Earlier birth"]]],
+["sadhyas","dharma","The Sadhyas","deva","Twelve celestial beings who dwell with the gods in the higher worlds.",[M("sadhya_m")]],
+["vishvadevas","dharma","The Vishvadevas","deva","Ten ‘all-gods’ honoured in shraddha rites: Vasu, Satya, Kratu, Daksha, Kala, Kama, Dhriti, Kuru, Pururavas and Madrava (Vayu Purana list).",[M("vishva_m")]],
+["naranarayana","dharma","Nara and Narayana","rishi","Twin sages of Badrinath, a joint avatar of Vishnu. Nara was reborn as Arjuna and Narayana as Krishna.",[M("murti"),["arjuna","Nara reborn as","Earlier birth (Nara)"],["krishna","Narayana reborn as","Earlier birth (Narayana)"]]],
+// Kashyapa
+["kashyapa","marichi","Kashyapa","rishi","Father of devas, asuras, nagas, birds, gandharvas and apsaras through Daksha’s daughters.",[S("aditi"),S("diti"),S("danu"),S("vinata"),S("kadru"),S("surabhi"),S("muni"),S("pradha")]],
+["adityas","kashyapa","The 12 Adityas","deva","Sons of Aditi, sun-gods of the twelve months. Lists vary; this follows the Mahabharata.",[M("aditi")]],
+["dhata","adityas","Dhata","deva","Aditya of the month Chaitra; arranger of creation."],
+["mitra","adityas","Mitra","deva","Aditya of friendship and contracts; paired with Varuna."],
+["aryaman","adityas","Aryaman","deva","Aditya of hospitality and marriage; chief of the Pitris."],
+["indra","adityas","Indra (Shakra)","deva","King of the devas.",[S("shachi")]],
+["varuna","adityas","Varuna","deva","Lord of the waters and cosmic order."],
+["amsha","adityas","Amsha","deva","Aditya of one’s due share."],
+["bhaga","adityas","Bhaga","deva","Aditya of fortune; blinded at Daksha’s yajna."],
+["vivasvan","adityas","Vivasvan / Surya","deva","The Sun; root of the Solar dynasty.",[S("saranyu"),S("chhaya")]],
+["pushan","adityas","Pushan","deva","Aditya of roads and herds; lost his teeth at Daksha’s yajna."],
+["savita","adityas","Savita","deva","The vivifying sun, addressed in the Gayatri mantra."],
+["tvashta","adityas","Tvashta","deva","Divine craftsman; often identified with Vishvakarma."],
+["vishnu","adityas","Vishnu (as Vamana)","deva","The preserver; youngest Aditya as Vamana, who took the three worlds from Bali in three strides.",[S("lakshmi")]],
+["jayanta","indra","Jayanta","deva","Son of Indra and Shachi.",[M("shachi")]],
+["jayanti","indra","Jayanti","deva","Daughter of Indra; served Shukracharya and became his wife.",[M("shachi"),S("shukra")]],
+["agastya","mitra","Agastya","rishi","Born in a pot from Mitra and Varuna on seeing Urvashi. Drank the ocean, humbled the Vindhya mountains and taught Rama the Aditya Hridayam.",[["urvashi","Born on seeing","Inspired the birth of"],["varuna","Also son of","Also father of"]]],
+["vali","indra","Vali","creature","Vanara king of Kishkindha, son of Indra (Ramayana). Slain by Rama."],
+["saranyu","tvashta","Saranyu (Sanjna)","deva","Daughter of Tvashta; wife of Surya. Unable to bear his heat, she left her shadow Chhaya in her place.",[S("vivasvan")]],
+["chhaya","tvashta","Chhaya","deva","Shadow-double Saranyu made of herself; bore Surya three children.",[S("vivasvan")]],
+["vishvarupa","tvashta","Vishvarupa","deva","Three-headed son of Tvashta, killed by Indra."],
+["vritra","tvashta","Vritra","danava","Serpent-demon made by Tvashta to avenge Vishvarupa; killed by Indra with the vajra."],
+["vmanu","vivasvan","Vaivasvata Manu","solar","The present Manu; saved by the Matsya avatar in the flood. Father of the Solar line.",[M("saranyu")]],
+["yama","vivasvan","Yama (Dharma)","deva","Lord of death and justice; divine father of Yudhishthira.",[M("saranyu")]],
+["yami","vivasvan","Yami / Yamuna","deva","Twin of Yama; the river Yamuna.",[M("saranyu")]],
+["ashvins","vivasvan","Ashvini Kumaras","deva","Twin physicians of the devas, born when Saranyu and Surya took the form of horses. Divine fathers of Nakula and Sahadeva.",[M("saranyu")]],
+["nasatya","ashvins","Nasatya","deva","One of the twin Ashvins."],
+["dasra","ashvins","Dasra","deva","One of the twin Ashvins."],
+["shani","vivasvan","Shani","deva","The planet Saturn.",[M("chhaya")]],
+["savarni","vivasvan","Savarni Manu","manu","A future Manu.",[M("chhaya")]],
+["tapati","vivasvan","Tapati","deva","Married the Puru king Samvarana and bore Kuru.",[M("chhaya"),S("samvarana")]],
+["karna","vivasvan","Karna","pandava","Son of Surya and Kunti, born before her marriage; raised by the charioteer Adhiratha. Fought for Duryodhana.",[M("kunti")]],
+["sugriva","vivasvan","Sugriva","creature","Vanara king, son of Surya (Ramayana); ally of Rama."],
+["lakshmi","bhrigu","Lakshmi","deva","Daughter of Bhrigu and Khyati (Vishnu Purana); also said to rise from the churning ocean. Consort of Vishnu.",[M("khyati"),S("vishnu")]],
+// Diti
+["hiranyakashipu","kashyapa","Hiranyakashipu","daitya","Daitya king given near-immortality; killed by Narasimha.",[M("diti"),S("kayadhu")]],
+["hiranyaksha","kashyapa","Hiranyaksha","daitya","Dragged the earth into the ocean; killed by Varaha.",[M("diti")]],
+["holika","kashyapa","Holika","daitya","Sister of Hiranyakashipu; burned trying to kill Prahlada (Holi).",[M("diti")]],
+["simhika","kashyapa","Simhika","daitya","Daughter of Diti; wife of Viprachitti and mother of Rahu.",[M("diti"),S("viprachitti")]],
+["maruts","kashyapa","The 49 Maruts","deva","Storm gods. Diti hoped for a son to kill Indra; Indra cut the unborn child into 49, who became his allies.",[M("diti")]],
+["prahlada","hiranyakashipu","Prahlada","daitya","Devotee of Vishnu; Narasimha appeared to save him. Brothers: Anuhlada, Samhlada, Hlada.",[M("kayadhu")]],
+["virochana","prahlada","Virochana","daitya","Son of Prahlada; learned from Prajapati alongside Indra."],
+["bali","virochana","Mahabali","daitya","Generous king of three worlds, sent to Patala by Vamana; remembered at Onam."],
+["bana","bali","Banasura","daitya","Thousand-armed devotee of Shiva; fought Krishna over Aniruddha."],
+["usha","bana","Usha","daitya","Dreamed of Aniruddha and had him brought to her; they married.",[S("aniruddha")]],
+// Danu
+["viprachitti","kashyapa","Viprachitti","danava","Chief of the Danavas.",[M("danu"),S("simhika")]],
+["rahu","viprachitti","Rahu","danava","The asura Svarbhanu drank amrita in disguise and was beheaded by Vishnu’s discus; the head, Rahu, swallows the Sun and Moon in eclipses.",[M("simhika")]],
+["ketu","viprachitti","Ketu","danava","The headless body of Svarbhanu after Vishnu’s discus struck.",[M("simhika"),["rahu","Other half of","Other half of"]]],
+["namuchi","kashyapa","Namuchi","danava","Killed by Indra with sea-foam, neither wet nor dry.",[M("danu")]],
+["puloman","kashyapa","Puloman","danava","Danava father of Shachi.",[M("danu")]],
+["shachi","puloman","Shachi (Indrani)","danava","Daughter of Puloman; wife of Indra.",[S("indra")]],
+["vrishaparva","kashyapa","Vrishaparva","danava","Danava king whose guru was Shukracharya.",[M("danu")]],
+["sharmishtha","vrishaparva","Sharmishtha","danava","Quarrelled with Devayani and became her servant; secretly bore Yayati three sons.",[S("yayati")]],
+["jambha","kashyapa","Jambha","danava","Danava chief.",[M("danu")]],
+["kayadhu","jambha","Kayadhu","danava","Wife of Hiranyakashipu; heard Narada’s teaching while pregnant with Prahlada.",[S("hiranyakashipu")]],
+["maya","kashyapa","Mayasura","danava","Architect of the asuras; built Tripura and the Pandavas’ hall at Indraprastha.",[M("danu"),S("hema")]],
+["mandodari","maya","Mandodari","danava","Chief queen of Ravana.",[M("hema"),S("ravana")]],
+// Vinata
+["aruna","kashyapa","Aruna","creature","Charioteer of Surya; born half-formed.",[M("vinata")]],
+["garuda","kashyapa","Garuda","creature","King of birds and Vishnu’s mount; stole amrita to free his mother.",[M("vinata")]],
+["sampati","aruna","Sampati","creature","Vulture who helped the vanaras find Lanka."],
+["jatayu","aruna","Jatayu","creature","Vulture who died fighting Ravana to save Sita."],
+// Kadru
+["nagas","kashyapa","The Nagas","creature","The thousand serpent sons of Kadru, cursed by her to burn in Janamejaya’s sacrifice.",[M("kadru")]],
+["shesha","nagas","Shesha / Ananta","creature","Thousand-headed serpent on whom Vishnu rests; Balarama and Lakshmana are his avatars."],
+["vasuki","nagas","Vasuki","creature","Naga king used as the churning rope; around Shiva’s neck."],
+["takshaka","nagas","Takshaka","creature","Killed King Parikshit, leading to Janamejaya’s snake sacrifice.",[["parikshit","Killed","Killed by"]]],
+["karkotaka","nagas","Karkotaka","creature","Bit Nala to disguise him."],
+["airavata_n","nagas","Airavata (naga)","creature","Naga chief whose line ruled the underwater realm."],
+["kauravya","airavata_n","Kauravya","creature","Naga king; father of Ulupi."],
+["ulupi","kauravya","Ulupi","creature","Naga princess who married Arjuna; revived him after Babruvahana killed him.",[S("arjuna")]],
+// Surabhi
+["rudras","kashyapa","The 11 Rudras","deva","Storm forms of Shiva. Names and parents vary; this list (Matsya Purana) makes them sons of Surabhi. The Mahabharata names Ajaikapad, Ahirbudhnya, Pinaki and others.",[M("surabhi")]],
+["r_hara","rudras","Hara","deva","One of the eleven Rudras."],
+["r_bahurupa","rudras","Bahurupa","deva","One of the eleven Rudras."],
+["r_tryambaka","rudras","Tryambaka","deva","One of the eleven Rudras."],
+["r_aparajita","rudras","Aparajita","deva","One of the eleven Rudras."],
+["r_vrishakapi","rudras","Vrishakapi","deva","One of the eleven Rudras."],
+["r_shambhu","rudras","Shambhu","deva","One of the eleven Rudras."],
+["r_kapardi","rudras","Kapardi","deva","One of the eleven Rudras."],
+["r_raivata","rudras","Raivata","deva","One of the eleven Rudras."],
+["r_mrigavyadha","rudras","Mrigavyadha","deva","One of the eleven Rudras."],
+["r_sharva","rudras","Sharva","deva","One of the eleven Rudras."],
+["r_kapali","rudras","Kapali","deva","One of the eleven Rudras."],
+// Muni, Pradha
+["gandharvas","kashyapa","The Gandharvas","celestial","Celestial musicians and husbands of the apsaras. The Mahabharata names sixteen sons of Muni and more of Pradha; other Puranas name Arishta as their mother.",[M("muni")]],
+["chitraratha","gandharvas","Chitraratha (Angaraparna)","celestial","Defeated by Arjuna at the Ganga; became the Pandavas’ friend and told them of the Puru kings."],
+["chitrasena","gandharvas","Chitrasena","celestial","Taught Arjuna music and dance in Indra’s heaven; captured Duryodhana in the forest."],
+["tumburu","gandharvas","Tumburu","celestial","Foremost singer of the devas."],
+["vishvavasu","gandharvas","Vishvavasu","celestial","King of the gandharvas.",[["menaka","Union with","Union with"]]],
+["pramadvara","vishvavasu","Pramadvara","celestial","Daughter of Vishvavasu and Menaka, abandoned and raised by a sage; wife of Ruru.",[M("menaka"),S("ruru")]],
+["hahahuhu","gandharvas","Haha and Huhu","celestial","Gandharva pair, sons of Pradha; Huhu was cursed into the crocodile in the Gajendra story."],
+["apsaras","kashyapa","The Apsaras","celestial","Celestial dancers. Some are daughters of Pradha; Rambha and others rose from the churning; Urvashi was born from Narayana’s thigh; Tilottama was crafted by Vishvakarma.",[M("pradha")]],
+["rambha","apsaras","Rambha","celestial","Foremost dancer of Indra’s court; wife of Nalakubara. Ravana’s assault on her brought the curse that protected Sita.",[S("nalakubara")]],
+["menaka","apsaras","Menaka","celestial","Sent by Indra to break Vishvamitra’s tapas; bore him Shakuntala.",[["vishvamitra","Union with","Union with"]]],
+["urvashi","apsaras","Urvashi","celestial","Born from Narayana’s thigh. Wife of Pururavas; cursed Arjuna to spend a year as Brihannala.",[S("pururavas"),["naranarayana","Born from","Created"]]],
+["tilottama","apsaras","Tilottama","celestial","Made from the finest of every jewel; the asura brothers Sunda and Upasunda killed each other over her."],
+["ghritachi","apsaras","Ghritachi","celestial","Bharadvaja’s sight of her led to Drona’s birth in a vessel.",[["drona","Led to the birth of","Born on Bharadvaja’s seeing"]]],
+["hema","apsaras","Hema","celestial","Wife of Mayasura; mother of Mandodari.",[S("maya")]],
+["adrika","apsaras","Adrika","celestial","Cursed to be a fish; from her came Satyavati and the Matsya king.",[["uparichara","Union with","Union with"]]],
+["anjana","apsaras","Anjana","creature","The apsara Punjikasthala, cursed to be born a vanara; mother of Hanuman.",[S("kesari")]],
+["apsaras_more","apsaras","Mishrakeshi, Alambusha, Pramlocha and others","celestial","Further apsaras named in the Mahabharata and Puranas."],
+// Atri
+["chandra","atri","Chandra (Soma)","lunar","Moon god, root of the Lunar dynasty. Carried off Tara, wife of Brihaspati.",[M("anasuya"),S("nakshatras"),["tara","Union with","Union with"]]],
+["durvasa","atri","Durvasa","rishi","Short-tempered sage; gave Kunti the mantra to summon gods. Partial avatar of Shiva.",[M("anasuya")]],
+["dattatreya","atri","Dattatreya","rishi","Teacher-sage combining Brahma, Vishnu and Shiva.",[M("anasuya")]],
+["budha","chandra","Budha","lunar","Son of Chandra and Tara; the planet Mercury.",[M("tara"),S("ila")]],
+["pururavas","budha","Pururavas","lunar","First Lunar king; married the apsara Urvashi.",[M("ila"),S("urvashi")]],
+["ayu","pururavas","Ayu","lunar","Son of Pururavas and Urvashi.",[M("urvashi")]],
+["amavasu","pururavas","Amavasu","lunar","Founder of the Kanyakubja line.",[M("urvashi")]],
+["gadhi","amavasu","Gadhi","lunar","… King of Kanyakubja (through Jahnu and Kushika)."],
+["vishvamitra","gadhi","Vishvamitra","rishi","King Kaushika who became a brahmarshi through tapas; seer of the Gayatri mantra. Teacher of Rama."],
+["shakuntala","vishvamitra","Shakuntala","lunar","Abandoned at birth and raised by sage Kanva.",[M("menaka"),S("dushyanta")]],
+["satyavati_r","gadhi","Satyavati (Kaushiki)","lunar","Wife of Richika, mother of Jamadagni.",[S("richika")]],
+["nahusha","ayu","Nahusha","lunar","Ruled heaven as Indra for a time; cursed into a serpent by Agastya."],
+["yayati","nahusha","Yayati","lunar","Married Devayani and secretly Sharmishtha; cursed with old age by Shukra, he borrowed youth from his son Puru.",[S("devayani"),S("sharmishtha")]],
+["yadu","yayati","Yadu","yadu","Eldest son; refused to give up his youth. Ancestor of the Yadavas.",[M("devayani")]],
+["turvasu","yayati","Turvasu","lunar","Ancestor of the Yavanas in some accounts.",[M("devayani")]],
+["druhyu","yayati","Druhyu","lunar","Ancestor of the Gandhara kings.",[M("sharmishtha")]],
+["anu","yayati","Anu","lunar","Ancestor of Anga, Vanga and other eastern kingdoms.",[M("sharmishtha")]],
+["puru","yayati","Puru","kuru","Youngest son; gave his youth to his father and inherited the throne.",[M("sharmishtha")]],
+["gandhara_k","druhyu","Gandhara","lunar","… Eponymous king of Gandhara."],
+["subala","gandhara_k","Subala","lunar","… King of Gandhara at the time of the Mahabharata."],
+["gandhari","subala","Gandhari","kaurava","Blindfolded herself for life. Mother of the hundred Kauravas.",[S("dhritarashtra")]],
+["shakuni","subala","Shakuni","lunar","Gandhari’s brother; won the dice game for Duryodhana."],
+// Yadu
+["sahasrajit","yadu","Sahasrajit (Haihaya branch)","yadu","Elder branch of the Yadavas."],
+["kartavirya","sahasrajit","Kartavirya Arjuna","yadu","… Thousand-armed Haihaya king; seized Jamadagni’s cow and was killed by Parashurama.",[["parashurama","Slain by","Slew"]]],
+["kroshtu","yadu","Kroshtu","yadu","Ancestor of Krishna’s branch."],
+["satvata","kroshtu","Satvata","yadu","… Gave the Yadavas the name Satvatas. Sons: Bhajamana, Devavridha, Andhaka, Vrishni."],
+["andhaka","satvata","Andhaka","yadu","Founder of the Andhaka clan of Mathura."],
+["ahuka","andhaka","Ahuka","yadu","… King of the Andhakas."],
+["ugrasena","ahuka","Ugrasena","yadu","King of Mathura, imprisoned by his son Kamsa; restored by Krishna."],
+["kamsa","ugrasena","Kamsa","yadu","Tyrant of Mathura who killed Devaki’s children; married daughters of Jarasandha. Slain by Krishna.",[["krishna","Slain by","Slew"]]],
+["devaka","ahuka","Devaka","yadu","Brother of Ugrasena."],
+["devaki","devaka","Devaki","yadu","Cousin of Kamsa, who killed her first six sons.",[S("vasudeva")]],
+["vrishni","satvata","Vrishni","yadu","Founder of the Vrishni clan."],
+["satyaki","vrishni","Satyaki (Yuyudhana)","yadu","… Vrishni hero and student of Arjuna; fought for the Pandavas and killed Bhurishravas.",[["bhurishravas","Killed","Killed by"]]],
+["shura","vrishni","Shura (Shurasena)","yadu","… Father of Vasudeva and Kunti."],
+["vasudeva","shura","Vasudeva","yadu","Father of Krishna; imprisoned by Kamsa.",[S("devaki"),S("rohini_v")]],
+["kunti","shura","Kunti (Pritha)","pandava","Adopted by King Kuntibhoja. With Durvasa’s mantra she bore sons to Surya, Yama, Vayu and Indra.",[S("pandu")]],
+["shrutashrava","shura","Shrutashrava","yadu","Married Damaghosha of Chedi."],
+["shishupala","shrutashrava","Shishupala","other","King of Chedi, Krishna’s cousin; killed by Krishna at Yudhishthira’s Rajasuya.",[["krishna","Slain by","Slew"]]],
+["krishna","vasudeva","Krishna","yadu","Avatar of Vishnu. Eight principal queens (Ashtabharya). Charioteer of Arjuna; spoke the Gita.",[M("devaki"),AV,S("rukmini"),S("satyabhama"),S("jambavati")]],
+["balarama","vasudeva","Balarama","yadu","Conceived in Devaki, moved to Rohini’s womb; avatar of Shesha. Taught mace to Bhima and Duryodhana.",[M("rohini_v"),S("revati")]],
+["subhadra","vasudeva","Subhadra","yadu","Married Arjuna.",[M("rohini_v"),S("arjuna")]],
+["pradyumna","krishna","Pradyumna","yadu","Kamadeva reborn.",[M("rukmini")]],
+["samba","krishna","Samba","yadu","His prank brought the curse that ended the Yadavas.",[M("jambavati"),S("lakshmana_d")]],
+["aniruddha","pradyumna","Aniruddha","yadu","Married Usha, Banasura’s daughter.",[S("usha")]],
+["vajra","aniruddha","Vajra","yadu","Last of Krishna’s line; made king of Indraprastha after the Yadavas destroyed themselves.",[M("usha")]],
+// Puru → Kuru
+["dushyanta","puru","Dushyanta","kuru","… (many generations after Puru) Married Shakuntala in a forest hermitage.",[S("shakuntala")]],
+["bharata","dushyanta","Bharata","kuru","Universal emperor after whom Bharatavarsha is named.",[M("shakuntala")]],
+["hastin","bharata","Hastin","kuru","… Founded Hastinapura."],
+["samvarana","hastin","Samvarana","kuru","… (via Ajamidha) Married Tapati, daughter of Surya.",[S("tapati")]],
+["drupada","hastin","Drupada","other","… King of Panchala, from a branch of the same Ajamidha line. Enemy of Drona."],
+["draupadi","drupada","Draupadi","pandava","Born from the sacrificial fire; wife of all five Pandavas.",[S("yudhishthira"),S("bhima"),S("arjuna"),S("nakula"),S("sahadeva")]],
+["dhrishtadyumna","drupada","Dhrishtadyumna","other","Born from fire to kill Drona; commander of the Pandava army."],
+["shikhandi","drupada","Shikhandi","other","Amba reborn; Bhishma would not fight him, leading to Bhishma’s fall."],
+["kuru","samvarana","Kuru","kuru","Ploughed Kurukshetra; the Kurus are named after him.",[M("tapati")]],
+["uparichara","kuru","Uparichara Vasu","kuru","… King of Chedi who could fly in a crystal chariot."],
+["satyavati","uparichara","Satyavati","kuru","Born from the fish Adrika and raised by a fisher chief. Mother of Vyasa by Parashara; then queen of Shantanu.",[M("adrika"),S("shantanu"),["parashara","Union with","Union with"]]],
+["brihadratha","uparichara","Brihadratha","other","Founder of the Magadha line."],
+["jarasandha","brihadratha","Jarasandha","other","… Born in two halves joined by the rakshasi Jara; killed by Bhima."],
+["pratipa","kuru","Pratipa","kuru","… Father of Devapi, Bahlika and Shantanu."],
+["devapi","pratipa","Devapi","kuru","Eldest son; gave up the throne for the forest."],
+["bahlika","pratipa","Bahlika","kuru","Ruled Bahlika; fought in the war at a great age."],
+["somadatta","bahlika","Somadatta","kuru","Son of Bahlika."],
+["bhurishravas","somadatta","Bhurishravas","kaurava","Kaurava warrior; his arm was cut off by Arjuna before Satyaki killed him."],
+["shantanu","pratipa","Shantanu","kuru","King of Hastinapura; married Ganga, then Satyavati.",[S("ganga"),S("satyavati")]],
+["bhishma","shantanu","Bhishma (Devavrata)","kuru","The Vasu Prabhasa reborn; vowed lifelong celibacy so his father could marry Satyavati. Commander of the Kauravas.",[M("ganga")]],
+["chitrangada","shantanu","Chitrangada","kuru","Killed young by a gandharva of the same name.",[M("satyavati")]],
+["vichitravirya","shantanu","Vichitravirya","kuru","Married Ambika and Ambalika and died childless.",[M("satyavati"),S("ambika"),S("ambalika")]],
+["dhritarashtra","vichitravirya","Dhritarashtra","kaurava","Born blind to Ambika by niyoga with Vyasa. Father of the Kauravas.",[M("ambika"),F("vyasa"),S("gandhari")]],
+["pandu","vichitravirya","Pandu","pandava","Born pale to Ambalika by niyoga with Vyasa. Cursed by a sage, his sons were born through the gods.",[M("ambalika"),F("vyasa"),S("kunti"),S("madri")]],
+["duryodhana","dhritarashtra","Duryodhana","kaurava","Eldest Kaurava; his rivalry with the Pandavas led to the war.",[M("gandhari"),S("bhanumati")]],
+["dushasana","dhritarashtra","Dushasana","kaurava","Dragged Draupadi into the assembly; Bhima killed him.",[M("gandhari")]],
+["vikarna","dhritarashtra","Vikarna","kaurava","The one Kaurava who protested Draupadi’s humiliation.",[M("gandhari")]],
+["kaurava_rest","dhritarashtra","The other 97 Kauravas","kaurava","Including Durmukha, Chitrasena, Jalasandha and others.",[M("gandhari")]],
+["duhshala","dhritarashtra","Duhshala","kaurava","Only daughter; married Jayadratha, king of Sindhu.",[M("gandhari"),S("jayadratha")]],
+["yuyutsu","dhritarashtra","Yuyutsu","kaurava","Son by the maid Sughada; switched to the Pandava side and survived the war."],
+["lakshmana_k","duryodhana","Lakshmana Kumara","kaurava","Killed by Abhimanyu.",[M("bhanumati")]],
+["lakshmana_d","duryodhana","Lakshmana","kaurava","Carried off by and married to Samba.",[M("bhanumati"),S("samba")]],
+["suratha","duhshala","Suratha","kaurava","Son of Jayadratha and Duhshala; died of fear when Arjuna arrived."],
+["yudhishthira","pandu","Yudhishthira","pandava","Eldest Pandava, son of Kunti by Yama (Dharma). Emperor after the war.",[M("kunti"),F("yama"),S("draupadi")]],
+["bhima","pandu","Bhima","pandava","Son of Kunti by Vayu. Killed Duryodhana, Dushasana, Jarasandha and Kichaka.",[M("kunti"),F("vayu"),S("draupadi"),S("hidimbi")]],
+["arjuna","pandu","Arjuna","pandava","Son of Kunti by Indra; the archer to whom Krishna spoke the Gita.",[M("kunti"),F("indra"),S("draupadi"),S("subhadra"),S("ulupi"),S("chitrangada_m")]],
+["nakula","pandu","Nakula","pandava","Son of Madri by the Ashvins.",[M("madri"),F("ashvins"),S("draupadi")]],
+["sahadeva","pandu","Sahadeva","pandava","Son of Madri by the Ashvins; wise in astrology.",[M("madri"),F("ashvins"),S("draupadi")]],
+["prativindhya","yudhishthira","Prativindhya","pandava","Killed by Ashwatthama in the night raid.",[M("draupadi")]],
+["sutasoma","bhima","Sutasoma","pandava","Killed in the night raid.",[M("draupadi")]],
+["ghatotkacha","bhima","Ghatotkacha","rakshasa","Killed by Karna’s Shakti weapon.",[M("hidimbi")]],
+["barbarika","ghatotkacha","Barbarika","rakshasa","Folk and regional tradition; worshipped as Khatu Shyam."],
+["shrutakarma","arjuna","Shrutakarma","pandava","Killed in the night raid.",[M("draupadi")]],
+["abhimanyu","arjuna","Abhimanyu","pandava","Killed in the Chakravyuha.",[M("subhadra"),S("uttara")]],
+["iravan","arjuna","Iravan","pandava","Sacrificed himself before the war in Tamil tradition.",[M("ulupi")]],
+["babruvahana","arjuna","Babruvahana","pandava","Once killed Arjuna in battle; Ulupi revived him.",[M("chitrangada_m")]],
+["parikshit","abhimanyu","Parikshit","pandava","Saved in the womb by Krishna; heard the Bhagavata from Shuka before Takshaka killed him.",[M("uttara")]],
+["janamejaya","parikshit","Janamejaya","pandava","Held the snake sacrifice; the Mahabharata was first recited to him by Vaishampayana."],
+["shatanika","nakula","Shatanika","pandava","Killed in the night raid.",[M("draupadi")]],
+["shrutasena","sahadeva","Shrutasena","pandava","Killed in the night raid.",[M("draupadi")]],
+["vrishasena","karna","Vrishasena","pandava","Killed by Arjuna."],
+["vrishaketu","karna","Vrishaketu","pandava","Karna’s surviving son, later cherished by the Pandavas."],
+// Angiras
+["brihaspati","angiras","Brihaspati","rishi","Guru of the devas; the planet Jupiter.",[S("tara")]],
+["utathya","angiras","Utathya","rishi","Elder brother of Brihaspati.",[S("mamata")]],
+["samvarta","angiras","Samvarta","rishi","Younger brother; rival priest to Brihaspati."],
+["gautama","angiras","Gautama","rishi","Sage of the Angirasa clan; cursed Ahalya and Indra.",[S("ahalya")]],
+["kacha","brihaspati","Kacha","rishi","Learned Mrita-sanjivani from Shukra. Refused Devayani’s love; she cursed him and he cursed her to marry a kshatriya.",[["devayani","Loved by","Loved"]]],
+["bharadvaja","brihaspati","Bharadvaja","rishi","Born of Brihaspati and his brother’s wife Mamata; one of the Saptarishis.",[M("mamata")]],
+["drona","bharadvaja","Drona","rishi","Born in a vessel; guru of Kauravas and Pandavas.",[S("kripi")]],
+["ashwatthama","drona","Ashwatthama","rishi","Led the night raid; cursed by Krishna to wander.",[M("kripi")]],
+["dirghatamas","utathya","Dirghatamas","rishi","Blind Vedic seer.",[M("mamata")]],
+["shatananda","gautama","Shatananda","rishi","Priest of King Janaka.",[M("ahalya")]],
+["sharadvan","gautama","Sharadvan","rishi","Archer-sage; the apsara Janapadi’s visit led to his twins, adopted by Shantanu."],
+["kripa","sharadvan","Kripacharya","rishi","First teacher of the Kuru princes; survived the war."],
+["kripi","sharadvan","Kripi","rishi","Twin of Kripa.",[S("drona")]],
+// Bhrigu
+["shukra","bhrigu","Shukracharya","rishi","Guru of the asuras; knew the Mrita-sanjivani that revives the dead. The planet Venus. Also Kavya, Ushanas.",[M("kavyamata"),S("jayanti")]],
+["devayani","shukra","Devayani","rishi","Loved Kacha, then married King Yayati; cursed Yayati through her father.",[M("jayanti"),S("yayati")]],
+["shanda_amarka","shukra","Shanda and Amarka","rishi","Prahlada’s teachers under Hiranyakashipu."],
+["chyavana","bhrigu","Chyavana","rishi","Restored to youth by the Ashvins.",[M("puloma_b"),S("sukanya")]],
+["pramati","chyavana","Pramati","rishi","Son of Chyavana and Sukanya.",[M("sukanya")]],
+["ruru","pramati","Ruru","rishi","Gave half his life to revive his bride Pramadvara.",[S("pramadvara")]],
+["shunaka","ruru","Shunaka","rishi","Father of Shaunaka, to whom the Mahabharata is narrated in the Naimisha forest.",[M("pramadvara")]],
+["aurva","chyavana","Aurva","rishi","Bhargava sage whose rage became the undersea fire."],
+["richika","aurva","Richika","rishi","Married Gadhi’s daughter Satyavati.",[S("satyavati_r")]],
+["jamadagni","richika","Jamadagni","rishi","Killed by Kartavirya’s sons.",[M("satyavati_r"),S("renuka")]],
+["parashurama","jamadagni","Parashurama","rishi","Avatar of Vishnu; cleared the earth of kshatriyas 21 times. Guru of Bhishma, Drona and Karna.",[M("renuka"),AV]],
+// Vasishtha
+["shakti","vasishtha","Shakti","rishi","Devoured by a rakshasa.",[M("arundhati")]],
+["parashara","shakti","Parashara","rishi","Father of Vyasa; the Vishnu Purana is in his voice.",[["satyavati","Union with","Union with"]]],
+["vyasa","parashara","Veda Vyasa","rishi","Divided the Vedas and composed the Mahabharata. Fathered Dhritarashtra, Pandu and Vidura by niyoga.",[M("satyavati")]],
+["vidura","vyasa","Vidura","kuru","Son of Vyasa and a palace maid; wise minister of Hastinapura; an incarnation of Yama."],
+["shuka","vyasa","Shuka","rishi","Narrated the Bhagavata Purana to Parikshit."],
+// Pulastya, Pulaha
+["vishrava","pulastya","Vishrava","rishi","Father of Kubera and of Ravana’s siblings.",[S("ilavida"),S("kaikesi")]],
+["yakshas","pulastya","Yakshas, Kinnaras and Vanaras","creature","The Mahabharata counts these among Pulastya’s progeny. The Yakshas serve Kubera."],
+["kimpurushas","pulaha","Kimpurushas and wild beasts","creature","Pulaha’s progeny in the Mahabharata."],
+["kubera","vishrava","Kubera","deva","Lord of wealth; first ruler of Lanka, driven out by his half-brother Ravana.",[M("ilavida")]],
+["nalakubara","kubera","Nalakubara","deva","Husband of Rambha; his curse kept Ravana from forcing any unwilling woman.",[S("rambha")]],
+["manigriva","kubera","Manigriva","deva","With Nalakubara, cursed to be trees and freed by baby Krishna."],
+["ravana","vishrava","Ravana","rakshasa","Ten-headed king of Lanka; abducted Sita and was killed by Rama.",[M("kaikesi"),S("mandodari"),S("dhanyamalini"),["rama","Slain by","Slew"]]],
+["kumbhakarna","vishrava","Kumbhakarna","rakshasa","Giant who slept six months a year.",[M("kaikesi")]],
+["vibhishana","vishrava","Vibhishana","rakshasa","Joined Rama; crowned king of Lanka. One of the Chiranjivis.",[M("kaikesi"),S("sarama")]],
+["shurpanakha","vishrava","Shurpanakha","rakshasa","Her mutilation by Lakshmana set off the war.",[M("kaikesi")]],
+["indrajit","ravana","Meghanada (Indrajit)","rakshasa","Defeated Indra; killed by Lakshmana.",[M("mandodari")]],
+["akshaya","ravana","Akshayakumara","rakshasa","Killed by Hanuman.",[M("mandodari")]],
+["atikaya","ravana","Atikaya","rakshasa","Giant son of Ravana; killed by Lakshmana.",[M("dhanyamalini")]],
+["trijata","vibhishana","Trijata","rakshasa","Comforted Sita in the Ashoka grove (daughter of Vibhishana in later tellings).",[M("sarama")]],
+["vidyutkesha","heti","Vidyutkesha","rakshasa","Son of Heti."],
+["sukesha","vidyutkesha","Sukesha","rakshasa","Father of Malyavan, Sumali and Mali."],
+["sumali","sukesha","Sumali","rakshasa","Married his daughter to Vishrava to win back Lanka."],
+["kaikesi","sumali","Kaikesi","rakshasa","Mother of Ravana, Kumbhakarna, Vibhishana and Shurpanakha.",[S("vishrava")]],
+// Solar
+["ikshvaku","vmanu","Ikshvaku","solar","First king of Ayodhya."],
+["ila","vmanu","Ila","solar","Child of Manu who changed between man and woman; mother of Pururavas, linking the Solar and Lunar lines.",[S("budha")]],
+["sharyati","vmanu","Sharyati","solar","Son of Manu."],
+["sukanya","sharyati","Sukanya","solar","Accidentally blinded Chyavana and married him.",[S("chyavana")]],
+["kakudmi","sharyati","Kakudmi (Raivata)","solar","… King of Anarta who took his daughter to Brahma’s court, where ages passed."],
+["revati","kakudmi","Revati","solar","Married Balarama, ages after her birth.",[S("balarama")]],
+["mandhata","ikshvaku","Mandhata","solar","… Universal emperor."],
+["trishanku","mandhata","Trishanku","solar","… King who sought to enter heaven in his body; Vishvamitra built him a heaven of his own, where he hangs upside down among the stars.",[["vishvamitra","Raised to the sky by","Raised to the sky"]]],
+["harishchandra","trishanku","Harishchandra","solar","… King who gave up everything rather than break his word."],
+["sagara","harishchandra","Sagara","solar","… His 60,000 sons were burned by Kapila."],
+["bhagiratha","sagara","Bhagiratha","solar","… (via Asamanja, Anshuman, Dilipa) Brought Ganga down to earth."],
+["raghu","bhagiratha","Raghu","solar","… The dynasty is called Raghuvamsha after him."],
+["aja","raghu","Aja","solar","Son of Raghu."],
+["dasharatha","aja","Dasharatha","solar","King of Ayodhya with three queens.",[S("kausalya"),S("kaikeyi"),S("sumitra")]],
+["rama","dasharatha","Rama","solar","Avatar of Vishnu.",[M("kausalya"),S("sita"),AV]],
+["shanta","dasharatha","Shanta","solar","Adopted by King Lomapada of Anga; married the sage Rishyashringa.",[M("kausalya")]],
+["bharata_r","dasharatha","Bharata","solar","Ruled as Rama’s regent.",[M("kaikeyi"),S("mandavi")]],
+["lakshmana","dasharatha","Lakshmana","solar","Avatar of Shesha.",[M("sumitra"),S("urmila")]],
+["shatrughna","dasharatha","Shatrughna","solar","Killed Lavanasura.",[M("sumitra"),S("shrutakirti")]],
+["lava","rama","Lava","solar","Twin son of Rama and Sita.",[M("sita")]],
+["kusha","rama","Kusha","solar","Twin son; continued the line.",[M("sita")]],
+["nimi","ikshvaku","Nimi","solar","Founder of the Videha line of Mithila."],
+["janaka","nimi","Janaka (Siradhvaja)","solar","… Philosopher-king of Mithila."],
+["sita","janaka","Sita","solar","Found in a furrow by Janaka; daughter of Bhumi.",[M("bhumi"),S("rama")]],
+["urmila","janaka","Urmila","solar","Wife of Lakshmana.",[S("lakshmana")]],
+["kushadhvaja","nimi","Kushadhvaja","solar","… Brother of Janaka."],
+["mandavi","kushadhvaja","Mandavi","solar","Wife of Bharata.",[S("bharata_r")]],
+["shrutakirti","kushadhvaja","Shrutakirti","solar","Wife of Shatrughna.",[S("shatrughna")]],
+// Others
+["other_root",null,"Other figures and spouses","other","Beings whose origin varies between texts, and spouses whose parents are outside these lines."],
+["agni","other_root","Agni","deva","God of fire; also counted as the Vasu Anala, and in some texts a son of Angiras.",[S("svaha")]],
+["vayu","other_root","Vayu","deva","God of wind; also counted as the Vasu Anila. Divine father of Bhima and Hanuman."],
+["kesari","other_root","Kesari","creature","Vanara chief; husband of Anjana.",[S("anjana")]],
+["hanuman","kesari","Hanuman","creature","Son of Anjana by Vayu; devotee of Rama. Met his brother Bhima in the Mahabharata.",[M("anjana"),F("vayu")]],
+["himavan","other_root","Himavan","other","King of the mountains.",[S("mena")]],
+["mena","other_root","Mena","other","Daughter of the Pitris; wife of Himavan.",[S("himavan")]],
+["parvati","himavan","Parvati","deva","Sati reborn; won Shiva through tapas.",[M("mena"),S("shiva")]],
+["ganga","himavan","Ganga","deva","River goddess; mother of the eight Vasus as Shantanu’s wife.",[M("mena"),S("shantanu")]],
+["kartikeya","shiva","Kartikeya (Skanda)","deva","Commander of the devas; killed Tarakasura.",[M("parvati")]],
+["ganesha","shiva","Ganesha","deva","Remover of obstacles; scribe of the Mahabharata as Vyasa dictated.",[M("parvati")]],
+["tara","other_root","Tara","deva","Wife of Brihaspati; bore Budha to Chandra, causing a war in heaven.",[S("brihaspati")]],
+["mamata","other_root","Mamata","rishi","Wife of Utathya.",[S("utathya"),["brihaspati","Union with","Union with"]]],
+["puloma_b","other_root","Puloma","rishi","Wife of Bhrigu; a rakshasa’s attempt to seize her led to Chyavana’s birth.",[S("bhrigu")]],
+["kavyamata","other_root","Kavyamata (Ushana)","rishi","Wife of Bhrigu; sheltered asuras and was killed by Vishnu’s discus.",[S("bhrigu")]],
+["ilavida","other_root","Ilavida","rishi","Wife of Vishrava; daughter of the sage Trinabindu (Ramayana) or Bharadvaja (Bhagavata).",[S("vishrava")]],
+["renuka","other_root","Renuka","rishi","Wife of Jamadagni; beheaded at his order by Parashurama and restored.",[S("jamadagni")]],
+["kausalya","other_root","Kausalya","solar","Princess of Kosala; chief queen of Dasharatha.",[S("dasharatha")]],
+["kaikeyi","other_root","Kaikeyi","solar","Princess of Kekaya; her two boons sent Rama to exile.",[S("dasharatha")]],
+["sumitra","other_root","Sumitra","solar","Third queen of Dasharatha.",[S("dasharatha")]],
+["rohini_v","other_root","Rohini","yadu","Wife of Vasudeva, sheltered at Gokula.",[S("vasudeva")]],
+["rukmini","other_root","Rukmini","yadu","Princess of Vidarbha, daughter of Bhishmaka; eloped with Krishna. Seen as Lakshmi.",[S("krishna")]],
+["satyabhama","other_root","Satyabhama","yadu","Daughter of Satrajit; helped Krishna defeat Narakasura.",[S("krishna")]],
+["jambavati","other_root","Jambavati","yadu","Daughter of the bear-king Jambavan.",[S("krishna")]],
+["amba","other_root","Amba","other","Eldest princess of Kashi, abducted by Bhishma and rejected by all; vowed his death.",[["shikhandi","Reborn as","Earlier birth"]]],
+["ambika","other_root","Ambika","kuru","Princess of Kashi; wife of Vichitravirya.",[S("vichitravirya")]],
+["ambalika","other_root","Ambalika","kuru","Princess of Kashi; wife of Vichitravirya.",[S("vichitravirya")]],
+["madri","other_root","Madri","pandava","Princess of Madra and sister of Shalya; joined Pandu on the pyre.",[S("pandu")]],
+["hidimbi","other_root","Hidimbi","rakshasa","Rakshasi who married Bhima; sister of Hidimba.",[S("bhima")]],
+["chitrangada_m","other_root","Chitrangada","other","Princess of Manipur; wife of Arjuna.",[S("arjuna")]],
+["uttara","virata","Uttara","pandava","Princess of Matsya; Arjuna, disguised as Brihannala, taught her dance.",[M("sudeshna"),S("abhimanyu")]],
+["bhanumati","other_root","Bhanumati","kaurava","Princess of Kalinga; wife of Duryodhana.",[S("duryodhana")]],
+["jayadratha","other_root","Jayadratha","kaurava","King of Sindhu; killed by Arjuna on the fourteenth day.",[S("duhshala")]],
+["sarama","other_root","Sarama","rakshasa","Wife of Vibhishana; kind to Sita in Lanka.",[S("vibhishana")]],
+["bhumi","other_root","Bhumi (Prithvi)","deva","The Earth goddess; mother of Mangala and of Sita, who returned into her.",[["vishnu","Consort (as Varaha)","Consort (as Varaha)"]]],
+["mangala","bhumi","Mangala","deva","The planet Mars, son of Bhumi and Vishnu as Varaha. Some Puranas say he was born from Shiva’s sweat.",[["vishnu","Father (as Varaha)","Child (as Varaha)"]]],
+["shalya","other_root","Shalya","other","King of Madra and brother of Madri; tricked into fighting for Duryodhana, he became Karna’s charioteer and was killed by Yudhishthira.",[["madri","Brother of","Sister of"]]],
+["virata","other_root","Virata","other","King of Matsya; sheltered the Pandavas in disguise during their thirteenth year.",[S("sudeshna")]],
+["sudeshna","other_root","Sudeshna","other","Queen of Virata; sister of Kichaka.",[S("virata")]],
+["dhanyamalini","other_root","Dhanyamalini","rakshasa","Junior wife of Ravana.",[S("ravana")]]
+];
+</script>
+<script>
+const N={}, ORDER=[];
+for(const r of RAW){const [id,p,name,g,note,rel]=r;N[id]={id,p,name,g,note,rel:rel||[],kids:[],back:[]};ORDER.push(id);}
+for(const id of ORDER){const n=N[id];if(n.p&&N[n.p])N[n.p].kids.push(id);}
+for(const id of ORDER){for(const [t,lab,rev] of N[id].rel){if(N[t])N[t].back.push([id,rev]);}}
+const ROOTS=ORDER.filter(id=>!N[id].p);
+const pathTo=id=>{const a=[];let c=id;while(c){a.unshift(c);c=N[c].p;}return a;};
+const desc=id=>{let c=0;for(const k of N[id].kids)c+=1+desc(k);return c;};
+const relOf=(id,lab)=>N[id].rel.filter(r=>r[1]===lab&&N[r[0]]).map(r=>r[0]);
+const spousesOf=id=>[...new Set([...relOf(id,"Spouse"),...N[id].back.filter(b=>b[1]==="Spouse").map(b=>b[0])])];
+const realParent=p=>(p&&p!=="other_root")?p:null;
+// Groups children by the other parent: [{other, kind, kids:[{id,ref}]}]
+function familyGroups(id){
+  const sp=spousesOf(id), map=new Map(), order=[];
+  const get=o=>{const k=o||"";if(!map.has(k)){map.set(k,{other:o,kids:[]});order.push(k);}return map.get(k);};
+  sp.forEach(s=>get(s));
+  for(const k of N[id].kids){
+    const m=relOf(k,"Mother")[0], f=relOf(k,"Divine father")[0];
+    const o=(m&&m!==id)?m:null;
+    get(o).kids.push({id:k,ref:false});
+  }
+  for(const [k,lab] of N[id].back){
+    if(N[k].p===id)continue;
+    let o=null;
+    if(lab==="Child")o=realParent(N[k].p);
+    else if(lab==="Child (divine father)")o=relOf(k,"Mother")[0]||realParent(N[k].p);
+    else continue;
+    get(o).kids.push({id:k,ref:true});
+  }
+  const groups=order.map(k=>map.get(k)).filter(g=>g.other||g.kids.length);
+  groups.sort((a,b)=>(a.other?0:1)-(b.other?0:1));
+  for(const g of groups)g.kind=g.other?(sp.includes(g.other)?"spouse":"union"):null;
+  return groups;
+}
+const hasContent=id=>N[id].kids.length||familyGroups(id).some(g=>g.other||g.kids.length);
+
+let focus=null, open=new Set(["brahma","other_root"]), query="";
+const $=s=>document.querySelector(s);
+const color=g=>`var(--c-${g})`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function matchSet(){
+  if(!query)return null;
+  const q=query.toLowerCase(), keep=new Set();
+  for(const id of ORDER){if(N[id].name.toLowerCase().includes(q)){for(const a of pathTo(id))keep.add(a);}}
+  return keep;
+}
+function hl(name){
+  if(!query)return esc(name);
+  const i=name.toLowerCase().indexOf(query.toLowerCase());
+  if(i<0)return esc(name);
+  return esc(name.slice(0,i))+"<mark>"+esc(name.slice(i,i+query.length))+"</mark>"+esc(name.slice(i+query.length));
+}
+const nameBtn=(id,cls="")=>`<button class="name${CATS.has(id)?" cat":""}${cls}" data-n="${id}">${hl(N[id].name)}</button>`;
+function renderNode(id,keep,depth){
+  const n=N[id];
+  if(keep&&!keep.has(id))return "";
+  const expandable=hasContent(id);
+  const isOpen=keep?true:open.has(id);
+  const tog=expandable?`<button class="tog" aria-expanded="${isOpen}" aria-label="${isOpen?"Close":"Open"} branch of ${esc(n.name)}" data-t="${id}">▶</button>`:`<span class="tog leaf"></span>`;
+  const d=desc(id), sc=spousesOf(id).length;
+  const cnt=!isOpen&&expandable?`<span class="cnt">${[sc?`${sc} ⚭`:"",d?`${d} below`:""].filter(Boolean).join(", ")}</span>`:"";
+  let h=`<li><div class="row" id="r-${id}">${tog}<span class="dot" style="background:${color(n.g)}"></span>${nameBtn(id,depth===0?" root":"")}${cnt}</div>`;
+  if(isOpen&&expandable){
+    let groups=familyGroups(id);
+    if(keep){groups=groups.map(g=>({...g,kids:g.kids.filter(k=>!k.ref&&keep.has(k.id))})).filter(g=>g.kids.length);}
+    const kidHtml=k=>k.ref
+      ?`<li><div class="row ref"><span class="tog leaf"></span><span class="dot" style="background:${color(N[k.id].g)}"></span>${nameBtn(k.id)}<button class="goto" data-locate="${k.id}" aria-label="Go to ${esc(N[k.id].name)} in the tree" title="Go to their place in the tree">↗</button></div></li>`
+      :renderNode(k.id,keep,depth+1);
+    let inner="";
+    if(groups.length===1&&!groups[0].other)inner=groups[0].kids.map(kidHtml).join("");
+    else inner=groups.map(g=>{
+      const head=g.other
+        ?`<div class="row grp-row"><span class="sym" aria-hidden="true">${g.kind==="spouse"?"⚭":"∞"}</span><span class="dot" style="background:${color(N[g.other].g)}"></span><button class="name sp" data-n="${g.other}">${g.kind==="spouse"?"":"with "}${esc(N[g.other].name)}</button>${g.kids.length?"":`<span class="cnt">no children shown</span>`}</div>`
+        :`<div class="row grp-row"><span class="sym" aria-hidden="true">·</span><span class="cnt">${N[id].kids.some(k=>relOf(k,"Mother")[0]===id)?"Children":"Other parent not named"}</span></div>`;
+      return `<li class="grp">${head}${g.kids.length?`<ul>${g.kids.map(kidHtml).join("")}</ul>`:""}</li>`;
+    }).join("");
+    if(inner)h+=`<ul>${inner}</ul>`;
+  }
+  return h+"</li>";
+}
+function render(){
+  const keep=matchSet();
+  const roots=focus?[focus]:ROOTS;
+  let html=roots.map(r=>renderNode(r,keep,0)).join("");
+  if(keep&&!html)html=`<li class="cnt" style="padding:12px 0">No one named “${esc(query)}” in this tree. Try another spelling, like Sukra or Shukra.</li>`;
+  $("#tree").innerHTML=html;
+  const c=$("#crumbs");
+  if(focus){
+    const p=pathTo(focus);
+    c.innerHTML=`<button class="crumb" data-f="">All lineages</button>`+p.map((x,i)=>`<span class="sep">›</span>`+(i===p.length-1?`<strong>${esc(N[x].name)}</strong>`:`<button class="crumb" data-f="${x}">${esc(N[x].name)}</button>`)).join("");
+  }else c.innerHTML="";
+}
+const FAMILY=new Set(["Spouse","Mother","Child","Divine father","Child (divine father)"]);
+function sheet(id){
+  const n=N[id], el=$("#sheet");
+  const lk=(x,lab)=>`<button class="lk" data-go="${x}"><span class="dot" style="background:${color(N[x].g)}"></span>${esc(N[x].name)}${lab?` <small>${esc(lab)}</small>`:""}</button>`;
+  const parents=[];
+  const p=realParent(n.p);
+  if(p)parents.push(lk(p,CATS.has(p)?"group":(relOf(id,"Mother")[0]===p?"":"father")));
+  relOf(id,"Mother").forEach(m=>{if(m!==p)parents.push(lk(m,"mother"));});
+  relOf(id,"Divine father").forEach(f=>parents.push(lk(f,"divine father")));
+  const groups=familyGroups(id);
+  const famHtml=groups.map(g=>`<div class="fam"><div class="fam-h">${g.other?`${g.kind==="spouse"?"⚭":"∞"} ${lk(g.other,g.kind==="spouse"?"spouse":"union")}`:`<span class="cnt">${CATS.has(id)?"Members":"Other parent not named"}</span>`}</div>${g.kids.length?`<div class="links">${g.kids.map(k=>lk(k.id)).join("")}</div>`:""}</div>`).join("");
+  const others=[...n.rel.filter(r=>N[r[0]]&&!FAMILY.has(r[1])).map(r=>lk(r[0],r[1])),...n.back.filter(b=>!FAMILY.has(b[1])).map(b=>lk(b[0],b[1]))];
+  const path=pathTo(id);
+  el.innerHTML=`<button class="close" aria-label="Close details">×</button>
+  <h2>${esc(n.name)}</h2><span class="grp"><span class="dot" style="background:${color(n.g)}"></span>${CATS.has(id)?"Group of ":""}${GROUPS[n.g]}</span>
+  <p>${esc(n.note)}</p>
+  ${parents.length?`<h3>Parents</h3><div class="links">${parents.join("")}</div>`:""}
+  ${famHtml?`<h3>${CATS.has(id)?"Members":"Spouses and children"}</h3>${famHtml}`:""}
+  ${others.length?`<h3>Other links</h3><div class="links">${others.join("")}</div>`:""}
+  ${path.length>1&&path[0]!=="other_root"?`<h3>Line of descent</h3><div class="path">${path.map(x=>esc(N[x].name)).join(" › ")}</div>`:""}
+  <div class="actions">${hasContent(id)?`<button class="btn" data-focus="${id}">Show only this branch</button>`:""}<button class="btn" data-locate="${id}">Find in tree</button></div>`;
+  el.classList.add("open");el.scrollTop=0;
+}
+function locate(id){
+  if(location.hash&&location.hash!=="#tree"){history.replaceState(null,"","#tree");showView();}
+  if(focus&&!pathTo(id).includes(focus))focus=null;
+  query="";$("#q").value="";
+  for(const a of pathTo(id).slice(0,-1))open.add(a);
+  render();
+  const r=document.getElementById("r-"+id);
+  if(r){r.scrollIntoView({block:"center",behavior:"smooth"});r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-t],[data-n],[data-f],[data-go],[data-focus],[data-locate],.close,[data-j]");
+  if(!t)return;
+  if(t.dataset.t){const id=t.dataset.t;open.has(id)?open.delete(id):open.add(id);render();document.querySelector(`[data-t="${id}"]`)?.focus();}
+  else if(t.dataset.n){sheet(t.dataset.n);}
+  else if(t.dataset.f!==undefined){focus=t.dataset.f||null;render();}
+  else if(t.dataset.go){sheet(t.dataset.go);}
+  else if(t.dataset.focus){focus=t.dataset.focus;open.add(focus);$("#sheet").classList.remove("open");query="";$("#q").value="";render();window.scrollTo({top:0,behavior:"smooth"});}
+  else if(t.dataset.locate){$("#sheet").classList.remove("open");locate(t.dataset.locate);}
+  else if(t.dataset.j){const id=t.dataset.j;focus=null;locate(id);sheet(id);}
+  else if(t.classList.contains("close")){$("#sheet").classList.remove("open");}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#sheet").classList.remove("open");});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim();render();});
+$("#expand").onclick=()=>{ORDER.forEach(id=>{if(hasContent(id))open.add(id)});render();};
+$("#collapse").onclick=()=>{open=new Set(["brahma","other_root"]);focus=null;render();};
+const JUMPS=[["Adityas","adityas"],["Vasus","vasus"],["Rudras","rudras"],["Ashvins","ashvins"],["Gandharvas","gandharvas"],["Apsaras","apsaras"],["Nagas","nagas"],["Kashyapa’s wives","kashyapa"],["Pandavas","pandu"],["Kauravas","dhritarashtra"],["Krishna","krishna"],["Yayati","yayati"],["Shukracharya","shukra"],["Prahlada","prahlada"],["Ravana","ravana"],["Kubera","kubera"],["Rama","rama"],["Vyasa","vyasa"],["Bhishma","bhishma"],["Chandra","chandra"],["Brihaspati","brihaspati"]];
+$("#jumps").innerHTML=JUMPS.map(([l,id])=>`<button class="jump" data-j="${id}">${l}</button>`).join("");
+$("#legend").innerHTML=Object.entries(GROUPS).map(([k,v])=>`<span><span class="dot" style="background:${color(k)}"></span>${v}</span>`).join("")+`<span><span class="sym">⚭</span>married to</span><span><span class="sym">∞</span>union outside marriage</span><span><span class="sym">↗</span>listed in another family; tap to go there</span><span><em class="catkey">Italic</em> a group such as the Adityas</span>`;
+render();
+
+// ---- Single-page views
+const MBH=[
+ ["The Kuru elders","The generation whose choices set up the war.",["shantanu","ganga","satyavati","bhishma","vyasa","ambika","ambalika","dhritarashtra","gandhari","pandu","kunti","madri","vidura"]],
+ ["The Pandavas and Draupadi","Kunti’s and Madri’s sons, each fathered by a god, and their shared wife. Karna was Kunti’s first son.",["yudhishthira","bhima","arjuna","nakula","sahadeva","draupadi","karna"]],
+ ["The Kaurava side","Dhritarashtra’s children and their allies on the battlefield.",["duryodhana","dushasana","vikarna","duhshala","yuyutsu","shakuni","jayadratha","bhurishravas","shalya","bhanumati"]],
+ ["Teachers and Brahmin warriors","",["drona","kripa","kripi","ashwatthama","parashurama"]],
+ ["Krishna and the Yadavas","",["krishna","balarama","subhadra","vasudeva","devaki","rohini_v","rukmini","satyabhama","jambavati","satyaki","kamsa","pradyumna","samba"]],
+ ["Allied and rival kings","",["drupada","dhrishtadyumna","shikhandi","amba","virata","uttara","jarasandha","shishupala"]],
+ ["The next generation","",["abhimanyu","ghatotkacha","iravan","babruvahana","prativindhya","sutasoma","shrutakarma","shatanika","shrutasena","vrishaketu","barbarika","parikshit","janamejaya"]],
+ ["Gods, sages and beings in the story","Divine fathers, cursing sages and others who step into the epic.",["vivasvan","indra","yama","vayu","ashvins","durvasa","narada","naranarayana","hanuman","ulupi","hidimbi","urvashi","chitrasena","chitraratha","takshaka","ganesha","prabhasa"]],
+ ["Ancestral tales told in the epic","Stories of earlier kings and sages that the Mahabharata narrates along the way.",["pururavas","nahusha","yayati","devayani","sharmishtha","shukra","kacha","dushyanta","shakuntala","bharata","kuru","uparichara","chyavana","sukanya"]]
+];
+const SKYSECS=[
+ ["The nine grahas","The Navagraha of Indian astronomy and astrology.",["vivasvan","chandra","mangala","budha","brihaspati","shukra","shani","rahu","ketu"]],
+ ["Saptarishis and other stars","The seven sages form the Great Bear (Ursa Major); Arundhati sits beside her husband Vasishtha.",["kratu","pulaha","pulastya","atri","angiras","vasishtha","marichi","arundhati","dhruva","agastya","trishanku"]],
+ ["The 27 Nakshatras","Daughters of Daksha and wives of Chandra. Each has a presiding deity from elsewhere in the tree.",N.nakshatras.kids],
+ ["Western constellations with family names","Classical Indian astronomy had no Perseus or Andromeda. In the early 1800s Bal Shastri Jambhekar gave Sanskrit names to the Western constellations, and S. B. Dikshit recorded them as current Marathi usage in Jyotirvilas (1892); Hindi works such as Gunakar Muley’s Akash Darshan use them too. The Greek royal family became Yayati’s: Andromeda the princess is Devayani, the hero Perseus is Yayati, and Cassiopeia, Andromeda’s mother in the Greek myth, becomes the rival wife Sharmishtha, with her father Vrishaparva as Cepheus.",["yayati","devayani","sharmishtha","vrishaparva","krishna","yami"]]
+];
+const btn=x=>`<button data-n="${x}">${esc(N[x].name)}</button>`;
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function famLine(id){
+  const n=N[id], out=[];
+  let p=realParent(n.p), mom=relOf(id,"Mother")[0];
+  if(p&&CATS.has(p)){out.push(`One of ${btn(p)}.`);mom=mom||relOf(p,"Mother")[0];p=realParent(N[p].p);}
+  const par=[];
+  if(p&&p!==mom&&!CATS.has(p))par.push(btn(p));
+  if(mom)par.push(btn(mom));
+  if(par.length)out.push(`Child of ${list(par)}.`);
+  const df=relOf(id,"Divine father");if(df.length)out.push(`Divine father: ${list(df.map(btn))}.`);
+  const sp=spousesOf(id);if(sp.length)out.push(`Married ${list(sp.map(btn))}.`);
+  const un=[...n.rel.filter(r=>r[1]==="Union with"&&N[r[0]]).map(r=>r[0]),...n.back.filter(b=>b[1]==="Union with").map(b=>b[0])];
+  if(un.length)out.push(`Union with ${list([...new Set(un)].map(btn))}.`);
+  const dei=relOf(id,"Presiding deity");if(dei.length)out.push(`Presiding deity: ${list(dei.map(btn))}.`);
+  const pres=n.back.filter(b=>b[1]==="Presides over the nakshatra").map(b=>b[0]);if(pres.length)out.push(`Presides over the nakshatra ${list(pres.map(btn))}.`);
+  return out.join(" ");
+}
+function card(id,sky){
+  const n=N[id], path=pathTo(id);
+  const lin=path[0]==="other_root"?(path.length>2?path.slice(1).map(x=>esc(N[x].name)).join(" › "):"Origin outside the main lines"):path.map(x=>esc(N[x].name)).join(" › ");
+  return `<article class="card" style="--cc:${color(n.g)}"><h3><button data-n="${id}">${esc(n.name)}</button><span class="kind">${GROUPS[n.g]}</span></h3>
+  ${sky&&SKY[id]?`<div class="obj">${esc(SKY[id])}</div>`:""}
+  <p>${esc(n.note)}</p>${(()=>{const f=famLine(id);return f?`<div class="fam">${f}</div>`:""})()}
+  <div class="lin">${lin}</div><button class="totree" data-locate="${id}">Show in tree</button></article>`;
+}
+const section=([t,sub,ids],sky)=>`<section class="sec"><h2>${t}</h2>${sub?`<p class="sec-sub">${sub}</p>`:""}<div class="cards">${ids.filter(x=>N[x]).map(x=>card(x,sky)).join("")}</div></section>`;
+$("#mbh").innerHTML=MBH.map(s=>section(s,false)).join("");
+$("#sky").innerHTML=SKYSECS.map(s=>section(s,true)).join("");
+const VIEWS=["tree","mahabharata","sky"];
+function showView(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"tree";
+  VIEWS.forEach(x=>{$("#view-"+x).hidden=x!==v;});
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  $("#treebar").hidden=v!=="tree";
+}
+window.addEventListener("hashchange",()=>{showView();window.scrollTo(0,0);});
+showView();
+</script>
+</body>
+</html>
