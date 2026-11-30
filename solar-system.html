@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>सूर्यमाला · The Solar System to Scale</title>
+<meta name="description" content="The Sun, planets, dwarf planets and the moons you can see in a small telescope, drawn to true relative size with real spacecraft and telescope pictures, plus how big stars get. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#060A1C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:38px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 12px;max-width:72ch;font-size:16px}
+.strip{background:var(--space) radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%);border-radius:14px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.track{position:relative}
+.body{position:absolute;border:0;padding:0;background:none;cursor:pointer;color:#E8ECFF;font:inherit}
+.body .disc{position:absolute;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 0 transparent;transition:box-shadow .15s}
+.body .disc img,.body .ring img{position:absolute;max-width:none;display:block;pointer-events:none}
+.body .ring{position:absolute;overflow:visible}
+.body .ring img{mix-blend-mode:lighten}
+.body:hover .disc,.body:focus-visible .disc,.body.sel .disc{box-shadow:0 0 0 3px #FFD166}
+.body.sel .ring img{filter:drop-shadow(0 0 3px #FFD166)}
+.body:focus-visible{outline:none}
+.lbl{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14px;line-height:1.2;color:#E8ECFF;pointer-events:none}
+.lbl small{display:block;font-size:12px;color:#AEB8DD}
+.body.sel .lbl,.lbl.sel{color:#FFD166}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:80px}
+.info .empty{margin:0;color:var(--muted)}
+.ihead{display:flex;gap:14px;align-items:flex-start}
+.ihead .pic{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;position:relative;background:#000}
+.ihead .pic img{position:absolute;max-width:none}
+.info h3{margin:0;font-size:1.6rem;line-height:1.15}
+.info h3 span{font-size:.6em;color:var(--muted);font-weight:400;margin-left:8px}
+.kind{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:6px}
+.info dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 0}
+.info dt{color:var(--muted)}
+.info dd{margin:0}
+.blk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.bar h4{margin:0 4px 0 0;font-size:1.12rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:none;padding:5px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}
+.blk p{margin:8px 0;max-width:74ch;line-height:1.6}
+.blk h5{margin:10px 0 2px;font-size:1.05rem}
+.muted{color:var(--muted)}
+.src{font-size:14px;color:var(--muted)}
+.src a,.lead a,.sub a,.credits a{color:var(--link)}
+.warn{border-left:3px solid #D9480F;padding-left:10px}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:100%}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13.5px;background:var(--chip)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+@media (prefers-reduced-motion:reduce){.body .disc{transition:none}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html" aria-current="page">सूर्यमाला · Solar system</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>सूर्यमाला<small>The Solar System to scale, in real pictures</small></h1>
+<p class="lead">सूर्य, ग्रह, बटुग्रह आणि दुर्बिणीतून दिसणारे उपग्रह, सगळे त्यांच्या खऱ्या आकारात. The Sun, planets, dwarf planets and the moons you can see in a small telescope, all at true relative size, using real photographs from spacecraft and telescopes. Tap any world for its facts, its most striking features, how to see it from Pune, and its Hindu and Greek stories.</p>
+
+<h2 class="sec">सूर्य आणि ग्रह<span>The Sun and the planets, sizes to scale</span></h2>
+<p class="sub">The curved edge on the left is the Sun. At this scale Earth is a small dot: about 109 Earths would fit across the Sun, and 11 across Jupiter. Distances are not to scale here; see the true spacing further down.</p>
+<div class="strip" id="s-planets"><div class="track"></div></div>
+<p class="hint">Swipe sideways on a phone. Tap a planet.</p>
+<div class="info" id="i-planets" aria-live="polite"><p class="empty">Tap the Sun or any planet above to see its details here.</p></div>
+
+<h2 class="sec">उपग्रह आणि बटुग्रह<span>Moons and dwarf planets, with Earth and Mercury for comparison</span></h2>
+<p class="sub">The four large moons of Jupiter show in binoculars. Titan shows in any small telescope, and Rhea, Tethys, Dione and Iapetus in a 5–6 inch telescope on a dark night. Ganymede and Titan are both bigger than the planet Mercury.</p>
+<div class="strip" id="s-moons"><div class="track"></div></div>
+<p class="hint">Swipe sideways on a phone. Tap a moon.</p>
+<div class="info" id="i-moons" aria-live="polite"><p class="empty">Tap any moon or dwarf planet above to see its details here.</p></div>
+
+<h2 class="sec">खरी अंतरे<span>The true distances</span></h2>
+<p class="sub">If the Sun were a football in Pune, Earth would be a peppercorn about 25 m away and Neptune a small marble 750 m away. Here every planet sits at its true average distance from the Sun. Sunlight reaches Earth in 8.3 minutes and Neptune in about 4 hours.</p>
+<div class="strip"><div class="fig" id="dist" style="height:270px;min-width:720px"></div></div>
+
+<h2 class="sec">ताऱ्यांचे आकार<span>How big stars get</span></h2>
+<p class="sub">The Sun is an ordinary star. Many of the bright stars from the <a href="star-tables.html">star tables</a> and the <a href="nakshatra-map.html">sky map</a> are far bigger. Stars are too far away to photograph as discs, so these are drawn, with colours that follow each star's temperature. The top row runs from the Sun to Rigel. The bottom row starts at Rigel and goes up to the largest stars known.</p>
+<div class="strip"><div class="fig" id="stars1" style="height:290px;min-width:700px"></div></div>
+<div class="strip" style="margin-top:12px"><div class="fig" id="stars2" style="height:330px;min-width:700px"></div></div>
+
+<h2 class="sec">एका नजरेत<span>All the worlds at a glance</span></h2>
+<div class="tbl"><table><thead><tr><th>Name</th><th>Type</th><th>Diameter (km)</th><th>× Earth</th><th>Mass (× Earth)</th><th>Gravity (× Earth)</th><th>Distance</th><th>Day</th><th>Orbit</th><th>Moons</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<p class="notes">Figures are rounded from NASA fact sheets. Diameters of the giant planets are at the equator. Moon counts keep rising as new small moons are found. The Marathi names युरेनस (अरुण), नेपच्यून (वरुण) and प्लूटो (यम) are modern; the stories explain the old figures behind them. The stories were retold for this site and should be read as summaries; versions differ between texts.</p>
+
+<h2 class="sec" style="font-size:1.2rem">Picture credits</h2>
+<p class="sub">All photographs are shown from Wikimedia Commons under their own licences. Tap a name for the original file.</p>
+<ul class="credits" id="credits"></ul>
+</div>
+
+<script src="solar-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SL=(()=>{try{return localStorage.getItem("story-lang")||"mr"}catch(e){return"mr"}})(),ST="hindu";
+const E=BODIES.earth.diam_km;
+const KIND={star:["तारा","Star"],planet:["ग्रह","Planet"],dwarf:["बटुग्रह","Dwarf planet"],moon:["उपग्रह","Moon"]};
+const fmt=n=>n.toLocaleString("en-IN");
+function xEarth(d){const x=d/E;return x>=10?Math.round(x).toLocaleString("en-IN"):x>=1?x.toFixed(2):x.toFixed(3);}
+function mass(m){if(m==null)return"—";return m>=1000?Math.round(m).toLocaleString("en-IN"):m>=1?m.toFixed(2):m>=0.01?m.toFixed(3):m.toPrecision(2);}
+
+/* a cropped real photo: diameter D px, centred on the body's disc */
+function photo(k,D){const I=IMG[k];const s=D/(2*I.r);
+  return `<img src="${I.u}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:${(I.nw*s).toFixed(1)}px;left:${(-(I.cx-I.r)*s).toFixed(1)}px;top:${(-(I.cy-I.r)*s).toFixed(1)}px">`;}
+function ringPhoto(k,D){const I=IMG[k];const s=D/(2*I.r);
+  return `<img src="${I.u}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:${(I.nw*s).toFixed(1)}px;left:${(D/2-I.cx*s).toFixed(1)}px;top:${(D/2-I.cy*s).toFixed(1)}px">`;}
+const nm=k=>BODIES[k].name_mr.replace(/\s*\(.*\)$/,"");
+
+/* lay out a strip of bodies at true relative size */
+function strip(id,keys,ref,opt){
+  const box=document.getElementById(id),tr=box.querySelector(".track");
+  const draw=()=>{
+    const W=box.clientWidth,pad=18,gap=14,slot=62,sunVis=opt.sun?70:0;
+    const width=s=>{let w=pad*2+sunVis;keys.forEach(k=>{const D=BODIES[k].diam_km/BODIES[ref].diam_km*s;const vw=k==="saturn"?D*2.27:D;w+=Math.max(vw,slot)+gap;});return w;};
+    let s=opt.max;while(s>opt.min&&width(s)>W)s-=2;
+    const H=Math.round(s*(opt.hf||1.12))+62,mid=Math.round(s*(opt.hf||1.12)/2)+14;
+    tr.style.width=Math.max(W,width(s))+"px";tr.style.height=H+"px";
+    let x=pad+sunVis,html="";
+    if(opt.sun){const D=BODIES.sun.diam_km/BODIES[ref].diam_km*s;
+      html+=`<button class="body" data-k="sun" aria-label="Sun" style="left:0;top:0;width:${sunVis}px;height:${H}px;overflow:hidden"><span class="disc" style="width:${D}px;height:${D}px;left:${sunVis-D}px;top:${mid-D/2}px">${photo("sun",D)}</span></button><span class="lbl" style="left:${sunVis/2+4}px;top:${H-44}px">सूर्य<small>Sun</small></span>`;}
+    keys.forEach(k=>{const b=BODIES[k];const D=Math.max(2,b.diam_km/BODIES[ref].diam_km*s);const vw=k==="saturn"?D*2.27:D;const sw=Math.max(vw,slot);const cx=x+sw/2;
+      const inner=k==="saturn"?`<span class="ring" style="width:${D}px;height:${D}px;left:${(vw-D)/2}px;top:0">${ringPhoto(k,D)}</span>`:`<span class="disc" style="width:${D}px;height:${D}px;left:${(vw-D)/2}px;top:0">${photo(k,D)}</span>`;
+      const hitW=Math.max(vw,34),hitH=Math.max(D,34);
+      html+=`<button class="body" data-k="${k}" aria-label="${esc(b.name_en)}" style="left:${cx-hitW/2}px;top:${mid-hitH/2}px;width:${hitW}px;height:${hitH}px"><span style="position:absolute;left:${(hitW-vw)/2}px;top:${(hitH-D)/2}px;width:${vw}px;height:${D}px">${inner}</span></button>`;
+      html+=`<span class="lbl" data-for="${k}" style="left:${cx}px;top:${H-44}px">${esc(nm(k))}<small>${esc(b.name_en)}</small></span>`;
+      x+=sw+gap;});
+    tr.innerHTML=html;
+    const sel=box.dataset.sel;if(sel)mark(box,sel);
+  };
+  new ResizeObserver(draw).observe(box);
+}
+strip("s-planets",["mercury","venus","earth","mars","ceres","jupiter","saturn","uranus","neptune","pluto"],"jupiter",{sun:true,max:190,min:118,hf:1.05});
+strip("s-moons",["earth","ganymede","titan","mercury","callisto","io","moon","europa","pluto","rhea","iapetus","charon","dione","tethys","ceres"],"earth",{max:190,min:120,hf:1.02});
+
+function mark(box,k){box.querySelectorAll(".body.sel,.lbl.sel").forEach(e=>e.classList.remove("sel"));box.querySelectorAll(`.body[data-k="${k}"],.lbl[data-for="${k}"]`).forEach(e=>e.classList.add("sel"));}
+
+/* detail panel */
+function storyHTML(k){const S=BODIES[k].story;if(!S)return"";const tr=["hindu","greek"].filter(t=>S[t]);if(!tr.length)return"";if(!tr.includes(ST))ST=tr[0];
+  const s=S[ST],mr=SL==="mr";
+  const tabs=tr.map(t=>`<button data-st="${t}" aria-pressed="${t===ST}">${t==="hindu"?(mr?"हिंदू":"Hindu"):(mr?"ग्रीक-रोमन":"Greek & Roman")}</button>`).join("");
+  const tree=S.tree?` · <a href="vamshavali.html#p-${encodeURIComponent(S.tree)}">${mr?"वंशावळीत पाहा →":"See in the family tree →"}</a>`:"";
+  return `<div class="blk"><div class="bar"><h4>${mr?"कथा":"Stories"}</h4><div class="seg" role="group" aria-label="Tradition">${tabs}</div></div><h5>${esc(mr?s.title_mr:s.title_en)}</h5><p lang="${SL}">${esc(mr?s.mr:s.en)}</p><p class="src">${mr?"स्रोत":"Source"}: ${esc(s.src)}${tree}</p></div>`;}
+function info(k){const b=BODIES[k],mr=SL==="mr",L=(a,c)=>mr?a:c,I=IMG[k];
+  const kd=KIND[b.kind]||KIND.planet,par=b.parent?` · ${L(nm(b.parent)+"चा","of "+BODIES[b.parent].name_en)}`:"";
+  const rows=[[L("व्यास","Diameter"),`${fmt(b.diam_km)} km (${xEarth(b.diam_km)} × ${L("पृथ्वी","Earth")})`],
+    [L("वस्तुमान","Mass"),`${mass(b.mass_earth)} × ${L("पृथ्वी","Earth")}`],
+    [L("अंतर","Distance"),esc(mr?b.dist_mr:b.dist_en)],
+    [L("एक फेरी स्वतःभोवती","Day (one spin)"),esc(mr?b.day_mr:b.day_en)],
+    [L("परिभ्रमण","Orbit"),esc(mr?b.year_mr:b.year_en)]];
+  if(b.moons!=null)rows.push([L("उपग्रह","Moons"),fmt(b.moons)]);
+  rows.push([L("तापमान","Temperature"),esc(mr?b.temp_mr:b.temp_en)]);
+  if(b.gravity!=null){const w=(30*b.gravity);rows.push([L("गुरुत्वाकर्षण","Gravity"),`${b.gravity} × ${L("पृथ्वी","Earth")} · ${L(`30 किलोच्या मुलाचे वजन तिथे ${w<10?w.toFixed(1):Math.round(w)} किलोसारखे वाटेल`,`a 30 kg child would feel like ${w<10?w.toFixed(1):Math.round(w)} kg`)}`]);}
+  const lang=`<div class="seg" role="group" aria-label="Language">${[["mr","मराठी"],["en","English"]].map(([l,n])=>`<button data-sl="${l}" aria-pressed="${l===SL}">${n}</button>`).join("")}</div>`;
+  const see=mr?b.see_mr:b.see_en;
+  return `<div class="ihead"><div class="pic">${k==="saturn"?ringPhoto(k,92/2.3):photo(k,92)}</div><div><h3>${esc(nm(k))}<span>${esc(b.name_en)}</span></h3><span class="kind">${mr?kd[0]:kd[1]}${esc(par)}</span></div></div>
+  <dl>${rows.map(([a,c])=>`<dt>${a}</dt><dd>${c}</dd>`).join("")}</dl>
+  <div class="blk"><div class="bar"><h4>${L("वैशिष्ट्ये","Features")}</h4>${lang}</div><p lang="${SL}">${esc(mr?b.feat_mr:b.feat_en)}</p>
+  <h5>${L("पुण्यातून कसे पाहावे","Seeing it from Pune")}</h5><p lang="${SL}"${k==="sun"?' class="warn"':""}>${esc(see)}</p>
+  <p class="src">${L("छायाचित्र","Photo")}: ${esc(I.by)} · <a href="${I.page}" target="_blank" rel="noopener">${esc(I.lic)}</a>, Wikimedia Commons</p></div>${storyHTML(k)}`;}
+const CUR={};
+function show(panel,k){CUR[panel]=k;document.getElementById(panel).innerHTML=info(k);}
+function pick(k){const box=document.querySelector(`.strip:has(.body[data-k="${k}"])`)||$("#s-planets");const panel=box.id==="s-moons"?"i-moons":"i-planets";
+  document.querySelectorAll(".strip").forEach(s=>{if(s!==box){s.querySelectorAll(".sel").forEach(e=>e.classList.remove("sel"));delete s.dataset.sel;}});
+  box.dataset.sel=k;mark(box,k);show(panel,k);return panel;}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".body");if(b){const box=b.closest(".strip");const panel=box.id==="s-moons"?"i-moons":"i-planets";box.dataset.sel=b.dataset.k;mark(box,b.dataset.k);show(panel,b.dataset.k);return;}
+  const t=e.target.closest("[data-pick]");if(t){e.preventDefault();const p=pick(t.dataset.pick);document.getElementById(p).scrollIntoView({block:"center",behavior:"smooth"});return;}
+  const sb=e.target.closest(".info [data-st],.info [data-sl]");if(sb){const panel=sb.closest(".info").id;
+    if(sb.dataset.st)ST=sb.dataset.st;if(sb.dataset.sl){SL=sb.dataset.sl;try{localStorage.setItem("story-lang",SL)}catch(_){}}
+    Object.entries(CUR).forEach(([p,k])=>show(p,k));}
+});
+
+/* true distances */
+{const box=$("#dist");const PL=[["mercury",0.39],["venus",0.72],["earth",1],["mars",1.52],["ceres",2.77],["jupiter",5.2],["saturn",9.58],["uranus",19.2],["neptune",30.05],["pluto",39.5]];
+ const col={mercury:"#B7B2A8",venus:"#E8D3A2",earth:"#5FA8E8",mars:"#D9663A",ceres:"#9C9890",jupiter:"#D8B48A",saturn:"#E6CF8F",uranus:"#9ED8E0",neptune:"#4F7BE0",pluto:"#C9A98A"};
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight,l=40,r=W-30;
+  const row=(y,max,list,title,ticks)=>{const X=a=>l+(r-l)*a/max;let g=`<text x="${l}" y="${y-44}" fill="#AEB8DD" font-size="13">${title}</text><line x1="${l}" y1="${y}" x2="${r}" y2="${y}" stroke="#3A4680" stroke-width="2"/><circle cx="${l}" cy="${y}" r="9" fill="#FFD166"/>`;
+    ticks.forEach(a=>{g+=`<line x1="${X(a)}" y1="${y+6}" x2="${X(a)}" y2="${y+12}" stroke="#56608F"/><text x="${X(a)}" y="${y+50}" fill="#7E89B8" font-size="11" text-anchor="middle">${a} AU</text>`;});
+    list.forEach(([k,a],i)=>{const up=i%2===0;g+=`<g data-pick="${k}" style="cursor:pointer"><circle cx="${X(a)}" cy="${y}" r="5" fill="${col[k]}"/><line x1="${X(a)}" y1="${y+(up?-7:7)}" x2="${X(a)}" y2="${y+(up?-16:16)}" stroke="#56608F"/><text x="${X(a)}" y="${y+(up?-21:34)}" fill="#E8ECFF" font-size="12.5" text-anchor="middle">${esc(nm(k))}</text></g>`;});return g;};
+  const inner=PL.filter(([,a])=>a<=5.3);
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Planet distances from the Sun"><style>text{font-family:Mukta,sans-serif;paint-order:stroke;stroke:#060A1C;stroke-width:3px}</style>${row(78,40,PL.filter(([,a])=>a>5),"Whole Solar System, to Pluto (40 AU). 1 AU = Sun–Earth distance, 150 million km",[0,10,20,30,40])}${row(200,5.5,inner,"Inner planets and Jupiter, zoomed in 7 times",[0,1,2,3,4,5])}</svg>`;};
+ new ResizeObserver(draw).observe(box);}
+
+/* star sizes */
+{const ST1=[["सूर्य","Sun",1,"#FFF1C8"],["व्याध","Sirius A",1.71,"#DCE6FF"],["प्लक्ष","Pollux",9.06,"#FFD08A"],["स्वाती","Arcturus",25.4,"#FFB867"],["रोहिणी","Aldebaran",44,"#FF9F55"],["राजन्य","Rigel",79,"#C9D8FF"]];
+ const ST2=[["वाय कॅनिस मेजॉरिस","VY Canis Majoris",1420,"#FF5F45"],["काक्षी","Betelgeuse",764,"#FF7A45"],["ज्येष्ठा","Antares",680,"#FF5A3C"],["हंसपुच्छ","Deneb",200,"#F4F6FF"],["राजन्य","Rigel",79,"#C9D8FF"]];
+ const grad=(id,c)=>`<radialGradient id="${id}" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient>`;
+ const b1=$("#stars1"),b2=$("#stars2");
+ const d1=()=>{const W=b1.clientWidth,H=b1.clientHeight,base=H-52,maxD=Math.min(H-80,(W-80)*0.42);const s=maxD/79;
+   let x=24,g="",defs="";const tot=ST1.reduce((a,[, ,r])=>a+Math.max(r*s,60)+18,0);const extra=Math.max(0,(W-48-tot)/(ST1.length-1));
+   ST1.forEach(([m,e,r,c],i)=>{const D=Math.max(2.5,r*s),sw=Math.max(D,60),cx=x+sw/2;defs+=grad("g1"+i,c);
+     g+=`<circle cx="${cx}" cy="${base-D/2}" r="${D/2}" fill="url(#g1${i})"/><text x="${cx}" y="${base+20}" text-anchor="middle" fill="#E8ECFF" font-size="14">${m}</text><text x="${cx}" y="${base+37}" text-anchor="middle" fill="#AEB8DD" font-size="12">${e} · ${r}×</text>`;x+=sw+18+extra;});
+   b1.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sun compared with Sirius, Pollux, Arcturus, Aldebaran and Rigel"><defs>${defs}</defs><style>text{font-family:Mukta,sans-serif}</style>${g}</svg>`;};
+ const d2=()=>{const W=b2.clientWidth,H=b2.clientHeight,base=H-6,m=14;const s=(W-2*m)/(2*1420);let g="",defs="",lab="";
+   ST2.forEach(([mr,e,r,c],i)=>{const R=r*s;defs+=grad("g2"+i,c);g+=`<circle cx="${m+R}" cy="${base}" r="${R}" fill="url(#g2${i})" stroke="${c}" stroke-width="1.5" fill-opacity=".55"/>`;});
+   [...ST2].reverse().forEach(([mr,e,r,c],row)=>{const R=r*s,dy=14+row*21,cx=m+R;let x=cx+Math.sqrt(Math.max(0,R*R-dy*dy))-6;const t=`${mr} · ${e} ${r.toLocaleString("en-IN")}×`;x=Math.max(x,m+t.length*7.2);
+     lab+=`<text x="${x}" y="${base-dy+4}" text-anchor="end" fill="#fff" font-size="13.5" font-weight="600">${esc(t)}</text>`;});
+   lab+=`<text x="${m+4}" y="22" fill="#E8ECFF" font-size="13">The Sun would be ${(s*2).toFixed(2)} px across here: smaller than one dot on your screen.</text>`;
+   b2.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The largest stars compared with Rigel"><defs>${defs}</defs><style>text{font-family:Mukta,sans-serif;paint-order:stroke;stroke:#060A1C;stroke-width:4px}</style>${g}${lab}</svg>`;};
+ new ResizeObserver(d1).observe(b1);new ResizeObserver(d2).observe(b2);}
+
+/* summary table + credits */
+{const order=["sun","mercury","venus","earth","moon","mars","ceres","jupiter","io","europa","ganymede","callisto","saturn","tethys","dione","rhea","titan","iapetus","uranus","neptune","pluto","charon"];
+ $("#tb").innerHTML=order.map(k=>{const b=BODIES[k],kd=KIND[b.kind]||KIND.planet;return `<tr><td><a data-pick="${k}" href="#">${esc(nm(k))}</a> · ${esc(b.name_en)}</td><td>${kd[1]}${b.parent?" of "+esc(BODIES[b.parent].name_en):""}</td><td class="n">${fmt(b.diam_km)}</td><td class="n">${xEarth(b.diam_km)}</td><td class="n">${mass(b.mass_earth)}</td><td class="n">${b.gravity??"—"}</td><td>${esc(b.dist_en)}</td><td>${esc(b.day_en)}</td><td>${esc(b.year_en)}</td><td class="n">${b.moons??"—"}</td></tr>`;}).join("");
+ $("#credits").innerHTML=order.map(k=>{const I=IMG[k];return `<li><b>${esc(BODIES[k].name_en)}</b>: ${esc(I.by)}, <a href="${I.page}" target="_blank" rel="noopener">${esc(I.lic)}</a></li>`;}).join("");}
+}
+</script>
+</body>
+</html>
