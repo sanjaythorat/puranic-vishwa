@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>अंधारे आकाश · Dark-Sky Sites near Pune</title>
+<meta name="description" content="Stargazing sites around Pune and Pimpri-Chinchwad on a map with distances, the Bortle darkness scale, a Bortle estimator for your own observations, and the next new-moon dates.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛰️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.map{background:#0A1030;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1/1.05}
+.map svg{display:block;width:100%;height:100%}
+.map .s{cursor:pointer}
+.list{display:flex;flex-direction:column;gap:8px;max-height:700px;overflow:auto;padding-right:2px}
+.site{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.site.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.site h3{margin:0;font-size:1.08rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.site h3 span{font-size:.85em;color:var(--muted);font-weight:400;white-space:nowrap}
+.site p{margin:4px 0 0;font-size:15px}
+.site .src{font-size:13.5px;color:var(--muted)}
+.site .mine{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:14.5px}
+.site select,.site input[type=text]{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.site input[type=text]{flex:1 1 180px}
+.badge{display:inline-block;min-width:26px;text-align:center;border-radius:6px;padding:0 6px;font-weight:700;font-size:14px;color:#111}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.q{margin:0 0 10px}
+.q label{display:block;font-size:15.5px;margin:0 0 4px}
+.q select{font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:100%}
+.result{font-size:1.25rem;font-weight:700;margin:8px 0 0}
+.moons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.moons div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.moons b{display:block;font-size:1.05rem}
+ul.safe{max-width:76ch;padding-left:20px}
+ul.safe li{margin:0 0 6px}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="dark-sky.html" aria-current="page">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>अंधाऱ्या आकाशाची ठिकाणे<small>Dark-sky sites around Pune and Pimpri-Chinchwad</small></h1>
+<p class="lead">From PCMC only the brightest stars show; an hour or two away, the Milky Way appears. This page collects the stargazing places that guides and tour groups recommend around Pune, shows how far each is from PCMC, and lets you record how dark each one really was on your visits.</p>
+<p class="sub" style="margin-top:10px;color:var(--muted)"><b>About darkness numbers:</b> none of the sources below publishes a measured Bortle class or sky-quality reading for these sites, so this page does not invent one. Use the estimator further down at each site, or check the free <a href="https://www.lightpollutionmap.info/">Light Pollution Map</a>, and save your own reading on each card. Your readings and notes stay in this browser only.</p>
+
+<h2 class="sec">नकाशा<span>The sites on a map</span></h2>
+<div class="filters" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="100">Within 100 km</button><button data-f="fort">Forts and hills</button><button data-f="lake">Lakes and valleys</button><button data-f="tour">Organised stargazing camps</button></div>
+<div class="layout">
+<div class="map" id="map"></div>
+<div class="list" id="list"></div>
+</div>
+<p class="sub" style="font-size:14.5px;color:var(--muted);margin-top:8px">Rings show straight-line distance from Pimpri-Chinchwad at 50, 100 and 150 km; roads are longer. Positions are approximate. Marker colour shows your own Bortle reading once you save one; grey means not yet measured.</p>
+
+<h2 class="sec">बोर्टल मापनी<span>The Bortle dark-sky scale</span></h2>
+<p class="sub">Amateur astronomer John Bortle published this 9-step scale in 2001 so observers could compare skies. The faintest star you can see overhead with no optical aid (the naked-eye limiting magnitude, NELM) is the quickest check.</p>
+<div class="tbl"><table><thead><tr><th>Class</th><th>Sky</th><th>Faintest stars by eye</th><th>What you see</th></tr></thead><tbody id="bt"></tbody></table></div>
+
+<h2 class="sec">तुमचे आकाश किती अंधारे?<span>Estimate the Bortle class where you are</span></h2>
+<div class="est">
+<div class="card">
+<h3>Answer after 20 minutes in the dark</h3>
+<div class="q"><label for="q1">The Milky Way</label><select id="q1"><option value="9">Not visible at all</option><option value="7">Only a hint, if you know where to look</option><option value="5">Visible overhead but washed out near the horizon</option><option value="4">Clearly visible, some structure</option><option value="3">Bright with clear structure and dark lanes</option><option value="2">So bright it casts faint shadows; detailed lanes</option></select></div>
+<div class="q"><label for="q2">The Andromeda Galaxy (M31), when it is up</label><select id="q2"><option value="8">Cannot see it</option><option value="6">Only with averted vision</option><option value="4">Easy, a small oval smudge</option><option value="2">Large and obvious</option></select></div>
+<div class="q"><label for="q3">Stars in the Little Dipper (or in the bowl of Pegasus)</label><select id="q3"><option value="8">Only the brightest one or two</option><option value="6">Most of the main pattern</option><option value="4">All the pattern plus fainter stars inside</option><option value="2">Many faint stars inside, too many to count quickly</option></select></div>
+<div class="q"><label for="q4">The horizon</label><select id="q4"><option value="8">Bright domes of light in several directions</option><option value="6">A glow in one or two directions</option><option value="4">Faint glows only near the horizon</option><option value="2">Dark all round</option></select></div>
+</div>
+<div class="card"><h3>Your estimate</h3><p class="result" id="bres"></p><p id="bdesc"></p><p style="font-size:14.5px;color:var(--muted)">This is a rough guide that averages your answers. A handheld sky-quality meter gives a proper reading in magnitudes per square arcsecond.</p></div>
+</div>
+
+<h2 class="sec">अमावस्या<span>Plan for a moonless night: the next new moons</span></h2>
+<p class="sub">The darkest nights are within about 5 days of amavasya. November to February usually gives the clearest skies around Pune; June to September is mostly clouded by the monsoon.</p>
+<div class="moons" id="moons"></div>
+
+<h2 class="sec">महाराष्ट्रातील अंधारे-आकाश क्षेत्रे<span>Maharashtra's planned dark-sky zones</span></h2>
+<p class="sub">In 2026 the Maharashtra government announced 11 dark-sky zones for astro-tourism and held its first Khagol Darshan Mahotsav (stargazing festival) at Lonar and Harihareshwar on 24–26 April 2026. Reports so far name these zones: Bhandardara, Harihareshwar, Toradmal, Udmal (a tribal village in Nashik district), Lonar Crater Lake, Pench Tiger Reserve and Tadoba-Andhari Tiger Reserve. Bhandardara and Harihareshwar are the closest to Pune. Sources: <a href="https://www.timeout.com/asia/news/maharashtra-is-betting-big-on-astro-tourism-with-11-new-dark-sky-sites-051326">Time Out</a>, <a href="https://www.freepressjournal.in/lifestyle/delight-for-skywatchers-maharashtra-launches-first-ever-stargazing-festival-at-lonar-harihareshwar-boosts-astro-tourism">Free Press Journal</a>, <a href="https://curlytales.com/india/travel/where-are-the-dark-sky-zones-identified-in-maharashtra-to-boost-astro-tourism/">Curly Tales</a>.</p>
+
+<h2 class="sec">सुरक्षितता<span>Going out safely at night</span></h2>
+<ul class="safe">
+<li>Go in a group and tell someone where you are going and when you will be back.</li>
+<li>Many forts and forest areas restrict night stays or need permission from the forest department or local gram panchayat; check before you go, and prefer organised camps or established campsites for overnight trips.</li>
+<li>Ghat roads are narrow and foggy after dark; drive up in daylight and set up before sunset.</li>
+<li>Carry warm clothes from November to February, water, a first-aid kit and a red torch (a red light keeps your night vision).</li>
+<li>Avoid cliff edges in the dark and watch for snakes on paths in warm months.</li>
+<li>Leave no litter and keep noise down near villages and temples.</li>
+</ul>
+<p class="notes">Site list from: <a href="https://www.ico-optics.org/best-places-to-stargaze-in-pune-india/">ICO Optics</a>, <a href="https://mypunepulse.com/5-places-near-pune-to-experience-stargazing/">Pune Pulse</a> and <a href="https://www.treksandtrails.org/collections/stargazing-in-pune">Treks and Trails</a> (a tour operator), checked in December 2026. Those pages describe the sites only in words such as "minimal light pollution"; none gives a measured reading. Coordinates and distances on this page are approximate straight-line values for planning; check a road map for routes. Bortle scale descriptions follow John Bortle, Sky & Telescope, February 2001. New-moon dates are calculated and may differ from panchang dates by a day.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HOME=[18.627,73.800]; // Pimpri-Chinchwad
+// id, Marathi, English, lat, lon, kind, note, sources
+const S=[
+["pawna","पवना धरण","Pawna Lake",18.67,73.49,"lake","Lakeside campsites west of Lonavala; a popular overnight stargazing camp area.","ICO Optics"],
+["lohagad","लोहगड","Lohagad",18.71,73.48,"fort","Hill fort above Pawna lake with wide views.","ICO Optics"],
+["rajmachi","राजमाची","Rajmachi",18.83,73.40,"fort","Twin forts reached on foot from Lonavala; little artificial light.","ICO Optics"],
+["lonavala","लोणावळा","Lonavala (outskirts)",18.75,73.41,"fort","Hill town about 65 km from Pune; go beyond the town lights.","Pune Pulse"],
+["bhamburde","भांबुर्डे","Bhamburde village",18.69,73.43,"lake","Village near Lonavala suggested for meteor showers.","ICO Optics"],
+["mulshi","मुळशी","Mulshi Lake and Tamhini",18.50,73.42,"lake","Lightly developed reservoir valley west of Pune.","ICO Optics"],
+["lavasa","लवासा","Lavasa area",18.41,73.51,"lake","Has hosted organised astronomy nights.","ICO Optics"],
+["sinhagad","सिंहगड","Sinhagad",18.366,73.755,"fort","The closest fort to Pune; sky glow from the city to the north.","ICO Optics"],
+["velhe","वेल्हे","Velhe (Rajgad–Torna area)",18.30,73.64,"tour","Valley below Rajgad and Torna used for overnight stargazing camps.","Treks and Trails"],
+["raireshwar","रायरेश्वर","Raireshwar",18.06,73.74,"fort","Plateau fort south of Bhor, far from large towns.","ICO Optics"],
+["purandar","पुरंदर","Purandar Fort",18.28,73.97,"fort","About 50 km from Pune; elevated with an open horizon, some glow from nearby towns.","Pune Pulse"],
+["naneghat","नाणेघाट","Naneghat",19.29,73.67,"tour","Ancient pass on the Sahyadri edge; organised camps listed.","Treks and Trails"],
+["khireshwar","खिरेश्वर","Khireshwar",19.38,73.80,"tour","Village near Junnar at the foot of Harishchandragad.","Treks and Trails"],
+["harish","हरिश्चंद्रगड","Harishchandragad (via Pachnai)",19.39,73.78,"fort","High plateau fort reached from Pachnai, away from city lights.","ICO Optics"],
+["bhandardara","भंडारदरा","Bhandardara (Samrad)",19.55,73.75,"lake","Lake and hills below Kalsubai; one of Maharashtra's announced dark-sky zones.","Pune Pulse, Treks and Trails, Time Out"],
+["matheran","माथेरान","Matheran",18.99,73.27,"fort","Hill station with no motor vehicles; some glow from the Mumbai side.","Pune Pulse"],
+["koyna","कोयना","Koyna",17.40,73.75,"lake","Reservoir and forest in Satara district, described as one of the darkest areas near Pune.","Pune Pulse"],
+["harihareshwar","हरिहरेश्वर","Harihareshwar",17.99,73.02,"lake","Coastal temple town; venue of the 2026 Khagol Darshan Mahotsav and an announced dark-sky zone.","Time Out, Free Press Journal"]];
+const R=6371,rad=Math.PI/180;
+const dist=(a,b)=>{const dl=(b[0]-a[0])*rad,dn=(b[1]-a[1])*rad;const h=Math.sin(dl/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+const bear=(a,b)=>{const y=Math.sin((b[1]-a[1])*rad)*Math.cos(b[0]*rad),x=Math.cos(a[0]*rad)*Math.sin(b[0]*rad)-Math.sin(a[0]*rad)*Math.cos(b[0]*rad)*Math.cos((b[1]-a[1])*rad);const d=(Math.atan2(y,x)/rad+360)%360;return["N","NE","E","SE","S","SW","W","NW"][Math.round(d/45)%8];};
+const BC=["#000000","#1d1d1d","#3a3a3a","#2E7D32","#9CCC65","#FDD835","#FB8C00","#E53935","#F06292","#FFFFFF"];
+let store={};try{store=JSON.parse(localStorage.getItem("darksky")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("darksky",JSON.stringify(store))}catch(e){}};
+let filt="all",sel=null;
+const towns=[["पुणे","Pune",18.52,73.856],["मुंबई","Mumbai",19.07,72.88],["नाशिक","Nashik",19.99,73.79],["अहिल्यानगर","Ahilyanagar",19.09,74.74],["सातारा","Satara",17.68,74.0],["लोणावळा","Lonavala",18.75,73.41]];
+const vis=s=>filt==="all"||(filt==="100"&&dist(HOME,[s[3],s[4]])<=100)||filt===s[5];
+function drawMap(){const el=$("#map"),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const lat0=HOME[0],lon0=HOME[1],kmPx=Math.min(W,H)/2/185;
+ const P=(la,lo)=>[W/2+(lo-lon0)*111.32*Math.cos(lat0*rad)*kmPx,H/2-(la-lat0)*110.57*kmPx];
+ let g=`<rect width="${W}" height="${H}" fill="#0A1030"/>`;
+ // grid
+ for(let la=17;la<=20.5;la+=0.5){const[,y]=P(la,lon0);g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#18214A"/><text x="4" y="${y-3}" fill="#4A568A" font-size="11" font-family="Mukta,sans-serif">${la.toFixed(1)}°N</text>`;}
+ for(let lo=72.5;lo<=75;lo+=0.5){const[x]=P(lat0,lo);g+=`<line y1="0" y2="${H}" x1="${x}" x2="${x}" stroke="#18214A"/>`;}
+ // coast hint: Arabian Sea west of about 72.9°E near Mumbai, 73.0 near Harihareshwar (approximate)
+ const coast=[[20.4,72.85],[19.5,72.75],[19.0,72.82],[18.6,72.88],[18.2,72.95],[17.8,73.05],[17.2,73.25],[16.6,73.33]];
+ g+=`<path d="M0 0 ${coast.map(([a,b])=>"L"+P(a,b).map(v=>v.toFixed(1)).join(" ")).join(" ")} L0 ${H}Z" fill="#0B2A4A" opacity=".85"/>`;
+ g+=`<text x="${P(18.3,72.4)[0]}" y="${P(18.3,72.4)[1]}" fill="#5D8FC6" font-size="13" font-family="Mukta,sans-serif" font-style="italic">अरबी समुद्र</text>`;
+ [50,100,150].forEach(k=>{g+=`<circle cx="${W/2}" cy="${H/2}" r="${k*kmPx}" fill="none" stroke="#3A4680" stroke-dasharray="4 6"/><text x="${W/2+4}" y="${H/2-k*kmPx-4}" fill="#7E89B8" font-size="12" font-family="Mukta,sans-serif">${k} km</text>`;});
+ towns.forEach(([m,e,la,lo])=>{const[x,y]=P(la,lo);g+=`<circle cx="${x}" cy="${y}" r="10" fill="rgba(255,200,120,.18)"/><circle cx="${x}" cy="${y}" r="3" fill="#FFC878"/><text x="${x+6}" y="${y+14}" fill="#FFC878" font-size="12" font-family="Mukta,sans-serif">${m}</text>`;});
+ const[hx,hy]=P(...HOME);g+=`<circle cx="${hx}" cy="${hy}" r="14" fill="rgba(255,200,120,.25)"/><circle cx="${hx}" cy="${hy}" r="5" fill="#FFD166" stroke="#0A1030" stroke-width="2"/><text x="${hx+9}" y="${hy-8}" fill="#FFD166" font-size="13.5" font-weight="700" font-family="Mukta,sans-serif" style="paint-order:stroke;stroke:#0A1030;stroke-width:4px">पिंपरी-चिंचवड</text>`;
+ S.forEach(s=>{if(!vis(s))return;const[x,y]=P(s[3],s[4]);const b=store[s[0]]?.b;const c=b?BC[b]:"#9AA3C7";const on=sel===s[0];
+  g+=`<g class="s" data-id="${s[0]}"><circle cx="${x}" cy="${y}" r="${on?10:7}" fill="${c}" stroke="${on?"#FFD166":"#0A1030"}" stroke-width="${on?3:2}"/><text x="${x+10}" y="${y+4}" fill="#E8ECFF" font-size="12.5" font-family="Mukta,sans-serif" style="paint-order:stroke;stroke:#0A1030;stroke-width:4px">${esc(s[1])}</text></g>`;});
+ // scale and north
+ g+=`<text x="${W-14}" y="22" fill="#9FB0E0" font-size="14" text-anchor="end" font-family="Mukta,sans-serif">N ↑</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of stargazing sites around Pimpri-Chinchwad">${g}</svg>`;}
+new ResizeObserver(drawMap).observe($("#map"));
+function drawList(){const items=S.filter(vis).map(s=>[s,dist(HOME,[s[3],s[4]])]).sort((a,b)=>a[1]-b[1]);
+ $("#list").innerHTML=items.map(([s,d])=>{const m=store[s[0]]||{};return `<div class="site${sel===s[0]?" sel":""}" data-id="${s[0]}" id="site-${s[0]}"><h3>${esc(s[1])} · ${esc(s[2])}<span>${Math.round(d)} km ${bear(HOME,[s[3],s[4]])}</span></h3><p>${esc(s[6])}</p><p class="src">Source: ${esc(s[7])}</p>
+ <div class="mine"><label>My Bortle reading <select data-b="${s[0]}"><option value="">not measured</option>${[1,2,3,4,5,6,7,8,9].map(k=>`<option value="${k}" ${m.b==k?"selected":""}>${k}</option>`).join("")}</select></label>${m.b?`<span class="badge" style="background:${BC[m.b]};color:${m.b<4?"#fff":"#111"}">${m.b}</span>`:""}<input type="text" data-n="${s[0]}" placeholder="My notes: date, conditions, horizon" value="${esc(m.n||"")}"></div></div>`;}).join("");}
+drawList();
+document.addEventListener("click",e=>{const g=e.target.closest(".map .s");if(g){sel=g.dataset.id;drawMap();drawList();const c=document.getElementById("site-"+sel);c&&c.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+ const c=e.target.closest(".site");if(c&&!e.target.closest("select,input")){sel=c.dataset.id;drawMap();drawList();}
+ const f=e.target.closest("[data-f]");if(f){filt=f.dataset.f;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b===f));drawMap();drawList();}});
+document.addEventListener("change",e=>{const b=e.target.dataset.b;if(b){store[b]={...(store[b]||{}),b:e.target.value?+e.target.value:undefined};save();drawMap();drawList();}});
+document.addEventListener("input",e=>{const n=e.target.dataset.n;if(n){store[n]={...(store[n]||{}),n:e.target.value};save();}});
+// Bortle table
+const BT=[[1,"Excellent dark site","7.6–8.0","Zodiacal light and the gegenschein are obvious; the Milky Way casts shadows; M33 is visible to the eye."],[2,"Typical truly dark site","7.1–7.5","The summer Milky Way shows detailed structure; clouds look like black holes against the stars."],[3,"Rural sky","6.6–7.0","Some light domes on the horizon; the Milky Way still looks complex; M31 is easy."],[4,"Rural/suburban transition","6.1–6.5","Clear light domes over towns; the Milky Way is visible but lacks detail near the horizon."],[5,"Suburban sky","5.6–6.0","The Milky Way is weak overhead and invisible low down; clouds are brighter than the sky."],[6,"Bright suburban sky","5.1–5.5","The Milky Way is only just visible overhead; the sky glows grey-white to 35° up."],[7,"Suburban/urban transition","4.6–5.0","The whole sky is grey-white; the Milky Way is invisible; M31 and M44 are barely seen."],[8,"City sky","4.1–4.5","The sky glows white or orange; only bright constellation patterns show."],[9,"Inner-city sky","4.0 or brighter","Only the Moon, the planets and a few of the brightest stars are visible."]];
+$("#bt").innerHTML=BT.map(([c,n,l,d])=>`<tr><td><span class="badge" style="background:${BC[c]};color:${c<4?"#fff":"#111"}">${c}</span></td><td>${n}</td><td>${l}</td><td>${d}</td></tr>`).join("");
+function est(){const v=["#q1","#q2","#q3","#q4"].map(q=>+$(q).value);const b=Math.max(1,Math.min(9,Math.round(v.reduce((a,c)=>a+c,0)/v.length)));const r=BT[b-1];$("#bres").innerHTML=`Bortle <span class="badge" style="background:${BC[b]};color:${b<4?"#fff":"#111"}">${b}</span> · ${r[1]}`;$("#bdesc").textContent=`Expect faintest stars around magnitude ${r[2]}. ${r[3]}`;}
+["#q1","#q2","#q3","#q4"].forEach(q=>$(q).addEventListener("change",est));$("#q1").value="7";$("#q2").value="8";$("#q3").value="8";$("#q4").value="8";est();
+// new moons from a reference new moon (6 Jan 2000 18:14 UTC), mean synodic month
+const ref=Date.UTC(2000,0,6,18,14),syn=29.530588853*86400000;let k=Math.ceil((Date.now()-ref)/syn);
+const out=[];for(let i=0;i<8;i++){const t=new Date(ref+(k+i)*syn+5.5*3600000);out.push(`<div><b>${t.toUTCString().slice(5,16)}</b>${["November","December","January","February"].includes(t.toLocaleString("en-GB",{month:"long",timeZone:"UTC"}))?"clear season":"check the weather"}</div>`);}
+$("#moons").innerHTML=out.join("");
+}
+</script>
+</body>
+</html>

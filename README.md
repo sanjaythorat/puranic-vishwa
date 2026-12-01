@@ -1,6 +1,6 @@
 # पुराण आणि आकाश · Puranic lineages and the sky
 
-Eight interactive pages, all plain static HTML:
+Nine interactive pages, all plain static HTML:
 
 - `nakshatra-map.html` – rashis and nakshatras in the real sky
 - `milky-way.html` – the Milky Way across the zodiac
@@ -9,6 +9,7 @@ Eight interactive pages, all plain static HTML:
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
 - `galaxy.html` – zoomable top-down map of the Milky Way and the Local Group
 - `sky-3d.html` (+ `sky-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, equatorial vs alt-az mounts (three.js, MIT licence)
+- `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
 
 Hosted with GitHub Pages; no build step needed.
