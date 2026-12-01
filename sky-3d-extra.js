@@ -1,4 +1,4 @@
-/* Moon & eclipses, and ISS models for sky-3d.html. Uses three.js (MIT). */
+/* Moon & eclipses, Sun–Moon distances, and ISS models for sky-3d.html. Uses three.js (MIT). */
 (function(){"use strict";
 if(!window.THREE||!THREE.OrbitControls)return;
 const D2R=Math.PI/180,IST=5.5*3600000;
@@ -66,6 +66,15 @@ const speedOf=id=>+$(id).value;
 
 /* ============ Moon, nodes and eclipses ============ */
 {
+const PH=$("#mphc"),phx=PH?PH.getContext("2d"):null;
+const MARIA=[[0.28,-0.3,0.2],[0.02,-0.38,0.14],[0.33,0.08,0.17],[-0.12,-0.05,0.13],[-0.42,0.12,0.12],[0.0,0.3,0.1],[-0.25,0.42,0.08]];
+function drawPhase(el){if(!phx)return;const W=PH.width,cx=W/2,cy=W/2,r=W*0.42;phx.clearRect(0,0,W,W);
+ phx.fillStyle="#262A3E";phx.beginPath();phx.arc(cx,cy,r,0,7);phx.fill();
+ const w=r*Math.cos(el*D2R),wax=el<180,sg=wax?1:-1;phx.save();phx.beginPath();
+ for(let i=0;i<=60;i++){const y=-r+2*r*i/60,q=Math.sqrt(Math.max(0,1-(y/r)**2));phx.lineTo(cx+sg*r*q,cy+y);}
+ for(let i=60;i>=0;i--){const y=-r+2*r*i/60,q=Math.sqrt(Math.max(0,1-(y/r)**2));phx.lineTo(cx+sg*w*q,cy+y);}
+ phx.closePath();phx.clip();phx.fillStyle="#ECE7DA";phx.fillRect(0,0,W,W);phx.fillStyle="rgba(150,145,135,.55)";MARIA.forEach(([x,y,m])=>{phx.beginPath();phx.arc(cx+x*r,cy+y*r,m*r,0,7);phx.fill();});phx.restore();
+ phx.strokeStyle="rgba(200,205,230,.35)";phx.lineWidth=1.5;phx.beginPath();phx.arc(cx,cy,r,0,7);phx.stroke();}
 const ID=26,I0=5.145,K=Math.sin(ID*D2R)/Math.sin(I0*D2R);
 // Earth–Moon system at scale S: Earth radius .6S, orbit 7S, Moon .16S; shadows sized so the Moon meets them when it really would
 function makeEM(S,opt){const g=new THREE.Group();const ER=0.6*S,MR=0.16*S,OR=7*S;
@@ -146,6 +155,8 @@ function update(){const {S,M,el,e}=status(tms);const st={sun:S.lon,mlon:M.lon,ml
  const ti=Math.floor(el/12),paksha=ti<15?"शुक्ल":"कृष्ण",tn=ti===14?"पौर्णिमा · full Moon":ti===29?"अमावस्या · new Moon":`${paksha} ${TITHI[ti%15]}`;
  const msid=norm(M.lon-ay),[d,t]=fmtIST(tms);const rN=rasOf(M.node-ay),kN=rasOf(M.node+180-ay);
  const badge=e?`<b style="color:#FF9F43">● ${tName[e][0]} · ${tName[e][1]} eclipse now</b>`:season?`<b style="color:#FF9F43">Eclipse season</b>: the Sun is ${dn.toFixed(0)}° from ${norm(S.lon-M.node+90)<180?"Rahu":"Ketu"}`:`Sun ${dn.toFixed(0)}° from the nearest node: no eclipse possible`;
+ {const k=(1-Math.cos(el*D2R))/2,nm=el<6||el>354?"New Moon":el<84?"Waxing crescent":el<96?"First quarter":el<174?"Waxing gibbous":el<186?"Full Moon":el<264?"Waning gibbous":el<276?"Last quarter":"Waning crescent";
+  drawPhase(el);if($("#mpht"))$("#mpht").innerHTML=`<b>${tn.split(" · ")[0]}</b><br>${nm}<br>${Math.round(k*100)}% lit`;}
  $("#mnclock").innerHTML=`<b>${d}</b> · ${t} IST<br>चंद्र: <b style="color:#E8E4DA">${tn}</b> · ${NAK[Math.floor(msid/(40/3))]}<br>राहू in <b style="color:#D2B6FF">${rN[0]}</b> · केतू in <b style="color:#D2B6FF">${kN[0]}</b><br>${badge}`;
  const off=Math.abs(M.lat),ns=M.lat>=0?"north":"south";const near=Math.min(Math.abs(el),360-el),nf=Math.abs(el-180);
  let msg;if(e)msg=e.startsWith("lunar")?"The full Moon is inside Earth's shadow.":"The Moon's shadow falls on Earth.";
@@ -201,13 +212,22 @@ const moonL=fixedLabel("चंद्र · Moon","#E8E4DA",0.05);C.scene.add(moo
 const moonRing=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.strokeStyle="#E8E4DA";x.lineWidth=3;x.beginPath();x.arc(32,32,26,0,7);x.stroke();const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,sizeAttenuation:false});const s=new THREE.Sprite(m);s.scale.set(0.05,0.05,1);s.renderOrder=9;return s;})();C.scene.add(moonRing);
 const earthL=fixedLabel("पृथ्वी · Earth","#BFD3FF",0.05);C.scene.add(earthL);
 const emLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineDashedMaterial({color:0x8E97C9,dashSize:4,gapSize:3}));C.scene.add(emLine);
-const emL=fixedLabel("पृथ्वी–चंद्र अंतर · Earth–Moon distance","#AEB6E0",0.042);C.scene.add(emL);
 const farG=new THREE.Group();C.scene.add(farG);
 farG.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,42.164)),0x6FA3F0,0.55));
 {const gp=new THREE.Group();gp.rotation.x=55*D2R;gp.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,26.571)),0x8BE28B,0.45));farG.add(gp);}
-const geoL=fixedLabel("भूस्थिर उपग्रह · geostationary, 35,786 km","#9FC1FF",0.036);geoL.position.copy(eq(0,0,42.164)).add(new THREE.Vector3(0,2.2,0));farG.add(geoL);
-const gpsL=fixedLabel("GPS उपग्रह · GPS, 20,200 km","#A8E6A8",0.036);gpsL.position.set(0,26.571*Math.sin(55*D2R)+2,-26.571*Math.cos(55*D2R));farG.add(gpsL);
-const nearOnly=[issL,puneL,sunAL,sunA];
+const moonOrb=new THREE.Group();moonOrb.add(lineLoop(Array.from({length:241},(_,i)=>dir(i*1.5,0,384.4)),0xC9C4B8,0.45));C.scene.add(moonOrb);
+const OL=[["ISS · 420 km","#FFF3B0",6.791],["GPS · 20,200 km","#A8E6A8",26.571],["भूस्थिर उपग्रह · geostationary · 35,786 km","#9FC1FF",42.164],["चंद्राची कक्षा · Moon's orbit · ~3,84,400 km","#E8E4DA",384.4]].map(([t,c,r])=>{const l=fixedLabel(t,c,0.036);l.center.set(0.5,-0.15);C.scene.add(l);return{l,r};});
+const c55=Math.cos(55*D2R),s55=Math.sin(55*D2R);
+function issBasis(){const O=RAAN*D2R,i=INC*D2R;return[new THREE.Vector3(Math.cos(O),0,-Math.sin(O)),new THREE.Vector3(-Math.sin(O)*Math.cos(i),Math.sin(i),-Math.cos(O)*Math.cos(i))];}
+const _q=new THREE.Vector3(),_o=new THREE.Vector3();
+function placeOrbitLabels(bases,visFlags){const w=C.st.clientWidth,h=C.st.clientHeight;_o.set(0,0,0).project(C.cam);const placed=[];
+ OL.forEach((o,k)=>{const L=o.l;L.visible=false;if(!visFlags[k])return;const [u,v]=bases[k];let maxr=0;const cands=[];
+  for(let j=0;j<72;j++){const a=j*5*D2R;const P=u.clone().multiplyScalar(Math.cos(a)*o.r).add(v.clone().multiplyScalar(Math.sin(a)*o.r));_q.copy(P).project(C.cam);if(_q.z>1)continue;
+   const px=(_q.x+1)/2*w,py=(1-_q.y)/2*h;maxr=Math.max(maxr,Math.hypot(px-(_o.x+1)/2*w,py-(1-_o.y)/2*h));if(_q.x>-0.85&&_q.x<0.85&&_q.y<0.8&&_q.y>-0.5)cands.push({P,px,py});}
+  if(maxr<40||!cands.length)return;cands.sort((a,b)=>a.py-b.py);
+  const lw=L.scale.x/0.728*h,lh=L.scale.y/0.728*h;
+  const ok=c=>placed.every(r=>Math.abs(r.x-c.px)>(r.w+lw)/2+6||Math.abs(r.y-(c.py-lh*0.6))>(r.h+lh)/2+2);
+  const c=cands.find(ok);if(!c)return;L.position.copy(c.P);L.visible=true;placed.push({x:c.px,y:c.py-lh*0.6,w:lw,h:lh});});}const nearOnly=[issL,puneL,sunAL,sunA];
 function moonVec(ms){const M=moon(ms);const v=eclToEq(M.lon,M.lat,oblq(ms));return{p:new THREE.Vector3(v[0],v[2],-v[1]).multiplyScalar(M.dist/1000),d:M.dist};}
 let zoom=null,zoomedOut=false;
 function animTo(pos,tgt,dur){zoom={t0:performance.now(),dur,p0:C.cam.position.clone(),t0v:C.ctl.target.clone(),p1:pos,t1:tgt};C.ctl.enabled=false;}
@@ -246,8 +266,9 @@ function update(){const s=sunVec(tms);sl.position.copy(s.clone().multiplyScalar(
  const sky=sAlt>0?"day":sAlt>-6?"civil twilight":sAlt>-12?"nautical twilight":sAlt>-18?"astronomical twilight":"dark";
  let vis;if(alt<=0)vis=`below Pune's horizon`;else if(dark)vis=`<b style="color:#9AA3C7">in the sky but in Earth's shadow: invisible</b>`;else if(sAlt>-6)vis=`above Pune but the sky is too bright`;else vis=`<b style="color:#8BE28B">visible from Pune: a bright moving star</b>`;
  const mv=moonVec(tms);moonM.position.copy(mv.p);moonL.position.copy(mv.p.clone().add(new THREE.Vector3(0,7,0)));moonRing.position.copy(mv.p);
- emLine.geometry.setFromPoints([new THREE.Vector3(),mv.p]);emLine.computeLineDistances();emL.position.copy(mv.p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0,6,0)));
- const cd2=C.cam.position.distanceTo(C.ctl.target),far=cd2>45;[moonL,moonRing,earthL,emLine,emL].forEach(o=>o.visible=far);farG.visible=cd2>30&&cd2<900;nearOnly.forEach(o=>o.visible=cd2<120);earthL.position.set(0,-RE-cd2*0.05,0);moonL.position.copy(mv.p.clone().add(new THREE.Vector3(0,cd2*0.05,0)));emL.position.copy(mv.p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0,cd2*0.035,0)));geoL.visible=gpsL.visible=cd2<220;const af=Math.min(1,C.cam.aspect*1.05);fixedL.forEach(q=>q.scale.copy(q.userData.b).multiplyScalar(af));
+ emLine.geometry.setFromPoints([new THREE.Vector3(),mv.p]);emLine.computeLineDistances();
+ const cd2=C.cam.position.distanceTo(C.ctl.target),far=cd2>45;[moonL,moonRing,earthL,emLine,moonOrb].forEach(o=>o.visible=far);farG.visible=cd2>30&&cd2<900;nearOnly.forEach(o=>o.visible=cd2<120);issL.visible=cd2<=30;earthL.position.set(0,-RE-cd2*0.05,0);moonL.position.copy(mv.p.clone().add(new THREE.Vector3(0,cd2*0.05,0)));{const m2=moonVec(tms+6*3600000).p;const n=mv.p.clone().cross(m2).normalize();moonOrb.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);}const af=Math.min(1,C.cam.aspect*1.05);fixedL.forEach(q=>q.scale.copy(q.userData.b).multiplyScalar(af));
+ {const mq=moonOrb.quaternion;placeOrbitLabels([issBasis(),[new THREE.Vector3(1,0,0),new THREE.Vector3(0,s55,-c55)],[new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,-1)],[new THREE.Vector3(1,0,0).applyQuaternion(mq),new THREE.Vector3(0,0,-1).applyQuaternion(mq)]],[cd2>30,farG.visible,farG.visible,far]);}
  const [d,t]=fmtIST(tms);
  $("#isclock").innerHTML=`<b>${d}</b> · ${t} IST<br>ISS: ${dark?'<b style="color:#9AA3C7">● in Earth\'s shadow</b>':'<b style="color:#FFF3B0">☀ in sunlight</b>'} · over ${Math.abs(lat).toFixed(0)}°${lat>=0?"N":"S"} ${Math.abs(lon).toFixed(0)}°${lon>=0?"E":"W"}<br>Pune: Sun ${sAlt.toFixed(0)}° (${sky})${alt>0?` · ISS ${alt.toFixed(0)}° up in the ${cd}`:""}<br>${vis}<br>Moon: ${Math.round(mv.d).toLocaleString("en-IN")} km away, ${Math.round((mv.d-6371)/420)}× the ISS height`;}
 function syncUI(){const t=new Date(tms+IST);const m=t.getUTCHours()*60+t.getUTCMinutes();$("#is-time").value=m;$("#is-timeo").textContent=t.toISOString().slice(11,16);}
@@ -274,6 +295,67 @@ let last=0;function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts
  requestAnimationFrame(frame);}
 setupPass();update();requestAnimationFrame(frame);
 window.__iss={get zoomed(){return zoomedOut},get t(){return tms},set t(v){tms=v;syncUI();},issPos,sunVec};
+}
+
+
+/* ============ Sun and Moon: distance and size ============ */
+{
+const cv=$("#jcv");if(cv){
+const x=cv.getContext("2d"),st=$("#jstage");const CK=299792.458,RE_=6371,RM=1737.4,RS=696000,XM=384400,XS=149597871;
+let W=0,H=0,dpr=1,D=0,play=false;const stars=Array.from({length:160},()=>[Math.random(),Math.random(),Math.random()*1.2+0.3]);
+const inr=n=>Math.round(n).toLocaleString("en-IN");
+function rs(){dpr=Math.min(2,window.devicePixelRatio||1);W=st.clientWidth;H=st.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw();}
+new ResizeObserver(rs).observe(st);
+const lbl=(t,X,Y,c,al="center",f=15)=>{x.font=`600 ${f}px Mukta,"Noto Sans Devanagari",sans-serif`;x.textAlign=al;x.lineWidth=4;x.strokeStyle="rgba(3,6,22,.9)";x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y);};
+function carTime(km){const h=km/100;if(h<48)return`${h.toFixed(0)} hours`;const d=h/24;if(d<730)return`${inr(d)} days`;return`${inr(d/365.25)} years`;}
+function draw(){if(!W)return;x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#030616";x.fillRect(0,0,W,H);
+ stars.forEach(([a,b,r])=>{x.fillStyle="rgba(200,210,255,.6)";x.fillRect(a*W,b*(H-60),r,r);});
+ const s=(W<600?10:14)/(2*RE_),tx=W*0.3,cy=(H-56)/2+8,sx=X=>tx+(X-D)*s;
+ // track and light-time ticks
+ x.strokeStyle="rgba(140,150,200,.35)";x.setLineDash([4,6]);x.beginPath();x.moveTo(0,cy);x.lineTo(W,cy);x.stroke();x.setLineDash([]);
+ const lsec=CK;const vis0=D-tx/s,vis1=D+(W-tx)/s;
+ if(vis1/lsec<90){for(let k=Math.max(1,Math.floor(vis0/lsec));k<=Math.ceil(vis1/lsec);k++){const X=sx(k*lsec);if(X<-50||X>W+50)continue;x.strokeStyle="rgba(255,243,176,.5)";x.beginPath();x.moveTo(X,cy-8);x.lineTo(X,cy+8);x.stroke();lbl(`${k} light-second${k>1?"s":""}`,X,cy+26,"#C9C29A","center",12.5);}}
+ for(let k=Math.max(1,Math.floor(vis0/(60*lsec)));k<=Math.ceil(vis1/(60*lsec));k++){const X=sx(k*60*lsec);if(X<-80||X>W+80)continue;x.strokeStyle="rgba(255,209,102,.8)";x.beginPath();x.moveTo(X,cy-14);x.lineTo(X,cy+14);x.stroke();lbl(`${k} light-minute${k>1?"s":""}`,X,cy+32,"#FFD166","center",13);}
+ // Sun
+ {const X=sx(XS),r=RS*s;if(X-r<W+40){const g=x.createRadialGradient(X,cy,r*0.2,X,cy,r*1.15);g.addColorStop(0,"#FFF4C8");g.addColorStop(0.75,"#FFC24A");g.addColorStop(0.87,"#F08A1C");g.addColorStop(1,"rgba(240,138,28,0)");x.fillStyle=g;x.beginPath();x.arc(X,cy,r*1.15,0,7);x.fill();lbl("सूर्य · Sun: 109 Earths wide",Math.max(10,X-r-12),cy-44,"#FFD166",X-r-12>200?"right":"left");}}
+ // Earth and Moon
+ {const X=sx(0),r=RE_*s;if(X>-30&&X<W+30){x.fillStyle="#2D63B8";x.beginPath();x.arc(X,cy,r,0,7);x.fill();x.strokeStyle="#7FC4FF";x.lineWidth=1;x.stroke();lbl("पृथ्वी · Earth",X,cy-r-10,"#BFD3FF");}}
+ {const X=sx(XM),r=Math.max(1.5,RM*s);if(X>-30&&X<W+30){x.fillStyle="#D8D4CC";x.beginPath();x.arc(X,cy,r,0,7);x.fill();lbl("चंद्र · Moon",X,cy-r-10,"#E8E4DA");}}
+ // off-screen pointers
+ if(sx(XS)-RS*s>W)lbl(`सूर्य · Sun → ${inr(XS-RS-D)} km to go`,W-10,cy+62,"#FFD166","right",14);
+ if(sx(0)<-20)lbl(`← पृथ्वी · Earth ${inr(D)} km behind`,10,cy+62,"#BFD3FF","left",14);
+ // light pulse
+ {const g=x.createLinearGradient(tx-70,0,tx,0);g.addColorStop(0,"rgba(255,243,176,0)");g.addColorStop(1,"rgba(255,243,176,.9)");x.strokeStyle=g;x.lineWidth=3;x.beginPath();x.moveTo(tx-70,cy);x.lineTo(tx,cy);x.stroke();x.fillStyle="#FFF8D8";x.beginPath();x.arc(tx,cy,4,0,7);x.fill();lbl("प्रकाश · light",tx,cy-14,"#FFF3B0","center",13);}
+ // minimap: the whole trip, Earth to Sun
+ const m0=40,m1=W-40,my=H-22,mx=X=>m0+(m1-m0)*Math.min(1,X/XS);x.fillStyle="rgba(3,6,22,.8)";x.fillRect(0,H-48,W,48);
+ x.strokeStyle="rgba(200,210,255,.5)";x.lineWidth=2;x.beginPath();x.moveTo(m0,my);x.lineTo(m1,my);x.stroke();
+ x.fillStyle="#2D63B8";x.beginPath();x.arc(m0,my,4,0,7);x.fill();x.fillStyle="#FFC24A";x.beginPath();x.arc(m1,my,7,0,7);x.fill();
+ x.fillStyle="#D8D4CC";x.fillRect(mx(XM)-0.5,my-7,1.5,14);lbl("Moon",mx(XM)+5,my+16,"#E8E4DA","left",12);lbl("Sun",m1,my-12,"#FFD166","center",12);lbl("Earth",m0,my-10,"#BFD3FF","center",12);
+ x.fillStyle="#FFF3B0";x.beginPath();x.moveTo(mx(D),my-5);x.lineTo(mx(D)-5,my-13);x.lineTo(mx(D)+5,my-13);x.fill();
+ const t=D/CK,mm=Math.floor(t/60),ss=t-mm*60;
+ $("#jclock").innerHTML=`Travelled <b>${inr(D)} km</b> · light time ${mm?mm+" min ":""}${ss.toFixed(mm?0:1)} s<br>= ${inr(D/(2*RE_))} Earths in a row · by car at 100 km/h: ${carTime(D)}`;}
+let last=0;function frame(ts){const dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;
+ if(play){D+=dt*CK*(+$("#j-speed").value);if(D>=XS-RS){D=XS-RS;setPlay(false);}}
+ if(play||!last||frame.dirty){draw();frame.dirty=false;}requestAnimationFrame(frame);}
+function setPlay(p){play=p;$("#j-play").setAttribute("aria-pressed",p);$("#j-pause").setAttribute("aria-pressed",!p);}
+$("#j-play").onclick=()=>{if(D>=XS-RS)D=0;setPlay(true);};$("#j-pause").onclick=()=>setPlay(false);
+$("#j-home").onclick=()=>{setPlay(false);D=0;frame.dirty=true;};
+$("#j-moon").onclick=()=>{setPlay(false);D=XM-RM-W*0.25/((W<600?10:14)/(2*RE_));frame.dirty=true;};
+$("#j-sun").onclick=()=>{setPlay(false);D=XS-RS-W*0.5/((W<600?10:14)/(2*RE_));frame.dirty=true;};
+if(document.fonts)document.fonts.ready.then(()=>{frame.dirty=true;});requestAnimationFrame(frame);
+}
+// same size in the sky
+const ec=$("#ecv");if(ec){const x=ec.getContext("2d");
+ function drawE(){const d=+$("#e-moon").value,ds=+$("#e-sun").value*1e6;const tm=2*Math.atan(1737.4/(d-6371))/D2R*60,ts=2*Math.atan(696000/ds)/D2R*60;
+  const S=ec.width,c=S/2,rs=S*0.3,rm=rs*tm/ts;x.clearRect(0,0,S,S);x.fillStyle="#030616";x.fillRect(0,0,S,S);
+  const total=rm>=rs;
+  if(total){const g=x.createRadialGradient(c,c,rs*0.9,c,c,rs*2.1);g.addColorStop(0,"rgba(235,240,255,.9)");g.addColorStop(0.35,"rgba(190,205,255,.35)");g.addColorStop(1,"rgba(150,170,255,0)");x.fillStyle=g;x.beginPath();x.arc(c,c,rs*2.1,0,7);x.fill();}
+  else{const g=x.createRadialGradient(c,c,rs*0.2,c,c,rs*1.3);g.addColorStop(0,"#FFF4C8");g.addColorStop(0.75,"#FFC24A");g.addColorStop(0.77,"#F59A2A");g.addColorStop(1,"rgba(240,138,28,0)");x.fillStyle=g;x.beginPath();x.arc(c,c,rs*1.3,0,7);x.fill();}
+  x.fillStyle="#05060C";x.beginPath();x.arc(c,c,rm,0,7);x.fill();
+  $("#e-out").innerHTML=`Moon ${tm.toFixed(1)}′ wide · Sun ${ts.toFixed(1)}′ wide<br><b style="color:${total?"#8FB8FF":"#FFB347"}">${total?"खग्रास · total eclipse: the Moon covers the whole Sun and the corona shows":"कंकणाकृती · annular eclipse: a ring of sunlight stays around the Moon"}</b>`;
+  $("#e-mo").textContent=inr2(d)+" km";}
+ const inr2=n=>Math.round(n).toLocaleString("en-IN");
+ ["#e-moon","#e-sun"].forEach(q=>$(q).addEventListener("input",drawE));drawE();}
 }
 
 })();
