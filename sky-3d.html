@@ -86,6 +86,30 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 <div class="card"><h3>एक वर्ष · One year</h3><p>As Earth orbits, the Sun appears to move along the ecliptic through the 12 rashis. Whatever lies behind the Sun is up by day and hidden. That is why Orion and Sirius belong to winter evenings, and Scorpius and the bright Milky Way to the monsoon months.</p><button data-go="year">Show one year</button></div>
 </div>
 
+<h2 class="sec" id="helio">राशीचक्र आणि पृथ्वीची फेरी<span>The zodiac around the Sun: which rashi is overhead, and why</span></h2>
+<p class="sub">Here the Sun sits at the centre, Earth goes round it, and the 12 rashis and 27 nakshatras form a ring far outside the orbit. The ring is drawn close for clarity: the stars are so far away that only <b>direction</b> matters, so a direction from Earth points to the same rashi as the same direction drawn from the Sun. The gold band shows the part of the zodiac nearest the point straight overhead (±15°); the paler band shows the rashis high in your sky (±60°). Tap any rashi or nakshatra on the ring to read its stories.</p>
+<div class="stage" id="hstage" style="height:min(78vh,640px)"><canvas id="hcv"></canvas>
+<div class="over" role="group" aria-label="Show"><button id="h-nak" aria-pressed="true">Nakshatras</button><button id="h-eq" aria-pressed="true">Equator plane</button><button id="h-top">View from above</button><button id="h-side">View from the side</button></div>
+<div class="clock" id="hclock" style="text-align:left;max-width:min(360px,70%)"></div></div>
+<div class="ctl">
+<button data-hp="pause" aria-pressed="true">⏸ Pause</button><button data-hp="day" aria-pressed="false">▶ One day</button><button data-hp="year" aria-pressed="false">▶ One year at 9 pm</button><button id="h-sync">Same time as the sky above</button>
+</div>
+<div class="ctl">
+<label>Date <input type="range" id="h-day" min="0" max="364" step="1"><output id="h-dayo"></output></label>
+<label>Time <input type="range" id="h-time" min="0" max="1435" step="5"><output id="h-timeo"></output></label>
+</div>
+<div class="ctl">
+<label>Place <select id="h-place" style="font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px"><option value="18.52,73.86">Pune</option><option value="19.08,72.88">Mumbai</option><option value="28.61,77.21">Delhi</option><option value="13.08,80.27">Chennai</option><option value="custom">Custom latitude and longitude</option></select></label>
+<label id="h-custom" hidden>Lat <input type="number" id="h-lat" value="18.52" step="0.1" min="-89" max="89" style="width:5.5em;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px"> Lon <input type="number" id="h-lon" value="73.86" step="0.1" min="-180" max="180" style="width:6em;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px"></label>
+<span style="color:var(--muted);font-size:14px">Times are Indian Standard Time.</span>
+</div>
+<div class="three" style="margin-top:14px">
+<div class="card"><h3>Read the picture</h3><p><b style="color:#E0A21A">Yellow dot</b>: the rashi the Sun is “in”, seen behind the Sun from Earth. <b style="color:#E5533D">Red dot</b>: the point exactly opposite the Sun, on the line from the Sun through Earth. Around midnight that rashi is overhead, which is why it is the season's evening rashi. <b style="color:#4FD8E8">Cyan arrow</b>: straight up from Pune.</p></div>
+<div class="card"><h3>Two planes</h3><p>The flat gold disc is the plane of Earth's orbit, the ecliptic, where the zodiac lies. The blue disc is Earth's equator extended into space. It is tilted 23.4°, and Earth's axis keeps pointing the same way (towards Polaris) all year. The two planes cross along the equinox line; where the Sun sits on that line, day and night are equal.</p></div>
+<div class="card"><h3>Lagna and the midheaven</h3><p>The rashi rising on the eastern horizon is the <b>लग्न</b> (ascendant); the one crossing the meridian, due south and highest, is the <b>मध्य लग्न</b> (midheaven). Earth's spin carries every rashi through both once a day, about two hours each. The zodiac here is the sidereal (Lahiri) zodiac used on the <a href="nakshatra-map.html">sky map</a>; the small green mark shows the vernal equinox, about 24° away, the ayanamsa.</p></div>
+</div>
+<div class="info card" id="h-info" style="margin-top:12px" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap a rashi or a nakshatra on the ring to read its Hindu and Greek stories here.</p></div>
+
 <h2 class="sec">विषुववृत्तीय आरोह<span>Equatorial mounts: turning with the sky</span></h2>
 <p class="sub">A telescope that tracks the stars has to undo Earth's spin. An alt-azimuth mount, like a Dobsonian, turns left-right and up-down, so following a star needs both motions at changing speeds, and the view slowly rotates. An equatorial mount tilts one axis until it is parallel to Earth's own axis. Then a single slow turn of that axis, once every 23 h 56 min, keeps any star centred and the view does not rotate.</p>
 <div class="mount" id="mstage"><canvas id="mcv"></canvas><div class="clock" id="mclock"></div></div>
@@ -283,6 +307,153 @@ new ResizeObserver(mresize).observe(ms);
 $("#tgt").addEventListener("change",()=>{const [n]=TG[+$("#tgt").value];});
 // start
 setView("ground");syncInputs();requestAnimationFrame(frame);
+}
+</script>
+<script src="stories.js"></script>
+<script>
+{
+if(window.THREE){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D2R=Math.PI/180,EPS=23.4393*D2R,IST=5.5*3600000;
+let LAT=18.52,LON=73.86;
+const RAS=[["मेष","Mesha","♈"],["वृषभ","Vrishabha","♉"],["मिथुन","Mithuna","♊"],["कर्क","Karka","♋"],["सिंह","Simha","♌"],["कन्या","Kanya","♍"],["तूळ","Tula","♎"],["वृश्चिक","Vrishchika","♏"],["धनु","Dhanu","♐"],["मकर","Makara","♑"],["कुंभ","Kumbha","♒"],["मीन","Meena","♓"]];
+const NAK=["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृग","आर्द्रा","पुनर्वसू","पुष्य","आश्लेषा","मघा","पूर्वा","उत्तरा","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूळ","पूर्वाषाढा","उत्तराषाढा","श्रवण","धनिष्ठा","शततारका","पूर्वा भाद्रपदा","उत्तरा भाद्रपदा","रेवती"];
+const NAKE=["Ashvini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Svati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishtha","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const jd=ms=>ms/86400000+2440587.5;
+const gmst=ms=>((280.46061837+360.98564736629*(jd(ms)-2451545))%360+360)%360;
+const ayan=ms=>23.853+(jd(ms)-2451545)/365.25*0.013969; // Lahiri, approximate
+function sunLon(ms){const n=jd(ms)-2451545,L=(280.46+0.9856474*n)%360,g=(357.528+0.9856003*n)*D2R;return((L+1.915*Math.sin(g)+0.02*Math.sin(2*g))%360+360)%360;}
+const norm=a=>(a%360+360)%360;
+// ecliptic longitude/latitude of a direction given by RA/Dec (degrees, tropical)
+function eqToEcl(ra,dec){const a=ra*D2R,d=dec*D2R;const sb=Math.sin(d)*Math.cos(EPS)-Math.cos(d)*Math.sin(EPS)*Math.sin(a);const l=Math.atan2(Math.sin(a)*Math.cos(EPS)+Math.tan(d)*Math.sin(EPS),Math.cos(a));return[norm(l/D2R),Math.asin(sb)/D2R];}
+function ascMc(lst){const r=lst*D2R,phi=LAT*D2R;const mc=norm(Math.atan2(Math.sin(r),Math.cos(r)*Math.cos(EPS))/D2R);const asc=norm(Math.atan2(Math.cos(r),-(Math.sin(r)*Math.cos(EPS)+Math.tan(phi)*Math.sin(EPS)))/D2R);return[asc,mc];}
+// scene frame: y = ecliptic north, sidereal longitude λ measured anticlockwise seen from above: dir(λ) = (cos λ, 0, -sin λ)
+const dir=(l,b=0,r=1)=>new THREE.Vector3(r*Math.cos(b*D2R)*Math.cos(l*D2R),r*Math.sin(b*D2R),-r*Math.cos(b*D2R)*Math.sin(l*D2R));
+function sprite(txt,col="#E8ECFF",size=34,scale=1,bg){const c=document.createElement("canvas"),x=c.getContext("2d");x.font=`600 ${size}px Mukta,sans-serif`;const w=Math.ceil(x.measureText(txt).width)+18;c.width=w;c.height=size+20;x.font=`600 ${size}px Mukta,sans-serif`;if(bg){x.fillStyle=bg;x.fillRect(0,0,w,size+20);}x.lineWidth=6;x.strokeStyle="rgba(3,6,22,.85)";x.strokeText(txt,9,size+2);x.fillStyle=col;x.fillText(txt,9,size+2);
+ const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(w/size*scale,(size+20)/size*scale,1);s.center.set(0.5,0.5);s.renderOrder=10;return s;}
+const st=$("#hstage"),cv=$("#hcv");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+const scene=new THREE.Scene();scene.background=new THREE.Color("#030616");
+const cam=new THREE.PerspectiveCamera(45,1,0.1,500);cam.position.set(0,46,52);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=20;ctl.maxDistance=140;ctl.enablePan=false;
+scene.add(new THREE.AmbientLight(0x505a80,0.55));const sunLight=new THREE.PointLight(0xfff2d8,1.6,0,0);scene.add(sunLight);
+const ORB=12,R1=27,R2=31,R3=35.5; // orbit radius; nakshatra ring R1..R2; rashi ring R2..R3
+// ecliptic plane disc
+const ecl=new THREE.Mesh(new THREE.CircleGeometry(R1-0.4,96),new THREE.MeshBasicMaterial({color:0xE0A21A,transparent:true,opacity:0.07,side:THREE.DoubleSide,depthWrite:false}));ecl.rotation.x=-Math.PI/2;scene.add(ecl);
+{const pts=[];for(let i=0;i<=360;i+=2)pts.push(dir(i,0,ORB));scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8C7A4A})));}
+// Sun
+const sunTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"#fff");g.addColorStop(0.3,"#FFD36B");g.addColorStop(1,"rgba(255,180,60,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(2.2,32,16),new THREE.MeshBasicMaterial({color:0xFFC845})));
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,transparent:true,depthWrite:false}));glow.scale.set(11,11,1);scene.add(glow);
+// rings: rashis and nakshatras (sidereal)
+const pickables=[];const ringMat=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false});
+const seg=(r0,r1,l0,len,mat,y=0)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,Math.max(4,Math.round(len/2)),1,l0*D2R,len*D2R),mat);m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;};
+const rasLbl=[],nakGroup=new THREE.Group();scene.add(nakGroup);
+for(let j=0;j<12;j++){const m=seg(R2,R3,j*30+0.25,29.5,ringMat(j%2?0x4A3A1C:0x5C4520,0.95));m.userData.k="ras:"+j;pickables.push(m);
+ const s=sprite(`${RAS[j][2]}︎ ${RAS[j][0]}`,"#FFD9A0",40,2.3);s.position.copy(dir(j*30+15,0,(R2+R3)/2));s.position.y=0.4;scene.add(s);rasLbl.push(s);}
+for(let i=0;i<27;i++){const l0=i*40/3;const m=new THREE.Mesh(new THREE.RingGeometry(R1,R2-0.2,8,1,(l0+0.15)*D2R,(40/3-0.3)*D2R),ringMat(i%2?0x123A44:0x16505C,0.9));m.rotation.x=-Math.PI/2;m.userData.k="nak:"+i;nakGroup.add(m);pickables.push(m);
+ const s=sprite(NAK[i],"#A6EEF5",30,1.15);s.position.copy(dir(l0+20/3,0,(R1+R2)/2));s.position.y=0.3;nakGroup.add(s);}
+// highlights (rebuilt when they move)
+const hi60=ringMat(0x4FD8E8,0.4),hi15=ringMat(0xFFD166,0.75);let h60=[],h15=[];
+function arc(list,mat,c,half,r0,r1,y){list.forEach(m=>{scene.remove(m);m.geometry.dispose();});list.length=0;const a=norm(c-half);
+ if(a+2*half<=360)list.push(seg(r0,r1,a,2*half,mat,y));else{list.push(seg(r0,r1,a,360-a,mat,y));list.push(seg(r0,r1,0,a+2*half-360,mat,y));}}
+// vernal equinox mark (tropical 0°)
+const eqMark=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.6,R3-R1+2),new THREE.MeshBasicMaterial({color:0x8BE28B}));scene.add(eqMark);
+const eqLbl=sprite("वसंत संपात · vernal equinox","#8BE28B",28,1.2);scene.add(eqLbl);
+// Earth, axis, equator plane, observer
+const earth=new THREE.Group();scene.add(earth);
+const tilt=new THREE.Group();earth.add(tilt);const spin=new THREE.Group();tilt.add(spin);
+const eMesh=new THREE.Mesh(new THREE.SphereGeometry(1.5,48,24),new THREE.MeshPhongMaterial({color:0x2D63B8,emissive:0x061020,shininess:10}));spin.add(eMesh);
+{const m=new THREE.LineBasicMaterial({color:0x9FC1FF,transparent:true,opacity:0.4});for(let lo=0;lo<360;lo+=30){const p=[];for(let la=-90;la<=90;la+=6)p.push(new THREE.Vector3(1.51*Math.cos(la*D2R)*Math.cos(lo*D2R),1.51*Math.sin(la*D2R),-1.51*Math.cos(la*D2R)*Math.sin(lo*D2R)));spin.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),m));}}
+const axis=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-3.2,0),new THREE.Vector3(0,3.6,0)]),new THREE.LineBasicMaterial({color:0x8BE28B}));tilt.add(axis);
+const npl=sprite("N · ध्रुव","#8BE28B",28,0.9);npl.position.set(0,4.1,0);tilt.add(npl);
+const eqPlane=new THREE.Mesh(new THREE.CircleGeometry(R1-1,96),new THREE.MeshBasicMaterial({color:0x4F8BE8,transparent:true,opacity:0.12,side:THREE.DoubleSide,depthWrite:false}));eqPlane.rotation.x=-Math.PI/2;tilt.add(eqPlane);
+const eqRim=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:181},(_,i)=>new THREE.Vector3((R1-1)*Math.cos(i*2*D2R),0,(R1-1)*Math.sin(i*2*D2R)))),new THREE.LineBasicMaterial({color:0x6FA3F0,transparent:true,opacity:0.6}));tilt.add(eqRim);
+const obs=new THREE.Group();spin.add(obs);
+{const m=new THREE.MeshBasicMaterial({color:0xFFD166});const p=new THREE.Mesh(new THREE.SphereGeometry(0.22,12,8),m);obs.add(p);}
+const zen=new THREE.ArrowHelper(new THREE.Vector3(0,1,0),new THREE.Vector3(),8,0x4FD8E8,1.1,0.6);scene.add(zen);
+const zenLbl=sprite("ऊर्ध्वबिंदू · straight up","#4FD8E8",28,1.1);scene.add(zenLbl);
+// Sun–Earth line and the two dots
+const lineMat=new THREE.LineDashedMaterial({color:0xE5533D,dashSize:0.8,gapSize:0.5});
+const sunEarthLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),lineMat);scene.add(sunEarthLine);
+const sunDirLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineDashedMaterial({color:0xE0A21A,dashSize:0.8,gapSize:0.5}));scene.add(sunDirLine);
+const dotAnti=new THREE.Mesh(new THREE.SphereGeometry(0.75,16,10),new THREE.MeshBasicMaterial({color:0xE5533D}));scene.add(dotAnti);
+const dotSun=new THREE.Mesh(new THREE.SphereGeometry(0.75,16,10),new THREE.MeshBasicMaterial({color:0xE0A21A}));scene.add(dotSun);
+const lblAnti=sprite("सूर्याच्या विरुद्ध · opposite the Sun","#FF8A75",28,1.2);scene.add(lblAnti);
+const lblSun=sprite("सूर्याची रास · Sun's rashi","#FFD166",28,1.2);scene.add(lblSun);
+const lblEarth=sprite("पृथ्वी · Earth","#BFD3FF",30,1.1);scene.add(lblEarth);
+const ascM=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.4,10),new THREE.MeshBasicMaterial({color:0xFF8BE2}));scene.add(ascM);const ascL=sprite("लग्न · rising","#FF8BE2",28,1.1);scene.add(ascL);
+const dscM=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.4,10),new THREE.MeshBasicMaterial({color:0x9AA3C7}));scene.add(dscM);const dscL=sprite("मावळती · setting","#9AA3C7",28,1.1);scene.add(dscL);
+const mcM=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.4,10),new THREE.MeshBasicMaterial({color:0xFFD166}));scene.add(mcM);const mcL=sprite("मध्य लग्न · due south","#FFD166",28,1.1);scene.add(mcL);
+// time state
+const yr=new Date().getUTCFullYear();const y0=Date.UTC(yr,0,1)-IST;
+let tms=Date.now(),mode="pause";
+function syncUI(){const d=Math.floor((tms-y0)/86400000);const t=new Date(tms+IST);$("#h-day").value=Math.max(0,Math.min(364,d));$("#h-dayo").textContent=t.toUTCString().slice(5,11);const m=t.getUTCHours()*60+t.getUTCMinutes();$("#h-time").value=Math.round(m/5)*5;$("#h-timeo").textContent=t.toISOString().slice(11,16);}
+function fromUI(){tms=y0+(+$("#h-day").value)*86400000+(+$("#h-time").value)*60000;}
+const which=(l)=>{const j=Math.floor(norm(l)/30),i=Math.floor(norm(l)/(40/3));return[j,i];};
+function place(m,l,r,y=0){m.position.copy(dir(l,0,r));m.position.y=y;}
+function update(){
+ const ay=ayan(tms),lsT=sunLon(tms),ls=norm(lsT-ay),le=norm(ls+180);
+ const ep=dir(le,0,ORB);earth.position.copy(ep);
+ // axis: north celestial pole is at ecliptic latitude 66.56°, tropical longitude 90°
+ const pole=dir(norm(90-ay),90-23.4393,1);tilt.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),pole);
+ // spin so the observer's meridian faces local sidereal time
+ const lst=norm(gmst(tms)+LON);
+ // observer position in the equatorial frame of 'tilt': y = pole; angle of RA measured from the vernal-equinox direction projected on the equator
+ const ve=dir(norm(-ay),0,1);const veLocal=ve.clone().applyQuaternion(tilt.quaternion.clone().invert());const a0=Math.atan2(-veLocal.z,veLocal.x);
+ spin.rotation.y=a0; // RA 0 now along local x
+ const ra=lst*D2R,ph=LAT*D2R;obs.position.set(1.52*Math.cos(ph)*Math.cos(ra),1.52*Math.sin(ph),-1.52*Math.cos(ph)*Math.sin(ra));
+ const zw=new THREE.Vector3();obs.getWorldPosition(zw);const zdir=zw.clone().sub(ep).normalize();zen.position.copy(zw);zen.setDirection(zdir);
+ zenLbl.position.copy(zw.clone().add(zdir.clone().multiplyScalar(9.5)));
+ // zenith in ecliptic terms, and lagna / midheaven
+ const [lz,bz]=eqToEcl(lst,LAT);const lzs=norm(lz-ay);
+ const [asc,mc]=ascMc(lst);const ascs=norm(asc-ay),mcs=norm(mc-ay),dscs=norm(ascs+180);
+ arc(h60,hi60,lzs,60,R1-0.3,R3+0.3,0.05);arc(h15,hi15,lzs,15,R1-0.6,R3+0.6,0.1);
+ [[ascM,ascL,ascs],[dscM,dscL,dscs],[mcM,mcL,mcs]].forEach(([m,l,lon])=>{place(m,lon,R3+1.4,0.2);m.rotation.set(0,0,0);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir(lon,0,1).negate());place(l,lon,R3+3.8,0.6);});
+ // dots
+ place(dotAnti,le,(R2+R3)/2,1.0);place(dotSun,ls,(R2+R3)/2,1.0);place(lblAnti,le,R3+6.5,1.4);place(lblSun,ls,R3+6.5,1.4);
+ sunEarthLine.geometry.setFromPoints([new THREE.Vector3(0,0.05,0),dir(le,0,(R2+R3)/2).setY(1.0)]);sunEarthLine.computeLineDistances();
+ sunDirLine.geometry.setFromPoints([ep.clone().setY(0.05),dir(ls,0,(R2+R3)/2).setY(1.0)]);sunDirLine.computeLineDistances();
+ lblEarth.position.copy(ep.clone().add(new THREE.Vector3(0,-3.4,0)));
+ place(eqMark,norm(-ay),(R1+R3)/2,0.3);eqMark.rotation.y=(90+norm(-ay))*D2R;place(eqLbl,norm(-ay),R3+9,0.4);
+ // readout
+ const [js]=which(ls),[ja,ia]=which(le),[jz,iz]=which(lzs),[jl]=which(ascs);const t=new Date(tms+IST);
+ const dayNow=Math.cos((lzs-ls)*D2R)>0.2?"Daytime: you face the Sun's side":Math.cos((lzs-ls)*D2R)<-0.2?"Night: you face away from the Sun":"Twilight";
+ $("#hclock").innerHTML=`<b>${t.toUTCString().slice(5,16)}</b> · ${t.toISOString().slice(11,16)} IST<br>${dayNow}<br>Sun in <b style="color:#FFD166">${RAS[js][0]} ${RAS[js][1]}</b> · ${NAK[which(ls)[1]]}<br>Overhead: <b style="color:#FFD166">${RAS[jz][0]} ${RAS[jz][1]}</b> · ${NAK[iz]}${Math.abs(bz)>16?` <span style="color:#FF8A75">(zenith ${Math.abs(bz).toFixed(0)}° ${bz>0?"north":"south"} of the zodiac)</span>`:""}<br>Rising (लग्न): <b style="color:#FF8BE2">${RAS[jl][0]} ${RAS[jl][1]}</b> · Opposite the Sun: <b style="color:#FF8A75">${RAS[ja][0]}</b>`;
+}
+function resize(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(st);
+let last=0;
+function frame(ts){const dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;
+ if(mode==="day")tms+=dt*86400000/24;
+ else if(mode==="year"){tms+=dt*86400000*20;const t=new Date(tms+IST);tms+=((21*60)-(t.getUTCHours()*60+t.getUTCMinutes()))*60000;if(tms>y0+365*86400000)tms-=365*86400000;}
+ if(mode!=="pause")syncUI();
+ update();ctl.update();R.render(scene,cam);requestAnimationFrame(frame);}
+function setMode(m){mode=m;document.querySelectorAll("[data-hp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hp===m));}
+document.querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>setMode(b.dataset.hp));
+["#h-day","#h-time"].forEach(q=>$(q).addEventListener("input",()=>{setMode("pause");fromUI();syncUI();}));
+$("#h-sync").onclick=()=>{const d=$("#date").value,m=+$("#time").value;if(d){tms=Date.parse(d+"T00:00:00Z")-IST+m*60000;}setMode("pause");syncUI();};
+$("#h-place").addEventListener("change",e=>{const v=e.target.value;$("#h-custom").hidden=v!=="custom";if(v!=="custom"){[LAT,LON]=v.split(",").map(Number);$("#h-lat").value=LAT;$("#h-lon").value=LON;}else{LAT=+$("#h-lat").value;LON=+$("#h-lon").value;}});
+["#h-lat","#h-lon"].forEach(q=>$(q).addEventListener("input",()=>{LAT=Math.max(-89,Math.min(89,+$("#h-lat").value||0));LON=+$("#h-lon").value||0;}));
+const tog=(id,obj)=>{$(id).onclick=()=>{obj.visible=!obj.visible;$(id).setAttribute("aria-pressed",obj.visible);};};
+tog("#h-nak",nakGroup);$("#h-eq").onclick=()=>{eqPlane.visible=eqRim.visible=!eqPlane.visible;$("#h-eq").setAttribute("aria-pressed",eqPlane.visible);};
+$("#h-top").onclick=()=>{cam.position.set(0,92,0.01);ctl.update();};$("#h-side").onclick=()=>{cam.position.set(0,9,78);ctl.update();};
+// tap a ring segment for its stories
+let SL=(()=>{try{return localStorage.getItem("story-lang")||"mr"}catch(e){return"mr"}})(),ST="hindu",curK=null;
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+cv.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];});
+cv.addEventListener("pointerup",e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mp,cam);
+ const hit=ray.intersectObjects(pickables.filter(m=>m.parent.visible),false)[0];if(hit){curK=hit.object.userData.k;showStory();}});
+function showStory(){const S=(window.STORIES||{})[curK];const [kind,ix]=curK.split(":");const i=+ix;const mr=SL==="mr";
+ const title=kind==="ras"?`${RAS[i][2]}︎ ${RAS[i][0]} · ${RAS[i][1]}`:`${NAK[i]} · ${NAKE[i]}`;const range=kind==="ras"?`${i*30}°–${i*30+30}°`:`${(i*40/3).toFixed(1)}°–${((i+1)*40/3).toFixed(1)}°`;
+ let h=`<h3 style="margin:0">${esc(title)}</h3><p style="margin:4px 0 0;color:var(--muted)">Sidereal longitude ${range}</p>`;
+ if(S){const tr=["hindu","greek"].filter(t=>S[t]);if(!tr.includes(ST))ST=tr[0];const s=S[ST];
+  h+=`<div class="ctl" style="margin-top:8px">${tr.map(t=>`<button data-hst="${t}" aria-pressed="${t===ST}">${t==="hindu"?(mr?"हिंदू":"Hindu"):(mr?"ग्रीक":"Greek")}</button>`).join("")}${[["mr","मराठी"],["en","English"]].map(([l,n])=>`<button data-hsl="${l}" aria-pressed="${l===SL}">${n}</button>`).join("")}</div><h4 style="margin:10px 0 2px">${esc(mr?s.title_mr:s.title_en)}</h4><p style="margin:0;max-width:74ch">${esc(mr?s.mr:s.en)}</p><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">${mr?"स्रोत":"Source"}: ${esc(s.src)} · <a href="nakshatra-map.html" style="color:var(--link)">${mr?"आकाश नकाशावर पाहा →":"See it on the sky map →"}</a></p>`;}
+ $("#h-info").innerHTML=h;}
+$("#h-info").addEventListener("click",e=>{const b=e.target.closest("[data-hst],[data-hsl]");if(!b)return;if(b.dataset.hst)ST=b.dataset.hst;if(b.dataset.hsl){SL=b.dataset.hsl;try{localStorage.setItem("story-lang",SL)}catch(_){}}showStory();});
+syncUI();requestAnimationFrame(frame);
+}
 }
 </script>
 </body>
