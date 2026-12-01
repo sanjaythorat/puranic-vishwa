@@ -185,7 +185,7 @@ const pune=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,8),new THREE.MeshBasi
 const puneL=sprite("पुणे · Pune","#FFD166",30,0.6);puneL.position.copy(eq(LON,LAT-4.5,RE+0.05));earthG.add(puneL);
 const atm=new THREE.Mesh(new THREE.SphereGeometry(RE+0.1,64,32),new THREE.MeshBasicMaterial({color:0x7FC4FF,transparent:true,opacity:0.13,depthWrite:false}));C.scene.add(atm);
 // Earth's shadow: a cylinder of Earth's radius stretching away from the Sun
-const shG=new THREE.Group();C.scene.add(shG);{const L=40;const g=new THREE.CylinderGeometry(RE,RE,L,64,1,true);g.translate(0,-L/2,0);const m=new THREE.Mesh(g,tmat(0x27305E,0.42));m.renderOrder=3;shG.add(m);for(let k=1;k<=8;k++){const r=lineLoop(Array.from({length:73},(_,i)=>new THREE.Vector3(RE*Math.cos(i*5*D2R),-k*4.5,RE*Math.sin(i*5*D2R))),0x5A66A8,0.35);shG.add(r);}
+const shG=new THREE.Group();C.scene.add(shG);{const L=420;const g=new THREE.CylinderGeometry(RE,RE*(1-L/1384),L,64,1,true);g.translate(0,-L/2,0);const m=new THREE.Mesh(g,tmat(0x27305E,0.42));m.renderOrder=3;shG.add(m);for(let k=1;k<=8;k++){const r=lineLoop(Array.from({length:73},(_,i)=>new THREE.Vector3(RE*Math.cos(i*5*D2R),-k*4.5,RE*Math.sin(i*5*D2R))),0x5A66A8,0.35);shG.add(r);}
  const s=sprite("पृथ्वीची छाया · Earth's shadow","#9AA3C7",28,0.85);s.position.set(RE+1.2,-16,0);shG.add(s);}
 // orbit with lit / shadowed colouring
 const NP=360,oPos=new Float32Array((NP+1)*3),oCol=new Float32Array((NP+1)*3);const og=new THREE.BufferGeometry();og.setAttribute("position",new THREE.BufferAttribute(oPos,3));og.setAttribute("color",new THREE.BufferAttribute(oCol,3));
@@ -195,6 +195,24 @@ const issL=sprite("ISS · 420 km up","#FFF3B0",30,0.55);C.scene.add(issL);
 const hLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineBasicMaterial({color:0xFFF3B0}));C.scene.add(hLine);
 const sight=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineBasicMaterial({color:0x8BE28B}));C.scene.add(sight);
 const sunA=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),3.2,0xFFD166,0.9,0.5);C.scene.add(sunA);const sunAL=sprite("सूर्यप्रकाश · sunlight","#FFD166",30,0.75);C.scene.add(sunAL);
+const fixedL=[];function fixedLabel(txt,col,frac){const s=sprite(txt,col,32,frac);s.material.sizeAttenuation=false;s.userData.b=s.scale.clone();fixedL.push(s);return s;}
+const moonM=new THREE.Mesh(new THREE.SphereGeometry(1.7374,48,24),new THREE.MeshPhongMaterial({color:0xD8D4CC,emissive:0x303036,shininess:2}));C.scene.add(moonM);
+const moonL=fixedLabel("चंद्र · Moon","#E8E4DA",0.05);C.scene.add(moonL);
+const moonRing=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.strokeStyle="#E8E4DA";x.lineWidth=3;x.beginPath();x.arc(32,32,26,0,7);x.stroke();const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,sizeAttenuation:false});const s=new THREE.Sprite(m);s.scale.set(0.05,0.05,1);s.renderOrder=9;return s;})();C.scene.add(moonRing);
+const earthL=fixedLabel("पृथ्वी · Earth","#BFD3FF",0.05);C.scene.add(earthL);
+const emLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,0,0)]),new THREE.LineDashedMaterial({color:0x8E97C9,dashSize:4,gapSize:3}));C.scene.add(emLine);
+const emL=fixedLabel("पृथ्वी–चंद्र अंतर · Earth–Moon distance","#AEB6E0",0.042);C.scene.add(emL);
+const farG=new THREE.Group();C.scene.add(farG);
+farG.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,42.164)),0x6FA3F0,0.55));
+{const gp=new THREE.Group();gp.rotation.x=55*D2R;gp.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,26.571)),0x8BE28B,0.45));farG.add(gp);}
+const geoL=fixedLabel("भूस्थिर उपग्रह · geostationary, 35,786 km","#9FC1FF",0.036);geoL.position.copy(eq(0,0,42.164)).add(new THREE.Vector3(0,2.2,0));farG.add(geoL);
+const gpsL=fixedLabel("GPS उपग्रह · GPS, 20,200 km","#A8E6A8",0.036);gpsL.position.set(0,26.571*Math.sin(55*D2R)+2,-26.571*Math.cos(55*D2R));farG.add(gpsL);
+const nearOnly=[issL,puneL,sunAL,sunA];
+function moonVec(ms){const M=moon(ms);const v=eclToEq(M.lon,M.lat,oblq(ms));return{p:new THREE.Vector3(v[0],v[2],-v[1]).multiplyScalar(M.dist/1000),d:M.dist};}
+let zoom=null,zoomedOut=false;
+function animTo(pos,tgt,dur){zoom={t0:performance.now(),dur,p0:C.cam.position.clone(),t0v:C.ctl.target.clone(),p1:pos,t1:tgt};C.ctl.enabled=false;}
+function zoomOut(){const m=moonVec(tms).p,mh=m.clone().normalize(),up=new THREE.Vector3(0,1,0);const side=mh.clone().cross(up).normalize(),u2=up.clone().sub(mh.clone().multiplyScalar(up.dot(mh))).normalize();
+ const c=side.multiplyScalar(0.85).add(u2.multiplyScalar(0.5)).normalize();const a=Math.max(0.6,Math.min(1.9,C.cam.aspect));const D=m.length()*1.6/(0.728*a);const tg=m.clone().multiplyScalar(0.5);animTo(tg.clone().add(c.multiplyScalar(D)),tg,6500);}
 let tms=Date.now(),mode="pause",RAAN=0,U0=0,T0=Date.now();
 function sunVec(ms){const S=sun(ms);const v=eclToEq(S.lon,0,oblq(ms));return new THREE.Vector3(v[0],v[2],-v[1]);}
 function issPos(ms){const u=(U0+360*(ms-T0)/PER)*D2R,O=RAAN*D2R,i=INC*D2R;const X=Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(i),Y=Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(i),Z=Math.sin(u)*Math.sin(i);return new THREE.Vector3(X,Z,-Y).multiplyScalar(RI);}
@@ -206,7 +224,8 @@ function setupPass(){// today, the first time after 17:00 IST that the Sun is 13
  const a=norm(gmst(tp)+LON),u=Math.asin(Math.sin(LAT*D2R)/Math.sin(INC*D2R))/D2R;RAAN=norm(a-Math.atan2(Math.cos(INC*D2R)*Math.sin(u*D2R),Math.cos(u*D2R))/D2R);U0=u;T0=tp;tms=tp-4*60000;setMode("pause");syncUI();viewSide();}
 const onorm=()=>issPos(T0).cross(issPos(T0+PER/4)).normalize();
 function viewPune(){const o=puneW(tms).normalize(),n=onorm();C.cam.position.copy(o.multiplyScalar(Math.cos(0.75)).add(n.multiplyScalar(Math.sin(0.75))).normalize().multiplyScalar(15));C.ctl.target.set(0,0,0);C.ctl.update();}
-function viewSide(){const s=sunVec(tms),o=puneW(tms).normalize();const c=s.clone().cross(o).normalize();if(c.y<0)c.negate();C.cam.position.copy(c.multiplyScalar(25));C.ctl.target.set(0,0,0);C.ctl.update();}
+function sidePos(){const s=sunVec(tms),o=puneW(tms).normalize();const c=s.clone().cross(o).normalize();if(c.y<0)c.negate();return c.multiplyScalar(25);}
+function viewSide(){if(zoomedOut){animTo(sidePos(),new THREE.Vector3(),4500);return;}C.cam.position.copy(sidePos());C.ctl.target.set(0,0,0);C.ctl.update();}
 let follow=false;
 function update(){const s=sunVec(tms);sl.position.copy(s.clone().multiplyScalar(50));
  const g=gmst(tms);earthG.rotation.y=g*D2R;
@@ -226,22 +245,35 @@ function update(){const s=sunVec(tms);sl.position.copy(s.clone().multiplyScalar(
  const dirs=["N","NE","E","SE","S","SW","W","NW"],cd=dirs[Math.round(az/45)%8];
  const sky=sAlt>0?"day":sAlt>-6?"civil twilight":sAlt>-12?"nautical twilight":sAlt>-18?"astronomical twilight":"dark";
  let vis;if(alt<=0)vis=`below Pune's horizon`;else if(dark)vis=`<b style="color:#9AA3C7">in the sky but in Earth's shadow: invisible</b>`;else if(sAlt>-6)vis=`above Pune but the sky is too bright`;else vis=`<b style="color:#8BE28B">visible from Pune: a bright moving star</b>`;
+ const mv=moonVec(tms);moonM.position.copy(mv.p);moonL.position.copy(mv.p.clone().add(new THREE.Vector3(0,7,0)));moonRing.position.copy(mv.p);
+ emLine.geometry.setFromPoints([new THREE.Vector3(),mv.p]);emLine.computeLineDistances();emL.position.copy(mv.p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0,6,0)));
+ const cd2=C.cam.position.distanceTo(C.ctl.target),far=cd2>45;[moonL,moonRing,earthL,emLine,emL].forEach(o=>o.visible=far);farG.visible=cd2>30&&cd2<900;nearOnly.forEach(o=>o.visible=cd2<120);earthL.position.set(0,-RE-cd2*0.05,0);moonL.position.copy(mv.p.clone().add(new THREE.Vector3(0,cd2*0.05,0)));emL.position.copy(mv.p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0,cd2*0.035,0)));geoL.visible=gpsL.visible=cd2<220;const af=Math.min(1,C.cam.aspect*1.05);fixedL.forEach(q=>q.scale.copy(q.userData.b).multiplyScalar(af));
  const [d,t]=fmtIST(tms);
- $("#isclock").innerHTML=`<b>${d}</b> · ${t} IST<br>ISS: ${dark?'<b style="color:#9AA3C7">● in Earth\'s shadow</b>':'<b style="color:#FFF3B0">☀ in sunlight</b>'} · over ${Math.abs(lat).toFixed(0)}°${lat>=0?"N":"S"} ${Math.abs(lon).toFixed(0)}°${lon>=0?"E":"W"}<br>Pune: Sun ${sAlt.toFixed(0)}° (${sky})${alt>0?` · ISS ${alt.toFixed(0)}° up in the ${cd}`:""}<br>${vis}`;}
+ $("#isclock").innerHTML=`<b>${d}</b> · ${t} IST<br>ISS: ${dark?'<b style="color:#9AA3C7">● in Earth\'s shadow</b>':'<b style="color:#FFF3B0">☀ in sunlight</b>'} · over ${Math.abs(lat).toFixed(0)}°${lat>=0?"N":"S"} ${Math.abs(lon).toFixed(0)}°${lon>=0?"E":"W"}<br>Pune: Sun ${sAlt.toFixed(0)}° (${sky})${alt>0?` · ISS ${alt.toFixed(0)}° up in the ${cd}`:""}<br>${vis}<br>Moon: ${Math.round(mv.d).toLocaleString("en-IN")} km away, ${Math.round((mv.d-6371)/420)}× the ISS height`;}
 function syncUI(){const t=new Date(tms+IST);const m=t.getUTCHours()*60+t.getUTCMinutes();$("#is-time").value=m;$("#is-timeo").textContent=t.toISOString().slice(11,16);}
 $("#is-time").addEventListener("input",()=>{const t=new Date(tms+IST);const m0=t.getUTCHours()*60+t.getUTCMinutes();tms+=((+$("#is-time").value)-m0)*60000;setMode("pause");syncUI();});
 function setMode(m){mode=m;document.querySelectorAll("[data-ip]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ip===m));}
 document.querySelectorAll("[data-ip]").forEach(b=>b.onclick=()=>setMode(b.dataset.ip));
-$("#is-pass").onclick=setupPass;$("#is-pune").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);viewPune();};$("#is-sideb").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);viewSide();};
+$("#is-pass").onclick=setupPass;$("#is-pune").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut){const o=puneW(tms).normalize(),n=onorm();animTo(o.multiplyScalar(Math.cos(0.75)).add(n.multiplyScalar(Math.sin(0.75))).normalize().multiplyScalar(15),new THREE.Vector3(),4500);}else viewPune();};$("#is-sideb").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);viewSide();};
 $("#is-shadow").onclick=()=>{shG.visible=!shG.visible;$("#is-shadow").setAttribute("aria-pressed",shG.visible);};
-$("#is-follow").onclick=()=>{follow=!follow;$("#is-follow").setAttribute("aria-pressed",follow);if(!follow){C.ctl.target.set(0,0,0);viewPune();}};
-C.ctl.minDistance=7.5;C.ctl.maxDistance=90;
+$("#is-follow").onclick=()=>{if(zoomedOut||zoom)return;follow=!follow;$("#is-follow").setAttribute("aria-pressed",follow);if(!follow){C.ctl.target.set(0,0,0);viewPune();}};
+C.ctl.minDistance=7.5;C.ctl.maxDistance=1500;
+$("#is-zoom").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut){animTo(sidePos(),new THREE.Vector3(),5000);}else zoomOut();};
 let last=0;function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;dt*=speedOf("#is-speed");
  if(mode==="orbit")tms+=dt*180000;else if(mode==="day")tms+=dt*2880000;
  if(mode!=="pause")syncUI();
- if(C.vis){update();C.ctl.update();C.R.render(C.scene,C.cam);}requestAnimationFrame(frame);}
+ if(zoom){let k=Math.min(1,(performance.now()-zoom.t0)/zoom.dur);const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const r0=zoom.p0.distanceTo(zoom.t0v),r1=zoom.p1.distanceTo(zoom.t1),r=r0*Math.pow(r1/r0,e),f=(r-r0)/(r1-r0||1);
+  const tg=zoom.t0v.clone().lerp(zoom.t1,Math.max(0,Math.min(1,f)));const d0=zoom.p0.clone().sub(zoom.t0v).normalize(),d1=zoom.p1.clone().sub(zoom.t1).normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(d0,d1);const qi=new THREE.Quaternion().slerp(q,e);C.ctl.target.copy(tg);C.cam.position.copy(tg.clone().add(d0.clone().applyQuaternion(qi).multiplyScalar(r)));C.cam.lookAt(tg);
+  if(k>=1){zoomedOut=r1>100;zoom=null;C.ctl.enabled=true;$("#is-zoom").textContent=zoomedOut?"Back to the ISS":"Zoom out to the Moon";}}
+ if(C.vis){const D=C.cam.position.distanceTo(C.ctl.target),nr=Math.max(0.05,D*0.006);if(Math.abs(nr-C.cam.near)>1e-4){C.cam.near=nr;C.cam.updateProjectionMatrix();}
+  update();if(!zoom)C.ctl.update();C.R.render(C.scene,C.cam);
+  const hpx=C.st.clientHeight||1,upp=2*D*Math.tan(20*D2R)/hpx,km=110*upp*1000,p10=Math.pow(10,Math.floor(Math.log10(km))),nice=[5,2,1].map(q=>q*p10).find(q=>q<=km);
+  $("#is-scale i").style.width=(nice/1000/upp).toFixed(0)+"px";$("#is-scale span").textContent=nice.toLocaleString("en-IN")+" km";}
+ requestAnimationFrame(frame);}
 setupPass();update();requestAnimationFrame(frame);
-window.__iss={get t(){return tms},set t(v){tms=v;syncUI();},issPos,sunVec};
+window.__iss={get zoomed(){return zoomedOut},get t(){return tms},set t(v){tms=v;syncUI();},issPos,sunVec};
 }
 
 })();
