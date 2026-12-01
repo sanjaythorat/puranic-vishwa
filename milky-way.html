@@ -263,10 +263,13 @@ const toW=(sx,sy)=>[view.cx+(sx-W/2)/sc(),view.cy-(sy-H/2)/sc()];
 let hits=[];
 // real pictures: the Milky Way from above (artist's impression from survey data) and photos of the other galaxies
 const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
-const pic=(p,w)=>{const i=new Image();i.referrerPolicy="no-referrer";i.decoding="async";i.onload=()=>draw();i.src=WM+p+"/"+w+"px-"+p.split("/").pop();return i;};
+// each galaxy photo gets a soft oval mask, so no square photo edges show on the map
+function soften(i){const w=i.naturalWidth,h=i.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(i,0,0);
+ x.globalCompositeOperation="destination-in";x.save();x.translate(w/2,h/2);x.scale(w/2,h/2);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(0.45,"rgba(0,0,0,.95)");g.addColorStop(0.8,"rgba(0,0,0,.35)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();return c;}
+const pic=(p,w,soft)=>{const i=new Image();i.referrerPolicy="no-referrer";i.decoding="async";i.onload=()=>{if(soft)i.soft=soften(i);draw();};i.src=WM+p+"/"+w+"px-"+p.split("/").pop();return i;};
 const MWI=pic("4/4f/Artist%E2%80%99s_impression_of_the_Milky_Way.jpg",1280),MWW=142800,MWC=[0,1430];
 // [image, fraction of the picture's width filled by the galaxy, rotation]
-const GPIC={M31:[pic("9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg",500),0.95,-0.55],M33:[pic("6/64/VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",500),0.62,0],LMC:[pic("1/1c/LMC_snapped_by_the_ESO_1-metre_Schmidt_telescope.jpg",500),0.75,0],SMC:[pic("5/5e/SMC_-_Noirlab2030b.jpg",500),0.7,0],N6822:[pic("e/ee/Barnard%27s_Galaxy.jpg",500),0.6,0],IC10:[pic("4/43/IC_10_%28true_color%29.jpg",500),0.55,0]};
+const GPIC={M31:[pic("9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg",500,1),0.95,-0.55],M33:[pic("6/64/VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",500,1),0.62,0],LMC:[pic("1/1c/LMC_snapped_by_the_ESO_1-metre_Schmidt_telescope.jpg",500,1),0.75,0],SMC:[pic("5/5e/SMC_-_Noirlab2030b.jpg",500,1),0.7,0],N6822:[pic("e/ee/Barnard%27s_Galaxy.jpg",500,1),0.6,0],IC10:[pic("4/43/IC_10_%28true_color%29.jpg",500,1),0.55,0]};
 const ARM_IMG=[["Scutum–Centaurus arm",21400,21900],["Sagittarius–Carina arm",-16700,14500],["Norma arm",16700,5000],["Perseus arm",-14300,-29500],["Outer arm",-30900,-27100]];
 // labels are queued, then placed without overlapping, each on a dark tag so it stays readable over the picture
 let LQ=[];
@@ -277,8 +280,7 @@ function flushLabels(){const placed=[];LQ.sort((a,b)=>b.p-a.p);
   const tries=L.o.fixed?[[0,0]]:[[0,0],[-(w+16)*(al==="left"?1:0),0],[0,-h-4],[0,h+4],[-(w+16)*(al==="left"?1:0),-h-4]];
   let ok=null;for(const [dx,dy] of tries){const r={x0:base+dx-4,y0:L.y+dy-f,x1:base+dx+w+4,y1:L.y+dy+6};if(r.x0<2||r.x1>W-2||r.y0<2||r.y1>H-2)continue;if(placed.some(q=>!(r.x1<q.x0||r.x0>q.x1||r.y1<q.y0||r.y0>q.y1))){continue;}ok=[r,dx,dy];break;}
   if(!ok)continue;const [r,dx,dy]=ok;placed.push(r);
-  if(!L.o.nobg){ctx.fillStyle="rgba(3,5,15,.72)";const rr=6;ctx.beginPath();ctx.moveTo(r.x0+rr,r.y0);ctx.arcTo(r.x1,r.y0,r.x1,r.y1,rr);ctx.arcTo(r.x1,r.y1,r.x0,r.y1,rr);ctx.arcTo(r.x0,r.y1,r.x0,r.y0,rr);ctx.arcTo(r.x0,r.y0,r.x1,r.y0,rr);ctx.fill();}
-  ctx.textAlign="left";ctx.fillStyle=L.o.c||"#E8ECFF";ctx.fillText(L.t,base+dx,L.y+dy);}
+  ctx.textAlign="left";ctx.lineJoin="round";ctx.lineWidth=3;ctx.strokeStyle="rgba(3,5,15,.85)";ctx.strokeText(L.t,base+dx,L.y+dy);ctx.fillStyle=L.o.c||"#E8ECFF";ctx.fillText(L.t,base+dx,L.y+dy);}
  LQ=[];}
 function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#03050F";ctx.fillRect(0,0,W,H);hits=[];LQ=[];const s=sc();
  const rot=-lyPerMyrAt*T;const [gx,gy]=toS(0,0);
@@ -297,7 +299,7 @@ function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#0
  // Local Group galaxies
  GAL.forEach(([id,n,mr,l,b,d,rad,txt])=>{const[x,y]=fromSun(l,b,d);const[px,py]=toS(x,y);const pr=Math.max(2.5,rad*s);if(px<-pr*2||py<-pr*2||px>W+pr*2||py>H+pr*2)return;
    const G=GPIC[id];
-   if(G&&G[0].complete&&G[0].naturalWidth&&pr>5){const im=G[0],w=2*pr/G[1],h=w*im.naturalHeight/im.naturalWidth;ctx.save();ctx.globalCompositeOperation="lighter";ctx.translate(px,py);ctx.rotate(G[2]);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();}
+   if(G&&G[0].soft&&pr>5){const im=G[0],w=2*pr/G[1],h=w*im.naturalHeight/im.naturalWidth;ctx.save();ctx.globalCompositeOperation="lighter";ctx.translate(px,py);ctx.rotate(G[2]);ctx.drawImage(im.soft,-w/2,-h/2,w,h);ctx.restore();}
    else{const gg=ctx.createRadialGradient(px,py,0,px,py,pr);gg.addColorStop(0,"rgba(255,235,200,.9)");gg.addColorStop(1,"rgba(170,180,255,0)");ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(px,py,pr,pr*(id==="M31"?0.45:0.75),id==="M31"?-0.6:0.3,0,7);ctx.fill();}
    if((s<0.004||rad*s>6)&&!(s<0.0008&&["LMC","SMC","SGR"].includes(id))){label(px+Math.min(pr,40)*0.7+8,py+5,(mr?mr+" · ":"")+n.replace(/ \(.*\)/,""),{s:15,p:7});hits.push([px,py,Math.max(20,Math.min(pr,60)),{gal:id}]);}});
  if(s<0.0008){label(gx+12,gy-12,"आकाशगंगा · Milky Way (us)",{b:1,s:15,p:9,c:"#FFE2A8"});hits.push([gx,gy,24,{id:"gc"}]);}
