@@ -26,12 +26,13 @@ h1 small{display:block;font-weight:400;font-size:.55em;color:var(--muted);margin
 .btn[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600;border-color:var(--accent)}
 .pl-bar{margin-top:0}.pl-l{font-size:15px;display:flex;gap:6px;align-items:center}.pl-l input{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}.pl-w{font-size:14px;color:var(--muted)}
 .ctl-p{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0}.ctl-p input[type=range]{width:min(240px,50vw);accent-color:var(--accent)}
-.poles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}@media (max-width:760px){.poles{grid-template-columns:1fr}}
+.poles{margin-top:10px}.poles figure{max-width:780px;margin:0 auto!important}.poles figure[hidden]{display:none}
 .poles figure{margin:0;background:#0B1230;border-radius:14px;padding:10px 6px 6px}.poles figcaption{color:#E8ECFF;font-weight:700;font-size:16px;padding:0 8px}.poles figcaption small{font-weight:400;color:#A6AECB;margin-left:6px}
 svg.pole{display:block;width:100%;height:auto}svg.pole text{font-family:Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#070B1E;stroke-width:5px;stroke-linejoin:round}
 svg.pole .prs{font-size:28px;font-weight:700;fill:#FF9F43}svg.pole .pcn{font-size:24px;font-style:italic;fill:#8FA6E8}svg.pole .pce{font-size:17px}svg.pole .psn{font-size:22px;fill:#FFE2A8}
 svg.pole .pbn{font-size:21px;fill:#C9D4F2}svg.pole .phn{font-size:32px;font-weight:700;fill:#FFD166}svg.pole .ppn{font-size:26px;font-weight:700}svg.pole .phz{font-size:22px;fill:#FFB347}svg.pole .prh{font-size:18px;fill:#7F8BB8}svg.pole .ppole{font-size:26px;fill:#7F8BB8}
-@media (max-width:600px){svg.pole .phn{font-size:46px}svg.pole .prs{font-size:36px}svg.pole .ppn{font-size:34px}svg.pole .pcn{font-size:30px}svg.pole .pce,svg.pole .pbn,svg.pole .psn,svg.pole .prh{display:none}svg.pole .phz{font-size:30px}}
+@media (max-width:600px){svg.pole .phn{font-size:46px}svg.pole .prs{font-size:36px}svg.pole .ppn{font-size:34px}svg.pole .pcn{font-size:30px}svg.pole .pce,svg.pole .pbn,svg.pole .psn,svg.pole .prh{display:none}svg.pole .phz{display:none}}
+svg.pole.few .pce,svg.pole.few .pbn,svg.pole.few .psn,svg.pole.few .fs,svg.pole.few .prs2{display:none}svg.pole.few .pcn{font-size:21px;opacity:.75}svg.pole .cl{opacity:.5}
 svg.pole .phl{cursor:pointer}svg.pole .phl:hover .phn,svg.pole .phl:focus .phn{fill:#fff}svg.pole .phl:focus{outline:none}
 svg.map .pl{cursor:pointer}svg.map .pln{font:700 24px Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#0B1230;stroke-width:5px}svg.map .pl:focus{outline:none}svg.map .pl:focus circle{stroke:#fff}
 button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -127,11 +128,11 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 <h2 class="sec" id="poles">उत्तर आणि दक्षिण आकाश · The northern and southern sky</h2>
 <p class="sub">The stars far from the zodiac: ध्रुव and the सप्तर्षी around the north pole, and अगस्ती and त्रिशंकू towards the south pole. Each map is centred on a celestial pole, with the equator at its rim, and is turned to match Pune's sky at the date and time you choose: face north (or south) and hold the map up. The dashed white line is the same ecliptic as in the map above, with its rashis, so the two maps join the zodiac band. Stars outside the orange curve are below Pune's horizon at that moment and drawn faint.</p>
-<div class="ctl-p"><button class="btn" id="p-turn" aria-pressed="true">Turn to Pune's sky</button><label class="pl-l">Time <input type="range" id="p-time" min="0" max="1439" step="10"></label><span class="pl-w" id="p-when"></span></div>
-<p class="hint" style="margin-top:4px">The date is the one chosen for the planets at the top of the page. Tap a highlighted name (ध्रुव, सप्तर्षी, अरुंधती, अभिजित, शर्मिष्ठा, अगस्ती, त्रिशंकू, मित्र, मॅगेलनिक मेघ) for its story.</p>
+<div class="ctl-p"><div class="seg" role="group" aria-label="Which sky"><button data-pole="N" aria-pressed="true">उत्तर · North</button><button data-pole="S" aria-pressed="false">दक्षिण · South</button></div><button class="btn" id="p-more" aria-pressed="false">More labels</button><button class="btn" id="p-turn" aria-pressed="true">Turn to Pune's sky</button><label class="pl-l">Time <input type="range" id="p-time" min="0" max="1439" step="10"></label><span class="pl-w" id="p-when"></span></div>
+<p class="hint" style="margin-top:4px">The date is the one chosen for the planets at the top of the page. Switch between the northern and southern sky, and tap a highlighted name (ध्रुव, सप्तर्षी, अरुंधती, अभिजित, शर्मिष्ठा; अगस्ती, त्रिशंकू, मित्र, मॅगेलनिक मेघ) for its story. <b>More labels</b> adds English constellation names, star names, the names of the seven sages' stars and fainter stars.</p>
 <div class="poles">
-<figure><figcaption>उत्तर आकाश · Northern sky <small>facing north</small></figcaption><svg id="pole-N" class="pole" viewBox="0 0 1000 1000" role="img" aria-label="Map of the northern sky around the pole star"></svg></figure>
-<figure><figcaption>दक्षिण आकाश · Southern sky <small>facing south</small></figcaption><svg id="pole-S" class="pole" viewBox="0 0 1000 1000" role="img" aria-label="Map of the southern sky around the south celestial pole"></svg></figure>
+<figure><figcaption>उत्तर आकाश · Northern sky <small>facing north</small></figcaption><svg id="pole-N" class="pole few" viewBox="0 0 1000 1000" role="img" aria-label="Map of the northern sky around the pole star"></svg></figure>
+<figure hidden><figcaption>दक्षिण आकाश · Southern sky <small>facing south</small></figcaption><svg id="pole-S" class="pole few" viewBox="0 0 1000 1000" role="img" aria-label="Map of the southern sky around the south celestial pole"></svg></figure>
 </div>
 <div class="legend">
   <div><svg class="sw" viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#8BE28B" stroke-width="2" stroke-dasharray="5 3"/></svg>Green circle: stars that never set from Pune (within 18.5° of the north pole)</div>
@@ -361,14 +362,14 @@ function build(h){const svg=$("#pole-"+h);const ms=when(),lst0=((gmst(ms)+LON)%3
    let d="M"+pts.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");for(let i=1;i<=60;i++){const t=t0+(end-t0)*i/60;d+="L"+(C+(RR+30)*Math.sin(t)).toFixed(1)+" "+(C-(RR+30)*Math.cos(t)).toFixed(1);}
    o+=`<path d="${d}Z" fill="rgba(2,4,14,.5)" pointer-events="none"/>`;}
  // constellation lines
- o+=`<g stroke="#5D78C8" stroke-width="1.6" opacity=".75">`;SKY.lines.forEach(([r1,d1,r2,d2])=>{if(!inH(d1)&&!inH(d2))return;const[a,b]=proj(h,r1,d1,lst),[c,d]=proj(h,r2,d2,lst);o+=`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`;});o+=`</g>`;
+ o+=`<g class="cl" stroke="#5D78C8" stroke-width="1.6">`;SKY.lines.forEach(([r1,d1,r2,d2])=>{if(!inH(d1)&&!inH(d2))return;const[a,b]=proj(h,r1,d1,lst),[c,d]=proj(h,r2,d2,lst);o+=`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}"/>`;});o+=`</g>`;
  // ecliptic with the rashis
  let ep="";for(let l=0;l<=360;l+=2){const[ra,dec]=ecl2eq(l,0);const[x,y]=proj(h,ra,dec,lst);ep+=(l?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}
  o+=`<path d="${ep}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="12 9" opacity=".7"/>`;
  for(let j=0;j<12;j++){const lt=j*30+ay;{const[ra,dec]=ecl2eq(lt,0);if(inH(dec)){const[x,y]=proj(h,ra,dec,lst);const[ra2,dec2]=ecl2eq(lt,9),[ra3,dec3]=ecl2eq(lt,-9);const[x2,y2]=proj(h,ra2,dec2,lst),[x3,y3]=proj(h,ra3,dec3,lst);o+=`<line x1="${x2}" y1="${y2}" x2="${x3}" y2="${y3}" stroke="#FF9F43" stroke-width="2"/>`;}}
-  const[ram,decm]=ecl2eq(lt+15,0);if(inH(decm)&&Math.abs(decm)<89){const[ra4,dec4]=ecl2eq(lt+15,h==="N"?7:-7);const[x,y,r]=proj(h,ra4,dec4,lst);if(r<RR-10)o+=`<text x="${x}" y="${y+9}" text-anchor="middle" class="prs">${RS[j]}</text>`;}}
+  const[ram,decm]=ecl2eq(lt+15,0);if(inH(decm)&&Math.abs(decm)<89){const[ra4,dec4]=ecl2eq(lt+15,h==="N"?7:-7);const[x,y,r]=proj(h,ra4,dec4,lst);if(r<RR-10)o+=`<text x="${x}" y="${y+9}" text-anchor="middle" class="prs${j%2?" prs2":""}">${RS[j]}</text>`;}}
  // stars
- SKY.stars.forEach(([ra,dec,m,bv])=>{if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);const up=altAz(ra,dec,lst0)>0;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(1.6,(5.1-m)*1.9).toFixed(1)}" fill="${starCol(bv)}"${turn&&!up?' opacity=".35"':""}/>`;});
+ SKY.stars.forEach(([ra,dec,m,bv])=>{if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);const up=altAz(ra,dec,lst0)>0;o+=`<circle${m>3.9?' class="fs"':""} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(1.6,(5.1-m)*1.9).toFixed(1)}" fill="${starCol(bv)}"${turn&&!up?' opacity=".35"':""}/>`;});
  // Magellanic Clouds
  if(h==="S"){[[80.89,-69.76,30,26],[13.19,-72.83,14,10]].forEach(([ra,dec,a,b])=>{const[x,y]=proj(h,ra,dec,lst);o+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="rgba(200,210,255,.18)" stroke="rgba(200,210,255,.4)"/>`;});}
  // constellation names
@@ -379,14 +380,14 @@ function build(h){const svg=$("#pole-"+h);const ms=when(),lst0=((gmst(ms)+LON)%3
  SKY.names.forEach(([n,ra,dec])=>{if(!inH(dec)||!(n in BRIGHT)||BRIGHT[n]===null)return;const[x,y,r]=proj(h,ra,dec,lst);if(r>RR-14)return;o+=`<text x="${x+10}" y="${y+18}" class="pbn">${BRIGHT[n]?BRIGHT[n]+" · ":""}${n}</text>`;});
  // highlights
  HL.filter(x=>x[1]===h).forEach(([k,hh,ra,dec,mr,en])=>{const[x,y]=proj(h,ra,dec,lst);const big=k!=="saptarishi"&&k!=="sharmishtha"&&k!=="magellan";
-  o+=`<g class="phl" data-pk="${k}" tabindex="0" role="button" aria-label="${en}">${big?`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#FFD166" stroke-width="2.5"/>`:""}<text x="${x}" y="${y+(k==="saptarishi"?-44:k==="magellan"?48:-22)}" text-anchor="middle" class="phn">${mr}</text><circle cx="${x}" cy="${y}" r="34" fill="transparent"/></g>`;});
+  o+=`<g class="phl" data-pk="${k}" tabindex="0" role="button" aria-label="${en}">${big?`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#FFD166" stroke-width="2.5"/>`:""}${(()=>{const L={mitra:[22,10,"start"],trishanku:[-22,10,"end"],agastya:[-22,-14,"end"],magellan:[0,58,"middle"],arundhati:[-24,22,"end"],saptarishi:[0,-44,"middle"]}[k]||[0,-22,"middle"];return`<text x="${x+L[0]}" y="${y+L[1]}" text-anchor="${L[2]}" class="phn">${mr}</text>`;})()}<circle cx="${x}" cy="${y}" r="34" fill="transparent"/></g>`;});
  // grahas on the ecliptic
  if(window.PLANETS){const P=window.PLANETS.pos(ms);window.PLANETS.G.forEach(([k,mr,en,c,r])=>{const p=P[k];const[ra,dec]=ecl2eq(p.l+ay,p.b);if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);o+=`<g class="pl" data-pl="${k}" tabindex="0" role="button" aria-label="${en}"><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="${c}" stroke="#0B1230" stroke-width="2"/><text x="${x}" y="${y-r*1.25-8}" text-anchor="middle" class="ppn" fill="${c}">${mr}</text><circle cx="${x}" cy="${y}" r="24" fill="transparent"/></g>`;});}
  // Pune's horizon at this moment
  if(turn){let hp="",pen=false;for(let A=0;A<=360;A+=2){const a=A*D2R,p=LAT*D2R;const dec=Math.asin(Math.cos(p)*Math.cos(a))/D2R,H=Math.atan2(-Math.sin(a),-Math.sin(p)*Math.cos(a))/D2R;const ra=lst0-H;if(!inH(dec)){pen=false;continue;}const[x,y]=proj(h,ra,dec,lst);hp+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);pen=true;}
 
   o+=`<path d="${hp}" fill="none" stroke="#FFB347" stroke-width="3"/>`;
-  {const A=(h==="N"?64:116)*D2R,p=LAT*D2R;const dec=Math.asin(Math.cos(p)*Math.cos(A))/D2R,H=Math.atan2(-Math.sin(A),-Math.sin(p)*Math.cos(A))/D2R;const[cx,cy]=proj(h,lst0-H,dec,lst);o+=`<text x="${cx}" y="${cy-12}" text-anchor="middle" class="phz">${h==="N"?"क्षितिज · horizon":"क्षितिज · horizon"}</text>`;}}
+  {const A=(h==="N"?72:252)*D2R,p=LAT*D2R;const dec=Math.asin(Math.cos(p)*Math.cos(A))/D2R,H=Math.atan2(-Math.sin(A),-Math.sin(p)*Math.cos(A))/D2R;const[cx,cy]=proj(h,lst0-H,dec,lst);o+=`<text x="${cx}" y="${cy-12}" text-anchor="middle" class="phz">${h==="N"?"क्षितिज · horizon":"क्षितिज · horizon"}</text>`;}}
  o+=`</g>`;
  // rim: hours of right ascension, and which way is up
  for(let hr=0;hr<24;hr+=2){const[x,y]=proj(h,hr*15,h==="N"?-3.2:3.2,lst);o+=`<text x="${x}" y="${y+8}" text-anchor="middle" class="prh">${hr}h</text>`;}
@@ -401,6 +402,8 @@ document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.close
 function all(){build("N");build("S");const ms=when(),d=new Date(ms+IST);$("#p-when").textContent=turn?`Turned to Pune's sky at ${d.toISOString().slice(11,16)} IST on ${d.toUTCString().slice(5,16)}`:"Fixed orientation: 0h at the top";}
 $("#p-time").addEventListener("input",()=>{if(!window.PLANETS)return;const v=+$("#p-time").value,d=new Date(PLANETS.when+IST),m=d.getUTCHours()*60+d.getUTCMinutes();PLANETS.setWhen(PLANETS.when+(v-m)*60000);});
 $("#p-turn").onclick=()=>{turn=!turn;$("#p-turn").setAttribute("aria-pressed",turn);all();};
+document.querySelectorAll("[data-pole]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-pole]").forEach(x=>x.setAttribute("aria-pressed",x===b));["N","S"].forEach(h=>{$("#pole-"+h).closest("figure").hidden=h!==b.dataset.pole;});});
+$("#p-more").onclick=()=>{const m=$("#p-more").getAttribute("aria-pressed")!=="true";$("#p-more").setAttribute("aria-pressed",m);document.querySelectorAll("svg.pole").forEach(s=>s.classList.toggle("few",!m));};
 document.addEventListener("planets",()=>{const d=new Date(when()+IST);$("#p-time").value=d.getUTCHours()*60+d.getUTCMinutes();all();});
 all();})();
 </script>
