@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>प्रकाशशास्त्र · How Telescopes Make Images</title>
+<meta name="description" content="Interactive diagrams of reflection, refraction, lenses, mirrors, the eye and telescopes, with a telescope calculator for magnification, field of view, exit pupil and resolution. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ray:#FFD166;--ray2:#4FD8E8;--glass:rgba(140,200,255,.22);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:44px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+.sub{color:var(--ink);margin:0 0 12px;max-width:72ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.fig{position:relative;background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font-size:15px}
+.ctl label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctl input[type=range]{width:min(220px,48vw);accent-color:var(--accent)}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600;min-width:4.5em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:none;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}
+.readout{margin:10px 0 0;font-size:15.5px}
+.readout b{color:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc select,.calc input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:100%}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.res dd small{font-weight:400;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.tips .card h3{margin:0 0 4px;font-size:1.12rem}
+.tips .card p{margin:0;font-size:15.5px}
+.warn{border-left:4px solid #D9480F}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.notes a{color:var(--link)}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.anim{stroke-dasharray:10 4;animation:flow 1.1s linear infinite}
+@media (prefers-reduced-motion:reduce){.anim{animation:none}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html" aria-current="page">प्रकाशशास्त्र · Optics</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>प्रकाशशास्त्र<small>How lenses, mirrors and telescopes make images</small></h1>
+<p class="lead">A telescope is a light bucket and a magnifier. Every idea on this page is something you can move, from a single ray bending in glass to the numbers printed on a telescope box. Marathi terms are given with each idea and collected in a glossary at the end.</p>
+<ul class="toc">
+<li><a href="#bend">Reflection and refraction</a></li><li><a href="#prism">Prism and colour</a></li><li><a href="#lens">Lens and mirror images</a></li><li><a href="#eye">The eye</a></li><li><a href="#scopes">Telescope designs</a></li><li><a href="#calc">Telescope calculator</a></li><li><a href="#resolve">Splitting double stars</a></li><li><a href="#tips">Binoculars, Barlows, filters</a></li><li><a href="#words">Glossary</a></li></ul>
+
+<h2 class="sec" id="bend">परावर्तन आणि अपवर्तन<span>Reflection and refraction: light bounces and bends</span></h2>
+<p class="sub">At a smooth surface some light bounces back at the same angle it arrived (reflection, परावर्तन). The rest crosses into the new material and bends (refraction, अपवर्तन), because light travels more slowly in water or glass. The angles are measured from the dashed line at right angles to the surface (the normal). Going from glass into air at a steep angle, light cannot get out at all and is totally reflected. Binocular prisms and optical fibres use this.</p>
+<div class="card">
+<div class="fig" id="f-bend" style="height:300px"></div>
+<div class="ctl">
+<label>Angle <input type="range" id="b-ang" min="0" max="89" value="40"><output id="b-ango">40°</output></label>
+<div class="seg" role="group" aria-label="Materials"><button data-bm="water" aria-pressed="false">Air → water</button><button data-bm="glass" aria-pressed="true">Air → glass</button><button data-bm="diamond" aria-pressed="false">Air → diamond</button><button data-bm="out" aria-pressed="false">Glass → air</button></div>
+</div>
+<p class="readout" id="b-read"></p>
+</div>
+
+<h2 class="sec" id="prism">लोलक आणि वर्णपट<span>A prism splits white light into colours</span></h2>
+<p class="sub">Glass bends violet light slightly more than red, so a prism (लोलक) fans white light into a spectrum (वर्णपट). The spread is exaggerated here to make it visible. A simple lens does the same thing in a small way, which gives cheap refractors purple fringes around bright stars (chromatic aberration). Mirrors reflect every colour equally, one reason big telescopes use mirrors.</p>
+<div class="card"><div class="fig" id="f-prism" style="height:270px"></div>
+<div class="ctl"><label>Turn the prism <input type="range" id="p-rot" min="-20" max="20" value="0"><output id="p-roto">0°</output></label></div></div>
+
+<h2 class="sec" id="lens">भिंग आणि आरसा प्रतिमा कशी बनवतात<span>How a lens or a curved mirror makes an image</span></h2>
+<p class="sub">Drag the yellow arrow (the object) left and right, or use the slider. Three easy rays find the image: one parallel to the axis that bends through the focus (नाभी), one straight through the centre, and one through the near focus that comes out parallel. Far beyond the focus, a convex lens (बहिर्वक्र भिंग) makes a small, upside-down real image (वास्तव प्रतिमा) you could catch on a screen. That is what a telescope's main lens or mirror does with the sky. Inside the focus you get an enlarged, upright virtual image (आभासी प्रतिमा), the magnifying-glass effect, which is how an eyepiece works.</p>
+<div class="card">
+<div class="fig" id="f-lens" style="height:330px;touch-action:none"></div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Optic"><button data-lm="lens" aria-pressed="true">Convex lens</button><button data-lm="mirror" aria-pressed="false">Concave mirror</button></div>
+<label>Object distance <input type="range" id="l-do" min="3" max="60" step="0.5" value="30"><output id="l-doo"></output></label>
+<label>Focal length <input type="range" id="l-f" min="6" max="20" step="0.5" value="12"><output id="l-fo"></output></label>
+</div>
+<p class="readout" id="l-read"></p>
+</div>
+
+<h2 class="sec" id="eye">डोळा: आपले पहिले दुर्बीण-भिंग<span>The eye is your first telescope</span></h2>
+<p class="sub">The cornea and lens focus light onto the retina (दृष्टिपटल), where the image is upside down; the brain turns it round. In the dark the pupil (बाहुली) opens from about 2 mm to about 7 mm, letting in 12 times more light. Full night vision takes 20–30 minutes and one glance at a phone screen undoes it, so use a dim red light at the telescope.</p>
+<div class="card">
+<div class="fig" id="f-eye" style="height:260px"></div>
+<div class="ctl"><div class="seg" role="group" aria-label="Lighting"><button data-ey="day" aria-pressed="false">Daylight pupil, 2 mm</button><button data-ey="night" aria-pressed="true">Dark-adapted pupil, 7 mm</button></div></div>
+</div>
+
+<h2 class="sec" id="scopes">दुर्बिणींचे प्रकार<span>Three telescope designs</span></h2>
+<p class="sub">Every telescope has two jobs: a large objective (वस्तुभिंग or main mirror) gathers light and brings it to a focus, and a small eyepiece (नेत्रभिंग) magnifies that image for your eye.</p>
+<div class="card">
+<div class="seg" role="group" aria-label="Telescope type"><button data-sc="refr" aria-pressed="true">Refractor</button><button data-sc="newt" aria-pressed="false">Newtonian reflector</button><button data-sc="sct" aria-pressed="false">Schmidt-Cassegrain</button></div>
+<div class="fig" id="f-scope" style="height:290px;margin-top:12px"></div>
+<p class="readout" id="sc-read"></p>
+</div>
+
+<h2 class="sec" id="calc">दुर्बीण गणक<span>Telescope calculator: what the numbers on the box mean</span></h2>
+<p class="sub">Choose a telescope and an eyepiece. Magnification is the telescope's focal length divided by the eyepiece's focal length, so you change magnification by changing eyepieces. The circle on the right is your view through the eyepiece, with the Moon, Jupiter or Saturn drawn at their true size for that magnification.</p>
+<div class="card calc">
+<div>
+<div class="in">
+<label for="c-scope">Telescope</label><select id="c-scope"></select>
+<label for="c-D">Aperture (mm)</label><input type="number" id="c-D" min="20" max="1000" step="1">
+<label for="c-F">Focal length (mm)</label><input type="number" id="c-F" min="100" max="5000" step="10">
+<label for="c-ep">Eyepiece</label><select id="c-ep"></select>
+<label for="c-bar">Barlow lens</label><select id="c-bar"><option value="1">None</option><option value="2">2× Barlow</option><option value="3">3× Barlow</option></select>
+<label for="c-tgt">Show in view</label><select id="c-tgt"><option value="moon">The Moon</option><option value="jupiter">Jupiter and its moons</option><option value="saturn">Saturn</option></select>
+</div>
+<dl class="res" id="c-res" style="margin-top:14px"></dl>
+</div>
+<div><div class="fig" id="f-view" style="height:330px;border-radius:12px"></div><p class="readout" id="c-note" style="font-size:14.5px;color:var(--muted)"></p></div>
+</div>
+
+<h2 class="sec" id="resolve">विभेदन क्षमता<span>Resolution: splitting double stars</span></h2>
+<p class="sub">Even a perfect telescope turns a star into a tiny blur, and the blur shrinks as the aperture grows. Two stars closer than about 116 ÷ aperture (mm) arcseconds merge into one (Dawes' limit). The air above Pune adds its own blur, usually 2–3″, so on most nights a bigger telescope cannot show finer detail than the air allows. Pick a double star and change the aperture.</p>
+<div class="card">
+<div class="fig" id="f-res" style="height:240px"></div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Double star"><button data-ds="albireo" aria-pressed="false">Albireo 35″</button><button data-ds="mizar" aria-pressed="true">Mizar 14″</button><button data-ds="castor" aria-pressed="false">Castor 5″</button><button data-ds="epslyr" aria-pressed="false">ε Lyrae 2.3″</button></div>
+<label>Aperture <input type="range" id="r-D" min="20" max="300" value="60"><output id="r-Do"></output></label>
+<label>Air turbulence (seeing) <input type="range" id="r-s" min="0" max="4" step="0.5" value="0"><output id="r-so"></output></label>
+</div>
+<p class="readout" id="r-read"></p>
+</div>
+
+<h2 class="sec" id="tips">दुर्बिणीची साधने<span>Binoculars, Barlow lenses, filters and your eyes</span></h2>
+<div class="tips">
+<div class="card"><h3>Binocular numbers (द्विनेत्री)</h3><p>“10×50” means 10 times magnification with 50 mm front lenses. 50 ÷ 10 gives a 5 mm beam into your eye. Prisms inside fold the light path and turn the image the right way up. 7×50 or 10×50 are the best all-round sky binoculars; above 10× you will need a tripod.</p></div>
+<div class="card"><h3>Barlow lens</h3><p>A negative lens placed before the eyepiece that stretches the telescope's focal length, usually 2× or 3×. One Barlow doubles your set of magnifications: a 10 mm eyepiece with a 2× Barlow acts like a 5 mm one.</p></div>
+<div class="card"><h3>Filters (गाळणी)</h3><p>A neutral Moon filter cuts glare. UHC and OIII filters pass only the colours glowing gas clouds give off and darken city sky glow, so nebulae stand out. Coloured filters can show detail on Mars and Jupiter. Filters do not help galaxies or star clusters.</p></div>
+<div class="card warn"><h3>Never look at the Sun</h3><p>A telescope or binoculars pointed at the Sun can blind you instantly. Only use a certified solar filter (ISO 12312-2) fitted securely over the front of the telescope, never the screw-in eyepiece “sun filters” sold with cheap telescopes.</p></div>
+<div class="card"><h3>Averted vision</h3><p>The edge of your retina is more sensitive to faint light than the centre. Look slightly to one side of a faint galaxy or nebula and it will appear brighter and larger.</p></div>
+<div class="card"><h3>Ignore “675× power!”</h3><p>The highest useful magnification is about 2 × the aperture in mm (400× for an 8-inch, 140× for a 70 mm), and on most nights the air limits you to 150–250×. Aperture, not magnification, decides what you can see.</p></div>
+</div>
+
+<h2 class="sec" id="words">शब्दसूची<span>Glossary: Marathi and English terms</span></h2>
+<div class="tbl"><table><thead><tr><th>मराठी</th><th>English</th><th>Meaning</th></tr></thead><tbody id="gl"></tbody></table></div>
+<p class="notes">Diagrams are simplified: lenses are drawn as thin lenses, mirrors as ideal curves, and the prism's colour spread is exaggerated. The calculator uses standard formulas: limiting magnitude ≈ 2 + 5 log₁₀(aperture in mm) under a dark sky, Dawes' limit 116″ ÷ aperture in mm, and the Moon's diameter of about 31′. The Moon, Jupiter and Saturn pictures are from Wikimedia Commons; credits are on the <a href="solar-system.html">Solar System page</a>.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const RAY="#FFD166",RAY2="#4FD8E8",GL="rgba(140,200,255,.22)",TXT="#E8ECFF",MUT="#AEB8DD",AX="#56608F";
+function mount(id,draw){const el=document.getElementById(id);const f=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${draw(W,H)}</svg>`;};new ResizeObserver(f).observe(el);return f;}
+const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" fill="${TXT}" font-size="13.5" font-family="Mukta,sans-serif" style="paint-order:stroke;stroke:#0A1030;stroke-width:4px" ${o}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=RAY,w=2.2,o="")=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}" ${o}/>`;
+const arrowDef=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${RAY}"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${RAY2}"/></marker></defs>`;
+function seg(attr,cb){document.querySelectorAll(`[${attr}]`).forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(`[${attr}]`).forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.getAttribute(attr));}));}
+const deg=Math.PI/180;
+
+/* 1. reflection and refraction */
+{let mode="glass";const N={water:[1,1.33,"water"],glass:[1,1.5,"glass"],diamond:[1,2.42,"diamond"],out:[1.5,1,"air"]};
+ const d=mount("f-bend",(W,H)=>{const a=+$("#b-ang").value,[n1,n2,mat]=N[mode],cx=W/2,cy=H/2,R=Math.min(W*0.42,H*0.46);
+  let g=arrowDef+`<rect x="0" y="${cy}" width="${W}" height="${H-cy}" fill="${GL}"/>`+L(cx,12,cx,H-12,AX,1.2,'stroke-dasharray="5 5"');
+  g+=T(12,22,mode==="out"?"Glass (n = 1.5)":"Air (n = 1.0)")+T(12,cy+22,mode==="out"?"Air (n = 1.0)":`${mat[0].toUpperCase()+mat.slice(1)} (n = ${n2})`);
+  const ix=cx-R*Math.sin(a*deg),iy=cy-R*Math.cos(a*deg);
+  const s=n1*Math.sin(a*deg)/n2,tir=s>1;
+  g+=L(ix,iy,cx,cy,RAY,3,'marker-end="url(#ah)"');
+  const rx=cx+R*Math.sin(a*deg),ry=cy-R*Math.cos(a*deg);
+  const rr=tir?1:Math.max(.08,((n1-n2)/(n1+n2))**2+(a>60?(a-60)/60:0));
+  g+=L(cx,cy,rx,ry,RAY,1.5+2.5*rr,`opacity="${0.35+0.65*Math.min(1,rr*1.4)}" marker-end="url(#ah)"`);
+  if(!tir){const t=Math.asin(s);g+=L(cx,cy,cx+R*Math.sin(t),cy+R*Math.cos(t),RAY2,3,'marker-end="url(#ah2)"');
+    g+=`<path d="M${cx} ${cy+40} A40 40 0 0 ${0} ${cx+40*Math.sin(t)} ${cy+40*Math.cos(t)}" fill="none" stroke="${RAY2}"/>`;}
+  g+=`<path d="M${cx} ${cy-46} A46 46 0 0 0 ${cx-46*Math.sin(a*deg)} ${cy-46*Math.cos(a*deg)}" fill="none" stroke="${RAY}"/>`;
+  g+=T(ix-4,iy-8,"incoming","text-anchor=\"middle\"")+T(rx,ry-8,"reflected","text-anchor=\"middle\"")+(tir?T(cx,cy+40,"no light escapes: total internal reflection",'text-anchor="middle"'):T(cx+12,H-14,"refracted (bent)"));
+  const tt=tir?null:Math.asin(s)/deg;
+  $("#b-read").innerHTML=tir?`Incoming at <b>${a}°</b>: beyond the critical angle of <b>${(Math.asin(n2/n1)/deg).toFixed(1)}°</b>, so all the light is reflected back into the glass.`:`Incoming at <b>${a}°</b> → reflected at <b>${a}°</b>, refracted at <b>${tt.toFixed(1)}°</b>. ${n2>n1?"Light slows down and bends towards the normal.":"Light speeds up and bends away from the normal."}${mode==="out"?` Total reflection starts at <b>${(Math.asin(n2/n1)/deg).toFixed(1)}°</b>.`:""}`;
+  return g;});
+ $("#b-ang").addEventListener("input",e=>{$("#b-ango").textContent=e.target.value+"°";d();});
+ seg("data-bm",m=>{mode=m;d();});}
+
+/* 2. prism */
+{const cols=[["#FF3B3B",0.70],["#FF8C1A",0.62],["#FFE11A",0.58],["#3BD15B",0.53],["#2FA8FF",0.47],["#5B5BFF",0.44],["#B04BFF",0.40]];
+ const nOf=l=>1.5+0.03/(l*l); // exaggerated dispersion
+ function refr(d,n,r){let c=-(n[0]*d[0]+n[1]*d[1]);if(c<0){n=[-n[0],-n[1]];c=-c;}const k=1-r*r*(1-c*c);if(k<0)return null;const t=r*c-Math.sqrt(k);return[r*d[0]+t*n[0],r*d[1]+t*n[1]];}
+ function hit(p,d,a,b){const ex=b[0]-a[0],ey=b[1]-a[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9)return null;const t=((a[0]-p[0])*ey-(a[1]-p[1])*ex)/den,u=((a[0]-p[0])*d[1]-(a[1]-p[1])*d[0])/den;return t>1e-6&&u>=0&&u<=1?[p[0]+t*d[0],p[1]+t*d[1],t]:null;}
+ const d=mount("f-prism",(W,H)=>{const rot=+$("#p-rot").value*deg,cx=W*0.45,cy=H*0.55,s=Math.min(W*0.2,H*0.42);
+  const P=[[-s,s*0.58],[s,s*0.58],[0,-s*1.15]].map(([x,y])=>[cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]);
+  let g=`<polygon points="${P.map(p=>p.join(",")).join(" ")}" fill="${GL}" stroke="#9ECFFF" stroke-width="1.5"/>`;
+  const start=[16,cy+s*0.42],dir=[Math.cos(-9*deg),Math.sin(-9*deg)];
+  const e1=hit(start,dir,P[0],P[2]);if(!e1)return g;
+  g+=L(start[0],start[1],e1[0],e1[1],"#FFFFFF",4);
+  const nrm=(a,b)=>{const x=b[1]-a[1],y=-(b[0]-a[0]),m=Math.hypot(x,y);return[x/m,y/m];};
+  cols.forEach(([c,l])=>{const n=nOf(l);const d1=refr(dir,nrm(P[0],P[2]),1/n);if(!d1)return;
+    let e2=hit([e1[0],e1[1]],d1,P[2],P[1])||hit([e1[0],e1[1]],d1,P[0],P[1]);if(!e2)return;
+    g+=L(e1[0],e1[1],e2[0],e2[1],c,1.4,'opacity=".8"');
+    const d2=refr(d1,nrm(P[2],P[1]),n);if(!d2)return;const k=W;g+=L(e2[0],e2[1],e2[0]+d2[0]*k,e2[1]+d2[1]*k,c,3);});
+  g+=T(16,start[1]+22,"white light")+T(W-16,24,"spectrum (वर्णपट)",'text-anchor="end"');return g;});
+ $("#p-rot").addEventListener("input",e=>{$("#p-roto").textContent=e.target.value+"°";d();});}
+
+/* 3. lens and mirror */
+{let mode="lens",drag=false;const el=$("#f-lens");
+ const fmt=x=>x.toFixed(1);
+ const d=mount("f-lens",(W,H)=>{const f=+$("#l-f").value,dO=+$("#l-do").value,h=1;
+  const x0=mode==="lens"?W*0.46:W*0.64,yA=H*0.5,s=(x0-16)/61,sy=H*0.15;
+  const X=x=>x0+x*s,Y=y=>yA-y*sy;
+  const di=dO*f/(dO-f),hi=-h*di/dO,real=di>0;
+  let g=arrowDef+L(0,yA,W,yA,AX,1.2);
+  const fx=[f,-f],lab=(x,t)=>`<circle cx="${X(x)}" cy="${yA}" r="4" fill="${RAY2}"/>`+T(X(x),yA+20,t,'text-anchor="middle"');
+  const M=x=>mode==="mirror"?-x:x; // mirror folds the right-hand side back to the left
+  if(mode==="lens"){g+=`<path d="M${X(0)} ${Y(h*1.9)} Q${X(0)+16} ${yA} ${X(0)} ${Y(-h*1.9)} Q${X(0)-16} ${yA} ${X(0)} ${Y(h*1.9)}z" fill="${GL}" stroke="#9ECFFF" stroke-width="1.5"/>`;g+=lab(f,"F")+lab(-f,"F");}
+  else{g+=`<path d="M${X(0)-14} ${Y(h*1.9)} Q${X(0)+14} ${yA} ${X(0)-14} ${Y(-h*1.9)}" fill="none" stroke="#9ECFFF" stroke-width="4"/>`;g+=lab(-f,"F")+lab(-2*f,"C");}
+  // object
+  g+=`<g style="cursor:ew-resize">${L(X(-dO),yA,X(-dO),Y(h),RAY,4,'marker-end="url(#ah)"')}<rect x="${X(-dO)-16}" y="${Y(h)-8}" width="32" height="${h*sy+16}" fill="transparent"/></g>`+T(X(-dO),Y(h)-12,"object",'text-anchor="middle"');
+  // rays in lens coordinates, then folded for the mirror
+  const far=200,ray=(pts,c,dash)=>{let p="";pts.forEach(([x,y],i)=>{p+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1);});return `<path d="${p}" fill="none" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="6 5" opacity=".7"':""}/>`;};
+  const y3=-h*f/(dO-f);
+  const outs=[[[0,h],[far,h-far*h/f]],[[0,0],[far,-far*h/dO]],[[0,y3],[far,y3]]];
+  const ins=[[[-dO,h],[0,h]],[[-dO,h],[0,0]],[[-dO,h],[0,y3]]];
+  const cs=["#FFD166","#4FD8E8","#FF8BE2"];
+  ins.forEach((seg,i)=>{g+=ray(seg,cs[i]);const o=outs[i].map(([x,y])=>[M(x),y]);g+=ray(o,cs[i]);
+    if(!real&&Math.abs(di)<200){const p0=outs[i][0];g+=ray([[M(p0[0]),p0[1]],[M(di),hi]],cs[i],true);}});
+  // image
+  if(Math.abs(di)<200){const ix=X(M(di));g+=L(ix,yA,ix,Y(hi),real?"#FFFFFF":"#C9D4F2",4,`marker-end="url(#ah)" ${real?"":'stroke-dasharray="6 4"'}`)+T(ix,Y(hi)+(hi<0?20:-10),real?"real image":"virtual image",'text-anchor="middle"');}
+  // readout
+  const m=Math.abs(hi/h);
+  let txt;if(Math.abs(dO-f)<0.3)txt=`The object is at the focus: the rays come out parallel and the image is at infinity. This is exactly how an eyepiece is set.`;
+  else if(real)txt=`<b>Real image</b>, upside down, ${m<0.95?"smaller":m>1.05?"larger":"the same size"} (${m.toFixed(2)}×), ${fmt(di)} cm ${mode==="lens"?"behind the lens":"in front of the mirror"}. ${dO>40?"A far-away object makes a tiny image close to the focus: this is what a telescope's objective does with the sky.":dO<2*f?"Between F and 2F the image is enlarged, like a projector.":""}`;
+  else txt=`<b>Virtual image</b>, upright and magnified ${m.toFixed(1)}×. It cannot be caught on a screen, but your eye sees it ${mode==="lens"?"through the lens. This is a magnifying glass, and how an eyepiece works":"in the mirror. This is a shaving or make-up mirror"}.`;
+  $("#l-read").innerHTML=txt;$("#l-doo").textContent=fmt(dO)+" cm";$("#l-fo").textContent=fmt(f)+" cm";
+  el._x2do=px=>Math.max(3,Math.min(60,-(px-x0)/s));
+  return g;});
+ const setDo=v=>{$("#l-do").value=v;d();};
+ el.addEventListener("pointerdown",e=>{drag=true;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();setDo(el._x2do(e.clientX-r.left));});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const r=el.getBoundingClientRect();setDo(el._x2do(e.clientX-r.left));});
+ el.addEventListener("pointerup",()=>drag=false);
+ ["#l-do","#l-f"].forEach(s=>$(s).addEventListener("input",d));
+ seg("data-lm",m=>{mode=m;d();});}
+
+/* 4. eye */
+{let pupil=7;const d=mount("f-eye",(W,H)=>{const cy=H/2,ex=Math.max(W*0.62,260),R=Math.min(H*0.38,110),lx=ex-R*0.72,p=pupil*R/24;
+  let g=arrowDef+`<circle cx="${ex}" cy="${cy}" r="${R}" fill="#1B2556" stroke="#9ECFFF" stroke-width="2"/><path d="M${ex+R*0.55} ${cy-R*0.83} A${R} ${R} 0 0 1 ${ex+R*0.55} ${cy+R*0.83}" fill="none" stroke="#FF8B6B" stroke-width="5"/>`;
+  g+=`<path d="M${ex-R*0.97} ${cy-R*0.35} Q${ex-R*1.18} ${cy} ${ex-R*0.97} ${cy+R*0.35}" fill="${GL}" stroke="#9ECFFF"/>`;
+  g+=L(lx,cy-R*0.62,lx,cy-p,"#8a6",6)+L(lx,cy+p,lx,cy+R*0.62,"#8a6",6);
+  g+=`<ellipse cx="${lx+8}" cy="${cy}" rx="11" ry="${R*0.42}" fill="${GL}" stroke="#9ECFFF"/>`;
+  const ox=36,oh=Math.min(H*0.3,70);g+=L(ox,cy,ox,cy-oh,RAY,4,'marker-end="url(#ah)"');
+  const rx=ex+R*0.98,ih=oh*0.32;
+  [[cy-oh,cy-p*0.7],[cy-oh,cy+p*0.7],[cy-oh,cy]].forEach(([y0,yl],i)=>{g+=L(ox,y0,lx+8,yl,RAY,1.6,'opacity=".85"')+L(lx+8,yl,rx,cy+ih,RAY,1.6,'opacity=".85"');});
+  g+=L(rx-6,cy,rx-6,cy+ih,"#fff",3,'marker-end="url(#ah)"');
+  g+=T(ox,cy+22,"object",'text-anchor="middle"')+T(lx,cy-R*0.7,"pupil (बाहुली) "+pupil+" mm",'text-anchor="middle"')+T(ex,cy+R+18,"retina (दृष्टिपटल): the image lands upside down",'text-anchor="middle"');
+  return g;});
+ seg("data-ey",m=>{pupil=m==="day"?2:7;d();});}
+
+/* 5. telescope designs */
+{let type="refr";
+ const info={refr:"<b>Refractor</b>: a lens at the front bends the light to a focus at the back. Sharp, sealed and maintenance-free, but large lenses are heavy and costly, and simple ones show colour fringes. Good for the Moon, planets and double stars.",
+  newt:"<b>Newtonian reflector</b>: a curved main mirror at the bottom reflects light back up the tube, and a small flat mirror at 45° sends it out of the side to the eyepiece. Isaac Newton designed it in 1668. Mirrors have no colour fringes and are cheap to make big, which is why the Dobsonian (a Newtonian on a simple rocker box) gives the most aperture for your money.",
+  sct:"<b>Schmidt-Cassegrain</b>: light passes a thin correcting plate, bounces off the main mirror, then off a small convex mirror, and goes back through a hole in the main mirror. The light path folds three times, so a long focal length fits in a short tube. Compact and good on computerised mounts, but costlier per inch of aperture."};
+ const d=mount("f-scope",(W,H)=>{const cy=H*0.56,len=Math.min(W-70,620),x0=(W-len)/2,x1=x0+len,r=Math.min(H*0.24,60);let g=arrowDef;
+  const tube=`<rect x="${x0}" y="${cy-r-6}" width="${len}" height="${2*r+12}" rx="6" fill="#232D60" stroke="#56608F"/>`;
+  const rays=(pts,c=RAY)=>`<path class="anim" d="${pts.map(([x,y],i)=>(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+  const ys=[-0.8,-0.4,0.4,0.8].map(k=>k*r);
+  if(type==="refr"){const fx=x1-60;g+=tube+`<path d="M${x0+6} ${cy-r-4} Q${x0+22} ${cy} ${x0+6} ${cy+r+4} Q${x0-10} ${cy} ${x0+6} ${cy-r-4}z" fill="${GL}" stroke="#9ECFFF"/>`;
+   const ep=x1+24;g+=`<rect x="${x1}" y="${cy-14}" width="34" height="28" fill="#2E3A78" stroke="#56608F"/><path d="M${ep} ${cy-12} Q${ep+6} ${cy} ${ep} ${cy+12} Q${ep-6} ${cy} ${ep} ${cy-12}z" fill="${GL}" stroke="#9ECFFF"/>`;
+   ys.forEach(y=>{const ye=-(y)*(ep-fx)/(fx-x0);g+=rays([[x0-40,cy+y],[x0+6,cy+y],[fx,cy],[ep,cy+ye],[ep+40,cy+ye]]);});
+   g+=T(x0+6,cy-r-16,"objective lens (वस्तुभिंग)",'text-anchor="start"')+T(fx,cy+r+28,"focus",'text-anchor="middle"')+T(ep+10,cy-24,"eyepiece",'text-anchor="middle"');}
+  if(type==="newt"){const px=x1-8,dx=x0+len*0.18,ey=cy-r-40,fx=dx-(cy-ey);g+=tube+`<path d="M${px} ${cy-r-2} Q${px-14} ${cy} ${px} ${cy+r+2}" fill="none" stroke="#9ECFFF" stroke-width="5"/>`;
+   g+=L(dx-r*0.32,cy+r*0.32,dx+r*0.32,cy-r*0.32,"#9ECFFF",5);
+   g+=`<rect x="${dx-12}" y="${ey-8}" width="24" height="${r+48-r}" fill="#2E3A78" stroke="#56608F"/>`;
+   [-0.85,-0.5,0.5,0.85].forEach(k=>{const y=k*r;
+     // ray from primary (px,cy+y) heading to the focus (fx,cy); meet the 45° diagonal x-dx = -(Y-cy)
+     const vx=fx-px,vy=-y;let t=(dx-px-y)/(vx+vy);const hx=px+vx*t,hy=cy+y+vy*t;
+     const rvx=vy,rvy=vx,k2=(ey-hy)/rvy;g+=rays([[x0-40,cy+y],[px,cy+y],[hx,hy],[hx+rvx*k2,ey]]);});
+   g+=T(px,cy+r+28,"main mirror",'text-anchor="end"')+T(dx+18,cy+r+28,"flat diagonal mirror",'text-anchor="start"')+T(dx,ey-16,"eyepiece",'text-anchor="middle"');}
+  if(type==="sct"){const px=x1-70,sx=x0+36,fx=x1+30;g+=`<rect x="${x0}" y="${cy-r-6}" width="${px-x0+10}" height="${2*r+12}" rx="6" fill="#232D60" stroke="#56608F"/>`;
+   g+=L(x0+4,cy-r-4,x0+4,cy+r+4,"#9ECFFF",3,'opacity=".6"');
+   g+=`<path d="M${px} ${cy-r-2} Q${px-12} ${cy-r*0.3} ${px-12} ${cy-r*0.18}" fill="none" stroke="#9ECFFF" stroke-width="5"/><path d="M${px} ${cy+r+2} Q${px-12} ${cy+r*0.3} ${px-12} ${cy+r*0.18}" fill="none" stroke="#9ECFFF" stroke-width="5"/>`;
+   g+=`<path d="M${sx} ${cy-r*0.26} Q${sx-8} ${cy} ${sx} ${cy+r*0.26}" fill="none" stroke="#9ECFFF" stroke-width="5"/>`;
+   g+=`<rect x="${px+10}" y="${cy-12}" width="${fx-px-4}" height="24" fill="#2E3A78" stroke="#56608F"/>`;
+   [-0.85,-0.55,0.55,0.85].forEach(k=>{const y=k*r;const ys2=y*0.22;g+=rays([[x0-40,cy+y],[px-6*Math.abs(k),cy+y],[sx,cy+ys2],[fx+20,cy-ys2*0.2]]);});
+   g+=T(x0+4,cy-r-16,"corrector plate",'text-anchor="start"')+T(px-6,cy+r+28,"main mirror (with hole)",'text-anchor="middle"')+T(sx+4,cy+r*0.26+30,"secondary mirror",'text-anchor="start"')+T(fx,cy-24,"eyepiece",'text-anchor="middle"');}
+  g+=T(Math.max(8,x0-40),26,"light from a star →");
+  $("#sc-read").innerHTML=info[type];return g;});
+ seg("data-sc",t=>{type=t;d();});}
+
+/* 6. calculator */
+{const SC=[["8-inch Dobsonian (200 mm f/6)",200,1200],["6-inch reflector (150 mm f/8)",150,1200],["5-inch reflector (130 mm f/7)",130,900],["90 mm Maksutov (f/14)",90,1250],["70 mm refractor (f/10)",70,700],["10×50 binoculars",50,0],["Custom",null,null]];
+ const EP=[["32 mm, 52° Plössl",32,52],["25 mm, 52° Plössl",25,52],["30 mm, 68° wide-field",30,68],["20 mm, 68° wide-field",20,68],["15 mm, 52° Plössl",15,52],["10 mm, 52° Plössl",10,52],["6 mm, 60°",6,60],["4 mm, 60°",4,60]];
+ $("#c-scope").innerHTML=SC.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join("");
+ $("#c-ep").innerHTML=EP.map((e,i)=>`<option value="${i}" ${i===1?"selected":""}>${e[0]}</option>`).join("");
+ const IMG={moon:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/500px-FullMoon2010.jpg",jupiter:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/500px-Jupiter_OPAL_2024.png",saturn:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/500px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png"};
+ // crop: [cx,cy,r] of the disc in the 500px image (Saturn r = globe)
+ const CROP={moon:[249.5,241.5,207.5,500],jupiter:[250,239,215,500],saturn:[250.5,99.5,93.17,500]};
+ const SIZE={moon:1860,jupiter:45,saturn:18.5}; // apparent diameter in arcseconds (Saturn globe)
+ function setScope(){const s=SC[+$("#c-scope").value];if(s[1]){$("#c-D").value=s[1];$("#c-F").value=s[2]||"";}const bino=s[2]===0;["#c-F","#c-ep","#c-bar"].forEach(q=>$(q).disabled=bino);calc();}
+ const view=mount("f-view",(W,H)=>{const st=view.st;if(!st)return"";const R=Math.min(W,H)/2-14,cx=W/2,cy=H/2,tgt=$("#c-tgt").value;
+  const tf=st.tfov*3600,pxPerSec=2*R/tf,[icx,icy,ir,nw]=CROP[tgt],D=SIZE[tgt]*pxPerSec,sc=D/(2*ir);
+  let g=`<defs><clipPath id="fv"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><rect width="${W}" height="${H}" fill="#060A1C"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#000"/><g clip-path="url(#fv)">`;
+  if(tgt==="jupiter"){[[-560,0,"Callisto"],[-240,0,"Ganymede"],[150,0,"Io"],[330,0,"Europa"]].forEach(([dx,dy,n])=>{const x=cx+dx*pxPerSec;g+=`<circle cx="${x}" cy="${cy}" r="${Math.max(1.4,Math.min(4,1.2*pxPerSec))}" fill="#F4F0E0"/>`;if(D>14)g+=`<text x="${x}" y="${cy+18}" fill="${MUT}" font-size="11" text-anchor="middle" font-family="Mukta,sans-serif">${n}</text>`;});}
+  if(D<1.5)g+=`<circle cx="${cx}" cy="${cy}" r="1.2" fill="#FFF1C8"/>`;
+  else g+=`<image href="${IMG[tgt]}" x="${cx-icx*sc}" y="${cy-icy*sc}" width="${nw*sc}" height="${nw*sc*(tgt==="saturn"?0.4:tgt==="moon"?0.95:0.906)}" preserveAspectRatio="none"/>`;
+  g+=`</g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#56608F" stroke-width="2"/>`;
+  g+=T(cx,H-6,`field of view ${st.tfov>=1?st.tfov.toFixed(2)+"°":(st.tfov*60).toFixed(0)+"′"}`,'text-anchor="middle"');
+  return g;});
+ function calc(){const s=SC[+$("#c-scope").value],D=+$("#c-D").value,F=+$("#c-F").value,bino=s[2]===0;
+  const [,fe,afov]=EP[+$("#c-ep").value],bar=+$("#c-bar").value;
+  let mag,tfov,exit,fr;
+  if(bino){mag=10;tfov=6.5;exit=D/mag;fr=null;}else{mag=F*bar/fe;tfov=afov/mag;exit=D/mag;fr=F/D;}
+  const grasp=(D/7)**2,lim=2+5*Math.log10(D),dawes=116/D,maxm=2*D;
+  const moons=tfov/0.517;
+  const rows=[["Magnification",`${mag.toFixed(0)}×`,mag>maxm?" too high for this aperture: the view will be dim and blurry":mag>250?" above what Pune's air usually allows":""],
+   ["True field of view",`${tfov>=1?tfov.toFixed(2)+"°":(tfov*60).toFixed(0)+"′"}`,` about ${moons>=1?moons.toFixed(1)+" full Moons wide":(moons*100).toFixed(0)+"% of the Moon's width"}`],
+   ["Exit pupil",`${exit.toFixed(1)} mm`,exit>7?" wider than your pupil: some light is wasted":exit<0.7?" very small: floaters in your eye will show":exit>=4?" bright, good for nebulae and galaxies":exit>=1.5?" good for clusters and most objects":" good for planets and double stars"],
+   ["Focal ratio",fr?`f/${fr.toFixed(1)}`:"—",fr?(fr<6?" fast: wide views":fr>10?" slow: narrow, high-power views":""):""],
+   ["Light grasp",`${grasp.toFixed(0)}× your eye`,""],
+   ["Faintest stars",`magnitude ${lim.toFixed(1)}`," under a dark sky"],
+   ["Finest detail",`${dawes.toFixed(1)}″`,dawes<2?" (the air usually limits you to about 2″)":""],
+   ["Highest useful magnification",`about ${maxm}×`,""]];
+  $("#c-res").innerHTML=rows.map(([a,b,c])=>`<dt>${a}</dt><dd>${b}<small>${esc(c)}</small></dd>`).join("");
+  view.st={tfov};view();
+  const tgt=$("#c-tgt").value;$("#c-note").textContent=tgt==="moon"?"The full Moon is about half a degree wide.":tgt==="jupiter"?"Jupiter is about 45″ across; its four big moons line up within about 10′ of it.":"Saturn's globe is about 18″ across and its rings about 42″.";}
+ $("#c-scope").addEventListener("change",setScope);
+ ["#c-D","#c-F"].forEach(q=>$(q).addEventListener("input",()=>{$("#c-scope").value=SC.length-1;calc();}));
+ ["#c-ep","#c-bar","#c-tgt"].forEach(q=>$(q).addEventListener("change",calc));
+ setScope();}
+
+/* 7. resolution */
+{const DS={albireo:[34.6,0.4,"#FFC266","#8FB4FF","Albireo (β Cygni): gold and blue, easy in any telescope"],mizar:[14.4,0.6,"#F4F6FF","#F4F6FF","Mizar (ζ Ursae Majoris), the middle star of the Big Dipper's handle"],castor:[5.5,0.55,"#F4F6FF","#F4F6FF","Castor (α Geminorum), a fine test for a small telescope"],epslyr:[2.3,0.9,"#F4F6FF","#F4F6FF","one pair of ε Lyrae, the 'Double Double' near Vega"]};
+ let pick="mizar";
+ const d=mount("f-res",(W,H)=>{const [sep,ratio,c1,c2,name]=DS[pick],D=+$("#r-D").value,see=+$("#r-s").value;
+  const diff=116/D,fw=Math.sqrt(diff*diff+see*see),field=Math.max(sep*3.2,fw*5),pp=W/field,cy=H/2-8;
+  const sig=fw/2.355*pp,x1=W/2-sep/2*pp,x2=W/2+sep/2*pp;
+  let g=`<defs><radialGradient id="s1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c1}" stop-opacity=".45"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient><radialGradient id="s2"><stop offset="0" stop-color="${c2}"/><stop offset=".5" stop-color="${c2}" stop-opacity=".45"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#03050F"/><g style="mix-blend-mode:screen">`;
+  g+=`<circle cx="${x1}" cy="${cy}" r="${Math.max(2,sig*2.4)}" fill="url(#s1)"/><circle cx="${x2}" cy="${cy}" r="${Math.max(2,sig*2.4*Math.sqrt(ratio))}" fill="url(#s2)" opacity="${0.5+ratio/2}"/></g>`;
+  const split=sep>fw*1.0,just=sep>fw*0.85&&!split;
+  g+=T(12,22,name)+T(W/2,H-12,`separation ${sep}″ · blur ${fw.toFixed(1)}″`,'text-anchor="middle"');
+  $("#r-read").innerHTML=split?`<b>Split.</b> The two stars are clearly separate at ${D} mm.`:just?`<b>Just touching</b>: a figure-of-eight. A little more aperture or steadier air will split it.`:`<b>Not split.</b> The stars merge into one blur${see>0&&116/D<sep?": here the air, not the telescope, is the limit":""}.`;
+  return g;});
+ $("#r-D").addEventListener("input",()=>{$("#r-Do").textContent=$("#r-D").value+" mm";d();});
+ $("#r-s").addEventListener("input",()=>{$("#r-so").textContent=+$("#r-s").value?$("#r-s").value+"″":"perfect";d();});
+ $("#r-Do").textContent="60 mm";$("#r-so").textContent="perfect";
+ seg("data-ds",k=>{pick=k;d();});}
+
+/* glossary */
+$("#gl").innerHTML=[["प्रकाश","Light",""],["परावर्तन","Reflection","light bouncing off a surface"],["अपवर्तन","Refraction","light bending as it enters a new material"],["आंतरिक पूर्ण परावर्तन","Total internal reflection","all light reflected back inside glass"],["लोलक","Prism",""],["वर्णपट","Spectrum","the band of colours"],["अपस्करण","Dispersion","splitting of white light into colours"],["भिंग","Lens",""],["बहिर्वक्र भिंग","Convex lens","thicker in the middle; brings light to a focus"],["अंतर्वक्र भिंग","Concave lens","thinner in the middle; spreads light"],["अंतर्वक्र आरसा","Concave mirror","the main mirror of a reflector"],["नाभी","Focus, focal point","where parallel rays meet"],["नाभीय अंतर","Focal length","distance from lens or mirror to the focus"],["मुख्य अक्ष","Principal axis","the line through the centre of the lens"],["वास्तव प्रतिमा","Real image","can be caught on a screen"],["आभासी प्रतिमा","Virtual image","seen through the lens but not on a screen"],["वस्तुभिंग","Objective","the main lens of a telescope"],["नेत्रभिंग","Eyepiece","the magnifying lens at your eye"],["विशालन","Magnification",""],["दृष्टिक्षेत्र","Field of view","how much sky you see at once"],["विभेदन क्षमता","Resolving power","the finest detail a telescope can show"],["बाहुली","Pupil","the opening in your eye"],["दृष्टिपटल","Retina","the light-sensitive layer at the back of the eye"],["द्विनेत्री","Binoculars",""],["गाळणी","Filter",""]].map(([m,e,x])=>`<tr><td lang="mr">${m}</td><td>${e}</td><td>${x}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
