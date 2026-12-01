@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>फिरते आकाश · Why the Sky Moves, in 3D</title>
+<meta name="description" content="A 3D model of Earth inside the sphere of stars, with an observer in Pune: why stars rise and set each night, shift through the months and change with the seasons, and how an equatorial telescope mount follows them.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.stage{position:relative;height:min(74vh,600px);min-height:400px;border-radius:14px;overflow:hidden;background:#030616;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.over{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.over button,.ctl button{font:inherit;font-size:14.5px;border-radius:999px;padding:6px 12px;cursor:pointer;border:1px solid #2C3566;background:rgba(15,20,48,.85);color:#EEF0FA}
+.over button[aria-pressed="true"]{background:#F2C14E;color:#0F1430;border-color:#F2C14E;font-weight:600}
+.clock{position:absolute;right:10px;bottom:10px;background:rgba(3,6,22,.75);color:#E8ECFF;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35;text-align:right;pointer-events:none}
+.clock b{font-size:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;font-size:15px}
+.ctl button{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.ctl button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.ctl label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctl input[type=range]{width:min(260px,60vw);accent-color:var(--accent)}
+.ctl input[type=date]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ctl input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card p{margin:0 0 10px;font-size:16px}
+.card button{font:inherit;font-size:15px;border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
+.mount{position:relative;height:min(62vh,480px);min-height:340px;border-radius:14px;overflow:hidden;background:#030616;touch-action:none}
+.mount canvas{display:block;width:100%;height:100%}
+.insets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.inset{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.inset h4{margin:0 0 6px;font-size:1rem}
+.inset canvas{display:block;width:100%;height:160px;border-radius:50%;background:#03050F;max-width:160px;margin:0 auto}
+.inset p{margin:6px 0 0;font-size:14.5px;color:var(--muted);text-align:center}
+.tips{margin:12px 0 0;padding-left:20px;max-width:76ch}
+.tips li{margin:0 0 6px}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.notes a,.sub a{color:var(--link)}
+.err{color:#D9480F}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html" aria-current="page">फिरते आकाश · 3D sky</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>आकाश का फिरते?<small>Why the sky moves: Earth inside the sphere of stars, in 3D</small></h1>
+<p class="lead">The stars are so far away that, for us, they are fixed on a vast sphere. What moves is Earth: it spins once a day and goes round the Sun once a year. Switch between the view from space and the view of a person standing in Pune, change the time, and watch what each motion does to the sky.</p>
+
+<div class="stage" id="stage"><canvas id="cv"></canvas>
+<div class="over" role="group" aria-label="View"><button data-v="ground" aria-pressed="true">View from Pune</button><button data-v="space" aria-pressed="false">View from space</button></div>
+<div class="clock" id="clock"></div></div>
+<div class="ctl">
+<button data-sp="pause" aria-pressed="true">⏸ Pause</button><button data-sp="night" aria-pressed="false">▶ One night</button><button data-sp="month" aria-pressed="false">▶ Months at 9 pm</button><button data-sp="year" aria-pressed="false">▶ A year at 9 pm</button><button id="now">Now</button>
+</div>
+<div class="ctl">
+<label>Date <input type="date" id="date"></label>
+<label>Time <input type="range" id="time" min="0" max="1439" step="5"><output id="timeo"></output></label>
+<label><input type="checkbox" id="seeground"> See through the ground</label>
+<label><input type="checkbox" id="daystars"> Show stars by day</label>
+</div>
+<p class="hint" id="hint">Drag to look around. In the view from space, drag to orbit and scroll or pinch to zoom.</p>
+
+<h2 class="sec">तीन हालचाली<span>Three motions, three time scales</span></h2>
+<div class="three">
+<div class="card"><h3>एक रात्र · One night</h3><p>Earth spins west to east, so the whole sky turns the other way: stars rise in the east, cross the south and set in the west. They all circle the pole star. From Pune the pole is only 18.5° above the northern horizon, so stars close to it never set, while stars far south, like Canopus, only skim the horizon.</p><button data-go="night">Show one night</button></div>
+<div class="card"><h3>एक महिना · One month</h3><p>Earth needs 23 hours 56 minutes to face the same stars again, but our clocks run on 24 hours. So every star rises about 4 minutes earlier each night, 2 hours earlier each month. Hold the time at 9 pm and watch the constellations slide westward night after night.</p><button data-go="month">Show the months at 9 pm</button></div>
+<div class="card"><h3>एक वर्ष · One year</h3><p>As Earth orbits, the Sun appears to move along the ecliptic through the 12 rashis. Whatever lies behind the Sun is up by day and hidden. That is why Orion and Sirius belong to winter evenings, and Scorpius and the bright Milky Way to the monsoon months.</p><button data-go="year">Show one year</button></div>
+</div>
+
+<h2 class="sec">विषुववृत्तीय आरोह<span>Equatorial mounts: turning with the sky</span></h2>
+<p class="sub">A telescope that tracks the stars has to undo Earth's spin. An alt-azimuth mount, like a Dobsonian, turns left-right and up-down, so following a star needs both motions at changing speeds, and the view slowly rotates. An equatorial mount tilts one axis until it is parallel to Earth's own axis. Then a single slow turn of that axis, once every 23 h 56 min, keeps any star centred and the view does not rotate.</p>
+<div class="mount" id="mstage"><canvas id="mcv"></canvas><div class="clock" id="mclock"></div></div>
+<div class="ctl">
+<label>Follow <select id="tgt" style="font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px"></select></label>
+<span>Uses the same date and time as the sky above. Press <b>▶ One night</b> to watch the mounts track.</span>
+</div>
+<div class="insets">
+<div class="inset"><h4>Alt-azimuth view</h4><canvas id="fr1" width="320" height="320"></canvas><p id="fr1t"></p></div>
+<div class="inset"><h4>Equatorial view</h4><canvas id="fr2" width="320" height="320"></canvas><p id="fr2t"></p></div>
+<div class="inset" style="border-radius:12px"><h4>Axis movements right now</h4><p id="rates" style="text-align:left;color:var(--ink)"></p></div>
+</div>
+<ul class="tips">
+<li><b>Polar alignment from Pune:</b> point the mount's polar axis at the north celestial pole, at 18.5° altitude (Pune's latitude) due north. Polaris sits within 1° of the pole, but at 18.5° it is often lost in haze and city glow; a phone polar-scope app or the drift method (watch a star near the south and adjust until it stops drifting up or down) works when Polaris cannot be seen.</li>
+<li><b>Why it matters:</b> at 150× an object crosses the eyepiece in under a minute; a motor on one axis keeps it there. For photography, an equatorial mount allows long exposures without star trails or rotating star fields.</li>
+<li><b>Sidereal rate:</b> the drive turns once in 23 h 56 min 4 s, 15 arcseconds every second, not once in 24 hours.</li>
+</ul>
+<p class="notes">Star positions are the 1,000 brightest stars from the Hipparcos catalogue via the <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> data by Olaf Frohn (BSD licence); 3D drawing uses <a href="https://threejs.org/">three.js</a> (MIT licence), included with this site. The Sun's position and sidereal time use standard approximate formulas, accurate to a fraction of a degree. Earth and the person are not to scale, and atmospheric refraction is ignored. Times are Indian Standard Time.</p>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="sky-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+if(!window.THREE){$("#stage").insertAdjacentHTML("beforeend",'<p class="err" style="position:absolute;left:16px;top:60px">The 3D library could not load.</p>');}
+const D2R=Math.PI/180,LAT=18.52,LON=73.86,RS=100;
+const jd=ms=>ms/86400000+2440587.5;
+const gmst=ms=>((280.46061837+360.98564736629*(jd(ms)-2451545))%360+360)%360;
+const lstOf=ms=>(gmst(ms)+LON)%360;
+function sunRD(ms){const n=jd(ms)-2451545,L=(280.46+0.9856474*n)%360,g=(357.528+0.9856003*n)*D2R,lam=(L+1.915*Math.sin(g)+0.02*Math.sin(2*g))*D2R,e=23.439*D2R;return[(Math.atan2(Math.cos(e)*Math.sin(lam),Math.cos(lam))/D2R+360)%360,Math.asin(Math.sin(e)*Math.sin(lam))/D2R];}
+const eqV=(ra,dec,r=1)=>new THREE.Vector3(r*Math.cos(dec*D2R)*Math.cos(ra*D2R),r*Math.sin(dec*D2R),-r*Math.cos(dec*D2R)*Math.sin(ra*D2R));
+function altaz(ra,dec,lst){const H=(lst-ra)*D2R,d=dec*D2R,p=LAT*D2R;const sa=Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(H);const alt=Math.asin(sa);const az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(p)-Math.cos(d)*Math.cos(H)*Math.sin(p));return[alt/D2R,(az/D2R+360)%360,H/D2R];}
+const locV=(alt,az,r=1)=>new THREE.Vector3(r*Math.cos(alt*D2R)*Math.sin(az*D2R),r*Math.sin(alt*D2R),-r*Math.cos(alt*D2R)*Math.cos(az*D2R));
+// time state (ms UTC)
+let now=Date.now(),mode="pause",view="ground";
+const IST=5.5*3600000;
+function setFromInputs(){const d=$("#date").value;if(!d)return;const m=+$("#time").value;now=Date.parse(d+"T00:00:00Z")-IST+m*60000;}
+function syncInputs(){const t=new Date(now+IST);$("#date").value=t.toISOString().slice(0,10);const m=t.getUTCHours()*60+t.getUTCMinutes();$("#time").value=Math.round(m/5)*5;$("#timeo").textContent=t.toISOString().slice(11,16);}
+// label sprites
+function textSprite(txt,col="#E8ECFF",size=34,scale=1){const c=document.createElement("canvas"),x=c.getContext("2d");x.font=`600 ${size}px Mukta,sans-serif`;const w=Math.ceil(x.measureText(txt).width)+16;c.width=w;c.height=size+18;x.font=`600 ${size}px Mukta,sans-serif`;x.lineWidth=6;x.strokeStyle="rgba(3,6,22,.85)";x.strokeText(txt,8,size);x.fillStyle=col;x.fillText(txt,8,size);
+ const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;const m=new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true});const s=new THREE.Sprite(m);s.scale.set(w/size*3.2*scale,(size+18)/size*3.2*scale,1);s.center.set(0,0.3);return s;}
+function bvColor(bv){const t=Math.max(-0.4,Math.min(2,bv));if(t<0)return[0.7,0.8,1];if(t<0.4)return[0.9,0.93,1];if(t<0.8)return[1,0.96,0.85];if(t<1.3)return[1,0.85,0.6];return[1,0.7,0.5];}
+// ---------- main scene ----------
+const cv=$("#cv"),stage=$("#stage");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+const scene=new THREE.Scene();scene.background=new THREE.Color("#030616");
+const cam=new THREE.PerspectiveCamera(70,1,0.01,1000);
+const celes=new THREE.Group();celes.matrixAutoUpdate=false;scene.add(celes);
+// stars in magnitude bins
+const bins=[[-2,0.5,6],[0.5,1.5,4.6],[1.5,2.5,3.4],[2.5,3.5,2.4],[3.5,5,1.7]];const starMats=[];
+bins.forEach(([a,b,sz])=>{const pos=[],col=[];SKY.stars.forEach(([ra,dec,m,bv])=>{if(m<a||m>=b)return;const v=eqV(ra,dec,RS);pos.push(v.x,v.y,v.z);col.push(...bvColor(bv));});
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+ const m=new THREE.PointsMaterial({size:sz,sizeAttenuation:false,vertexColors:true,transparent:true});starMats.push(m);celes.add(new THREE.Points(g,m));});
+// constellation lines
+{const pos=[];SKY.lines.forEach(([a,b,c,d])=>{const v1=eqV(a,b,RS*0.995),v2=eqV(c,d,RS*0.995);pos.push(v1.x,v1.y,v1.z,v2.x,v2.y,v2.z);});const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));var lineMat=new THREE.LineBasicMaterial({color:0x6E86C8,transparent:true,opacity:0.55});celes.add(new THREE.LineSegments(g,lineMat));}
+// circles: celestial equator and ecliptic
+function circle(fn,color,op){const pts=[];for(let i=0;i<=360;i+=2)pts.push(fn(i));const g=new THREE.BufferGeometry().setFromPoints(pts);const m=new THREE.LineBasicMaterial({color,transparent:true,opacity:op});const l=new THREE.Line(g,m);celes.add(l);return l;}
+circle(i=>eqV(i,0,RS*0.99),0x8BE28B,0.55);
+const eps=23.439*D2R;circle(i=>{const l=i*D2R;return eqV((Math.atan2(Math.cos(eps)*Math.sin(l),Math.cos(l))/D2R+360)%360,Math.asin(Math.sin(eps)*Math.sin(l))/D2R,RS*0.99);},0xFFD166,0.6);
+// labels
+const labels=[];
+SKY.names.forEach(([n,ra,dec,m])=>{const s=textSprite(n,"#DDE6FF",30,0.6);s.position.copy(eqV(ra,dec,RS*0.97));celes.add(s);labels.push(s);});
+SKY.cons.forEach(([id,mr,en,ra,dec])=>{const s=textSprite(`${mr} · ${en}`,"#9FB4F0",30,0.7);s.position.copy(eqV(ra,dec,RS*0.97));celes.add(s);labels.push(s);});
+{const s=textSprite("उत्तर खगोलीय ध्रुव · celestial pole","#8BE28B",28,0.85);s.position.copy(eqV(0,89.5,RS*0.97));celes.add(s);}
+{const s=textSprite("क्रांतिवृत्त · ecliptic (the Sun's path)","#FFD166",26,0.85);s.position.copy(eqV(165,9,RS*0.97));celes.add(s);}
+// Sun
+const sunTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"#fff");g.addColorStop(0.25,"#FFE28A");g.addColorStop(1,"rgba(255,200,80,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,depthTest:false,transparent:true}));sun.scale.set(16,16,1);celes.add(sun);
+const sunLbl=textSprite("सूर्य · Sun","#FFD166",30,0.9);celes.add(sunLbl);
+// ground (local frame, not inside celes)
+const ground=new THREE.Group();scene.add(ground);
+const gmat=new THREE.MeshBasicMaterial({color:0x0E1A12,side:THREE.BackSide,transparent:true,opacity:0.97,depthWrite:false});
+ground.add(new THREE.Mesh(new THREE.SphereGeometry(RS*0.9,48,24,0,Math.PI*2,Math.PI/2,Math.PI/2),gmat));
+{const pts=[];for(let i=0;i<=360;i+=2)pts.push(locV(0,i,RS*0.9));ground.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x3E6A44})));}
+[["उत्तर N",0],["पूर्व E",90],["दक्षिण S",180],["पश्चिम W",270]].forEach(([t,az])=>{const s=textSprite(t,"#FFE2A8",40,1.1);s.position.copy(locV(1.5,az,RS*0.85));s.center.set(0.5,0);ground.add(s);});
+// tree silhouettes for scale on the horizon
+{const m=new THREE.MeshBasicMaterial({color:0x07100A});for(let i=0;i<14;i++){const az=i*26+7,h=2+((i*37)%5);const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,h*1.6,6),m);c.position.copy(locV(0,az,RS*0.86));c.position.y+=h*0.8;ground.add(c);}}
+// ---- space view: Earth, person, axis ----
+const space=new THREE.Group();scene.add(space);
+const earth=new THREE.Group();space.add(earth);
+const eMesh=new THREE.Mesh(new THREE.SphereGeometry(1,64,32),new THREE.MeshPhongMaterial({color:0x2D63B8,shininess:12,emissive:0x050A18}));earth.add(eMesh);
+{const mat=new THREE.LineBasicMaterial({color:0x9FC1FF,transparent:true,opacity:0.35});
+ for(let lat=-60;lat<=60;lat+=30){const pts=[];for(let i=0;i<=360;i+=4){const v=eqV(i,lat,1.003);pts.push(v);}earth.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lat===0?new THREE.LineBasicMaterial({color:0x8BE28B}):mat));}
+ for(let lon=0;lon<360;lon+=30){const pts=[];for(let i=-90;i<=90;i+=4)pts.push(eqV(lon,i,1.003));earth.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),mat));}}
+// India outline marker and the person in Pune
+const up=eqV(LON,LAT,1);
+const person=new THREE.Group();{const m=new THREE.MeshPhongMaterial({color:0xFFD166});const body=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.045,0.18,12),m);body.position.y=0.09;const head=new THREE.Mesh(new THREE.SphereGeometry(0.04,16,12),m);head.position.y=0.22;person.add(body,head);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(0.45,48),new THREE.MeshBasicMaterial({color:0x3E9A54,transparent:true,opacity:0.45,side:THREE.DoubleSide}));disc.rotation.x=-Math.PI/2;disc.position.y=0.002;person.add(disc);
+ const zl=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,3,0)]),new THREE.LineDashedMaterial({color:0xFFD166,dashSize:0.08,gapSize:0.06}));zl.computeLineDistances();person.add(zl);}
+person.position.copy(up);person.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),up.clone().normalize());earth.add(person);
+const puneLbl=textSprite("पुणे · you","#FFD166",30,0.05);puneLbl.position.copy(up.clone().multiplyScalar(1.35));earth.add(puneLbl);
+// axis through the poles to the celestial pole
+{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-1.6,0),new THREE.Vector3(0,RS,0)]);const l=new THREE.Line(g,new THREE.LineDashedMaterial({color:0x8BE28B,dashSize:0.15,gapSize:0.1}));l.computeLineDistances();space.add(l);}
+const amb=new THREE.AmbientLight(0x404a70,0.55);scene.add(amb);const dl=new THREE.DirectionalLight(0xffffff,1.15);scene.add(dl);
+// controls
+const orbit=new THREE.OrbitControls(cam,cv);orbit.enableDamping=true;orbit.minDistance=1.8;orbit.maxDistance=40;orbit.enablePan=false;
+let yaw=180,pitch=22;let dragP=null;
+cv.addEventListener("pointerdown",e=>{if(view!=="ground")return;dragP=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(view!=="ground"||!dragP)return;yaw-=(e.clientX-dragP[0])*0.25;pitch=Math.max(-30,Math.min(88,pitch+(e.clientY-dragP[1])*0.25));dragP=[e.clientX,e.clientY];});
+cv.addEventListener("pointerup",()=>dragP=null);
+cv.addEventListener("wheel",e=>{if(view!=="ground")return;e.preventDefault();cam.fov=Math.max(30,Math.min(100,cam.fov+e.deltaY*0.04));cam.updateProjectionMatrix();},{passive:false});
+function setView(v){view=v;document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ ground.visible=v==="ground";space.visible=v==="space";orbit.enabled=v==="space";
+ if(v==="space"){cam.fov=50;cam.position.set(3.2,2.0,4.6);orbit.target.set(0,0,0);orbit.update();}else{cam.fov=70;cam.position.set(0,0,0);}
+ cam.updateProjectionMatrix();$("#hint").textContent=v==="space"?"Drag to orbit, scroll or pinch to zoom. The green line is Earth's axis, pointing at the celestial pole; the yellow figure stands in Pune.":"Drag to look around, scroll to zoom. Facing south, east is on your left.";}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+// update the sky for a time
+const Mtx=new THREE.Matrix4();
+function update(){const lst=lstOf(now),g=gmst(now);
+ if(view==="ground"){const A=locV(...((a)=>[a[0],a[1]])(altaz(0,0,lst))),B=locV(LAT,0),C=locV(...((a)=>[a[0],a[1]])(altaz(90,0,lst)));
+  Mtx.set(A.x,B.x,-C.x,0, A.y,B.y,-C.y,0, A.z,B.z,-C.z,0, 0,0,0,1);celes.matrix.copy(Mtx);}
+ else celes.matrix.identity();
+ celes.matrixWorldNeedsUpdate=true;
+ earth.rotation.y=g*D2R;
+ const [sra,sdec]=sunRD(now);sun.position.copy(eqV(sra,sdec,RS*0.96));sunLbl.position.copy(eqV(sra,sdec-3,RS*0.95));
+ dl.position.copy(eqV(sra,sdec,10));
+ const [salt]=altaz(sra,sdec,lst);
+ // sky colour by sun altitude
+ const k=view==="ground"?Math.max(0,Math.min(1,(salt+12)/18)):0;
+ scene.background.setRGB(0.012+0.33*k,0.024+0.52*k,0.086+0.75*k);
+ const fade=view==="ground"&&!$("#daystars").checked?Math.max(0.04,1-k*1.4):1;starMats.forEach(m=>m.opacity=fade);lineMat.opacity=0.55*fade;
+ gmat.opacity=$("#seeground").checked?0.35:0.97;
+ const t=new Date(now+IST);
+ $("#clock").innerHTML=`<b>${t.toISOString().slice(11,16)}</b> IST · ${t.toUTCString().slice(5,16)}<br>Sun ${salt>0?"up":"down"}, ${salt.toFixed(0)}° · sidereal time ${(lst/15|0)}h ${Math.round(lst%15*4)}m`;
+ mountUpdate(lst);}
+// animation and modes
+let lastT=0;
+function frame(ts){const dt=lastT?Math.min(0.1,(ts-lastT)/1000):0;lastT=ts;
+ if(mode==="night")now+=dt*3600000*1.2;
+ else if(mode==="month"){now+=dt*86400000*3;const t=new Date(now+IST);const m=t.getUTCHours()*60+t.getUTCMinutes();now+=(21*60-m)*60000;}
+ else if(mode==="year"){now+=dt*86400000*30;const t=new Date(now+IST);const m=t.getUTCHours()*60+t.getUTCMinutes();now+=(21*60-m)*60000;}
+ if(mode!=="pause")syncInputs();
+ if(view==="ground"){cam.rotation.order="YXZ";cam.rotation.set(pitch*D2R,yaw*D2R,0);}else orbit.update();
+ update();R.render(scene,cam);mRender();requestAnimationFrame(frame);}
+function setMode(m){mode=m;document.querySelectorAll("[data-sp]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sp===m));if(m!=="pause"&&m!=="night"){const t=new Date(now+IST);}}
+document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>setMode(b.dataset.sp));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;setView("ground");if(g==="night"){const t=new Date(now+IST);now=Date.parse(t.toISOString().slice(0,10)+"T00:00:00Z")-IST+18*3600000;yaw=180;pitch=25;}if(g!=="night"){yaw=180;pitch=30;}setMode(g);stage.scrollIntoView({behavior:"smooth",block:"center"});});
+$("#now").onclick=()=>{now=Date.now();setMode("pause");syncInputs();};
+$("#date").addEventListener("change",setFromInputs);$("#time").addEventListener("input",()=>{setFromInputs();$("#timeo").textContent=new Date(now+IST).toISOString().slice(11,16);setMode("pause");});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);
+
+// ---------- mounts ----------
+const ms=$("#mstage"),mcv=$("#mcv");
+const MR=new THREE.WebGLRenderer({canvas:mcv,antialias:true});MR.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+const mscene=new THREE.Scene();mscene.background=new THREE.Color("#050A1E");
+const mcam=new THREE.PerspectiveCamera(45,1,0.1,200);mcam.position.set(0,3.4,7.2);
+const morbit=new THREE.OrbitControls(mcam,mcv);morbit.target.set(0,1.1,0);morbit.enableDamping=true;morbit.minDistance=4;morbit.maxDistance=16;morbit.maxPolarAngle=Math.PI*0.49;morbit.update();
+mscene.add(new THREE.AmbientLight(0x8090c0,0.6));const ml=new THREE.DirectionalLight(0xffffff,0.9);ml.position.set(3,6,4);mscene.add(ml);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshPhongMaterial({color:0x14301C}));floor.rotation.x=-Math.PI/2;mscene.add(floor);
+[["N",0],["E",90],["S",180],["W",270]].forEach(([t,az])=>{const s=textSprite(t,"#FFE2A8",40,0.1);s.center.set(0.5,0);s.position.copy(locV(0,az,7.6));mscene.add(s);});
+const metal=new THREE.MeshPhongMaterial({color:0xB8C0D8,shininess:40}),dark=new THREE.MeshPhongMaterial({color:0x2B3150}),tubeM=new THREE.MeshPhongMaterial({color:0xF2F2F2,shininess:30}),axM=new THREE.LineBasicMaterial({color:0x8BE28B});
+function tripod(x){const g=new THREE.Group();g.position.set(x,0,0);for(let i=0;i<3;i++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.2,8),dark);const a=i*2.094;leg.position.set(Math.cos(a)*0.32,0.55,Math.sin(a)*0.32);leg.rotation.z=Math.cos(a)*0.5;leg.rotation.x=-Math.sin(a)*0.5;g.add(leg);}const head=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.08,20),dark);head.position.y=1.12;g.add(head);mscene.add(g);return g;}
+function tube(len){const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,len,24),tubeM);t.rotation.x=Math.PI/2;t.position.z=len*0.3;g.add(t);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.165,0.02,8,24),dark);ring.position.z=len*0.8;g.add(ring);return g;}
+// alt-az mount (x = -2)
+const aa=tripod(-2);const azG=new THREE.Group();azG.position.y=1.16;aa.add(azG);
+{const fork=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.06,0.12),metal);fork.position.y=0.03;azG.add(fork);[-0.23,0.23].forEach(x=>{const arm=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.42,0.1),metal);arm.position.set(x,0.24,0);azG.add(arm);});}
+const altG=new THREE.Group();altG.position.y=0.4;azG.add(altG);{const t=tube(1.5);t.rotation.y=Math.PI;altG.add(t);}
+// equatorial mount (x = +2)
+const eq=tripod(2);const polar=new THREE.Group();polar.position.y=1.18;polar.rotation.x=-(90-LAT)*D2R;eq.add(polar);
+{const housing=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.5,16),metal);housing.position.y=0.1;polar.add(housing);
+ const ax=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-0.6,0),new THREE.Vector3(0,3.2,0)]),axM);polar.add(ax);}
+const raG=new THREE.Group();raG.position.y=0.36;polar.add(raG);
+{const cw=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.8,8),metal);cw.rotation.z=Math.PI/2;cw.position.x=-0.3;raG.add(cw);const w=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.12,16),dark);w.rotation.z=Math.PI/2;w.position.x=-0.66;raG.add(w);}
+const decG=new THREE.Group();decG.position.x=0.2;raG.add(decG);{const t=tube(1.5);decG.add(t);}
+const axLbl=textSprite("polar axis → celestial pole (18.5° up, due north)","#8BE28B",30,0.055);axLbl.position.set(2.3,2.2,-1.5);mscene.add(axLbl);
+const lblAA=textSprite("Alt-azimuth","#E8ECFF",34,0.08);lblAA.center.set(0.5,0);lblAA.position.set(-2,2.6,0.4);mscene.add(lblAA);
+const lblEQ=textSprite("Equatorial","#E8ECFF",34,0.08);lblEQ.center.set(0.5,0);lblEQ.position.set(2,2.6,0.4);mscene.add(lblEQ);
+const star=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,color:0xBFD3FF,depthTest:false,transparent:true}));star.scale.set(1.6,1.6,1);mscene.add(star);
+const TG=[["Sirius · व्याध",101.287,-16.716],["Betelgeuse · काक्षी",88.793,7.407],["Altair · श्रवण",297.696,8.868],["Vega · अभिजीत",279.235,38.784],["Arcturus · स्वाती",213.915,19.182],["Antares · ज्येष्ठा",247.352,-26.432],["Polaris · ध्रुव",37.954,89.264]];
+$("#tgt").innerHTML=TG.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join("");
+let lastAA=null;
+function mountUpdate(lst){const [n,ra,dec]=TG[+$("#tgt").value];const [alt,az,H]=altaz(ra,dec,lst);
+ azG.rotation.y=-az*D2R;altG.rotation.x=Math.max(-5,alt)*D2R;
+ raG.rotation.y=-H*D2R;decG.rotation.x=-dec*D2R;
+ star.position.copy(locV(alt,az,18));star.position.y+=1.2;star.visible=alt>-2;
+ // parallactic angle (field rotation in an alt-az telescope)
+ const h=H*D2R,q=Math.atan2(Math.sin(h),Math.tan(LAT*D2R)*Math.cos(dec*D2R)-Math.sin(dec*D2R)*Math.cos(h));
+ drawField($("#fr1"),q);drawField($("#fr2"),0);
+ $("#fr1t").textContent=`Pattern turned ${(q/D2R).toFixed(0)}°; it keeps turning through the night`;
+ $("#fr2t").textContent="Pattern stays the same way up all night";
+ const hr=((H%360)+540)%360-180;
+ $("#rates").innerHTML=alt<0?`<b>${n}</b> is below the horizon now (altitude ${alt.toFixed(0)}°). Change the time or pick another star.`:`<b>${n}</b> is at altitude ${alt.toFixed(1)}°, azimuth ${az.toFixed(1)}°.<br>Alt-az mount: moving both axes, at speeds that change through the night.<br>Equatorial mount: polar axis at hour angle ${(hr/15).toFixed(2)} h, turning at a steady 15° per hour; the declination axis stays fixed at ${dec.toFixed(1)}°.`;
+ $("#mclock").innerHTML=`<b>${new Date(now+IST).toISOString().slice(11,16)}</b> IST · ${n}: ${alt>0?"altitude "+alt.toFixed(0)+"°":"below the horizon"}`;}
+function drawField(c,q){const x=c.getContext("2d"),W=c.width,Hh=c.height;x.clearRect(0,0,W,Hh);x.save();x.translate(W/2,Hh/2);x.rotate(q);
+ // a recognisable pattern: Orion's belt and sword
+ const pts=[[-60,-40,7],[0,-30,8],[58,-22,7],[6,40,4],[8,62,5],[10,84,3]];x.fillStyle="#E8F0FF";pts.forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();});
+ x.strokeStyle="rgba(255,209,102,.8)";x.lineWidth=3;x.beginPath();x.moveTo(0,-100);x.lineTo(0,-70);x.stroke();x.fillStyle="rgba(255,209,102,.9)";x.font="600 22px Mukta,sans-serif";x.textAlign="center";x.fillText("N",0,-104);
+ x.restore();x.strokeStyle="#56608F";x.lineWidth=3;x.beginPath();x.arc(W/2,Hh/2,W/2-3,0,7);x.stroke();}
+function mRender(){morbit.update();MR.render(mscene,mcam);}
+function mresize(){const w=ms.clientWidth,h=ms.clientHeight;MR.setSize(w,h,false);mcam.aspect=w/h;mcam.updateProjectionMatrix();}
+new ResizeObserver(mresize).observe(ms);
+$("#tgt").addEventListener("change",()=>{const [n]=TG[+$("#tgt").value];});
+// start
+setView("ground");syncInputs();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
