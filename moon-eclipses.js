@@ -1,4 +1,4 @@
-/* Moon & eclipses, Sun–Moon distances, and ISS models for sky-3d.html. Uses three.js (MIT). */
+/* Moon & eclipses, Sun–Moon distances, and ISS models for moon-eclipses.html. Uses three.js, Astronomy Engine and satellite.js (all MIT). */
 (function(){"use strict";
 if(!window.THREE||!THREE.OrbitControls)return;
 const D2R=Math.PI/180,IST=5.5*3600000;
@@ -49,6 +49,7 @@ const NAK=["अश्विनी","भरणी","कृत्तिका","�
 const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
 const rasOf=l=>RAS[Math.floor(norm(l)/30)];
 const dir=(l,b=0,r=1)=>new THREE.Vector3(r*Math.cos(b*D2R)*Math.cos(l*D2R),r*Math.sin(b*D2R),-r*Math.cos(b*D2R)*Math.sin(l*D2R));
+const hm=ms=>new Date(ms+IST).toISOString().slice(11,16);
 const fmtIST=ms=>{const t=new Date(ms+IST);return[t.toUTCString().slice(5,16),t.toISOString().slice(11,16)];};
 function sprite(txt,col,px,h){const c=document.createElement("canvas"),x=c.getContext("2d");const f=`600 ${px}px Mukta,"Noto Sans Devanagari",sans-serif`;x.font=f;const w=Math.ceil(x.measureText(txt).width)+16;c.width=w;c.height=px+18;x.font=f;x.lineWidth=6;x.strokeStyle="rgba(3,6,22,.85)";x.strokeText(txt,8,px+2);x.fillStyle=col;x.fillText(txt,8,px+2);
  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(h*w/(px+18),h,1);s.renderOrder=10;return s;}
@@ -127,13 +128,38 @@ const sunArrow=new THREE.Group();B.scene.add(sunArrow);
 B.cam.position.set(0,9,46);B.ctl.minDistance=10;B.ctl.maxDistance=120;
 // time
 let tms=Date.now(),mode="pause",prevSun=null;
-const ECL=eclipses(Date.now()-86400000*20,365*4+20);
+// coming eclipses: Astronomy Engine when available (accurate local circumstances for Pune), else the simple model above
+const AE=window.Astronomy,OBS=AE?new AE.Observer(LAT,LON,560):null;
+function moonAlt(ms){const t=AE.MakeTime(new Date(ms)),e=AE.Equator(AE.Body.Moon,t,OBS,true,true);return AE.Horizon(t,OBS,e.ra,e.dec,"normal").altitude;}
+function nodeOf(ms){const M=moon(ms);return norm(M.lon-M.node+90)<180?"rahu":"ketu";}
+function lunarPune(le){const pk=le.peak.date.getTime(),m=60000;const P1=pk-le.sd_penum*m,P4=pk+le.sd_penum*m,U1=pk-le.sd_partial*m,U4=pk+le.sd_partial*m,U2=pk-le.sd_total*m,U3=pk+le.sd_total*m;
+ const rows=[["Penumbral eclipse begins",P1]];if(le.sd_partial>0)rows.push(["Partial eclipse begins (Moon enters the dark shadow)",U1]);if(le.sd_total>0)rows.push(["Totality begins",U2]);rows.push(["Greatest eclipse",pk]);if(le.sd_total>0)rows.push(["Totality ends",U3]);if(le.sd_partial>0)rows.push(["Partial eclipse ends",U4]);rows.push(["Penumbral eclipse ends",P4]);
+ const a=le.sd_partial>0?U1:P1,b=le.sd_partial>0?U4:P4;let v0=null,v1=null;for(let t=a;t<=b;t+=2*m){if(moonAlt(t)>0){if(v0===null)v0=t;v1=t;}}
+ const main=le.kind==="penumbral"?"the eclipse":le.kind==="total"?`the eclipse (totality ${hm(U2)}–${hm(U3)})`:"the partial phase";let sum,vis=v0!==null;
+ if(!vis)sum="Not seen: the Moon is below Pune's horizon";else if(v0-a<3*m&&b-v1<3*m)sum=`Whole of ${main} visible, ${hm(a)}–${hm(b)}; Moon ${moonAlt(pk).toFixed(0)}° up at greatest eclipse`;
+ else if(v0-a>=3*m)sum=`Moon rises at about ${hm(v0)} with ${main} under way; visible until ${hm(v1)}`;else sum=`Visible from ${hm(v0)} until the Moon sets at about ${hm(v1)}`;
+ const ob=le.kind==="total"?`Moon fully inside Earth's shadow for ${(2*le.sd_total).toFixed(0)} min`:le.kind==="partial"?`${Math.round(le.obscuration*100)}% of the Moon's disc inside the dark shadow at greatest`:`Only a faint shading; hard to notice`;
+ return{vis,sum,ob,rows:rows.map(([l,t])=>[l,t,moonAlt(t),"Moon"])};}
+function solarPune(g){const pk=g.peak.date.getTime();let L;try{L=AE.SearchLocalSolarEclipse(AE.MakeTime(new Date(pk-86400000)),OBS);}catch(e){L=null;}
+ if(!L||Math.abs(L.peak.time.date.getTime()-pk)>86400000)return{vis:false,sum:"Not seen: the Moon's shadow does not reach Pune",ob:"",rows:[]};
+ const ev=[["Eclipse begins",L.partial_begin],L.total_begin&&["Total/annular phase begins",L.total_begin],["Greatest eclipse",L.peak],L.total_end&&["Total/annular phase ends",L.total_end],["Eclipse ends",L.partial_end]].filter(Boolean);
+ const rows=ev.map(([l,x])=>[l,x.time.date.getTime(),x.altitude,"Sun"]);const up=rows.filter(r=>r[2]>0);const vis=up.length>0||L.peak.altitude>0;
+ let sum;if(!vis)sum="Not seen: the Sun is below Pune's horizon";else{const b=L.partial_begin,e=L.partial_end;sum=`${L.kind==="partial"?"Partial":L.kind==="annular"?"Annular":"Total"} from Pune: ${b.altitude>0?"begins "+hm(b.time.date.getTime()):"Sun rises already eclipsed"}, greatest ${hm(L.peak.time.date.getTime())}, ${e.altitude>0?"ends "+hm(e.time.date.getTime()):"Sun sets still eclipsed"}`;}
+ return{vis,sum,ob:vis?`${Math.round(L.obscuration*100)}% of the Sun's disc covered at greatest${L.peak.altitude>0?`, Sun ${L.peak.altitude.toFixed(0)}° up`:""}`:"",rows};}
+function buildECL(){if(!AE)return eclipses(Date.now()-86400000*20,365*4+20).map(e=>({...e,half:e.type.startsWith("lunar")?100*60000:150*60000,pune:{vis:e.vis,sum:e.vis?"Visible from Pune":"Not seen from Pune",ob:"",rows:[]}}));
+ const out=[],t0=AE.MakeTime(new Date(Date.now()-86400000*20)),end=Date.now()+86400000*(365*4+20);
+ let le=AE.SearchLunarEclipse(t0);while(le.peak.date.getTime()<end){const pk=le.peak.date.getTime();out.push({ms:pk,type:"lunar-"+le.kind,near:nodeOf(pk),half:le.sd_penum*60000,pune:lunarPune(le)});le=AE.NextLunarEclipse(le.peak);}
+ let g=AE.SearchGlobalSolarEclipse(t0);while(g.peak.date.getTime()<end){const pk=g.peak.date.getTime();out.push({ms:pk,type:"solar-"+(g.kind==="hybrid"?"total":g.kind),near:nodeOf(pk),half:150*60000,pune:solarPune(g)});g=AE.NextGlobalSolarEclipse(g.peak);}
+ return out.sort((a,b)=>a.ms-b.ms);}
+let ECL=[];try{ECL=buildECL();}catch(err){ECL=eclipses(Date.now()-86400000*20,365*4+20).map(e=>({...e,half:100*60000,pune:{vis:e.vis,sum:"",ob:"",rows:[]}}));}
 const tName={"lunar-total":["खग्रास चंद्रग्रहण","Total lunar"],"lunar-partial":["खंडग्रास चंद्रग्रहण","Partial lunar"],"lunar-penumbral":["छायाकल्प चंद्रग्रहण","Penumbral lunar"],"solar-total":["खग्रास सूर्यग्रहण","Total solar"],"solar-annular":["कंकणाकृती सूर्यग्रहण","Annular solar"],"solar-partial":["खंडग्रास सूर्यग्रहण","Partial solar"]};
 function list(){const up=ECL.filter(e=>e.ms>Date.now()-86400000*2).slice(0,10);
- $("#mn-list").innerHTML=`<thead><tr><th>Date (IST)</th><th>Eclipse</th><th>Near</th><th>Pune</th><th></th></tr></thead><tbody>`+up.map((e,i)=>{const [d,t]=fmtIST(e.ms);const n=tName[e.type];
-  return`<tr><td style="white-space:nowrap">${d}<br><span class="mu">${t}</span></td><td><b>${n[0]}</b><br><span class="mu">${n[1]}</span></td><td>${e.near==="rahu"?"राहू · Rahu":"केतू · Ketu"}</td><td>${e.vis?'<span class="yes">✓ visible</span>':'<span class="mu">not seen</span>'}</td><td><button data-ecl="${e.ms}">Show</button></td></tr>`;}).join("")+"</tbody>";}
+ $("#mn-list").innerHTML=`<thead><tr><th>Date (IST)</th><th>Eclipse</th><th>Near</th><th>Seen from Pune?</th><th></th></tr></thead><tbody>`+up.map((e,i)=>{const [d,t]=fmtIST(e.ms);const n=tName[e.type]||[e.type,""];
+  return`<tr><td style="white-space:nowrap">${d}<br><span class="mu">${t}</span></td><td><b>${n[0]}</b><br><span class="mu">${n[1]}</span></td><td>${e.near==="rahu"?"राहू · Rahu":"केतू · Ketu"}</td><td>${e.pune.vis?'<span class="yes">✓ </span>':''}<span class="${e.pune.vis?"":"mu"}">${e.pune.sum}</span></td><td><button data-ecl="${e.ms}">Details</button></td></tr>`;}).join("")+"</tbody>";}
+function detail(e){const n=tName[e.type]||[e.type,""],[d]=fmtIST(e.ms);const P=e.pune;
+ $("#mn-detail").innerHTML=`<h3 style="margin:0 0 4px">${n[0]} · ${n[1]} eclipse, ${d}</h3><p style="margin:0 0 8px">${P.vis?'<span class="yes">✓ </span>':''}${P.sum}.${P.ob?" "+P.ob+".":""}</p>`+(P.rows.length?`<div style="overflow-x:auto"><table class="ecl"><thead><tr><th>Stage</th><th>Time (IST)</th><th>${P.rows[0][3]==="Sun"?"Sun's":"Moon's"} height at Pune</th></tr></thead><tbody>${P.rows.map(([l,t,a])=>`<tr><td>${l}</td><td>${hm(t)}</td><td>${a>0?a.toFixed(0)+"°":'<span class="mu">below horizon</span>'}</td></tr>`).join("")}</tbody></table></div>`:"")+`<p class="hint" style="margin:8px 0 0">${e.type.startsWith("solar")?"Never look at the Sun directly or through binoculars or a telescope without a certified solar filter; ordinary sunglasses are not safe.":"A lunar eclipse is safe to watch with the naked eye, binoculars or a telescope."}</p>`;$("#mn-detail").hidden=false;}
 list();
-$("#mn-list").addEventListener("click",e=>{const b=e.target.closest("[data-ecl]");if(!b)return;tms=+b.dataset.ecl;setMode("pause");syncUI();$("#mnstage").scrollIntoView({behavior:"smooth",block:"center"});});
+$("#mn-list").addEventListener("click",e=>{const b=e.target.closest("[data-ecl]");if(!b)return;tms=+b.dataset.ecl;setMode("pause");syncUI();const E=ECL.find(x=>x.ms===tms);if(E)detail(E);$("#mn-detail").scrollIntoView({behavior:"smooth",block:"nearest"});});
 function syncUI(){const t=new Date(tms+IST);$("#mn-date").value=t.toISOString().slice(0,10);const m=t.getUTCHours()*60+t.getUTCMinutes();$("#mn-time").value=Math.round(m/10)*10;$("#mn-timeo").textContent=t.toISOString().slice(11,16);}
 function fromUI(){const d=$("#mn-date").value;if(d)tms=Date.parse(d+"T00:00:00Z")-IST+(+$("#mn-time").value)*60000;}
 function status(ms){const S=sun(ms),M=moon(ms);const el=norm(M.lon-S.lon);const pm=Math.asin(6378.14/M.dist)/D2R,sm=Math.asin(1737.4/M.dist)/D2R,ps=8.794/3600/S.R,ss=0.26656/S.R;
@@ -142,7 +168,7 @@ function status(ms){const S=sun(ms),M=moon(ms);const el=norm(M.lon-S.lon);const 
  if(toAnti<ru-sm)e="lunar-total";else if(toAnti<ru+sm)e="lunar-partial";else if(toAnti<rp+sm)e="lunar-penumbral";
  else if(toSun<pm-ps+sm+ss)e=toSun<pm-ps?(sm>ss?"solar-total":"solar-annular"):"solar-partial";
  return{S,M,el,e};}
-function update(){const {S,M,el,e}=status(tms);const st={sun:S.lon,mlon:M.lon,mlat:M.lat,node:M.node,el};
+function update(){let {S,M,el,e}=status(tms);if(AE){const E=ECL.find(x=>Math.abs(tms-x.ms)<x.half);e=E?E.type:null;}const st={sun:S.lon,mlon:M.lon,mlat:M.lat,node:M.node,el};
  // main view
  const ep=dir(norm(S.lon+180),0,EO);emA.g.position.copy(ep);emA.set(st);eLblA.position.copy(ep.clone().add(new THREE.Vector3(0,-4.2,0)));
  const ay=ayan(tms);rasG.children.forEach(c=>{if(c.isSprite)c.position.copy(dir(c.userData.l,0,EO+17));});rasG.rotation.y=ay*D2R;
@@ -168,7 +194,7 @@ function setMode(m){mode=m;document.querySelectorAll("[data-mp]").forEach(b=>b.s
 document.querySelectorAll("[data-mp]").forEach(b=>b.onclick=()=>setMode(b.dataset.mp));
 ["#mn-date","#mn-time"].forEach(q=>$(q).addEventListener("input",()=>{setMode("pause");fromUI();syncUI();}));
 $("#mn-today").onclick=()=>{tms=Date.now();setMode("pause");syncUI();};
-$("#mn-next").onclick=()=>{const n=ECL.find(e=>e.ms>tms+3600000)||ECL[0];if(n){tms=n.ms;setMode("pause");syncUI();}};
+$("#mn-next").onclick=()=>{const n=ECL.find(e=>e.ms>tms+3600000)||ECL[0];if(n){tms=n.ms;setMode("pause");syncUI();detail(n);}};
 $("#mn-top").onclick=()=>{A.cam.position.set(0,150,0.01);A.ctl.update();};$("#mn-side").onclick=()=>{A.cam.position.set(0,8,135);A.ctl.update();};
 let last=0;function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;dt*=speedOf("#mn-speed");
  if(mode==="month")tms+=dt*86400000;else if(mode==="year")tms+=dt*86400000*12;
@@ -181,7 +207,7 @@ window.__moon={get t(){return tms},set t(v){tms=v;syncUI();},ECL};
 
 /* ============ ISS and Earth's shadow (to scale, units of 1000 km) ============ */
 {
-const RE=6.371,H=0.42,RI=RE+H,INC=51.64,PER=92.9*60000;
+const RE=6.371,H=0.42,RI=RE+H,INC=51.64;let PER=92.9*60000,SAT=null,TLE=null;
 const C=makeStage("#isstage","#iscv",40,3000);starfield(C.scene,1200,900);
 C.scene.add(new THREE.AmbientLight(0xffffff,0.07));const sl=new THREE.DirectionalLight(0xffffff,1.5);C.scene.add(sl);C.scene.add(sl.target);
 const eq=(ra,dec,r=1)=>new THREE.Vector3(r*Math.cos(dec*D2R)*Math.cos(ra*D2R),r*Math.sin(dec*D2R),-r*Math.cos(dec*D2R)*Math.sin(ra*D2R));
@@ -223,7 +249,7 @@ const OL=[["ISS · 420 km","#FFF3B0",6.791],["GPS · 20,200 km","#A8E6A8",26.571
  const ln=document.createElementNS("http://www.w3.org/2000/svg","line"),dt=document.createElementNS("http://www.w3.org/2000/svg","circle");ln.setAttribute("stroke",c);ln.setAttribute("stroke-width","1.4");dt.setAttribute("r","3.5");dt.setAttribute("fill",c);lsvg.append(ln,dt);
  return{el,ln,dt,r,c};});
 const c55=Math.cos(55*D2R),s55=Math.sin(55*D2R);
-function issBasis(){const O=RAAN*D2R,i=INC*D2R;return[new THREE.Vector3(Math.cos(O),0,-Math.sin(O)),new THREE.Vector3(-Math.sin(O)*Math.cos(i),Math.sin(i),-Math.cos(O)*Math.cos(i))];}
+function issBasis(){const a=issPos(tms),b=issPos(tms+PER/4),r=a.length();const u=a.clone().normalize(),w=b.clone().sub(u.clone().multiplyScalar(b.dot(u))).normalize();return[u,w];}
 const _q=new THREE.Vector3(),_o=new THREE.Vector3();
 function placeOrbitLabels(bases,visFlags){const w=C.st.clientWidth,h=C.st.clientHeight;_o.set(0,0,0).project(C.cam);const ox=(_o.x+1)/2*w,oy=(1-_o.y)/2*h;
  const sr=C.st.getBoundingClientRect(),blk=["#isstage .over","#isclock","#is-scale"].map(q=>{const r=$(q).getBoundingClientRect();return{x0:r.left-sr.left-4,y0:r.top-sr.top-4,x1:r.right-sr.left+4,y1:r.bottom-sr.top+4};});
@@ -250,16 +276,17 @@ let zoom=null,zoomedOut=false;
 function animTo(pos,tgt,dur){zoom={t0:performance.now(),dur,p0:C.cam.position.clone(),t0v:C.ctl.target.clone(),p1:pos,t1:tgt};C.ctl.enabled=false;}
 function zoomOut(){const m=moonVec(tms).p,mh=m.clone().normalize(),up=new THREE.Vector3(0,1,0);const side=mh.clone().cross(up).normalize(),u2=up.clone().sub(mh.clone().multiplyScalar(up.dot(mh))).normalize();
  const c=side.multiplyScalar(0.85).add(u2.multiplyScalar(0.5)).normalize();const a=Math.max(0.6,Math.min(1.9,C.cam.aspect));const D=m.length()*1.6/(0.728*a);const tg=m.clone().multiplyScalar(0.5);animTo(tg.clone().add(c.multiplyScalar(D)),tg,6500);}
-let tms=Date.now(),mode="pause",RAAN=0,U0=0,T0=Date.now();
+let tms=Date.now(),mode="pause",RAAN=0,U0=0,T0=Date.now(),orbKey="";
 function sunVec(ms){const S=sun(ms);const v=eclToEq(S.lon,0,oblq(ms));return new THREE.Vector3(v[0],v[2],-v[1]);}
-function issPos(ms){const u=(U0+360*(ms-T0)/PER)*D2R,O=RAAN*D2R,i=INC*D2R;const X=Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(i),Y=Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(i),Z=Math.sin(u)*Math.sin(i);return new THREE.Vector3(X,Z,-Y).multiplyScalar(RI);}
+function issPos(ms){if(SAT){const pv=satellite.propagate(SAT,new Date(ms));if(pv&&pv.position&&pv.position.x!==undefined){const q=pv.position;return new THREE.Vector3(q.x/1000,q.z/1000,-q.y/1000);}}return issTyp(ms);}
+function issTyp(ms){const u=(U0+360*(ms-T0)/PER)*D2R,O=RAAN*D2R,i=INC*D2R;const X=Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(i),Y=Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(i),Z=Math.sin(u)*Math.sin(i);return new THREE.Vector3(X,Z,-Y).multiplyScalar(RI);}
 const inShadow=(p,s)=>{const d=p.dot(s);return d<0&&p.clone().sub(s.clone().multiplyScalar(d)).length()<RE;};
 const puneW=ms=>eq(gmst(ms)+LON,LAT,RE);
 function sunAltPune(ms){const s=sunVec(ms),o=puneW(ms).normalize();return Math.asin(s.dot(o))/D2R;}
 function setupPass(){// today, the first time after 17:00 IST that the Sun is 13° below Pune's horizon; ISS overhead then
  const d0=Date.parse(new Date(Date.now()+IST).toISOString().slice(0,10)+"T17:00:00Z")-IST;let tp=d0;for(let k=0;k<240;k++){if(sunAltPune(d0+k*60000)<-13){tp=d0+k*60000;break;}}
  const a=norm(gmst(tp)+LON),u=Math.asin(Math.sin(LAT*D2R)/Math.sin(INC*D2R))/D2R;RAAN=norm(a-Math.atan2(Math.cos(INC*D2R)*Math.sin(u*D2R),Math.cos(u*D2R))/D2R);U0=u;T0=tp;tms=tp-4*60000;setMode("pause");syncUI();viewSide();}
-const onorm=()=>issPos(T0).cross(issPos(T0+PER/4)).normalize();
+const onorm=()=>issPos(tms).cross(issPos(tms+PER/4)).normalize();
 function viewPune(){const o=puneW(tms).normalize(),n=onorm();C.cam.position.copy(o.multiplyScalar(Math.cos(0.75)).add(n.multiplyScalar(Math.sin(0.75))).normalize().multiplyScalar(15));C.ctl.target.set(0,0,0);C.ctl.update();}
 function sidePos(){const s=sunVec(tms),o=puneW(tms).normalize();const c=s.clone().cross(o).normalize();if(c.y<0)c.negate();return c.multiplyScalar(25);}
 function viewSide(){if(zoomedOut){animTo(sidePos(),new THREE.Vector3(),4500);return;}C.cam.position.copy(sidePos());C.ctl.target.set(0,0,0);C.ctl.update();}
@@ -267,9 +294,8 @@ let follow=false;
 function update(){const s=sunVec(tms);sl.position.copy(s.clone().multiplyScalar(50));
  const g=gmst(tms);earthG.rotation.y=g*D2R;
  shG.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),s);// cylinder built along -y, so +y faces the Sun
- for(let i=0;i<=NP;i++){const u=i*D2R,O=RAAN*D2R,ic=INC*D2R;const X=Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(ic),Y=Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(ic),Z=Math.sin(u)*Math.sin(ic);
-  const p=new THREE.Vector3(X,Z,-Y).multiplyScalar(RI);oPos.set([p.x,p.y,p.z],i*3);oCol.set(inShadow(p,s)?[0.32,0.35,0.55]:[1,0.95,0.69],i*3);}
- og.attributes.position.needsUpdate=og.attributes.color.needsUpdate=true;
+ const ok=Math.round(tms/15000)+(SAT?"s":"t")+RAAN;if(ok!==orbKey){orbKey=ok;for(let i=0;i<=NP;i++){const p=issPos(tms+(i/NP-0.5)*PER);oPos.set([p.x,p.y,p.z],i*3);oCol.set(inShadow(p,s)?[0.32,0.35,0.55]:[1,0.95,0.69],i*3);}
+ og.attributes.position.needsUpdate=og.attributes.color.needsUpdate=true;og.computeBoundingSphere();}
  const p=issPos(tms),dark=inShadow(p,s);iss.position.copy(p);issG.position.copy(p);issG.visible=!dark;iss.material.color.setHex(dark?0x555C80:0xFFFFFF);
  const up=p.clone().normalize();issL.position.copy(p.clone().add(up.clone().multiplyScalar(0.8)));hLine.geometry.setFromPoints([up.clone().multiplyScalar(RE),p]);
  sunA.position.copy(s.clone().multiplyScalar(RE+4.2));sunA.setDirection(s.clone().negate());sunAL.position.copy(s.clone().multiplyScalar(RE+4.6).add(new THREE.Vector3(0,0.7,0)));
@@ -292,13 +318,14 @@ function syncUI(){const t=new Date(tms+IST);const m=t.getUTCHours()*60+t.getUTCM
 $("#is-time").addEventListener("input",()=>{const t=new Date(tms+IST);const m0=t.getUTCHours()*60+t.getUTCMinutes();tms+=((+$("#is-time").value)-m0)*60000;setMode("pause");syncUI();});
 function setMode(m){mode=m;document.querySelectorAll("[data-ip]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ip===m));}
 document.querySelectorAll("[data-ip]").forEach(b=>b.onclick=()=>setMode(b.dataset.ip));
-$("#is-pass").onclick=setupPass;$("#is-pune").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut){const o=puneW(tms).normalize(),n=onorm();animTo(o.multiplyScalar(Math.cos(0.75)).add(n.multiplyScalar(Math.sin(0.75))).normalize().multiplyScalar(15),new THREE.Vector3(),4500);}else viewPune();};$("#is-sideb").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);viewSide();};
+$("#is-pass").onclick=()=>{if(!SAT){setupPass();return;}const n=PASSES.find(p=>p.vis&&p.end>tms+60000);if(n)showPass(n);};
+$("#is-now").onclick=()=>{setMode("live");tms=Date.now();syncUI();};$("#is-pune").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut){const o=puneW(tms).normalize(),n=onorm();animTo(o.multiplyScalar(Math.cos(0.75)).add(n.multiplyScalar(Math.sin(0.75))).normalize().multiplyScalar(15),new THREE.Vector3(),4500);}else viewPune();};$("#is-sideb").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);viewSide();};
 $("#is-shadow").onclick=()=>{shG.visible=!shG.visible;$("#is-shadow").setAttribute("aria-pressed",shG.visible);};
 $("#is-follow").onclick=()=>{if(zoomedOut||zoom)return;follow=!follow;$("#is-follow").setAttribute("aria-pressed",follow);if(!follow){C.ctl.target.set(0,0,0);viewPune();}};
 C.ctl.minDistance=7.5;C.ctl.maxDistance=1500;
 $("#is-zoom").onclick=()=>{follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut){animTo(sidePos(),new THREE.Vector3(),5000);}else zoomOut();};
 let last=0;function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;dt*=speedOf("#is-speed");
- if(mode==="orbit")tms+=dt*180000;else if(mode==="day")tms+=dt*2880000;
+ if(mode==="orbit")tms+=dt*180000;else if(mode==="day")tms+=dt*2880000;else if(mode==="live")tms=Date.now();
  if(mode!=="pause")syncUI();
  if(zoom){let k=Math.min(1,(performance.now()-zoom.t0)/zoom.dur);const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
   const r0=zoom.p0.distanceTo(zoom.t0v),r1=zoom.p1.distanceTo(zoom.t1),r=r0*Math.pow(r1/r0,e),f=(r-r0)/(r1-r0||1);
@@ -310,8 +337,35 @@ let last=0;function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts
   const hpx=C.st.clientHeight||1,upp=2*D*Math.tan(20*D2R)/hpx,km=110*upp*1000,p10=Math.pow(10,Math.floor(Math.log10(km))),nice=[5,2,1].map(q=>q*p10).find(q=>q<=km);
   $("#is-scale i").style.width=(nice/1000/upp).toFixed(0)+"px";$("#is-scale span").textContent=nice.toLocaleString("en-IN")+" km";}
  requestAnimationFrame(frame);}
-setupPass();update();requestAnimationFrame(frame);
-window.__iss={get zoomed(){return zoomedOut},get t(){return tms},set t(v){tms=v;syncUI();},issPos,sunVec};
+// ---- real orbit: latest published elements (CelesTrak), SGP4 in the browser ----
+const TLE_FALLBACK=["1 25544U 98067A   26335.07125331  .00004085  00000+0  80422-4 0  9997","2 25544  51.6310 194.2028 0007427  83.0568 277.1266 15.49666438597626"];
+let PASSES=[];
+function lookFrom(ms,p){const o=puneW(ms),oh=o.clone().normalize(),rel=p.clone().sub(o),alt=Math.asin(rel.clone().normalize().dot(oh))/D2R;const nth=new THREE.Vector3(0,1,0).sub(oh.clone().multiplyScalar(oh.y)).normalize(),est=nth.clone().cross(oh);return{alt,az:norm(Math.atan2(rel.dot(est),rel.dot(nth))/D2R),range:rel.length()*1000,sAlt:Math.asin(sunVec(ms).dot(oh))/D2R};}
+const DIRS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"],cdir=a=>DIRS[Math.round(a/22.5)%16];
+function findPasses(from,days){const out=[];let cur=null;const step=20000;
+ for(let t=from;t<from+days*86400000;t+=step){const p=issPos(t),L=lookFrom(t,p);
+  if(L.alt>10){const lit=!inShadow(p,sunVec(t)),seen=lit&&L.sAlt<-6;if(!cur)cur={start:t,az0:L.az,max:-1,vis:false,v0:null,v1:null,mag:9};
+   if(L.alt>cur.max){cur.max=L.alt;cur.tmax=t;cur.azm=L.az;}if(seen){cur.vis=true;if(cur.v0===null){cur.v0=t;cur.vaz0=L.az;cur.valt0=L.alt;}cur.v1=t;cur.vaz1=L.az;cur.valt1=L.alt;cur.mag=Math.min(cur.mag,-1.3+5*Math.log10(L.range/1000));}cur.end=t;cur.az1=L.az;}
+  else if(cur){out.push(cur);cur=null;}}
+ return out;}
+function passTable(){const vis=PASSES.filter(p=>p.vis&&p.end>Date.now()-600000).slice(0,8);const el=$("#is-passes");if(!el)return;
+ if(!vis.length){el.innerHTML=`<tbody><tr><td>No visible passes over Pune in the next 5 days: the station crosses only in daylight or inside Earth's shadow. Check again in a few days.</td></tr></tbody>`;return;}
+ el.innerHTML=`<thead><tr><th>Date</th><th>Appears</th><th>Highest</th><th>Disappears</th><th>Brightness</th><th></th></tr></thead><tbody>`+vis.map(p=>{const [d]=fmtIST(p.v0);const fade=p.v1<p.end-30000;
+  return`<tr><td style="white-space:nowrap">${d}</td><td style="white-space:nowrap">${hm(p.v0)} · ${cdir(p.vaz0)} <span class="mu">${p.valt0.toFixed(0)}°</span></td><td style="white-space:nowrap">${hm(p.tmax)} · ${cdir(p.azm)} <b>${p.max.toFixed(0)}°</b></td><td style="white-space:nowrap">${hm(p.v1)} · ${cdir(p.vaz1)} <span class="mu">${p.valt1.toFixed(0)}°${fade?", fades into shadow":""}</span></td><td>${p.mag<-2.5?"very bright":p.mag<-1.5?"bright":"fair"} <span class="mu">(mag ${p.mag.toFixed(1)})</span></td><td><button data-pass="${p.start}">Show</button></td></tr>`;}).join("")+"</tbody>";}
+function showPass(p){setMode("pause");tms=p.v0-60000;syncUI();follow=false;$("#is-follow").setAttribute("aria-pressed",false);if(zoomedOut)animTo(sidePos(),new THREE.Vector3(),3000);else viewSide();$("#isstage").scrollIntoView({behavior:"smooth",block:"center"});}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pass]");if(!b)return;const p=PASSES.find(x=>x.start===+b.dataset.pass);if(p)showPass(p);});
+function useTLE(l1,l2,src){try{const sr=satellite.twoline2satrec(l1,l2);if(!sr||sr.error)return false;SAT=sr;PER=2*Math.PI/sr.no*60000;TLE={src,epoch:(sr.jdsatepoch-2440587.5)*86400000};}catch(e){return false;}
+ const age=(Date.now()-TLE.epoch)/86400000;$("#is-src").innerHTML=`Orbit data: ${src}, published ${fmtIST(TLE.epoch)[0]} (${age<1?Math.round(age*24)+" hours":age.toFixed(1)+" days"} old).${age>10?' <b style="color:#E5533D">This is old: passes may be off by several minutes.</b>':""} The station's position and the passes below are computed in your browser.`;
+ orbKey="";setMode("live");tms=Date.now();syncUI();viewSide();setTimeout(()=>{PASSES=findPasses(Date.now()-600000,5);passTable();},50);return true;}
+async function loadTLE(){if(!window.satellite){$("#is-src").textContent="The orbit library did not load, so a typical orbit is shown instead of the real one.";return;}
+ try{const c=JSON.parse(localStorage.getItem("iss-tle")||"null");if(c&&Date.now()-c.t<6*3600000&&useTLE(c.l1,c.l2,c.src))return;}catch(e){}
+ const tryGet=async(u,parse)=>{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)return null;return parse(await r.text());}catch(e){return null;}finally{clearTimeout(to);}};
+ let got=await tryGet("https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE",t=>{const L=t.trim().split(/\r?\n/);return L.length>=3&&L[1].startsWith("1 ")?{l1:L[1].trim(),l2:L[2].trim(),src:"CelesTrak"}:null;});
+ if(!got)got=await tryGet("https://api.wheretheiss.at/v1/satellites/25544/tles",t=>{const j=JSON.parse(t);return j.line1?{l1:j.line1,l2:j.line2,src:"wheretheiss.at"}:null;});
+ if(got&&useTLE(got.l1,got.l2,got.src)){try{localStorage.setItem("iss-tle",JSON.stringify({...got,t:Date.now()}));}catch(e){}return;}
+ useTLE(TLE_FALLBACK[0],TLE_FALLBACK[1],"stored copy (the live source could not be reached)");}
+setupPass();update();requestAnimationFrame(frame);loadTLE();
+window.__iss={get passes(){return PASSES},get sat(){return !!SAT},get zoomed(){return zoomedOut},get t(){return tms},set t(v){tms=v;syncUI();},issPos,sunVec};
 }
 
 

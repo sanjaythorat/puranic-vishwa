@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>चंद्र, ग्रहणे आणि उपग्रह · Moon, Eclipses and Satellites</title>
+<meta name="description" content="The Moon's tilted orbit with Rahu and Ketu, phases and coming eclipses as seen from Pune; how far and how big the Sun and Moon are; and the International Space Station drawn to scale with its real orbit and the next visible passes over Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.stage{position:relative;height:min(74vh,600px);min-height:400px;border-radius:14px;overflow:hidden;background:#030616;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.over{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.over button,.ctl button{font:inherit;font-size:14.5px;border-radius:999px;padding:6px 12px;cursor:pointer;border:1px solid #2C3566;background:rgba(15,20,48,.85);color:#EEF0FA}
+.over button[aria-pressed="true"]{background:#F2C14E;color:#0F1430;border-color:#F2C14E;font-weight:600}
+.clock{position:absolute;right:10px;bottom:10px;background:rgba(3,6,22,.75);color:#E8ECFF;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35;text-align:right;pointer-events:none}
+.clock b{font-size:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;font-size:15px}
+.ctl button{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.ctl button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.ctl label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctl input[type=range]{width:min(260px,60vw);accent-color:var(--accent)}
+.ctl input[type=date]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ctl input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card p{margin:0 0 10px;font-size:16px}
+.card button{font:inherit;font-size:15px;border-radius:999px;padding:6px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font-weight:600}
+.mount{position:relative;height:min(62vh,480px);min-height:340px;border-radius:14px;overflow:hidden;background:#030616;touch-action:none}
+.mount canvas{display:block;width:100%;height:100%}
+.insets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.inset{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.inset h4{margin:0 0 6px;font-size:1rem}
+.inset canvas{display:block;width:100%;height:160px;border-radius:50%;background:#03050F;max-width:160px;margin:0 auto}
+.inset p{margin:6px 0 0;font-size:14.5px;color:var(--muted);text-align:center}
+.tips{margin:12px 0 0;padding-left:20px;max-width:76ch}
+.tips li{margin:0 0 6px}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.notes a,.sub a{color:var(--link)}
+.err{color:#D9480F}
+.duo{display:grid;gap:12px}
+#mnstage{height:min(68vh,560px);min-height:400px}#mzstage{height:min(52vh,420px);min-height:340px}
+.tag{display:inline-block;background:rgba(3,6,22,.75);color:#E8ECFF;border-radius:14px;padding:5px 12px;font-size:14px;line-height:1.3}
+#mzstage .over{right:156px}
+.ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ecl{border-collapse:collapse;width:100%;font-size:15px}
+.ecl th,.ecl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ecl th{font-size:14px;color:var(--muted);font-weight:600}
+.ecl .mu{color:var(--muted);font-size:14px}.ecl .yes{color:#2F9E44;font-weight:600}
+.ecl button{font:inherit;font-size:14px;border-radius:999px;padding:4px 12px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.olay{position:absolute;inset:0;pointer-events:none;overflow:hidden}.olines{position:absolute;inset:0;width:100%;height:100%}
+.olab{position:absolute;left:0;top:0;white-space:nowrap;font:600 14px/1.25 Mukta,"Noto Sans Devanagari",sans-serif;padding:3px 9px;border-radius:8px;border:1px solid;background:rgba(3,6,22,.8)}
+@media (max-width:600px){.olab{font-size:12.5px;padding:2px 7px}}
+.scalebar{position:absolute;right:10px;bottom:10px;background:rgba(3,6,22,.75);color:#E8ECFF;border-radius:10px;padding:6px 10px;font-size:13.5px;line-height:1.2;text-align:center;pointer-events:none;min-width:80px}
+.scalebar i{display:block;height:4px;background:#E8ECFF;margin:0 auto 4px;border-left:2px solid #fff;border-right:2px solid #fff}
+.strip{overflow-x:auto}.strip svg{display:block;width:100%;min-width:720px;height:auto}
+.strip .st{font-size:15px;fill:var(--muted)}.strip .sb{font-size:15px;font-weight:600;fill:var(--ink)}.strip .sn{font-size:13.5px;fill:var(--ink)}
+.strip .sl{stroke:var(--ink);stroke-width:1.5}.strip .sk{stroke:var(--ink);stroke-width:1.2}.strip .sm{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+.phase{position:absolute;right:10px;top:10px;width:132px;background:rgba(3,6,22,.78);color:#E8ECFF;border-radius:12px;padding:8px;text-align:center;font-size:13.5px;line-height:1.3;pointer-events:none}
+.phase canvas{display:block;width:96px;height:96px;margin:4px auto}.phase .pt{font-size:12.5px;color:#C8CCE8}.phase .pt span{color:#9AA3C7}
+.duo2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.duo2 .ctl label{white-space:normal;flex-wrap:wrap}.duo2 select{max-width:100%}.duo2 input[type=range]{width:min(200px,50vw)}@media (max-width:820px){.duo2{grid-template-columns:1fr}}
+@media (max-width:600px){.phase{width:104px;font-size:12.5px;padding:6px}.phase canvas{width:72px;height:72px}.phase .pt span{display:none}#mzstage .over{right:124px}}
+.stage:fullscreen{height:100%!important;max-height:none;border-radius:0}
+.stage:-webkit-full-screen{height:100%!important;border-radius:0}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html" aria-current="page">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>चंद्र, ग्रहणे आणि उपग्रह<small>The Moon, eclipses and satellites</small></h1>
+<p class="lead">How the Moon's tilted orbit and the nodes Rahu and Ketu make eclipses, which coming eclipses Pune will see, how far and how big the Sun and Moon really are, and where the International Space Station is right now. Part of the <a href="sky-3d.html" style="color:var(--link)">3D sky</a> series.</p>
+<h2 class="sec" id="moon">चंद्राची फेरी, राहू-केतू आणि ग्रहणे<span>The Moon's orbit, Rahu and Ketu, and eclipses</span></h2>
+<p class="sub">The Moon goes round Earth once a month while Earth goes round the Sun. The Moon's orbit is tilted about 5° to Earth's orbit, so at most new and full moons the Moon passes a little above or below the Sun–Earth line and nothing happens. The tilted orbit crosses the plane of Earth's orbit at two points, the nodes: <b>राहू</b> (Rahu, where the Moon crosses going north) and <b>केतू</b> (Ketu, where it crosses going south). An eclipse needs a new or full Moon close to one of them. The line joining Rahu and Ketu keeps nearly the same direction in space, so about twice a year it points at the Sun. Those weeks are the eclipse seasons.</p>
+<div class="duo">
+<div class="stage" id="mnstage"><canvas id="mncv"></canvas>
+<div class="over" role="group" aria-label="View"><button id="mn-top">View from above</button><button id="mn-side">View from the side</button></div>
+<div class="clock" id="mnclock" style="text-align:left;max-width:min(380px,86%)"></div></div>
+<div class="stage" id="mzstage"><canvas id="mzcv"></canvas>
+<div class="over"><span class="tag">जवळून · Close-up: Earth and Moon</span></div>
+<div class="phase" id="mphase"><div class="pt">पृथ्वीवरून दिसणारा चंद्र<br><span>Moon as seen from Earth</span></div><canvas id="mphc" width="200" height="200"></canvas><div id="mpht"></div></div>
+<div class="clock" id="mzclock" style="text-align:left;max-width:min(380px,90%)"></div></div>
+</div>
+<div class="ctl">
+<button data-mp="pause" aria-pressed="true">⏸ Pause</button><button data-mp="month" aria-pressed="false">▶ One month</button><button data-mp="year" aria-pressed="false">▶ A year</button><button id="mn-next">⏭ Next eclipse</button><button id="mn-today">Today</button><label>Speed <select class="spd" id="mn-speed"><option value="0.12">Very slow</option><option value="0.35">Slow</option><option value="1" selected>Medium</option><option value="2.5">Fast</option></select></label>
+</div>
+<div class="ctl">
+<label>Date <input type="date" id="mn-date"></label>
+<label>Time <input type="range" id="mn-time" min="0" max="1439" step="10"><output id="mn-timeo"></output></label>
+</div>
+<p class="hint">Drag either picture to turn it; scroll or pinch to zoom. The close-up keeps the Sun on its left as Earth moves.</p>
+<div class="three" style="margin-top:14px">
+<div class="card"><h3>Why not every month?</h3><p>At a new Moon the Moon is between Earth and the Sun; at a full Moon it is on the far side of Earth. If the orbits were flat, every new Moon would bring a solar eclipse and every full Moon a lunar eclipse. Because of the 5° tilt, the Moon usually slips past above or below. Only when the Sun is within about 15–18° of Rahu or Ketu can the shadows meet.</p></div>
+<div class="card"><h3>राहू आणि केतू</h3><p>In the Puranas, the asura Svarbhanu slipped among the devas and drank the amrit. The Sun and Moon exposed him, and Vishnu's Sudarshan chakra cut off his head. The immortal head became Rahu and the body Ketu, and they swallow the Sun and Moon in revenge, which is an eclipse. Astronomers took the names for the two nodes, the only places where eclipses can happen. The nodes slide backwards through all 12 rashis in about 18.6 years, which is why Rahu and Ketu move backwards in a panchang.</p></div>
+<div class="card"><h3>What is to scale here</h3><p>Nothing in these two pictures is to scale. The Moon really orbits about 60 Earth radii away (3,84,400 km), so it is drawn much closer, and its 5° tilt is drawn five times steeper so the gap above or below the shadow can be seen. The shadows are shrunk to match, so the Moon touches a shadow in the picture exactly when it would in the sky. Dates and positions come from standard formulas, good to a few minutes.</p></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>पुढील ग्रहणे · Coming eclipses</h3><div style="overflow-x:auto"><table class="ecl" id="mn-list"></table></div><p class="hint" style="margin-top:8px">Times are in IST for Pune and come from the <a href="https://github.com/cosinekitty/astronomy" style="color:var(--link)">Astronomy Engine</a> library, accurate to about a minute. Press <b>Details</b> for every stage of an eclipse with the height of the Moon or Sun above Pune's horizon, and to see it in the model above.</p></div>
+<div class="card" id="mn-detail" style="margin-top:12px" hidden aria-live="polite"></div>
+
+<h2 class="sec" id="sunmoon">सूर्य आणि चंद्र: किती दूर, किती मोठे?<span>The Sun and the Moon: how far, how big</span></h2>
+<p class="sub">The Moon is about 3,84,400 km away; the Sun is about 15 crore km away, 390 times farther. Below, everything is drawn to one scale: Earth is a small blue dot, the Moon a speck 30 Earth-widths away, and the Sun a ball 109 Earths wide, so far off that light, the fastest thing there is, needs more than eight minutes to cross the gap. Press play to send a pulse of light from Earth at its true speed.</p>
+<div class="stage" id="jstage" style="height:min(48vh,380px);min-height:280px"><canvas id="jcv"></canvas>
+<div class="clock" id="jclock" style="top:10px;bottom:auto;left:auto;right:10px;text-align:right"></div></div>
+<div class="ctl">
+<button id="j-play" aria-pressed="false">▶ Travel at light speed</button><button id="j-pause" aria-pressed="true">⏸ Pause</button><button id="j-home">↺ Back to Earth</button><button id="j-moon">Jump to the Moon</button><button id="j-sun">Jump to the Sun</button>
+<label>Speed <select class="spd" id="j-speed"><option value="1" selected>Real speed of light</option><option value="10">10× faster</option><option value="30">30× faster</option><option value="100">100× faster</option></select></label>
+</div>
+<p class="hint">At the real speed of light the pulse reaches the Moon in 1.3 seconds and the Sun in 8 minutes 19 seconds. Choose a faster speed for the long stretch; the strip at the bottom shows the whole trip.</p>
+<div class="duo2" style="margin-top:14px">
+<div class="card"><h3>एकाच आकाराचे का दिसतात? · Why they look the same size</h3>
+<div class="strip"><svg style="min-width:520px" viewBox="0 0 600 250" role="img" aria-label="An eye looking past the Moon to the Sun: the same cone of sight just touches the edges of both">
+<path d="M28 125 L572 63 M28 125 L572 187" stroke="var(--muted)" stroke-dasharray="5 4" fill="none"/>
+<circle cx="28" cy="125" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="31" cy="125" r="3.5" fill="var(--ink)"/>
+<circle cx="146" cy="125" r="13.5" fill="#B9B5AC"/><circle cx="510" cy="125" r="55" fill="#FFC24A"/>
+<text x="146" y="90" text-anchor="middle" class="sb">चंद्र · Moon</text><text x="146" y="172" text-anchor="middle" class="sn">3,474 km wide</text><text x="146" y="192" text-anchor="middle" class="sn">3,84,400 km away</text>
+<text x="510" y="50" text-anchor="middle" class="sb">सूर्य · Sun</text><text x="420" y="215" text-anchor="middle" class="sn">13,92,700 km wide: 400× the Moon</text><text x="420" y="236" text-anchor="middle" class="sn">14,96,00,000 km away: 390× farther</text>
+<text x="300" y="22" text-anchor="middle" class="st">Same angle, about ½°, so the Moon can just cover the Sun</text>
+</svg></div>
+<p class="hint" style="margin:6px 0 0">Not to scale. Drawn truly, if the Moon were a 1 cm bead held 1.1 m from your eye, the Sun would be a 4 m ball 430 m away.</p></div>
+<div class="card"><h3>खग्रास की कंकणाकृती? · Total or annular?</h3>
+<canvas id="ecv" width="400" height="400" style="display:block;width:100%;max-width:260px;margin:4px auto;border-radius:12px"></canvas>
+<div class="ctl" style="margin-top:6px"><label>Moon's distance <input type="range" id="e-moon" min="356500" max="406700" step="100" value="384400"><output id="e-mo"></output></label></div>
+<div class="ctl" style="margin-top:6px"><label>Sun's distance <select id="e-sun"><option value="147.1">January, nearest (14.71 crore km)</option><option value="149.6" selected>Average (14.96 crore km)</option><option value="152.1">July, farthest (15.21 crore km)</option></select></label></div>
+<p id="e-out" style="margin:8px 0 0;font-size:15px"></p>
+<p class="hint" style="margin:6px 0 0">The Moon's orbit is an oval, so its distance changes through the month. Near its closest it looks slightly bigger than the Sun and can cover it completely; near its farthest it is too small, and a solar eclipse leaves a “ring of fire”, as on 6 February 2027.</p></div>
+</div>
+
+<h2 class="sec" id="iss">अंतराळ स्थानक आणि पृथ्वीची सावली<span>The ISS: how high it really is, and how Earth's shadow hides it</span></h2>
+<p class="sub">This picture is drawn to scale. The International Space Station orbits about 420 km up, only 6.6% of Earth's radius: if Earth were a 22 cm football, the ISS would circle just 7 mm above its surface. It goes round Earth every 93 minutes at 7.7 km per second. It shines only by reflected sunlight. Soon after sunset, Pune is already dark but sunlight still reaches the ISS high above, so it glides across the sky as a bright, steady star. Then it flies into Earth's shadow and fades out within a few seconds, often well above the horizon.</p>
+<div class="stage" id="isstage"><canvas id="iscv"></canvas>
+<div class="over" role="group" aria-label="Show"><button id="is-shadow" aria-pressed="true">Earth's shadow</button><button id="is-follow" aria-pressed="false">Follow the ISS</button><button id="is-pune">View over Pune</button><button id="is-sideb">View from the side</button><button id="is-zoom">Zoom out to the Moon</button></div>
+<div class="scalebar" id="is-scale"><i></i><span></span></div>
+<div class="clock" id="isclock" style="text-align:left;max-width:min(380px,calc(100% - 170px));left:10px;right:auto"></div></div>
+<div class="ctl">
+<button data-ip="pause" aria-pressed="true">⏸ Pause</button><button data-ip="orbit" aria-pressed="false">▶ One orbit</button><button data-ip="day" aria-pressed="false">▶ One day</button><button data-ip="live" aria-pressed="false" id="is-now">● Live</button><button id="is-pass">Next visible pass</button><label>Speed <select class="spd" id="is-speed"><option value="0.12">Very slow</option><option value="0.35">Slow</option><option value="1" selected>Medium</option><option value="2.5">Fast</option></select></label>
+</div>
+<div class="ctl">
+<label>Time <input type="range" id="is-time" min="0" max="1439" step="1"><output id="is-timeo"></output></label>
+</div>
+<p class="hint" id="is-src">Loading the station's latest orbit…</p>
+<div class="card" style="margin-top:12px"><h3>पुण्यावरून दिसणारी ISS · Next visible ISS passes over Pune</h3><div style="overflow-x:auto"><table class="ecl" id="is-passes"><tbody><tr><td>Working out the passes…</td></tr></tbody></table></div>
+<p class="hint" style="margin:8px 0 0">Only passes you can actually see are listed: the station at least 10° up, lit by the Sun, while Pune's sky is dark. Directions are compass points (N, NE, E…); heights are degrees above the horizon (90° is straight overhead). A pass that “fades into shadow” disappears in mid-sky as the station enters Earth's shadow. Times are IST and good to about a minute for the next few days.</p></div>
+<div class="card" style="margin-top:14px"><h3>किती दूर? · How far out, to scale</h3>
+<div class="strip"><svg viewBox="0 0 1000 228" role="img" aria-label="A true-scale line from Earth to the Moon, with the ISS, GPS and geostationary satellites marked, and a magnified view of the first 1,000 km">
+<text x="40" y="18" class="st">Earth to the Moon, drawn to true scale</text>
+<line x1="40" y1="70" x2="913" y2="70" class="sl"/>
+<circle cx="25.5" cy="70" r="14.5" fill="#2D63B8"/><circle cx="913.2" cy="70" r="4" fill="#D8D4CC"/>
+<text x="6" y="46" class="sb">पृथ्वी · Earth</text><text x="930" y="46" class="sb" text-anchor="end">चंद्र · Moon · 3,84,400 km</text>
+<line x1="41" y1="70" x2="41" y2="86" class="sk"/><text x="38" y="100" class="sn">ISS · 420 km</text>
+<line x1="85.9" y1="62" x2="85.9" y2="78" class="sk"/><line x1="85.9" y1="78" x2="85.9" y2="108" class="sk" stroke-dasharray="2 2"/><text x="82" y="122" class="sn">GPS · 20,200 km</text>
+<line x1="121.3" y1="62" x2="121.3" y2="78" class="sk"/><text x="121.3" y="52" class="sn">geostationary · 35,786 km</text>
+<text x="520" y="96" class="sn" text-anchor="middle">About 30 Earths would fit side by side in the gap</text>
+<path d="M40 74 L40 172 M42 74 L940 172" class="sm"/>
+<text x="160" y="140" class="st">The first 1,000 km above the ground, magnified 400 times</text>
+<rect x="0" y="172" width="40" height="18" fill="#2D63B8"/><rect x="40" y="172" width="90" height="18" fill="#7FC4FF" opacity=".3"/>
+<line x1="40" y1="190" x2="940" y2="190" class="sl"/>
+<line x1="49" y1="172" x2="49" y2="196" class="sk"/><text x="44" y="214" class="sn">Everest, airliners ~10 km</text>
+<line x1="130" y1="166" x2="130" y2="190" class="sk"/><text x="130" y="162" class="sn" text-anchor="middle">edge of space · 100 km</text>
+<line x1="418" y1="166" x2="418" y2="196" class="sk"/><circle cx="418" cy="180" r="4" fill="#FFF3B0" stroke="#8a7a2a"/><text x="418" y="162" class="sb" text-anchor="middle">ISS · 420 km</text>
+<line x1="526" y1="180" x2="526" y2="196" class="sk"/><text x="526" y="214" class="sn" text-anchor="middle">Hubble · 540 km</text>
+<text x="940" y="214" class="sn" text-anchor="end">1,000 km</text>
+</svg></div>
+<p style="margin-top:10px"><b>If Earth were a 22 cm football</b>, the ISS would fly just 7 mm above it, GPS satellites would be 35 cm out and geostationary satellites 62 cm. The Moon would be a ball the size of a tennis ball about 6.6 m away, across a large room. The ISS goes round Earth 16 times a day; light takes 1.3 seconds to reach the Moon.</p>
+<p class="hint" style="margin:0">Press <b>Zoom out to the Moon</b> above to make the same trip in 3D. The Moon is drawn at its real distance and direction for the time shown, lit by the Sun, so its phase is right too.</p></div>
+<div class="three" style="margin-top:14px">
+<div class="card"><h3>Read the picture</h3><p><b style="color:#FFF3B0">Bright orbit</b>: the part of the ISS orbit in sunlight. <b style="color:#7F88B8">Dim orbit</b>: the part inside Earth's shadow, the dark cylinder stretching away from the Sun. The thin pale shell is the atmosphere, about 100 km thick; the ISS flies four times higher, above almost all of the air. <b style="color:#8BE28B">Green line</b>: the line of sight from Pune when the ISS is above Pune's horizon.</p></div>
+<div class="card"><h3>Why only at dawn and dusk</h3><p>To see the ISS, your sky must be dark but the ISS must be in sunlight. At midnight the station overhead is deep inside Earth's shadow. By day the sky is too bright. For a station passing straight overhead, sunlight reaches it until the Sun is about 20° below your horizon, so the best passes come in the first hour or two after sunset and before sunrise. Around the June solstice, long summer twilight can keep it lit all night.</p></div>
+<div class="card"><h3>Where the data comes from</h3><p>The station's position comes from its latest published orbit (CelesTrak, updated several times a day) and is worked out in your browser with the same SGP4 method used by tracking websites. Its orbit is nudged by air drag and rocket burns, so check again before a pass more than a few days away; NASA's <a href="https://spotthestation.nasa.gov/">Spot the Station</a> can send pass alerts to your phone. The ISS needs no telescope: it is often brighter than Jupiter and crosses the sky in about four to six minutes.</p></div>
+</div>
+
+<p class="notes">Moon and Sun positions use standard approximate formulas; eclipse times and the planets use the <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> library by Don Cross (MIT licence). The ISS orbit is the latest published element set from <a href="https://celestrak.org/">CelesTrak</a>, computed in your browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a> (MIT licence). 3D drawing uses <a href="https://threejs.org/">three.js</a> (MIT licence); coastlines from Natural Earth (public domain). Times are Indian Standard Time.</p>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/astronomy.min.js"></script>
+<script src="lib/satellite.min.js"></script>
+<script src="land-data.js"></script>
+<script src="moon-eclipses.js"></script>
+</body>
+</html>
