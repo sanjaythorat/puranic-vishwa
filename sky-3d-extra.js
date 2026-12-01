@@ -216,18 +216,35 @@ const farG=new THREE.Group();C.scene.add(farG);
 farG.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,42.164)),0x6FA3F0,0.55));
 {const gp=new THREE.Group();gp.rotation.x=55*D2R;gp.add(lineLoop(Array.from({length:181},(_,i)=>eq(i*2,0,26.571)),0x8BE28B,0.45));farG.add(gp);}
 const moonOrb=new THREE.Group();moonOrb.add(lineLoop(Array.from({length:241},(_,i)=>dir(i*1.5,0,384.4)),0xC9C4B8,0.45));C.scene.add(moonOrb);
-const OL=[["ISS · 420 km","#FFF3B0",6.791],["GPS · 20,200 km","#A8E6A8",26.571],["भूस्थिर उपग्रह · geostationary · 35,786 km","#9FC1FF",42.164],["चंद्राची कक्षा · Moon's orbit · ~3,84,400 km","#E8E4DA",384.4]].map(([t,c,r])=>{const l=fixedLabel(t,c,0.036);l.center.set(0.5,-0.15);C.scene.add(l);return{l,r};});
+const olay=document.createElement("div");olay.className="olay";C.st.appendChild(olay);
+const lsvg=document.createElementNS("http://www.w3.org/2000/svg","svg");lsvg.setAttribute("class","olines");olay.appendChild(lsvg);
+const OL=[["ISS · 420 km","#FFF3B0",6.791],["GPS · 20,200 km","#A8E6A8",26.571],["भूस्थिर उपग्रह · geostationary · 35,786 km","#9FC1FF",42.164],["चंद्राची कक्षा · Moon's orbit · ~3,84,400 km","#E8E4DA",384.4]].map(([t,c,r])=>{
+ const el=document.createElement("div");el.className="olab";el.textContent=t;el.style.color=c;el.style.borderColor=c;olay.appendChild(el);
+ const ln=document.createElementNS("http://www.w3.org/2000/svg","line"),dt=document.createElementNS("http://www.w3.org/2000/svg","circle");ln.setAttribute("stroke",c);ln.setAttribute("stroke-width","1.4");dt.setAttribute("r","3.5");dt.setAttribute("fill",c);lsvg.append(ln,dt);
+ return{el,ln,dt,r,c};});
 const c55=Math.cos(55*D2R),s55=Math.sin(55*D2R);
 function issBasis(){const O=RAAN*D2R,i=INC*D2R;return[new THREE.Vector3(Math.cos(O),0,-Math.sin(O)),new THREE.Vector3(-Math.sin(O)*Math.cos(i),Math.sin(i),-Math.cos(O)*Math.cos(i))];}
 const _q=new THREE.Vector3(),_o=new THREE.Vector3();
-function placeOrbitLabels(bases,visFlags){const w=C.st.clientWidth,h=C.st.clientHeight;_o.set(0,0,0).project(C.cam);const placed=[];
- OL.forEach((o,k)=>{const L=o.l;L.visible=false;if(!visFlags[k])return;const [u,v]=bases[k];let maxr=0;const cands=[];
-  for(let j=0;j<72;j++){const a=j*5*D2R;const P=u.clone().multiplyScalar(Math.cos(a)*o.r).add(v.clone().multiplyScalar(Math.sin(a)*o.r));_q.copy(P).project(C.cam);if(_q.z>1)continue;
-   const px=(_q.x+1)/2*w,py=(1-_q.y)/2*h;maxr=Math.max(maxr,Math.hypot(px-(_o.x+1)/2*w,py-(1-_o.y)/2*h));if(_q.x>-0.85&&_q.x<0.85&&_q.y<0.8&&_q.y>-0.5)cands.push({P,px,py});}
-  if(maxr<40||!cands.length)return;cands.sort((a,b)=>a.py-b.py);
-  const lw=L.scale.x/0.728*h,lh=L.scale.y/0.728*h;
-  const ok=c=>placed.every(r=>Math.abs(r.x-c.px)>(r.w+lw)/2+6||Math.abs(r.y-(c.py-lh*0.6))>(r.h+lh)/2+2);
-  const c=cands.find(ok);if(!c)return;L.position.copy(c.P);L.visible=true;placed.push({x:c.px,y:c.py-lh*0.6,w:lw,h:lh});});}const nearOnly=[issL,puneL,sunAL,sunA];
+function placeOrbitLabels(bases,visFlags){const w=C.st.clientWidth,h=C.st.clientHeight;_o.set(0,0,0).project(C.cam);const ox=(_o.x+1)/2*w,oy=(1-_o.y)/2*h;
+ const sr=C.st.getBoundingClientRect(),blk=["#isstage .over","#isclock","#is-scale"].map(q=>{const r=$(q).getBoundingClientRect();return{x0:r.left-sr.left-4,y0:r.top-sr.top-4,x1:r.right-sr.left+4,y1:r.bottom-sr.top+4};});
+ // screen points of every visible ring, so labels avoid all orbit lines
+ const pts=OL.map((o,k)=>{if(!visFlags[k])return[];const [u,v]=bases[k],a=[];for(let j=0;j<144;j++){const t=j*2.5*D2R;const P=u.clone().multiplyScalar(Math.cos(t)*o.r).add(v.clone().multiplyScalar(Math.sin(t)*o.r));_q.copy(P).project(C.cam);if(_q.z>1)continue;a.push({P,x:(_q.x+1)/2*w,y:(1-_q.y)/2*h});}return a;});
+ const allPts=pts.flat(),placed=[];
+ OL.forEach((o,k)=>{o.el.style.display="none";o.ln.setAttribute("visibility","hidden");o.dt.setAttribute("visibility","hidden");if(!visFlags[k])return;
+  const P=pts[k];let maxr=0;P.forEach(p=>{maxr=Math.max(maxr,Math.hypot(p.x-ox,p.y-oy));});if(maxr<40)return;
+  o.el.style.display="block";const bw=o.el.offsetWidth,bh=o.el.offsetHeight;let best=null;
+  for(let j=0;j<P.length;j+=2){const p=P[j];if(p.x<8||p.x>w-8||p.y<8||p.y>h-8)continue;let dx=p.x-ox,dy=p.y-oy,dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
+   for(const L of [34,58,86]){const ax=p.x+dx*L,ay=p.y+dy*L;const bx=dx>=0?ax:ax-bw,by=ay-bh/2+dy*bh*0.35;const b={x0:bx,y0:by,x1:bx+bw,y1:by+bh};
+    if(b.x0<6||b.y0<6||b.x1>w-6||b.y1>h-6)continue;const hit=r=>!(b.x1<r.x0||b.x0>r.x1||b.y1<r.y0||b.y0>r.y1);if(blk.some(hit)||placed.some(hit))continue;
+    let cross=0;for(const q of allPts)if(q.x>b.x0-5&&q.x<b.x1+5&&q.y>b.y0-5&&q.y<b.y1+5)cross++;
+    if(Math.hypot(ox-(b.x0+b.x1)/2,oy-(b.y0+b.y1)/2)<30)cross+=50;
+    const score=cross*1000+L+b.y0*0.3;if(!best||score<best.score)best={score,b,p,ax,ay};}}
+  if(!best){o.el.style.display="none";return;}
+  const b=best.b;o.el.style.transform=`translate(${b.x0.toFixed(0)}px,${b.y0.toFixed(0)}px)`;placed.push({x0:b.x0-4,y0:b.y0-4,x1:b.x1+4,y1:b.y1+4});
+  const ex=Math.max(b.x0,Math.min(b.x1,best.p.x)),ey=Math.max(b.y0,Math.min(b.y1,best.p.y));
+  o.ln.setAttribute("x1",best.p.x.toFixed(1));o.ln.setAttribute("y1",best.p.y.toFixed(1));o.ln.setAttribute("x2",ex.toFixed(1));o.ln.setAttribute("y2",ey.toFixed(1));o.dt.setAttribute("cx",best.p.x.toFixed(1));o.dt.setAttribute("cy",best.p.y.toFixed(1));
+  o.ln.setAttribute("visibility","visible");o.dt.setAttribute("visibility","visible");});}
+const nearOnly=[issL,puneL,sunAL,sunA];
 function moonVec(ms){const M=moon(ms);const v=eclToEq(M.lon,M.lat,oblq(ms));return{p:new THREE.Vector3(v[0],v[2],-v[1]).multiplyScalar(M.dist/1000),d:M.dist};}
 let zoom=null,zoomedOut=false;
 function animTo(pos,tgt,dur){zoom={t0:performance.now(),dur,p0:C.cam.position.clone(),t0v:C.ctl.target.clone(),p1:pos,t1:tgt};C.ctl.enabled=false;}
