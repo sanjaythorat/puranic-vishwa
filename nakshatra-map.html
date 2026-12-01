@@ -28,10 +28,10 @@ h1 small{display:block;font-weight:400;font-size:.55em;color:var(--muted);margin
 .ctl-p{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 0}.ctl-p input[type=range]{width:min(240px,50vw);accent-color:var(--accent)}
 .poles{margin-top:10px}.poles figure{max-width:780px;margin:0 auto!important}.poles figure[hidden]{display:none}
 .poles figure{margin:0;background:#0B1230;border-radius:14px;padding:10px 6px 6px}.poles figcaption{color:#E8ECFF;font-weight:700;font-size:16px;padding:0 8px}.poles figcaption small{font-weight:400;color:#A6AECB;margin-left:6px}
-svg.pole{display:block;width:100%;height:auto}svg.pole text{font-family:Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#070B1E;stroke-width:5px;stroke-linejoin:round}
-svg.pole .prs{font-size:28px;font-weight:700;fill:#FF9F43}svg.pole .pcn{font-size:24px;font-style:italic;fill:#8FA6E8}svg.pole .pce{font-size:17px}svg.pole .psn{font-size:22px;fill:#FFE2A8}
-svg.pole .pbn{font-size:21px;fill:#C9D4F2}svg.pole .phn{font-size:32px;font-weight:700;fill:#FFD166}svg.pole .ppn{font-size:26px;font-weight:700}svg.pole .phz{font-size:22px;fill:#FFB347}svg.pole .prh{font-size:18px;fill:#7F8BB8}svg.pole .ppole{font-size:26px;fill:#7F8BB8}
-@media (max-width:600px){svg.pole .phn{font-size:46px}svg.pole .prs{font-size:36px}svg.pole .ppn{font-size:34px}svg.pole .pcn{font-size:30px}svg.pole .pce,svg.pole .pbn,svg.pole .psn,svg.pole .prh{display:none}svg.pole .phz{display:none}}
+svg.pole{display:block;width:100%;height:auto}svg.pole text{font-family:Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:rgba(7,11,30,.8);stroke-width:3px;stroke-linejoin:round}
+svg.pole .prs{font-size:21px;font-weight:600;fill:#FF9F43;opacity:.85}svg.pole .pcn{font-size:24px;font-style:italic;fill:#8FA6E8}svg.pole .pce{font-size:17px}svg.pole .psn{font-size:22px;fill:#FFE2A8}
+svg.pole .pbn{font-size:21px;fill:#C9D4F2}svg.pole .phn{font-size:23px;font-weight:600;fill:#FFD166}svg.pole .ppn{font-size:19px;font-weight:600}svg.pole .phz{font-size:22px;fill:#FFB347}svg.pole .prh{font-size:18px;fill:#7F8BB8}svg.pole .ppole{font-size:26px;fill:#7F8BB8}
+@media (max-width:600px){svg.pole .phn{font-size:34px}svg.pole .prs{font-size:28px}svg.pole .ppn{font-size:27px}svg.pole .pcn{font-size:26px}svg.pole .pce,svg.pole .pbn,svg.pole .psn,svg.pole .prh{display:none}svg.pole .phz{display:none}}
 svg.pole.few .pce,svg.pole.few .pbn,svg.pole.few .psn,svg.pole.few .fs,svg.pole.few .prs2{display:none}svg.pole.few .pcn{font-size:21px;opacity:.75}svg.pole .cl{opacity:.5}
 svg.pole .phl{cursor:pointer}svg.pole .phl:hover .phn,svg.pole .phl:focus .phn{fill:#fff}svg.pole .phl:focus{outline:none}
 svg.map .pl{cursor:pointer}svg.map .pln{font:700 24px Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#0B1230;stroke-width:5px}svg.map .pl:focus{outline:none}svg.map .pl:focus circle{stroke:#fff}
@@ -373,16 +373,17 @@ function build(h){const svg=$("#pole-"+h);const ms=when(),lst0=((gmst(ms)+LON)%3
  // Magellanic Clouds
  if(h==="S"){[[80.89,-69.76,30,26],[13.19,-72.83,14,10]].forEach(([ra,dec,a,b])=>{const[x,y]=proj(h,ra,dec,lst);o+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="rgba(200,210,255,.18)" stroke="rgba(200,210,255,.4)"/>`;});}
  // constellation names
- SKY.cons.forEach(([ab,mr,en,ra,dec])=>{if(!(h==="N"?dec>8:dec<-8))return;const[x,y,r]=proj(h,ra,dec,lst);if(r>RR-20)return;o+=`<text x="${x}" y="${y}" text-anchor="middle" class="pcn">${mr}<tspan x="${x}" dy="22" class="pce">${en}</tspan></text>`;});
+ const SKIP=new Set(["Ari","Tau","Gem","Cnc","Leo","Vir","Lib","Sco","Sgr","Cap","Aqr","Psc","Cas","UMa","Cru","Lyr"]);
+ SKY.cons.forEach(([ab,mr,en,ra,dec])=>{if(SKIP.has(ab)||!(h==="N"?dec>8:dec<-8))return;const[x,y,r]=proj(h,ra,dec,lst);if(r>RR-20)return;o+=`<text x="${x}" y="${y}" text-anchor="middle" class="pcn">${mr}<tspan x="${x}" dy="22" class="pce">${en}</tspan></text>`;});
  // Saptarishi star names
  if(h==="N")SAPTA.forEach(([id,mr,en,ra,dec])=>{const[x,y]=proj(h,ra,dec,lst);o+=`<text x="${x}" y="${y-12}" text-anchor="middle" class="psn">${mr}</text>`;});
  // bright star names
  SKY.names.forEach(([n,ra,dec])=>{if(!inH(dec)||!(n in BRIGHT)||BRIGHT[n]===null)return;const[x,y,r]=proj(h,ra,dec,lst);if(r>RR-14)return;o+=`<text x="${x+10}" y="${y+18}" class="pbn">${BRIGHT[n]?BRIGHT[n]+" · ":""}${n}</text>`;});
  // highlights
  HL.filter(x=>x[1]===h).forEach(([k,hh,ra,dec,mr,en])=>{const[x,y]=proj(h,ra,dec,lst);const big=k!=="saptarishi"&&k!=="sharmishtha"&&k!=="magellan";
-  o+=`<g class="phl" data-pk="${k}" tabindex="0" role="button" aria-label="${en}">${big?`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#FFD166" stroke-width="2.5"/>`:""}${(()=>{const L={mitra:[22,10,"start"],trishanku:[-22,10,"end"],agastya:[-22,-14,"end"],magellan:[0,58,"middle"],arundhati:[-24,22,"end"],saptarishi:[0,-44,"middle"]}[k]||[0,-22,"middle"];return`<text x="${x+L[0]}" y="${y+L[1]}" text-anchor="${L[2]}" class="phn">${mr}</text>`;})()}<circle cx="${x}" cy="${y}" r="34" fill="transparent"/></g>`;});
+  o+=`<g class="phl" data-pk="${k}" tabindex="0" role="button" aria-label="${en}">${big?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#FFD166" stroke-width="1.8" opacity=".85"/>`:""}${(()=>{const L={mitra:[22,10,"start"],trishanku:[-22,10,"end"],agastya:[-22,-14,"end"],magellan:[0,58,"middle"],arundhati:[-24,22,"end"],saptarishi:[0,-44,"middle"]}[k]||[0,-22,"middle"];return`<text x="${x+L[0]}" y="${y+L[1]}" text-anchor="${L[2]}" class="phn">${mr}</text>`;})()}<circle cx="${x}" cy="${y}" r="34" fill="transparent"/></g>`;});
  // grahas on the ecliptic
- if(window.PLANETS){const P=window.PLANETS.pos(ms);window.PLANETS.G.forEach(([k,mr,en,c,r])=>{const p=P[k];const[ra,dec]=ecl2eq(p.l+ay,p.b);if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);o+=`<g class="pl" data-pl="${k}" tabindex="0" role="button" aria-label="${en}"><circle cx="${x}" cy="${y}" r="${r*1.25}" fill="${c}" stroke="#0B1230" stroke-width="2"/><text x="${x}" y="${y-r*1.25-8}" text-anchor="middle" class="ppn" fill="${c}">${mr}</text><circle cx="${x}" cy="${y}" r="24" fill="transparent"/></g>`;});}
+ if(window.PLANETS){const P=window.PLANETS.pos(ms),used=[];window.PLANETS.G.forEach(([k,mr,en,c,r])=>{const p=P[k];const[ra,dec]=ecl2eq(p.l+ay,p.b);if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);let ly=y-r*0.9-6;while(used.some(([ux,uy])=>Math.abs(ux-x)<60&&Math.abs(uy-ly)<22))ly-=22;used.push([x,ly]);o+=`<g class="pl" data-pl="${k}" tabindex="0" role="button" aria-label="${en}"><circle cx="${x}" cy="${y}" r="${r*0.9}" fill="${c}" stroke="#0B1230" stroke-width="1.5"/><text x="${x}" y="${ly}" text-anchor="middle" class="ppn" fill="${c}">${mr}</text><circle cx="${x}" cy="${y}" r="24" fill="transparent"/></g>`;});}
  // Pune's horizon at this moment
  if(turn){let hp="",pen=false;for(let A=0;A<=360;A+=2){const a=A*D2R,p=LAT*D2R;const dec=Math.asin(Math.cos(p)*Math.cos(a))/D2R,H=Math.atan2(-Math.sin(a),-Math.sin(p)*Math.cos(a))/D2R;const ra=lst0-H;if(!inH(dec)){pen=false;continue;}const[x,y]=proj(h,ra,dec,lst);hp+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);pen=true;}
 
