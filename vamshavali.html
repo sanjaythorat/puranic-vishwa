@@ -120,17 +120,17 @@ li.grp>ul{border-left-style:dashed}
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html" aria-current="page">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html" aria-current="page">देव-ऋषी-राजवंश · Family tree</a></nav>
 <header>
   <h1>Puranic Family Tree of Gods, Sages and Kings</h1>
   <p class="sub">The lineages of gods, sages, asuras and kings in the Mahabharata, Ramayana and Puranas, traced from Brahma. Open a person to see each spouse and the children born to each. Groups like the Adityas, Vasus, Rudras, gandharvas and apsaras appear under their parents. Tap a name for details.</p>
 </header>
-<div class="bar"><nav class="tabs" aria-label="Views"><a href="#tree" data-view="tree">Family tree</a><a href="#mahabharata" data-view="mahabharata">Mahabharata figures</a><a href="#sky" data-view="sky">Planets and stars</a></nav><div class="bar-in" id="treebar">
+<div class="bar"><nav class="tabs" aria-label="Views"><a href="#sky" data-view="sky">Planets and stars</a><a href="#tree" data-view="tree">Family tree</a><a href="#mahabharata" data-view="mahabharata">Mahabharata figures</a></nav><div class="bar-in" id="treebar">
   <input class="search" id="q" type="search" placeholder="Search a name, e.g. Yayati, Shukra, Kubera" aria-label="Search names">
   <button class="btn" id="expand">Open all</button>
   <button class="btn" id="collapse">Close all</button>
 </div></div>
-<main id="view-tree" class="view">
+<main id="view-tree" class="view" hidden>
   <div class="jumps" id="jumps" aria-label="Quick jumps"></div>
   <nav class="crumbs" id="crumbs" aria-label="Current branch"></nav>
   <div class="tree-wrap"><ul class="tree" id="tree"></ul></div>
@@ -141,7 +141,7 @@ li.grp>ul{border-left-style:dashed}
   <p class="intro">The people of the Mahabharata on one page, with their parents, spouses and line of descent. Tap a name for full details, or go to their place in the tree.</p>
   <div id="mbh"></div>
 </main>
-<main id="view-sky" class="view" hidden>
+<main id="view-sky" class="view">
   <p class="intro">Many celestial bodies are members of these families. The Moon’s 27 wives are the nakshatras, Jupiter is the devas’ guru and Venus the asuras’, and the Great Bear is seven of Brahma’s sons. Star identifications follow common modern usage; older texts sometimes differ.</p>
   <div id="sky"></div>
 </main>
@@ -683,7 +683,7 @@ function sheet(id){
   el.classList.add("open");el.scrollTop=0;
 }
 function locate(id){
-  if(location.hash&&location.hash!=="#tree"){history.replaceState(null,"","#tree");showView();}
+  if(location.hash!=="#tree"){history.replaceState(null,"","#tree");showView();}
   if(focus&&!pathTo(id).includes(focus))focus=null;
   query="";$("#q").value="";
   for(const a of pathTo(id).slice(0,-1))open.add(a);
@@ -759,9 +759,9 @@ function card(id,sky){
 const section=([t,sub,ids],sky)=>`<section class="sec"><h2>${t}</h2>${sub?`<p class="sec-sub">${sub}</p>`:""}<div class="cards">${ids.filter(x=>N[x]).map(x=>card(x,sky)).join("")}</div></section>`;
 $("#mbh").innerHTML=MBH.map(s=>section(s,false)).join("");
 $("#sky").innerHTML=SKYSECS.map(s=>section(s,true)).join("");
-const VIEWS=["tree","mahabharata","sky"];
+const VIEWS=["sky","tree","mahabharata"];
 function showView(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"tree";
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"sky";
   VIEWS.forEach(x=>{$("#view-"+x).hidden=x!==v;});
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.view===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   $("#treebar").hidden=v!=="tree";

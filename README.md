@@ -1,13 +1,12 @@
 # पुराण आणि आकाश · Puranic lineages and the sky
 
-Ten interactive pages, all plain static HTML:
+Nine interactive pages, all plain static HTML:
 
-- `nakshatra-map.html` – rashis and nakshatras in the real sky
-- `milky-way.html` – the Milky Way across the zodiac
+- `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date
+- `milky-way.html` – the Milky Way across the zodiac, and a zoomable map of our galaxy from above with the Local Group (pictures hotlinked from Wikimedia Commons, credits on the page); `galaxy.html` now redirects here
 - `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility
 - `solar-system.html` (+ `solar-data.js`) – Sun, planets and moons to scale with real photos (hotlinked from Wikimedia Commons; credits on the page)
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
-- `galaxy.html` – zoomable top-down map of the Milky Way and the Local Group
 - `sky-3d.html` (+ `sky-data.js`, `zodiac-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, zodiac and the navagraha around the Sun, equatorial vs alt-az mounts
 - `moon-eclipses.html` (+ `moon-eclipses.js`, `land-data.js`, `lib/`) – Moon orbit with Rahu–Ketu, phases, coming eclipses from Pune, Sun–Moon distances and sizes, the ISS on its real orbit (CelesTrak elements) with visible passes over Pune
 - `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates

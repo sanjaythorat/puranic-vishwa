@@ -84,7 +84,7 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html" aria-current="page">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html" aria-current="page">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>आकाश का फिरते?<small>Why the sky moves: Earth inside the sphere of stars, in 3D</small></h1>
 <p class="lead">The stars are so far away that, for us, they are fixed on a vast sphere. What moves is Earth: it spins once a day and goes round the Sun once a year. Switch between the view from space and the view of a person standing in Pune, change the time, and watch what each motion does to the sky.</p>
@@ -372,8 +372,8 @@ function sprite(txt,col="#E8ECFF",size=34,scale=1,bg){scale*=1.55;const c=docume
 const st=$("#hstage"),cv=$("#hcv");
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
 const scene=new THREE.Scene();scene.background=new THREE.Color("#030616");
-const cam=new THREE.PerspectiveCamera(45,1,0.1,600);cam.position.set(0,64,76);
-const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=20;ctl.maxDistance=190;ctl.enablePan=false;
+const cam=new THREE.PerspectiveCamera(45,1,0.1,600);cam.position.set(0,128,0.01);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=20;ctl.maxDistance=260;ctl.enablePan=false;
 scene.add(new THREE.AmbientLight(0x505a80,0.55));const sunLight=new THREE.PointLight(0xfff2d8,1.6,0,0);scene.add(sunLight);
 const ORB=12,R1=27,R2=31,R3=35.5; // orbit radius; nakshatra ring R1..R2; rashi ring R2..R3
 // ecliptic plane disc
@@ -508,7 +508,8 @@ function update(){
  const dayNow=`Sky now: <b style="color:${sAlt>0?"#9FD0FF":sAlt>-18?"#FFC08A":"#C8CCFF"}">${skyNow}</b> (Sun ${sAlt.toFixed(0)}°)`;
  $("#hclock").innerHTML=`<b>${t.toUTCString().slice(5,16)}</b> · ${t.toISOString().slice(11,16)} IST<br>${dayNow}<br>Sun in <b style="color:#FFD166">${RAS[js][0]} ${RAS[js][1]}</b> · ${NAK[which(ls)[1]]}<br>Overhead: <b style="color:#FFD166">${RAS[jz][0]} ${RAS[jz][1]}</b> · ${NAK[iz]}${Math.abs(bz)>16?` <span style="color:#FF8A75">(zenith ${Math.abs(bz).toFixed(0)}° ${bz>0?"north":"south"} of the zodiac)</span>`:""}<br>Rising (लग्न): <b style="color:#FF8BE2">${RAS[jl][0]} ${RAS[jl][1]}</b> · Opposite the Sun: <b style="color:#FF8A75">${RAS[ja][0]}</b>`;
 }
-function resize(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+let autoTop=true;const topD=()=>128*Math.max(1,0.95/cam.aspect);ctl.addEventListener("start",()=>{autoTop=false;});
+function resize(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(autoTop){cam.position.set(0,topD(),0.01);ctl.update();}}
 new ResizeObserver(resize).observe(st);
 let last=0;
 function frame(ts){let dt=last?Math.min(0.1,(ts-last)/1000):0;last=ts;
@@ -526,7 +527,7 @@ $("#h-place").addEventListener("change",e=>{const v=e.target.value;$("#h-custom"
 const tog=(id,obj)=>{$(id).onclick=()=>{obj.visible=!obj.visible;$(id).setAttribute("aria-pressed",obj.visible);};};
 tog("#h-nak",nakGroup);tog("#h-gra",graG);$("#h-eq").onclick=()=>{eqPlane.visible=eqRim.visible=!eqPlane.visible;$("#h-eq").setAttribute("aria-pressed",eqPlane.visible);};
 $("#h-full").onclick=()=>{const f=st.requestFullscreen||st.webkitRequestFullscreen;if(document.fullscreenElement)document.exitFullscreen();else if(f)f.call(st);};
-$("#h-top").onclick=()=>{cam.position.set(0,128,0.01);ctl.update();};$("#h-side").onclick=()=>{cam.position.set(0,12,104);ctl.update();};tog("#h-con",band);tog("#h-zone",zones);
+$("#h-top").onclick=()=>{cam.position.set(0,topD(),0.01);ctl.update();};$("#h-side").onclick=()=>{cam.position.set(0,12,104);ctl.update();};tog("#h-con",band);tog("#h-zone",zones);
 // tap a ring segment for its stories
 let SL=(()=>{try{return localStorage.getItem("story-lang")||"mr"}catch(e){return"mr"}})(),ST="hindu",curK=null;
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;

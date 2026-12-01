@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>आकाशगंगा आणि राशी · The Milky Way across the zodiac</title>
+<title>आकाशगंगा · The Milky Way: across the rashis and from above</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,15 +51,38 @@ td .en{display:block;color:var(--muted);font-size:14px}
 td.rs{color:var(--rs);font-weight:700;white-space:nowrap}
 tbody tr{cursor:pointer}
 .notes{font-size:14.5px;color:var(--muted);max-width:75ch;margin-top:26px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.levels{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+.levels button,.tool button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+.levels button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.gbox{position:relative;height:min(78vh,640px);min-height:420px;border-radius:14px;overflow:hidden;background:#03050F;touch-action:none;cursor:grab}
+.gbox.drag{cursor:grabbing}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:10px;border:1px solid #2C3566;background:rgba(15,20,48,.85);color:#EEF0FA;font:600 20px/1 Mukta,sans-serif;cursor:pointer}
+.tool{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:15px}
+.tool output{font-variant-numeric:tabular-nums;font-weight:600}
+.info h3{margin:0;font-size:1.5rem;line-height:1.15}
+.info h3 span{font-size:.62em;color:var(--muted);font-weight:400;margin-left:8px}
+.info dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:10px 0 0}
+.info dt{color:var(--muted)}.info dd{margin:0}
+.info a,.notes a,.sub a{color:var(--link,#0E7FA0)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0 0 8px}
+.chart{height:260px}
+.chart svg{display:block;width:100%;height:100%}
+
 </style>
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html" aria-current="page">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html" aria-current="page">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
-<h1>आकाशगंगा आणि राशी<small>The Milky Way across the 12 rashis</small></h1>
-<p class="lead">The Milky Way is our own galaxy seen edge-on, a pale river of light circling the whole sky. It crosses the zodiac in two places: faintly between <b style="color:var(--rs)">वृषभ</b> and <b style="color:var(--rs)">मिथुन</b>, where we look out towards the galaxy’s edge, and brilliantly in <b style="color:var(--rs)">वृश्चिक</b> and <b style="color:var(--rs)">धनु</b>, where its centre lies. In between it swings far north through Cassiopeia and Cygnus and far south through Puppis and Centaurus. Brighter shading on the map means a brighter, denser Milky Way. The violet labels name the part of our galaxy you are looking into in each direction, from the central bulge to the spiral arms and the outer disc.</p>
-<div class="controls">
+<h1>आकाशगंगा<small>The Milky Way across the 12 rashis, and our galaxy seen from above</small></h1>
+<p class="lead">The Milky Way is our own galaxy seen edge-on, a pale river of light circling the whole sky. It crosses the zodiac in two places: faintly between <b style="color:var(--rs)">वृषभ</b> and <b style="color:var(--rs)">मिथुन</b>, where we look out towards the galaxy’s edge, and brilliantly in <b style="color:var(--rs)">वृश्चिक</b> and <b style="color:var(--rs)">धनु</b>, where its centre lies. In between it swings far north through Cassiopeia and Cygnus and far south through Puppis and Centaurus. Brighter shading on the map means a brighter, denser Milky Way. The violet labels name the part of our galaxy you are looking into in each direction, from the central bulge to the spiral arms and the outer disc. Further down, <a href="#above" style="color:var(--rs)">see our galaxy from above</a> and where the Sun sits in it.</p>
+<div class="controls" id="top-map">
   <div class="seg" role="group" aria-label="Map layout">
     <button data-o="sky" aria-pressed="true">Sky view</button>
     <button data-o="read" aria-pressed="false">Left to right</button>
@@ -88,6 +111,37 @@ tbody tr{cursor:pointer}
 <p class="sub">Months show when each rashi stands highest in the sky at about 9 pm. The best Milky Way nights are in June, July and August, when Vrishchika and Dhanu are high in the south after dark.</p>
 <div class="tbl"><table><thead><tr><th>Rashi</th><th>Highest at 9 pm</th><th>The Milky Way here</th></tr></thead><tbody id="rt"></tbody></table></div>
 <p class="notes">To see the Milky Way you need a moonless night (around amavasya) and a place well away from city lights; from inside a city it is usually invisible. From Pune, at about 18.5° N, the bright core in Dhanu climbs well up in the southern sky, and in March to May you can even see Crux and Centaurus low in the south. Rashis use the Lahiri (Chitrapaksha) sidereal zodiac. The map reaches 72° either side of the ecliptic so the whole Milky Way fits, which stretches shapes sideways near the top and bottom edges. Arm positions follow the standard picture of our galaxy from radio and infrared surveys; in visible light, dust lets us see only the nearer parts of the farther arms. The Milky Way outline is from the d3-celestial project and star positions from the Hipparcos catalogue. The “highest at 9 pm” months are approximate and shift about two hours earlier each month.</p>
+
+<h2 class="sec" id="above">आपली दीर्घिका वरून<span style="display:block;font-size:.62em;font-weight:400;color:var(--muted)">Our galaxy seen from above, and where we are in it</span></h2>
+<p class="sub">No camera has ever left the Milky Way, so this map is drawn from measurements: radio maps of gas, star distances from the Gaia satellite, and the motions of stars. The background picture is NASA's artist's impression built from those surveys. Every star, nebula and cluster sits at its real distance and direction from the Sun, and the other galaxies are shown with real telescope photos. Zoom from the whole Local Group of galaxies down to the stars next door, and tap anything to learn about it.</p>
+<div class="levels" role="group" aria-label="Zoom level">
+<button data-lv="0">Local Group</button><button data-lv="1">Galaxy and satellites</button><button data-lv="2" aria-pressed="true">The disc from above</button><button data-lv="3">Our neighbourhood</button><button data-lv="4">The nearest bright stars</button>
+</div>
+<div class="gbox" id="g-box"><canvas id="g-cv" aria-label="Zoomable map of the Milky Way"></canvas><div class="zoom"><button id="g-zi" aria-label="Zoom in">+</button><button id="g-zo" aria-label="Zoom out">−</button></div></div>
+<div class="tool">
+<button id="g-play" aria-pressed="false">▶ Rotate the galaxy</button><button id="g-reset">Reset time</button>
+<span>Time: <output id="g-t">today</output></span>
+</div>
+<p class="hint">Drag to move, scroll or pinch to zoom, tap a labelled object for details. The galaxy is seen from above its north pole, so it turns clockwise.</p>
+<div class="info" id="g-info" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap the Sun, a spiral arm label, a nebula, a cluster or a galaxy to see its details here.</p></div>
+
+<h2 class="sec">आकाशगंगा कशी फिरते<span>How the galaxy turns</span></h2>
+<div class="two">
+<div class="card"><h3>The Sun's orbit</h3><p>The Sun and its planets travel round the galactic centre at about 230 km per second, roughly 830,000 km an hour, yet one lap takes about 230 million years. One lap ago, the first dinosaurs were just appearing. Press <b>Rotate the galaxy</b> and watch the counter.</p><h3>Why the arms do not wind up</h3><p>In the animation, every star keeps the same speed, so stars near the centre lap faster and the arms twist tighter and tighter. Real galaxies have kept their arms for billions of years, so the arms cannot be fixed groups of stars. They behave like traffic jams: stars and gas crowd together as they pass through an arm, form new bright stars there, and move on.</p></div>
+<div class="card"><h3>The rotation curve and dark matter</h3><p>If most of the galaxy's mass were the stars we see near the centre, outer stars should move more slowly, as outer planets do. Instead their speed stays almost flat. Something unseen, called dark matter, adds about 5 times more mass than all the stars and gas together.</p><div class="chart" id="g-rc"></div></div>
+</div>
+
+<h2 class="sec">आकाशात भुजा कुठे दिसतात<span>Where the arms lie in our sky</span></h2>
+<p class="sub">Looking along the plane of the galaxy, we see the arms edge-on as the band of the Milky Way. See them across the rashis on the <a href="#top-map">map at the top of this page</a>.</p>
+<div class="tbl"><table><thead><tr><th>Direction</th><th>Galactic longitude</th><th>Constellations</th><th>What you look into</th><th>Best evenings from Pune</th></tr></thead><tbody>
+<tr><td>Towards the centre</td><td>0°</td><td>धनु Sagittarius, वृश्चिक Scorpius</td><td>The Sagittarius and Scutum–Centaurus arms, the bulge and the galactic centre: the brightest, richest part of the Milky Way</td><td>June–August</td></tr>
+<tr><td>Along our orbit</td><td>90°</td><td>हंस Cygnus</td><td>Down the length of our own Orion Spur; the Great Rift dust lanes</td><td>August–October</td></tr>
+<tr><td>Away from the centre</td><td>180°</td><td>वृषभ Taurus, सारथी Auriga, मिथुन Gemini</td><td>Out through the Perseus arm to the thin outer edge; a faint Milky Way</td><td>December–February</td></tr>
+<tr><td>Behind our orbit</td><td>270°</td><td>नौकातल Carina, Vela</td><td>Along the Carina arm, with the Carina Nebula</td><td>February–April, low in the south</td></tr>
+</tbody></table></div>
+<p class="notes">The spiral arm shapes are simplified from radio and maser surveys (Reid et al. 2019 and others) and are uncertain on the far side of the galaxy, which is hidden behind the centre. Distances use the same values as the rest of this site and are rounded; the positions of very distant objects can be off by a few thousand light years. Objects above or below the disc are shown at their position projected onto the plane. 1 light year (ly) ≈ 9.5 trillion km.</p>
+<p class="notes">Pictures, hotlinked from Wikimedia Commons: the Milky Way from above, NASA/JPL-Caltech/ESO/R. Hurt (<a href="https://commons.wikimedia.org/wiki/File:Artist%E2%80%99s_impression_of_the_Milky_Way.jpg">source</a>); Andromeda, Adam Evans, CC BY 2.0 (<a href="https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg">source</a>); Triangulum, ESO, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg">source</a>); Large Magellanic Cloud, ESO, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:LMC_snapped_by_the_ESO_1-metre_Schmidt_telescope.jpg">source</a>); Small Magellanic Cloud, CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:SMC_-_Noirlab2030b.jpg">source</a>); Barnard's Galaxy, ESO, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Barnard%27s_Galaxy.jpg">source</a>); IC 10, Brainandforce, CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:IC_10_(true_color).jpg">source</a>). Galaxy photos are scaled to each galaxy's size but their orientation on the map is only illustrative.</p>
+
 </div>
 <script>
 const R=[{"mr": "मेष", "tr": "Mesha", "en": "Aries", "sym": "♈", "m": ["डिसेंबर मध्य", "mid-Dec"], "note": "The Milky Way is not in this sign. Look far to the north, where it runs through Perseus and Cassiopeia."}, {"mr": "वृषभ", "tr": "Vrishabha", "en": "Taurus", "sym": "♉", "m": ["जानेवारी मध्य", "mid-Jan"], "note": "The Milky Way brushes the sign’s eastern edge through Auriga and Perseus. The Galactic anticentre, the direction pointing away from our galaxy’s core, sits on the Vrishabha–Mithuna border."}, {"mr": "मिथुन", "tr": "Mithuna", "en": "Gemini", "sym": "♊", "m": ["फेब्रुवारी मध्य", "mid-Feb"], "note": "The winter Milky Way crosses the ecliptic here, flowing between Gemini and Orion into Monoceros. It is wide but faint, because we are looking out towards the galaxy’s edge."}, {"mr": "कर्क", "tr": "Karka", "en": "Cancer", "sym": "♋", "m": ["मार्च मध्य", "mid-Mar"], "note": "The band has moved south through Canis Major and Puppis; Cancer itself lies clear of it."}, {"mr": "सिंह", "tr": "Simha", "en": "Leo", "sym": "♌", "m": ["एप्रिल मध्य", "mid-Apr"], "note": "The Milky Way is far south in Puppis and Vela, low on the southern horizon from Pune."}, {"mr": "कन्या", "tr": "Kanya", "en": "Virgo", "sym": "♍", "m": ["मे मध्य", "mid-May"], "note": "The band runs far south through Vela, Crux and Centaurus. Virgo looks away from the galaxy’s dust, which is why it is so rich in distant galaxies."}, {"mr": "तूळ", "tr": "Tula", "en": "Libra", "sym": "♎", "m": ["जून मध्य", "mid-Jun"], "note": "The band lies low in the south through Centaurus and Lupus, climbing towards Scorpius."}, {"mr": "वृश्चिक", "tr": "Vrishchika", "en": "Scorpio", "sym": "♏", "m": ["जुलै मध्य", "mid-Jul"], "note": "The bright Milky Way begins: the tail of Scorpius lies inside it, with rich star fields around Antares."}, {"mr": "धनु", "tr": "Dhanu", "en": "Sagittarius", "sym": "♐", "m": ["ऑगस्ट मध्य", "mid-Aug"], "note": "The brightest and densest part of the whole Milky Way, with the Galactic Centre, the Lagoon Nebula and the Scutum star cloud. This is the classic Milky Way photograph."}, {"mr": "मकर", "tr": "Makara", "en": "Capricorn", "sym": "♑", "m": ["सप्टेंबर मध्य", "mid-Sep"], "note": "The band turns north through Aquila towards Cygnus, splitting into two streams around the dark Great Rift. Capricorn itself is clear."}, {"mr": "कुंभ", "tr": "Kumbha", "en": "Aquarius", "sym": "♒", "m": ["ऑक्टोबर मध्य", "mid-Oct"], "note": "The Milky Way is far north in Cygnus; Aquarius lies in an empty-looking part of the sky."}, {"mr": "मीन", "tr": "Meena", "en": "Pisces", "sym": "♓", "m": ["नोव्हेंबर मध्य", "mid-Nov"], "note": "The band runs far north through Cassiopeia; Pisces itself is clear."}];
@@ -124,6 +178,186 @@ $("#jumps").innerHTML=R.map((r,j)=>`<button data-jump="${j}">${r.sym}\ufe0e ${es
 $("#rt").innerHTML=R.map((r,j)=>`<tr data-i="${j}"><td class="rs">${r.sym}\ufe0e ${esc(r.mr)}<span class="en">${esc(r.tr)} · ${esc(r.en)}</span></td><td class="mo">${esc(r.m[0])}<span class="en">${esc(r.m[1])}</span></td><td>${esc(r.note)}</td></tr>`).join("");
 $("#hint").textContent=HINT.sky;setSize();window.addEventListener("resize",setSize);
 requestAnimationFrame(()=>scrollToLon(255,false));window.addEventListener("load",()=>scrollToLon(255,false));
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R0=26000; // Sun to galactic centre, ly
+// world frame: GC at origin, y up, Sun at (0,-R0); seen from the north galactic pole, rotation is clockwise and longitude 90° points left
+function fromSun(l,b,d){const dp=d*Math.cos(b*Math.PI/180),a=l*Math.PI/180;return [-dp*Math.sin(a),-R0+dp*Math.cos(a)];}
+// objects: [id, name_mr, name_en, kind, l, b, d(ly), level-range [min px/ly], skymap key, text]
+const OBJ=[
+["gc","आकाशगंगेचा केंद्रबिंदू","Galactic Centre (Sgr A*)","Supermassive black hole",0,0,26000,0,"dso:galactic-centre","A black hole of about 4 million Suns, hidden behind dust in धनु (Sagittarius). Stars whip round it in a few years; its first image came in 2022."],
+["m42","मृग तेजोमेघ","Orion Nebula (M42)","Star-forming nebula",209.0,-19.4,1344,0.01,"dso:orion-nebula","The nearest big star nursery, on the inner edge of our Orion Spur."],
+["pleiades","कृत्तिका","Pleiades (M45)","Open star cluster",166.6,-23.5,444,0.03,"dso:pleiades","About 100 million years old, so these blue stars were born when dinosaurs lived."],
+["hyades","रोहिणी शकट","Hyades","Open star cluster",180.1,-22.1,153,0.05,"dso:hyades","The nearest star cluster, the V-shaped face of the Bull."],
+["beehive","पुष्य गुच्छ","Beehive (M44)","Open star cluster",205.9,32.5,577,0.03,"dso:beehive","An old cluster of about 1,000 stars in कर्क (Cancer)."],
+["betel","काक्षी","Betelgeuse","Red supergiant",199.8,-9.0,640,0.03,"star:betelgeuse","Orion's shoulder; a red supergiant that will explode as a supernova within about 100,000 years."],
+["rigel","राजन्य","Rigel","Blue supergiant",209.2,-25.3,860,0.03,"star:rigel","Orion's foot, about 120,000 times as bright as the Sun."],
+["antares","ज्येष्ठा","Antares","Red supergiant",351.9,15.1,550,0.03,"star:antares","The heart of the Scorpion, in the Upper Scorpius star-forming region."],
+["deneb","हंसपुच्छ","Deneb","White supergiant",84.3,2.0,1550,0.015,null,"The tail of the Swan, one of the most luminous stars visible to the eye; its distance is uncertain."],
+["polaris","ध्रुव","Polaris","Pole star (yellow supergiant)",123.3,26.5,433,0.03,null,"Marks the north celestial pole; from Pune it is only 18.5° above the northern horizon."],
+["crab","","Crab Nebula (M1)","Supernova remnant",184.6,-5.8,6500,0.006,null,"The wreck of a star that exploded in 1054, seen by Chinese astronomers."],
+["rosette","","Rosette Nebula","Star-forming nebula",206.3,-2.1,5200,0.006,null,"A glowing rose of hydrogen around the young cluster NGC 2244."],
+["lagoon","","Lagoon Nebula (M8)","Star-forming nebula",6.0,-1.2,4100,0.006,"dso:lagoon","In the Sagittarius arm; visible to the eye from a dark site."],
+["eagle","","Eagle & Omega Nebulae (M16, M17)","Star-forming nebulae",16.0,0,5600,0.006,"dso:omega-eagle","Home of the Pillars of Creation, in the Sagittarius arm."],
+["carina","","Carina Nebula","Star-forming nebula",287.6,-0.6,8500,0.004,null,"One of the biggest nebulae in the galaxy, home of the giant star Eta Carinae."],
+["dcl","","Double Cluster","Open star clusters",135.0,-3.6,7500,0.004,null,"Two young clusters in the Perseus arm, side by side in the sky near ययाति (Perseus)."],
+["vycma","","VY Canis Majoris","Red hypergiant",239.4,-4.4,3900,0.006,null,"One of the largest stars known, about 1,400 times the Sun's width."],
+["mucep","","Mu Cephei (Garnet Star)","Red supergiant",99.3,1.5,3000,0.006,null,"A deep red supergiant, one of the largest stars visible to the eye."],
+["rsgc1","","RSGC1 cluster","Red supergiant cluster",25.3,-0.2,21000,0.001,null,"A hidden cluster of red supergiants, among them some of the largest stars known; invisible to the eye behind dust."],
+["wd1","","Westerlund 1","Super star cluster",339.6,-0.4,13000,0.001,null,"The most massive young star cluster in the galaxy."],
+["omcen","","Omega Centauri","Globular cluster",309.1,15.0,17000,0.001,"dso:omega-centauri","About 10 million old stars in the halo; perhaps the core of a swallowed dwarf galaxy."],
+["m13","","Hercules Cluster (M13)","Globular cluster",59.0,40.9,22200,0.001,null,"A ball of several hundred thousand stars in the halo above the disc."],
+["m22","","M22","Globular cluster",9.9,-7.6,10600,0.002,null,"One of the nearest globular clusters, in धनु (Sagittarius)."],
+["sirius","व्याध","Sirius",'Star',227.2,-8.9,8.6,0.6,"star:sirius","The brightest star in the night sky, 8.6 light years away."],
+["acen","मित्र","Alpha Centauri",'Star system',315.7,-0.7,4.4,0.6,null,"The nearest star system; its small red star Proxima has planets."],
+["procyon","प्रश्वा","Procyon",'Star',213.7,13.0,11.5,0.6,"star:procyon","A yellow-white star with a white-dwarf companion."],
+["altair","श्रवण","Altair",'Star',47.7,-8.9,16.7,0.6,"star:altair","Spins so fast it is flattened at the poles."],
+["vega","अभिजीत","Vega",'Star',67.4,19.2,25,0.6,null,"Was the pole star 12,000 years ago and will be again."],
+["fomal","मीनास्य","Fomalhaut",'Star',20.5,-64.9,25,0.6,"star:fomalhaut","Surrounded by a ring of dust where planets may be forming."],
+["arct","स्वाती","Arcturus",'Star',15.1,69.1,37,0.6,"star:arcturus","An old orange giant passing through our neighbourhood fast."],
+["capella","ब्रह्महृदय","Capella",'Star',162.6,4.6,43,0.6,"star:capella","Two yellow giant stars orbiting each other."],
+["pollux","प्लक्ष","Pollux",'Star',192.2,23.3,34,0.6,"star:pollux","An orange giant with a planet."],
+["aldeb","रोहिणी","Aldebaran",'Star',181.0,-20.2,65,0.6,"star:aldebaran","Lies in front of the Hyades cluster, not part of it."],
+["regulus","मघा","Regulus",'Star',226.4,48.9,79,0.6,"star:regulus","Spins so fast it is close to flying apart."],
+];
+// satellites and Local Group: [name, l, b, d, radius ly, text]
+const GAL=[
+["LMC","Large Magellanic Cloud","मोठा मॅगेलनिक मेघ",280.5,-32.9,160000,7000,"Our largest satellite galaxy, too far south to see from Pune."],
+["SMC","Small Magellanic Cloud","लहान मॅगेलनिक मेघ",302.8,-44.3,200000,3500,"A dwarf galaxy being pulled apart by the Milky Way and the LMC."],
+["SGR","Sagittarius Dwarf Galaxy","",5.6,-14.2,65000,5000,"Being torn apart by our galaxy; its stars stream around the Milky Way. It lies behind the galactic centre."],
+["M31","Andromeda Galaxy (M31)","देवयानी दीर्घिका",121.2,-21.6,2500000,110000,"The nearest big galaxy, larger than ours. It is approaching at about 110 km/s and will merge with the Milky Way in about 4.5 billion years."],
+["M33","Triangulum Galaxy (M33)","त्रिकोण दीर्घिका",133.6,-31.3,2730000,30000,"The third-largest galaxy of the Local Group."],
+["N6822","Barnard's Galaxy (NGC 6822)","",25.3,-18.4,1600000,4000,"A small irregular galaxy in धनु."],
+["IC10","IC 10","",119.0,-3.3,2200000,4000,"A dwarf galaxy forming stars rapidly, hidden behind the Milky Way's dust."]];
+// spiral arms: name, radius at the Sun's azimuth (ly), colour, angular span [from,to] in degrees relative to the Sun's azimuth
+const ARMS=[["Norma arm",13000,"#7FB0FF",[-120,260]],["Scutum–Centaurus arm",16300,"#9DC4FF",[-90,300]],["Sagittarius–Carina arm",21500,"#B7D3FF",[-110,250]],["Perseus arm",32000,"#A9C8FF",[-130,230]],["Outer arm",42000,"#8EA9E0",[-90,190]]];
+const PITCH=Math.tan(13*Math.PI/180),PHIS=-Math.PI/2;
+const armPt=(R,dp)=>{const phi=PHIS+dp*Math.PI/180;const r=R*Math.exp(PITCH*(phi-PHIS));return [r*Math.cos(phi),r*Math.sin(phi),r,phi];};
+// particles
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const gau=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const P=[];
+ARMS.forEach(([n,R,c,[a0,a1]])=>{const N=/Scutum|Perseus/.test(n)?2600:1500;for(let i=0;i<N;i++){const dp=a0+(a1-a0)*rnd();const[x,y,r]=armPt(R,dp);if(r<5000||r>56000)continue;const w=700+r*0.025;const ang=Math.atan2(y,x);P.push([r+gau()*w,ang+gau()*0.02,rnd()<0.06?2:0]);}});
+// Orion Spur: a short local branch
+for(let i=0;i<700;i++){const dp=-28+56*rnd();const phi=PHIS+dp*Math.PI/180;const r=26300*Math.exp(0.32*(phi-PHIS))+gau()*700;P.push([r,phi+gau()*0.01,rnd()<0.06?2:0]);}
+for(let i=0;i<2400;i++){const r=-11000*Math.log(1-rnd()*0.985)+800;P.push([r,rnd()*Math.PI*2,1]);}
+for(let i=0;i<1600;i++){const r=Math.abs(gau())*4200;P.push([r,rnd()*Math.PI*2,3]);}
+// bar
+for(let i=0;i<900;i++){const t=gau()*5200,u=gau()*1500,ba=Math.PI/2-0.52;const x=t*Math.cos(ba)-u*Math.sin(ba),y=t*Math.sin(ba)+u*Math.cos(ba);P.push([Math.hypot(x,y),Math.atan2(y,x),3]);}
+const PC=["rgba(200,222,255,.95)","rgba(220,215,205,.35)","rgba(255,120,180,.95)","rgba(255,214,150,.75)"];
+// view
+const box=$("#g-box"),cv=$("#g-cv"),ctx=cv.getContext("2d");
+const LV=[{c:[-990000,-600000],w:3400000},{c:[0,-20000],w:560000},{c:[0,-2000],w:118000},{c:[0,-R0],w:7000},{c:[0,-R0],w:160}];
+let view={cx:0,cy:-2000,w:118000},target=null,T=0,playing=false,last=0;
+const V=220/3.086e13*3.156e13/1; // not used
+const vel=230, // km/s
+ lyPerMyrAt=vel*3.156e13/9.461e12; // ly per Myr at 230 km/s ≈ 767
+function sunAt(t){const om=-lyPerMyrAt*t/R0;return [R0*Math.cos(PHIS+om),R0*Math.sin(PHIS+om)];}
+let W=0,H=0,dpr=1;
+function size(){dpr=window.devicePixelRatio||1;W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw();}
+const sc=()=>W/view.w;
+const toS=(x,y)=>[W/2+(x-view.cx)*sc(),H/2-(y-view.cy)*sc()];
+const toW=(sx,sy)=>[view.cx+(sx-W/2)/sc(),view.cy-(sy-H/2)/sc()];
+let hits=[];
+// real pictures: the Milky Way from above (artist's impression from survey data) and photos of the other galaxies
+const WM="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const pic=(p,w)=>{const i=new Image();i.referrerPolicy="no-referrer";i.decoding="async";i.onload=()=>draw();i.src=WM+p+"/"+w+"px-"+p.split("/").pop();return i;};
+const MWI=pic("4/4f/Artist%E2%80%99s_impression_of_the_Milky_Way.jpg",1280),MWW=142800,MWC=[0,1430];
+// [image, fraction of the picture's width filled by the galaxy, rotation]
+const GPIC={M31:[pic("9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg",500),0.95,-0.55],M33:[pic("6/64/VST_snaps_a_very_detailed_view_of_the_Triangulum_Galaxy.jpg",500),0.62,0],LMC:[pic("1/1c/LMC_snapped_by_the_ESO_1-metre_Schmidt_telescope.jpg",500),0.75,0],SMC:[pic("5/5e/SMC_-_Noirlab2030b.jpg",500),0.7,0],N6822:[pic("e/ee/Barnard%27s_Galaxy.jpg",500),0.6,0],IC10:[pic("4/43/IC_10_%28true_color%29.jpg",500),0.55,0]};
+const ARM_IMG=[["Scutum–Centaurus arm",21400,21900],["Sagittarius–Carina arm",-16700,14500],["Norma arm",16700,5000],["Perseus arm",-14300,-29500],["Outer arm",-30900,-27100]];
+// labels are queued, then placed without overlapping, each on a dark tag so it stays readable over the picture
+let LQ=[];
+function label(x,y,t,o={}){LQ.push({x,y,t,o,p:o.p||0});}
+function flushLabels(){const placed=[];LQ.sort((a,b)=>b.p-a.p);
+ for(const L of LQ){const f=L.o.s||14;ctx.font=`${L.o.b?"700 ":"600 "}${f}px Mukta,"Noto Sans Devanagari",sans-serif`;const w=ctx.measureText(L.t).width,h=f+6;
+  const al=L.o.a||"left";const base=al==="center"?L.x-w/2:al==="right"?L.x-w:L.x;
+  const tries=L.o.fixed?[[0,0]]:[[0,0],[-(w+16)*(al==="left"?1:0),0],[0,-h-4],[0,h+4],[-(w+16)*(al==="left"?1:0),-h-4]];
+  let ok=null;for(const [dx,dy] of tries){const r={x0:base+dx-4,y0:L.y+dy-f,x1:base+dx+w+4,y1:L.y+dy+6};if(r.x0<2||r.x1>W-2||r.y0<2||r.y1>H-2)continue;if(placed.some(q=>!(r.x1<q.x0||r.x0>q.x1||r.y1<q.y0||r.y0>q.y1))){continue;}ok=[r,dx,dy];break;}
+  if(!ok)continue;const [r,dx,dy]=ok;placed.push(r);
+  if(!L.o.nobg){ctx.fillStyle="rgba(3,5,15,.72)";const rr=6;ctx.beginPath();ctx.moveTo(r.x0+rr,r.y0);ctx.arcTo(r.x1,r.y0,r.x1,r.y1,rr);ctx.arcTo(r.x1,r.y1,r.x0,r.y1,rr);ctx.arcTo(r.x0,r.y1,r.x0,r.y0,rr);ctx.arcTo(r.x0,r.y0,r.x1,r.y0,rr);ctx.fill();}
+  ctx.textAlign="left";ctx.fillStyle=L.o.c||"#E8ECFF";ctx.fillText(L.t,base+dx,L.y+dy);}
+ LQ=[];}
+function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle="#03050F";ctx.fillRect(0,0,W,H);hits=[];LQ=[];const s=sc();
+ const rot=-lyPerMyrAt*T;const [gx,gy]=toS(0,0);
+ const imgW=MWW*s,useImg=MWI.complete&&MWI.naturalWidth>0&&T===0&&imgW<4200;
+ let g=ctx.createRadialGradient(gx,gy,0,gx,gy,60000*s);g.addColorStop(0,"rgba(120,130,190,.16)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,60000*s,0,7);ctx.fill();
+ if(useImg){const [ix,iy]=toS(MWC[0]-MWW/2,MWC[1]+MWW/2),iw=MWW*s;if(iw>6){ctx.save();ctx.globalCompositeOperation="lighter";ctx.globalAlpha=Math.min(1,(4200-iw)/1400);ctx.drawImage(MWI,ix,iy,iw,iw);ctx.restore();}}
+ else{g=ctx.createRadialGradient(gx,gy,0,gx,gy,48000*s);g.addColorStop(0,"rgba(255,225,170,.55)");g.addColorStop(0.12,"rgba(255,210,160,.25)");g.addColorStop(0.5,"rgba(140,160,230,.10)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,48000*s,0,7);ctx.fill();
+  const ps=Math.max(0.9,Math.min(2.2,s*400));
+  for(const [r,a,k] of P){const an=a+rot/Math.max(r,1500);const x=r*Math.cos(an),y=r*Math.sin(an);const [px,py]=toS(x,y);if(px<-5||py<-5||px>W+5||py>H+5)continue;ctx.fillStyle=PC[k];ctx.fillRect(px,py,k===2?ps*1.6:ps,k===2?ps*1.6:ps);}}
+ // arm labels at disc zooms
+ if(s>0.0025&&s<0.06&&T===0){
+  if(useImg)ARM_IMG.forEach(([n,x,y])=>{const[px,py]=toS(x,y);if(px>40&&px<W-40&&py>20&&py<H-20){label(px,py,n,{c:"#CFE0FF",s:15,a:"center",p:5});hits.push([px,py,40,{arm:n}]);}});
+  else ARMS.forEach(([n,R,c,[a0,a1]])=>{const[x,y]=armPt(R,a0+(a1-a0)*0.62);const[px,py]=toS(x,y);if(px>40&&px<W-40&&py>20&&py<H-20){label(px,py,n,{c:"#CFE0FF",s:15,a:"center",p:5});hits.push([px,py,40,{arm:n}]);}});
+  const[ox,oy]=toS(...(()=>{const phi=PHIS+0.25;const r=26300*Math.exp(0.32*0.25);return[r*Math.cos(phi),r*Math.sin(phi)];})());label(ox,oy+22,"Orion Spur (our arm)",{c:"#CFE0FF",a:"center",s:14,p:6});hits.push([ox,oy+14,40,{arm:"Orion Spur"}]);
+  label(gx,gy+34,"Central bar and bulge",{c:"#FFE2A8",a:"center",s:14,p:4});}
+ // Local Group galaxies
+ GAL.forEach(([id,n,mr,l,b,d,rad,txt])=>{const[x,y]=fromSun(l,b,d);const[px,py]=toS(x,y);const pr=Math.max(2.5,rad*s);if(px<-pr*2||py<-pr*2||px>W+pr*2||py>H+pr*2)return;
+   const G=GPIC[id];
+   if(G&&G[0].complete&&G[0].naturalWidth&&pr>5){const im=G[0],w=2*pr/G[1],h=w*im.naturalHeight/im.naturalWidth;ctx.save();ctx.globalCompositeOperation="lighter";ctx.translate(px,py);ctx.rotate(G[2]);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();}
+   else{const gg=ctx.createRadialGradient(px,py,0,px,py,pr);gg.addColorStop(0,"rgba(255,235,200,.9)");gg.addColorStop(1,"rgba(170,180,255,0)");ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(px,py,pr,pr*(id==="M31"?0.45:0.75),id==="M31"?-0.6:0.3,0,7);ctx.fill();}
+   if((s<0.004||rad*s>6)&&!(s<0.0008&&["LMC","SMC","SGR"].includes(id))){label(px+Math.min(pr,40)*0.7+8,py+5,(mr?mr+" · ":"")+n.replace(/ \(.*\)/,""),{s:15,p:7});hits.push([px,py,Math.max(20,Math.min(pr,60)),{gal:id}]);}});
+ if(s<0.0008){label(gx+12,gy-12,"आकाशगंगा · Milky Way (us)",{b:1,s:15,p:9,c:"#FFE2A8"});hits.push([gx,gy,24,{id:"gc"}]);}
+ // stars, clusters and nebulae: dots always drawn, names placed where they fit
+ const pri={gc:9,m42:6,pleiades:6,betel:6,rigel:5,antares:5,deneb:5,polaris:5,sirius:8,acen:8};
+ OBJ.forEach(o=>{const[id,mr,en,kind,l,b,d,minS,key]=o;if(s<minS||s<0.0008)return;if(T>0&&id!=="gc"&&d>2000)return;if(id!=="gc"&&d>3000&&s>0.3)return;const[x,y]=id==="gc"?[0,0]:fromSun(l,b,d);
+   const[sx0,sy0]=sunAt(T);const[px,py]=toS(id==="gc"?0:x+sx0-0,id==="gc"?0:y+sy0+R0);if(px<-20||py<-20||px>W+20||py>H+20)return;
+   const col=/Red|red/.test(kind)?"#FF8A5C":/Globular/.test(kind)?"#FFE08A":/nebula|Nebula|remnant/.test(kind)?"#FF8BE2":/cluster|Cluster/.test(kind)?"#9FD4FF":"#F4F6FF";
+   ctx.fillStyle=col;ctx.strokeStyle="#03050F";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px,py,id==="gc"?5:4,0,7);ctx.fill();ctx.stroke();
+   label(px+9,py+5,mr?`${mr} · ${en.replace(/ \(.*\)/,"")}`:en.replace(/ \(.*\)/,""),{s:14,c:col==="#F4F6FF"?"#E8ECFF":col,p:pri[id]||(d<100?4:2)});hits.push([px,py,16,{id}]);});
+ // the Sun
+ const [sx,sy]=sunAt(T),[spx,spy]=toS(sx,sy);ctx.strokeStyle="#FFD166";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(spx,spy,8,0,7);ctx.stroke();ctx.fillStyle="#FFD166";ctx.beginPath();ctx.arc(spx,spy,3,0,7);ctx.fill();
+ if(s>=0.0008){label(spx+13,spy-10,"सूर्य · You are here",{c:"#FFD166",b:1,s:16,p:10});hits.push([spx,spy,18,{sun:1}]);}
+ if(s>0.02&&T===0){const L=Math.min(W,H)*0.42;[[0,"towards the centre: धनु Sagittarius"],[90,"हंस Cygnus"],[180,"away from the centre: वृषभ Taurus"],[270,"नौकातल Carina"]].forEach(([l,t])=>{const a=l*Math.PI/180;const ex=spx-L*Math.sin(a),ey=spy-L*Math.cos(a);ctx.strokeStyle="rgba(140,160,220,.35)";ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(spx,spy);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);label(ex,ey+(l===0?-6:l===180?16:4),t,{c:"#AFC0F0",a:l===90?"left":l===270?"right":"center",s:13.5,p:1});});}
+ flushLabels();
+ // scale bar
+ const nice=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,1000000,2000000];let len=nice[0];for(const n of nice)if(n*s<W*0.28)len=n;
+ ctx.fillStyle="#E8ECFF";ctx.fillRect(16,H-22,len*s,3);ctx.font="600 13px Mukta,sans-serif";ctx.textAlign="left";ctx.lineWidth=4;ctx.strokeStyle="rgba(3,5,15,.9)";const st=len>=1e6?`${len/1e6} million light years`:`${len.toLocaleString("en-IN")} light years`;ctx.strokeText(st,16,H-30);ctx.fillStyle="#E8ECFF";ctx.fillText(st,16,H-30);
+ if(useImg&&s>0.0008&&s<0.06){ctx.font="12px Mukta,sans-serif";ctx.textAlign="right";ctx.fillStyle="rgba(200,210,240,.75)";ctx.fillText("Picture: NASA/JPL-Caltech/ESO/R. Hurt",W-12,H-10);}
+}
+// interaction
+function fitLG(){const pts=[[0,0]].concat(GAL.filter(g=>!["LMC","SMC","SGR"].includes(g[0])).map(g=>fromSun(g[3],g[4],g[5])));const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const w=Math.max((x1-x0)*1.45,(y1-y0)*1.4*(W/Math.max(H,1)));return{cx:(x0+x1)/2+ (x1-x0)*0.08,cy:(y0+y1)/2,w};}
+function setLevel(i){LV.forEach((_,k)=>document.querySelector(`[data-lv="${k}"]`).setAttribute("aria-pressed",k===i));const L=LV[i];target=i===0?fitLG():{cx:L.c[0],cy:L.c[1],w:L.w};if(i>=3){const[sx,sy]=sunAt(T);target.cx=sx;target.cy=sy;}animate();}
+document.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>setLevel(+b.dataset.lv)));
+function zoomAt(f,sx=W/2,sy=H/2){const[wx,wy]=toW(sx,sy);view.w=Math.max(60,Math.min(1.2e7,view.w*f));const[nx,ny]=toW(sx,sy);view.cx+=wx-nx;view.cy+=wy-ny;target=null;document.querySelectorAll("[data-lv]").forEach(b=>b.setAttribute("aria-pressed","false"));draw();}
+$("#g-zi").onclick=()=>zoomAt(0.5);$("#g-zo").onclick=()=>zoomAt(2);
+box.addEventListener("wheel",e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(Math.exp(e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+const ptrs=new Map();let moved=0,pinch=0;
+box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;box.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;box.classList.add("drag");if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}});
+box.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p[0],dy=e.clientY-p[1];
+ if(ptrs.size===1){view.cx-=dx/sc();view.cy+=dy/sc();moved+=Math.abs(dx)+Math.abs(dy);target=null;ptrs.set(e.pointerId,[e.clientX,e.clientY]);draw();}
+ else{ptrs.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const r=box.getBoundingClientRect();if(pinch)zoomAt(pinch/d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=99;}});
+const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(!ptrs.size)box.classList.remove("drag");pinch=0;
+ if(moved<6&&e.type==="pointerup"){const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const[hx,hy,hr,o] of hits){const d=Math.hypot(hx-x,hy-y);if(d<hr&&d<bd){bd=d;best=o;}}if(best)show(best);}};
+box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+function animate(){const step=()=>{if(!target)return;const k=0.18;view.cx+=(target.cx-view.cx)*k;view.cy+=(target.cy-view.cy)*k;view.w=Math.exp(Math.log(view.w)+(Math.log(target.w)-Math.log(view.w))*k);draw();if(Math.abs(Math.log(view.w/target.w))>0.01||Math.hypot(view.cx-target.cx,view.cy-target.cy)>view.w*0.002)requestAnimationFrame(step);else{view={...target};target=null;draw();}};requestAnimationFrame(step);}
+// time
+const fmtT=t=>t<1?"today":t<1000?`${Math.round(t)} million years from now`:`${(t/1000).toFixed(2)} billion years from now`;
+function tick(ts){if(!playing)return;const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;T+=dt*40;$("#g-t").textContent=fmtT(T)+` · ${(T/230).toFixed(2)} laps of the Sun`;draw();requestAnimationFrame(tick);}
+$("#g-play").onclick=()=>{playing=!playing;$("#g-play").setAttribute("aria-pressed",playing);$("#g-play").textContent=playing?"⏸ Pause":"▶ Rotate the galaxy";if(playing){last=0;if(view.w<60000)setLevel(2);requestAnimationFrame(tick);}};
+$("#g-reset").onclick=()=>{T=0;$("#g-t").textContent="today";draw();};
+// details
+function show(o){let h="";
+ if(o.sun)h=`<h3>सूर्य<span>The Sun: you are here</span></h3><dl><dt>Distance from the centre</dt><dd>about 26,000 light years</dd><dt>Orbit speed</dt><dd>about 230 km/s</dd><dt>One lap</dt><dd>about 230 million years</dd></dl><p>We live on the inner edge of a small branch called the Orion Spur, between the Sagittarius and Perseus arms, about 65 light years above the mid-plane of the disc. See our own planets on the <a href="solar-system.html">Solar System page</a>.</p>`;
+ else if(o.arm)h=`<h3>${esc(o.arm)}</h3><p>${{"Orion Spur":"Our home: a short branch about 10,000 light years long, holding the Orion Nebula, Betelgeuse, Rigel, the Pleiades region and the Sun.","Perseus arm":"The next arm outwards, about 6,500 light years away towards Perseus and Cassiopeia. It holds the Double Cluster and the Crab Nebula's neighbourhood.","Sagittarius–Carina arm":"The next arm inwards, about 5,000 light years towards the centre. The Lagoon, Eagle, Omega and Carina nebulae lie in it.","Scutum–Centaurus arm":"One of the two major arms, full of young star clusters; it starts at the end of the central bar.","Norma arm":"An inner arm close to the bar, mostly hidden from us behind dust.","Outer arm":"The faint outermost arm, about 42,000 light years from the centre."}[o.arm]||""}</p>`;
+ else if(o.gal){const g=GAL.find(x=>x[0]===o.gal);h=`<h3>${esc(g[2]||g[1])}<span>${g[2]?esc(g[1]):""}</span></h3><dl><dt>Distance</dt><dd>${g[5].toLocaleString("en-IN")} light years</dd><dt>Size</dt><dd>about ${(g[6]*2).toLocaleString("en-IN")} light years across</dd></dl><p>${esc(g[7])}</p>`;}
+ else{const x=OBJ.find(z=>z[0]===o.id);const[id,mr,en,kind,l,b,d,,key,txt]=x;h=`<h3>${esc(mr||en)}<span>${mr?esc(en):""}</span></h3><dl><dt>Type</dt><dd>${esc(kind)}</dd><dt>Distance</dt><dd>${d.toLocaleString("en-IN")} light years</dd><dt>Galactic longitude</dt><dd>${l}°</dd></dl><p>${esc(txt)}${key?` <a href="nakshatra-map.html#o-${encodeURIComponent(key)}">See it on the sky map →</a>`:""}</p>`;}
+ $("#g-info").innerHTML=h;}
+new ResizeObserver(size).observe(box);
+// rotation curve chart
+{const el=$("#g-rc");const d=()=>{const W=el.clientWidth,H=el.clientHeight,l=44,r=W-14,t=14,bt=H-36;const X=k=>l+(r-l)*k/60,Y=v=>bt-(bt-t)*v/300;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rotation speed against distance from the centre"><style>text{font:12px Mukta,sans-serif;fill:var(--muted)}</style>`;
+ for(let v=0;v<=300;v+=100)s+=`<line x1="${l}" x2="${r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let k=0;k<=60;k+=20)s+=`<text x="${X(k)}" y="${bt+16}" text-anchor="middle">${k}k</text>`;
+ s+=`<text x="${(l+r)/2}" y="${H-4}" text-anchor="middle">distance from the centre (thousand light years)</text><text x="12" y="${t+4}">km/s</text>`;
+ let obs="",kep="";for(let k=1;k<=60;k+=1){const v=k<6?230*(1-Math.exp(-k/1.6)):230-0.25*(k-26);obs+=(k===1?"M":"L")+X(k)+" "+Y(v);const vk=k<10?230*(1-Math.exp(-k/2.2))*1.15:230*Math.sqrt(12/k)*0.98;kep+=(k===1?"M":"L")+X(k)+" "+Y(Math.min(vk,265));}
+ s+=`<path d="${kep}" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="2"/><path d="${obs}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+ s+=`<circle cx="${X(26)}" cy="${Y(230)}" r="5" fill="#FFD166" stroke="var(--ink)"/><text x="${X(26)+8}" y="${Y(230)-8}" style="fill:var(--ink)">Sun</text><text x="${X(44)}" y="${Y(232)-10}" style="fill:var(--accent);font-weight:600">measured</text><text x="${X(44)}" y="${Y(120)+18}">expected from visible stars</text></svg>`;
+ el.innerHTML=s;};new ResizeObserver(d).observe(el);}
+}
 </script>
 </body>
 </html>

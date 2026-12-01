@@ -39,6 +39,8 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 .body:focus-visible{outline:none}
 .lbl{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14px;line-height:1.2;color:#E8ECFF;pointer-events:none}
 .lbl small{display:block;font-size:12px;color:#AEB8DD}
+.grp{position:absolute;white-space:nowrap;font-size:14px;font-weight:600;line-height:1.15;color:#FFD166;pointer-events:none}.grp small{display:block;font-size:12px;font-weight:400;color:#C9D0EE}
+.gdiv{position:absolute;width:0;border-left:1px dashed rgba(200,210,255,.35);pointer-events:none}
 .body.sel .lbl,.lbl.sel{color:#FFD166}
 .hint{font-size:14px;color:var(--muted);margin:8px 0 0}
 .info{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:80px}
@@ -80,7 +82,7 @@ td a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cu
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html" aria-current="page">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="galaxy.html">दीर्घिका · Galaxy map</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html" aria-current="page">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>सूर्यमाला<small>The Solar System to scale, in real pictures</small></h1>
 <p class="lead">सूर्य, ग्रह, बटुग्रह आणि दुर्बिणीतून दिसणारे उपग्रह, सगळे त्यांच्या खऱ्या आकारात. The Sun, planets, dwarf planets and the moons you can see in a small telescope, all at true relative size, using real photographs from spacecraft and telescopes. Tap any world for its facts, its most striking features, how to see it from Pune, and its Hindu and Greek stories.</p>
@@ -91,7 +93,7 @@ td a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cu
 <p class="hint">Swipe sideways on a phone. Tap a planet.</p>
 <div class="info" id="i-planets" aria-live="polite"><p class="empty">Tap the Sun or any planet above to see its details here.</p></div>
 
-<h2 class="sec">उपग्रह आणि बटुग्रह<span>Moons and dwarf planets, with Earth and Mercury for comparison</span></h2>
+<h2 class="sec">उपग्रह आणि बटुग्रह<span>Moons grouped by planet, and the dwarf planets, with Earth and Mercury for scale</span></h2>
 <p class="sub">The four large moons of Jupiter show in binoculars. Titan shows in any small telescope, and Rhea, Tethys, Dione and Iapetus in a 5–6 inch telescope on a dark night. Ganymede and Titan are both bigger than the planet Mercury.</p>
 <div class="strip" id="s-moons"><div class="track"></div></div>
 <p class="hint">Swipe sideways on a phone. Tap a moon.</p>
@@ -139,15 +141,16 @@ const nm=k=>BODIES[k].name_mr.replace(/\s*\(.*\)$/,"");
 function strip(id,keys,ref,opt){
   const box=document.getElementById(id),tr=box.querySelector(".track");
   const draw=()=>{
-    const W=box.clientWidth,pad=18,gap=14,slot=62,sunVis=opt.sun?70:0;
-    const width=s=>{let w=pad*2+sunVis;keys.forEach(k=>{const D=BODIES[k].diam_km/BODIES[ref].diam_km*s;const vw=k==="saturn"?D*2.27:D;w+=Math.max(vw,slot)+gap;});return w;};
+    const W=box.clientWidth,pad=18,gap=14,slot=62,sunVis=opt.sun?70:0,GG=26,grouped=keys.some(k=>k[0]==="#"),top=grouped?34:0;
+    const mc=document.createElement("canvas").getContext("2d");const gw=k=>{const [a,b]=k.slice(1).split("|");mc.font="600 14px Mukta,sans-serif";const w1=mc.measureText(a).width;mc.font="12px Mukta,sans-serif";return Math.max(w1,mc.measureText(b).width)+10;};
+    const width=s=>{let w=pad*2+sunVis,g0=0,gl=0;keys.forEach((k,i)=>{if(k[0]==="#"){if(i){w=Math.max(w,g0+gl);w+=GG;}g0=w;gl=gw(k);return;}const D=BODIES[k].diam_km/BODIES[ref].diam_km*s;const vw=k==="saturn"?D*2.27:D;w+=Math.max(vw,slot)+gap;});return Math.max(w,g0+gl+pad);};
     let s=opt.max;while(s>opt.min&&width(s)>W)s-=2;
-    const H=Math.round(s*(opt.hf||1.12))+62,mid=Math.round(s*(opt.hf||1.12)/2)+14;
+    const H=Math.round(s*(opt.hf||1.12))+62+top,mid=Math.round(s*(opt.hf||1.12)/2)+14+top;
     tr.style.width=Math.max(W,width(s))+"px";tr.style.height=H+"px";
     let x=pad+sunVis,html="";
     if(opt.sun){const D=BODIES.sun.diam_km/BODIES[ref].diam_km*s;
       html+=`<button class="body" data-k="sun" aria-label="Sun" style="left:0;top:0;width:${sunVis}px;height:${H}px;overflow:hidden"><span class="disc" style="width:${D}px;height:${D}px;left:${sunVis-D}px;top:${mid-D/2}px">${photo("sun",D)}</span></button><span class="lbl" style="left:${sunVis/2+4}px;top:${H-44}px">सूर्य<small>Sun</small></span>`;}
-    keys.forEach(k=>{const b=BODIES[k];const D=Math.max(2,b.diam_km/BODIES[ref].diam_km*s);const vw=k==="saturn"?D*2.27:D;const sw=Math.max(vw,slot);const cx=x+sw/2;
+    let g0=0,gl=0;keys.forEach((k,i)=>{if(k[0]==="#"){if(i){x=Math.max(x,g0+gl);x+=GG;html+=`<span class="gdiv" style="left:${x-GG/2-gap/2}px;top:6px;height:${H-12}px"></span>`;}const [gm,ge]=k.slice(1).split("|");html+=`<span class="grp" style="left:${x}px;top:8px">${esc(gm)}<small>${esc(ge)}</small></span>`;g0=x;gl=gw(k);return;}const b=BODIES[k];const D=Math.max(2,b.diam_km/BODIES[ref].diam_km*s);const vw=k==="saturn"?D*2.27:D;const sw=Math.max(vw,slot);const cx=x+sw/2;
       const inner=k==="saturn"?`<span class="ring" style="width:${D}px;height:${D}px;left:${(vw-D)/2}px;top:0">${ringPhoto(k,D)}</span>`:`<span class="disc" style="width:${D}px;height:${D}px;left:${(vw-D)/2}px;top:0">${photo(k,D)}</span>`;
       const hitW=Math.max(vw,34),hitH=Math.max(D,34);
       html+=`<button class="body" data-k="${k}" aria-label="${esc(b.name_en)}" style="left:${cx-hitW/2}px;top:${mid-hitH/2}px;width:${hitW}px;height:${hitH}px"><span style="position:absolute;left:${(hitW-vw)/2}px;top:${(hitH-D)/2}px;width:${vw}px;height:${D}px">${inner}</span></button>`;
@@ -159,7 +162,7 @@ function strip(id,keys,ref,opt){
   new ResizeObserver(draw).observe(box);
 }
 strip("s-planets",["mercury","venus","earth","mars","ceres","jupiter","saturn","uranus","neptune","pluto"],"jupiter",{sun:true,max:190,min:118,hf:1.05});
-strip("s-moons",["earth","ganymede","titan","mercury","callisto","io","moon","europa","pluto","rhea","iapetus","charon","dione","tethys","ceres"],"earth",{max:190,min:120,hf:1.02});
+strip("s-moons",["#तुलनेसाठी ग्रह|Planets, for scale","earth","mercury","#पृथ्वीचा उपग्रह|Earth","moon","#गुरूचे उपग्रह|Jupiter","io","europa","ganymede","callisto","#शनीचे उपग्रह|Saturn","tethys","dione","rhea","titan","iapetus","#बटुग्रह व प्लूटोचा उपग्रह|Dwarf planets and Pluto's moon","ceres","pluto","charon"],"earth",{max:190,min:120,hf:1.02});
 
 function mark(box,k){box.querySelectorAll(".body.sel,.lbl.sel").forEach(e=>e.classList.remove("sel"));box.querySelectorAll(`.body[data-k="${k}"],.lbl[data-for="${k}"]`).forEach(e=>e.classList.add("sel"));}
 
