@@ -8,7 +8,7 @@ Nine interactive pages, all plain static HTML:
 - `solar-system.html` (+ `solar-data.js`) – Sun, planets and moons to scale with real photos (hotlinked from Wikimedia Commons; credits on the page)
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
 - `galaxy.html` – zoomable top-down map of the Milky Way and the Local Group
-- `sky-3d.html` (+ `sky-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, equatorial vs alt-az mounts (three.js, MIT licence)
+- `sky-3d.html` (+ `sky-data.js`, `zodiac-data.js`, `sky-3d-extra.js`, `land-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, zodiac around the Sun, Moon orbit with Rahu–Ketu and eclipses, ISS and Earth's shadow, equatorial vs alt-az mounts (three.js, MIT licence; coastlines from Natural Earth, public domain)
 - `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
 

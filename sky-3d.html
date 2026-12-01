@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>फिरते आकाश · Why the Sky Moves, in 3D</title>
-<meta name="description" content="A 3D model of Earth inside the sphere of stars, with an observer in Pune: why stars rise and set each night, shift through the months and change with the seasons, and how an equatorial telescope mount follows them.">
+<meta name="description" content="A 3D model of Earth inside the sphere of stars, with an observer in Pune: why stars rise and set each night, shift through the months and change with the seasons, how the Moon's tilted orbit, Rahu and Ketu make eclipses, how high the ISS flies and how Earth's shadow hides it, and how an equatorial telescope mount follows the stars.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
@@ -57,6 +57,15 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 .notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
 .notes a,.sub a{color:var(--link)}
 .err{color:#D9480F}
+.duo{display:grid;gap:12px}
+#mnstage{height:min(68vh,560px);min-height:400px}#mzstage{height:min(52vh,420px);min-height:340px}
+.tag{background:rgba(3,6,22,.75);color:#E8ECFF;border-radius:999px;padding:5px 12px;font-size:14px}
+.ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ecl{border-collapse:collapse;width:100%;font-size:15px}
+.ecl th,.ecl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ecl th{font-size:14px;color:var(--muted);font-weight:600}
+.ecl .mu{color:var(--muted);font-size:14px}.ecl .yes{color:#2F9E44;font-weight:600}
+.ecl button{font:inherit;font-size:14px;border-radius:999px;padding:4px 12px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .stage:fullscreen{height:100%!important;max-height:none;border-radius:0}
 .stage:-webkit-full-screen{height:100%!important;border-radius:0}
 </style>
@@ -106,11 +115,53 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 <span style="color:var(--muted);font-size:14px">Times are Indian Standard Time.</span>
 </div>
 <div class="three" style="margin-top:14px">
-<div class="card"><h3>Read the picture</h3><p><b style="color:#E0A21A">Yellow dot</b>: the rashi the Sun is “in”, seen behind the Sun from Earth. <b style="color:#E5533D">Red dot</b>: the point exactly opposite the Sun, on the line from the Sun through Earth. Around midnight that rashi is overhead, which is why it is the season's evening rashi. <b style="color:#4FD8E8">Cyan arrow</b>: straight up from Pune.</p><p>The whole wheel is shaded like the sky. The <b>pale side</b> faces the Sun: those rashis, nakshatras and stars are overhead only in daylight, so they are washed out and their names fade. The <b>black side</b> faces away from the Sun: that part of the zodiac can be overhead in a fully dark sky (the Sun more than 18° below the horizon). The <b style="color:#F08A3C">orange strips</b> between them are twilight (the Sun 0–18° below). The inner ring names each area. The black side is always centred on the red dot and turns with the Sun through the year; the <b>Day and night zones</b> button turns the shading off.</p><p><b>Is the red dot Rahu or Ketu?</b> No. It is the antisolar point: the direction exactly away from the Sun, where Earth's shadow points. Indian eclipse calculations call that shadow भूछाया, and the full Moon always lies close to it. <b style="color:#B98CFF">Rahu and Ketu</b> (the violet markers) are the two points where the Moon's tilted orbit crosses the ecliptic; they slide backwards through all the rashis in about 18.6 years. When the Sun is near Rahu or Ketu, the full Moon can enter Earth's shadow (a lunar eclipse) and the new Moon can cover the Sun (a solar eclipse).</p></div>
+<div class="card"><h3>Read the picture</h3><p><b style="color:#E0A21A">Yellow dot</b>: the rashi the Sun is “in”, seen behind the Sun from Earth. <b style="color:#E5533D">Red dot</b>: the point exactly opposite the Sun, on the line from the Sun through Earth. Around midnight that rashi is overhead, which is why it is the season's evening rashi. <b style="color:#4FD8E8">Cyan arrow</b>: straight up from Pune.</p><p>The whole wheel is shaded like the sky. The <b>pale side</b> faces the Sun: those rashis, nakshatras and stars are overhead only in daylight, so they are washed out and their names fade. The <b>black side</b> faces away from the Sun: that part of the zodiac can be overhead in a fully dark sky (the Sun more than 18° below the horizon). The <b style="color:#F08A3C">orange strips</b> between them are twilight (the Sun 0–18° below). The inner ring names each area. The black side is always centred on the red dot and turns with the Sun through the year; the <b>Day and night zones</b> button turns the shading off.</p><p><b>Is the red dot Rahu or Ketu?</b> No. It is the antisolar point: the direction exactly away from the Sun, where Earth's shadow points. Indian eclipse calculations call that shadow भूछाया, and the full Moon always lies close to it. Rahu and Ketu belong to the Moon's orbit; see them in the <a href="#moon">Moon and eclipses</a> model below.</p></div>
 <div class="card"><h3>Two planes</h3><p>The flat gold disc is the plane of Earth's orbit, the ecliptic, where the zodiac lies. The blue disc is Earth's equator extended into space. It is tilted 23.4°, and Earth's axis keeps pointing the same way (towards Polaris) all year. The two planes cross along the equinox line; where the Sun sits on that line, day and night are equal.</p></div>
 <div class="card"><h3>Lagna and the midheaven</h3><p>The rashi rising on the eastern horizon is the <b>लग्न</b> (ascendant); the one crossing the meridian, due south and highest, is the <b>मध्य लग्न</b> (midheaven). Earth's spin carries every rashi through both once a day, about two hours each. The zodiac here is the sidereal (Lahiri) zodiac used on the <a href="nakshatra-map.html">sky map</a>; the small green mark shows the vernal equinox, about 24° away, the ayanamsa.</p></div>
 </div>
 <div class="info card" id="h-info" style="margin-top:12px" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap a rashi or a nakshatra on the ring to read its Hindu and Greek stories here.</p></div>
+
+<h2 class="sec" id="moon">चंद्राची फेरी, राहू-केतू आणि ग्रहणे<span>The Moon's orbit, Rahu and Ketu, and eclipses</span></h2>
+<p class="sub">The Moon goes round Earth once a month while Earth goes round the Sun. The Moon's orbit is tilted about 5° to Earth's orbit, so at most new and full moons the Moon passes a little above or below the Sun–Earth line and nothing happens. The tilted orbit crosses the plane of Earth's orbit at two points, the nodes: <b>राहू</b> (Rahu, where the Moon crosses going north) and <b>केतू</b> (Ketu, where it crosses going south). An eclipse needs a new or full Moon close to one of them. The line joining Rahu and Ketu keeps nearly the same direction in space, so about twice a year it points at the Sun. Those weeks are the eclipse seasons.</p>
+<div class="duo">
+<div class="stage" id="mnstage"><canvas id="mncv"></canvas>
+<div class="over" role="group" aria-label="View"><button id="mn-top">View from above</button><button id="mn-side">View from the side</button></div>
+<div class="clock" id="mnclock" style="text-align:left;max-width:min(380px,86%)"></div></div>
+<div class="stage" id="mzstage"><canvas id="mzcv"></canvas>
+<div class="over"><span class="tag">जवळून · Close-up: Earth and Moon</span></div>
+<div class="clock" id="mzclock" style="text-align:left;max-width:min(380px,90%)"></div></div>
+</div>
+<div class="ctl">
+<button data-mp="pause" aria-pressed="true">⏸ Pause</button><button data-mp="month" aria-pressed="false">▶ One month</button><button data-mp="year" aria-pressed="false">▶ A year</button><button id="mn-next">⏭ Next eclipse</button><button id="mn-today">Today</button><label>Speed <select class="spd" id="mn-speed"><option value="0.12">Very slow</option><option value="0.35">Slow</option><option value="1" selected>Medium</option><option value="2.5">Fast</option></select></label>
+</div>
+<div class="ctl">
+<label>Date <input type="date" id="mn-date"></label>
+<label>Time <input type="range" id="mn-time" min="0" max="1439" step="10"><output id="mn-timeo"></output></label>
+</div>
+<p class="hint">Drag either picture to turn it; scroll or pinch to zoom. The close-up keeps the Sun on its left as Earth moves.</p>
+<div class="three" style="margin-top:14px">
+<div class="card"><h3>Why not every month?</h3><p>At a new Moon the Moon is between Earth and the Sun; at a full Moon it is on the far side of Earth. If the orbits were flat, every new Moon would bring a solar eclipse and every full Moon a lunar eclipse. Because of the 5° tilt, the Moon usually slips past above or below. Only when the Sun is within about 15–18° of Rahu or Ketu can the shadows meet.</p></div>
+<div class="card"><h3>राहू आणि केतू</h3><p>In the Puranas, the asura Svarbhanu slipped among the devas and drank the amrit. The Sun and Moon exposed him, and Vishnu's Sudarshan chakra cut off his head. The immortal head became Rahu and the body Ketu, and they swallow the Sun and Moon in revenge, which is an eclipse. Astronomers took the names for the two nodes, the only places where eclipses can happen. The nodes slide backwards through all 12 rashis in about 18.6 years, which is why Rahu and Ketu move backwards in a panchang.</p></div>
+<div class="card"><h3>What is to scale here</h3><p>Nothing in these two pictures is to scale. The Moon really orbits about 60 Earth radii away (3,84,400 km), so it is drawn much closer, and its 5° tilt is drawn five times steeper so the gap above or below the shadow can be seen. The shadows are shrunk to match, so the Moon touches a shadow in the picture exactly when it would in the sky. Dates and positions come from standard formulas, good to a few minutes.</p></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>पुढील ग्रहणे · Coming eclipses</h3><div style="overflow-x:auto"><table class="ecl" id="mn-list"></table></div><p class="hint" style="margin-top:8px">Times are mid-eclipse in IST. For a lunar eclipse, “Pune” means the Moon is above the horizon at mid-eclipse. For a solar eclipse, it means at least a partial eclipse is seen from Pune with the Sun up. Confirm exact local times with a panchang or timeanddate.com before you plan a viewing.</p></div>
+
+<h2 class="sec" id="iss">अंतराळ स्थानक आणि पृथ्वीची सावली<span>The ISS: how high it really is, and how Earth's shadow hides it</span></h2>
+<p class="sub">This picture is drawn to scale. The International Space Station orbits about 420 km up, only 6.6% of Earth's radius: if Earth were a 22 cm football, the ISS would circle just 7 mm above its surface. It goes round Earth every 93 minutes at 7.7 km per second. It shines only by reflected sunlight. Soon after sunset, Pune is already dark but sunlight still reaches the ISS high above, so it glides across the sky as a bright, steady star. Then it flies into Earth's shadow and fades out within a few seconds, often well above the horizon.</p>
+<div class="stage" id="isstage"><canvas id="iscv"></canvas>
+<div class="over" role="group" aria-label="Show"><button id="is-shadow" aria-pressed="true">Earth's shadow</button><button id="is-follow" aria-pressed="false">Follow the ISS</button><button id="is-pune">View over Pune</button><button id="is-sideb">View from the side</button></div>
+<div class="clock" id="isclock" style="text-align:left;max-width:min(380px,86%);left:10px;right:auto"></div></div>
+<div class="ctl">
+<button data-ip="pause" aria-pressed="true">⏸ Pause</button><button data-ip="orbit" aria-pressed="false">▶ One orbit</button><button data-ip="day" aria-pressed="false">▶ One day</button><button id="is-pass">Set up an evening pass over Pune</button><label>Speed <select class="spd" id="is-speed"><option value="0.12">Very slow</option><option value="0.35">Slow</option><option value="1" selected>Medium</option><option value="2.5">Fast</option></select></label>
+</div>
+<div class="ctl">
+<label>Time <input type="range" id="is-time" min="0" max="1439" step="1"><output id="is-timeo"></output></label>
+</div>
+<div class="three" style="margin-top:14px">
+<div class="card"><h3>Read the picture</h3><p><b style="color:#FFF3B0">Bright orbit</b>: the part of the ISS orbit in sunlight. <b style="color:#7F88B8">Dim orbit</b>: the part inside Earth's shadow, the dark cylinder stretching away from the Sun. The thin pale shell is the atmosphere, about 100 km thick; the ISS flies four times higher, above almost all of the air. <b style="color:#8BE28B">Green line</b>: the line of sight from Pune when the ISS is above Pune's horizon.</p></div>
+<div class="card"><h3>Why only at dawn and dusk</h3><p>To see the ISS, your sky must be dark but the ISS must be in sunlight. At midnight the station overhead is deep inside Earth's shadow. By day the sky is too bright. For a station passing straight overhead, sunlight reaches it until the Sun is about 20° below your horizon, so the best passes come in the first hour or two after sunset and before sunrise. Around the June solstice, long summer twilight can keep it lit all night.</p></div>
+<div class="card"><h3>Find a real pass</h3><p>The orbit drawn here is a typical one, placed to fly over Pune; the real station's track shifts every day. For real times and directions over Pune, use NASA's <a href="https://spotthestation.nasa.gov/">Spot the Station</a> or <a href="https://www.heavens-above.com/">Heavens-Above</a>. The ISS needs no telescope: it is often brighter than Jupiter and crosses the sky in about four to six minutes.</p></div>
+</div>
 
 <h2 class="sec">विषुववृत्तीय आरोह<span>Equatorial mounts: turning with the sky</span></h2>
 <p class="sub">A telescope that tracks the stars has to undo Earth's spin. An alt-azimuth mount, like a Dobsonian, turns left-right and up-down, so following a star needs both motions at changing speeds, and the view slowly rotates. An equatorial mount tilts one axis until it is parallel to Earth's own axis. Then a single slow turn of that axis, once every 23 h 56 min, keeps any star centred and the view does not rotate.</p>
@@ -391,9 +442,6 @@ function arc(list,mat,c,half,r0,r1,y){list.forEach(m=>{scene.remove(m);m.geometr
 // vernal equinox mark (tropical 0°)
 const eqMark=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.6,R3-R1+2),new THREE.MeshBasicMaterial({color:0x8BE28B}));scene.add(eqMark);
 const eqLbl=sprite("वसंत संपात · vernal equinox","#8BE28B",28,1.2);scene.add(eqLbl);
-// Rahu and Ketu: the Moon's mean nodes
-const nodeMat=new THREE.MeshBasicMaterial({color:0xB98CFF});const rahu=new THREE.Mesh(new THREE.OctahedronGeometry(0.85),nodeMat),ketu=new THREE.Mesh(new THREE.OctahedronGeometry(0.85),nodeMat);scene.add(rahu,ketu);
-const rahuL=sprite("राहू · Rahu (Moon's ascending node)","#D2B6FF",26,1.0),ketuL=sprite("केतू · Ketu (Moon's descending node)","#D2B6FF",26,1.0);scene.add(rahuL,ketuL);
 // Earth, axis, equator plane, observer
 const earth=new THREE.Group();scene.add(earth);
 const tilt=new THREE.Group();earth.add(tilt);const spin=new THREE.Group();tilt.add(spin);
@@ -450,7 +498,6 @@ function update(){
  arc(h60,hi60,lzs,60,R1-0.3,R3+0.3,0.05);arc(h15,hi15,lzs,15,R1-0.6,R3+0.6,0.1);
  [[ascM,ascL,ascs],[dscM,dscL,dscs],[mcM,mcL,mcs]].forEach(([m,l,lon])=>{place(m,lon,R3+1.4,0.2);m.rotation.set(0,0,0);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir(lon,0,1).negate());place(l,lon,R3+3.8,0.6);});
  // dots
- {const T=(jd(tms)-2451545)/36525;const om=norm(125.04452-1934.136261*T+0.0020708*T*T-ay);place(rahu,om,(R2+R3)/2,1.8);place(ketu,norm(om+180),(R2+R3)/2,1.8);place(rahuL,om,R3+11,1.6);place(ketuL,norm(om+180),R3+11,1.6);}
  place(dotAnti,le,(R2+R3)/2,1.0);place(dotSun,ls,(R2+R3)/2,1.0);place(lblAnti,le,R3+6.5,1.4);place(lblSun,ls,R3+6.5,1.4);
  sunEarthLine.geometry.setFromPoints([new THREE.Vector3(0,0.05,0),dir(le,0,(R2+R3)/2).setY(1.0)]);sunEarthLine.computeLineDistances();
  sunDirLine.geometry.setFromPoints([ep.clone().setY(0.05),dir(ls,0,(R2+R3)/2).setY(1.0)]);sunDirLine.computeLineDistances();
@@ -497,5 +544,7 @@ syncUI();requestAnimationFrame(frame);
 }
 }
 </script>
+<script src="land-data.js"></script>
+<script src="sky-3d-extra.js"></script>
 </body>
 </html>
