@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>गायाची आकाशगंगा · Gaia's new Milky Way</title>
+<meta name="description" content="A sample page with ESA's newest pictures of the Milky Way's 3D shape from the Gaia mission and its fourth data release (December 2026): the spiral arms and bar from above, the thin and thick disc, the warp and the great wave, the halo traced by RR Lyrae stars, and hidden black holes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.tag{display:inline-block;font-size:13.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+a{color:var(--link)}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:44px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:18px 0 0}
+.nums div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font-size:1.45rem;line-height:1.15;color:var(--accent)}
+.nums span{font-size:14.5px;color:var(--muted)}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure a.im{display:block;background:#03050F}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px 12px;font-size:15.5px}
+figcaption b{display:block;font-size:16.5px;margin-bottom:2px}
+figcaption .cr{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.g1{display:grid;gap:14px}
+.facts{margin:10px 0 0;padding-left:20px;max-width:76ch}.facts li{margin:0 0 5px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#03050F;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.box h3{margin:0 0 6px;font-size:1.15rem}.box p{margin:0 0 8px}
+.notes{font-size:14.5px;color:var(--muted);max-width:80ch;margin-top:30px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html" aria-current="page">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<span class="tag">नमुना पान · Sample page</span>
+<h1>गायाने पाहिलेली आकाशगंगा<small>Gaia's new picture of the Milky Way in 3D</small></h1>
+<p class="lead">The European Space Agency's Gaia spacecraft measured the positions, distances and motions of about two billion stars from 2014 until it stopped observing in January 2025. On 2 December 2026 ESA published its fourth data release (DR4), built from the first 66 months of observations. Because Gaia measures distances, not just directions, it lets astronomers map our galaxy in three dimensions from inside it. This page gathers ESA's pictures of what that 3D map shows. Tap any picture to open the full-size original at ESA. To compare with the map on this site, see <a href="milky-way.html#above">our galaxy from above</a>.</p>
+
+<div class="nums">
+<div><b>2 Dec 2026</b><span>Gaia Data Release 4 published</span></div>
+<div><b>66 months</b><span>of observations, July 2014 to January 2020 (DR3 used 34)</span></div>
+<div><b>≈ 2.8 billion</b><span>objects processed; about 2 billion in the main catalogue</span></div>
+<div><b>84 million +</b><span>stars with their speed towards or away from us, completing their 3D motion</span></div>
+<div><b>≈ 500 TB</b><span>of data, fifty times DR3</span></div>
+<div><b>26</b><span>sleeping black holes found by Gaia so far, 23 of them new in DR4</span></div>
+</div>
+
+<h2 class="sec">संपूर्ण आकाश<span>1. The whole sky as Gaia saw it</span></h2>
+<p class="sub">Two all-sky maps from DR4, with the plane of the Milky Way across the middle and its centre at the centre. They are made from Gaia's own measurements, not from photographs. The dark lanes are clouds of dust in front of the stars; the two smudges at lower right are the Large and Small Magellanic Clouds.</p>
+<div class="g1">
+<figure><a class="im" href="https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4" target="_blank" rel="noopener"><img src="https://media.esa.int/global/public/common/image/2026/11/402784/image-thumb__402784__fit_large/gaia-dr4-rgb-cartesian-2000x1000.6ca46ae2.webp" alt="Gaia's full-colour map of the whole sky, the Milky Way as a bright band across the middle" loading="lazy" referrerpolicy="no-referrer" width="1660" height="830"></a>
+<figcaption><b>The Milky Way in full colour from Gaia DR4</b>The total brightness and colour of all the light Gaia recorded in each small patch of sky, from more than two billion stars.<span class="cr">ESA/Gaia/DPAC; acknowledgements S. Moreira, A. Moitinho, GAVS · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/media/about-us/directorates/science/gaia/gaia-data-release-4-how-many-stars-per-pixel-of-milky-way" target="_blank" rel="noopener"><img src="https://media.esa.int/global/public/common/image/2026/11/402802/image-thumb__402802__fit_large/gaia-dr4-nsrc-cartesian-4000x2000.155e8a53.webp" alt="Black-and-white map of the number of stars in each patch of sky" loading="lazy" referrerpolicy="no-referrer" width="1660" height="830"></a>
+<figcaption><b>How many stars in each pixel</b>The same sky shown as a count of stars: 2,000,033,276 of them. Brighter means more stars; star clusters and nearby galaxies show as dots.<span class="cr">ESA/Gaia/DPAC; acknowledgements S. Moreira, A. Moitinho, GAVS · CC BY-SA 3.0 IGO</span></figcaption></figure>
+</div>
+
+<h2 class="sec">वरून पाहताना: भुजा आणि दंड<span>2. Seen from above: the spiral arms and the bar</span></h2>
+<p class="sub">No spacecraft can leave the galaxy to photograph it, so this view is an artist's map built on Gaia's data. Gaia changed the picture in two ways: the Milky Way has more than two spiral arms, and they are less prominent than once thought; and the central bar is tilted more steeply relative to the Sun's direction.</p>
+<div class="g2">
+<figure><a class="im" href="https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/the_best_milky_way_map_by_gaia/26530987-1-eng-GB/284366/image-thumb__284366__fit_large/The_Best_Milky_Way_map_by_Gaia.58e9c22e.webp" alt="Artist's map of the Milky Way seen face-on, based on Gaia data" loading="lazy" referrerpolicy="no-referrer" width="1920" height="1080"></a>
+<figcaption><b>The best Milky Way map, by Gaia (2025)</b>The face-on view, with the central bar and several fainter, broken spiral arms.<span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/the_best_milky_way_map_by_gaia_labelled/26532035-1-eng-GB/284522/image-thumb__284522__fit_large/The_Milky_Way_map_by_Gaia_labelled.96ec4ec7.webp" alt="The same Milky Way map with labels for the arms, the bar and the Sun" loading="lazy" referrerpolicy="no-referrer" width="1920" height="1080"></a>
+<figcaption><b>The same map, labelled</b>Names of the arms and the position of the Sun.<span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO</span></figcaption></figure>
+</div>
+<div class="g2" style="margin-top:14px">
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-milky-way" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822741/multiple_spiral_arms_cu8_small.png/ed29483d-6eab-59c1-2c62-233d8af7b6b0?t=1796129479686" alt="Eight small maps of the Sun's part of the galaxy, each made from a different kind of star" loading="lazy" referrerpolicy="no-referrer" width="700" height="350"></a>
+<figcaption><b>DR4: the arms traced by different kinds of star</b>Eight maps of the galaxy around the Sun, each built from a different Gaia sample: hot OB stars, massive stars, stars younger than 100 and 300 million years, and the chemical makeup of older stars. Young, massive stars line up along the arms; older stars are spread more evenly.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-milky-way" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822741/spiral_arms_massive_stars_2_small.png/a29afc7c-31ea-d0df-88c5-11703edd345e?t=1796129481563" alt="Map of massive stars around the Sun tracing spiral arms" loading="lazy" referrerpolicy="no-referrer" width="1000" height="357"></a>
+<figcaption><b>DR4: massive stars mark the arms</b>Massive stars live only a few million years, so they stay close to the arms where they formed and show the arm pattern clearly.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+</div>
+
+<h2 class="sec">बाजूने पाहताना: चकती, वळण आणि लाट<span>3. Seen from the side: thin and thick disc, the warp and the great wave</span></h2>
+<p class="sub">Seen edge-on the galaxy is not a flat plate. Its disc is bent like the brim of a hat (the warp), the bend slowly swings round (precesses) like a spinning top, and in 2025 Gaia found a huge ripple, the "great wave", running outward through the outer disc.</p>
+<ul class="facts">
+<li>Disc: about 100,000 light years across; the Sun sits roughly halfway from the centre to the edge.</li>
+<li>Thin disc about 700 light years thick, inside a thick disc of older stars about 3,000 light years thick.</li>
+<li>Central bulge of about 10 billion mostly old, red stars, with a peanut-shaped bar about 10,000 light years long on each side.</li>
+<li>A roughly round halo of old stars and globular clusters out to about 100,000 light years, inside a much larger halo of dark matter.</li>
+<li>The great wave moves stars above and below the plane at least 30,000 to 65,000 light years from the centre. Its cause is not known; a past collision with a dwarf galaxy is one idea.</li>
+</ul>
+<div class="g2" style="margin-top:12px">
+<figure><a class="im" href="https://www.esa.int/media/the-best-milky-way-map-by-gaia-edge-on" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/the_best_milky_way_map_by_gaia_edge-on/26531727-1-eng-GB/284454/image-thumb__284454__fit_large/The_best_Milky_Way_map_by_Gaia_edge-on.c5e0dec8.webp" alt="Artist's edge-on view of the Milky Way: a thin dark disc with a glowing bulge" loading="lazy" referrerpolicy="no-referrer" width="1080" height="1080"></a>
+<figcaption><b>The Milky Way edge-on (2025)</b>A thin dusty disc with a hint of the wave, and the glowing bulge in the middle.<span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/media/anatomy-of-the-milky-way" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/09/anatomy_of_the_milky_way/16112027-5-eng-GB/190231/image-thumb__190231__fit_large/Anatomy_of_the_Milky_Way.c5db60f3.webp" alt="Diagram of the parts of the Milky Way seen face-on and edge-on" loading="lazy" referrerpolicy="no-referrer" width="1660" height="933"></a>
+<figcaption><b>Anatomy of the Milky Way</b>Face-on and edge-on: bulge and bar, thin and thick disc, the warp and the halo.<span class="cr">ESA/Gaia/DPAC, S. Payne-Wardenaar · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_our_galaxy_s_great_wave" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/09/gaia_discovers_our_galaxy_s_great_wave_side-by-side/26890277-1-eng-GB/292170/image-thumb__292170__fit_large/Gaia_discovers_our_galaxy_s_great_wave_side-by-side.8b912275.webp" alt="The great wave seen from above and edge-on; red and blue mark stars above and below the disc" loading="lazy" referrerpolicy="no-referrer" width="1660" height="933"></a>
+<figcaption><b>The great wave (2025)</b>From above and edge-on. Red marks stars lifted above the mid-plane of the disc, blue those pushed below it.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_our_galaxy_s_great_wave" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/09/the_milky_way_s_great_wave_in_motion/26890436-1-eng-GB/292183/image-thumb__292183__fit_large/The_Milky_Way_s_great_wave_in_motion.b11a46ea.webp" alt="The great wave with arrows showing stars moving up and down" loading="lazy" referrerpolicy="no-referrer" width="1660" height="940"></a>
+<figcaption><b>The wave in motion</b>Arrows show which way the stars are moving, up or down, as the ripple travels outward, like a wave through a stadium crowd.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_our_galaxy_s_great_wave" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2020/01/milky_way_s_precessing_galactic_disc/21863379-1-eng-GB/Milky_Way_s_precessing_galactic_disc.gif" alt="Animation of the warped disc of the Milky Way slowly turning" loading="lazy" referrerpolicy="no-referrer" width="960" height="540"></a>
+<figcaption><b>The warp turns like a spinning top (2020)</b>Gaia showed that the bent edge of the disc slowly swings round the galaxy. The warp itself has been known since the 1950s.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+</div>
+
+<h2 class="sec">प्रभामंडळ<span>4. The halo in 3D, traced by pulsating stars</span></h2>
+<p class="sub">Some stars pulse in brightness at a rate that tells how bright they really are, so their distance follows. DR4 gives distances for 221,013 RR Lyrae stars, 4,154 classical Cepheids and 5,992 Mira variables, reaching from the disc to the outer halo. Far out, the halo is full of streams: the remains of small galaxies the Milky Way has torn apart.</p>
+<div class="g2">
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-milky-way" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822741/GIFRRLyrae_small.gif/9733fd53-675c-52cb-6fb0-4431fa4773c6?t=1796134601660" alt="Animation of RR Lyrae stars at increasing distances across the sky" loading="lazy" referrerpolicy="no-referrer" width="853" height="480"></a>
+<figcaption><b>DR4: RR Lyrae stars, shell by shell</b>Each frame shows the RR Lyrae stars at a greater distance. Nearby they fill the sky; further out the Virgo overdensity and the stream of the Sagittarius dwarf galaxy stand out near the centre, and then the Magellanic Clouds.<span class="cr">ESA/Gaia/DPAC · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<div class="box" style="margin-top:0"><h3>What the 3D motions add</h3><p>With positions, distances and motions together, astronomers can follow stars as they move: through the spiral arms, round the turning bar, and in streams that circle the halo. Gaia's motions also show that some groups of halo stars arrived together, the debris of galaxies that merged with ours billions of years ago.</p><p style="margin:0">See the Magellanic Clouds and the Sagittarius dwarf galaxy at their places on <a href="milky-way.html#above">our galaxy map</a>.</p></div>
+</div>
+
+<h2 class="sec">झोपलेली कृष्णविवरे<span>5. Sleeping black holes</span></h2>
+<p class="sub">A black hole that is not swallowing gas gives off no light. Gaia finds them by the wobble they cause in a companion star. DR4 adds 23 such black holes to the 3 found earlier, for 26 in all, with 111 more candidates.</p>
+<ul class="facts">
+<li><b>Gaia BH21</b>, the closest black hole known: about 650 light years away, about 10 times the Sun's mass, circling with a white dwarf.</li>
+<li><b>Gaia BH15</b>, the heaviest stellar black hole known in the Milky Way: about 37 times the Sun's mass, about 9,000 light years away, with a red-giant companion on a 7.2-year orbit.</li>
+</ul>
+<div class="g2" style="margin-top:12px">
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822735/BHFaceOnFull_WithLegend-2026-11-05.jpeg/9b22d4e7-d630-f5e3-ed1b-1a4f94393520?t=1794953847826" alt="Face-on map of the Milky Way marking the 26 black holes found by Gaia and the Sun" loading="lazy" referrerpolicy="no-referrer" width="5000" height="5000"></a>
+<figcaption><b>Where Gaia's black holes are</b>All 26 on the face-on map of the galaxy; the Sun is marked in orange. They lie in our part of the galaxy, where Gaia measures the wobbles most precisely.<span class="cr">ESA/Gaia/DPAC; S. Faes, P. Panuzzo, J. Sahlmann; background S. Payne-Wardenaar · CC BY-SA 3.0 IGO</span></figcaption></figure>
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822735/Infographic_BlackHoles_smaller.png/46ca32a9-c8d5-0732-86b9-cf05584563b2?t=1794952240377" alt="Infographic about the black holes found in Gaia DR4" loading="lazy" referrerpolicy="no-referrer" width="650" height="365"></a>
+<figcaption><b>Gaia's black holes at a glance</b>ESA's summary of the black holes in DR4.<span class="cr">ESA/Gaia/DPAC; V. Reichel, T. Roegiers · CC BY-SA 3.0 IGO</span></figcaption></figure>
+</div>
+
+<h2 class="sec">चलचित्र<span>6. Fly through Gaia's Milky Way</span></h2>
+<p class="sub">ESA's video for the DR4 release. It plays from YouTube.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/vyxM6UZaC0s" title="ESA: Gaia DR4 Milky Way" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="sub" style="margin-top:6px;font-size:14.5px;color:var(--muted)">Video: ESA/Gaia/DPAC; S. Payne-Wardenaar, I. Nijman, M. Monteforte, N. Shearer. If it does not play, <a href="https://www.youtube.com/watch?v=vyxM6UZaC0s" target="_blank" rel="noopener">watch it on YouTube</a>.</p>
+
+<p class="notes">This is a sample page. All pictures belong to the European Space Agency and are shown, unchanged, directly from ESA's websites under the Creative Commons CC BY-SA 3.0 IGO licence with the credits given under each one; tap a picture for the original and its full description. Numbers are from ESA's Gaia DR4 pages (<a href="https://www.cosmos.esa.int/web/gaia/dr4">DR4 contents</a>, <a href="https://www.cosmos.esa.int/web/gaia/dr4-milky-way">DR4: the Milky Way</a>, <a href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes">DR4: black holes</a>), and from ESA's articles on <a href="https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia">the best Milky Way map by Gaia</a> (January 2025), <a href="https://www.esa.int/media/anatomy-of-the-milky-way">the anatomy of the Milky Way</a> and <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_our_galaxy_s_great_wave">the great wave</a> (September 2025). The face-on and edge-on views are artist's impressions based on Gaia data, not photographs.</p>
+</div>
+</body>
+</html>
