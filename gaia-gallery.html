@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>गाया दालन · Gaia Milky Way gallery</title>
+<meta name="description" content="A short gallery of ESA's Gaia pictures and videos of our galaxy: the labelled Milky Way map, its anatomy face-on and edge-on, the 26 black holes Gaia found, two videos, the full-colour Gaia DR4 sky with the Sun's position marked, and the Milky Way edge-on.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.tag{display:inline-block;font-size:13.5px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+a{color:var(--link)}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:44px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:18px 0 0}
+.nums div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nums b{display:block;font-size:1.45rem;line-height:1.15;color:var(--accent)}
+.nums span{font-size:14.5px;color:var(--muted)}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure a.im{display:block;background:#03050F}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px 12px;font-size:15.5px}
+figcaption b{display:block;font-size:16.5px;margin-bottom:2px}
+figcaption .cr{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.g1{display:grid;gap:14px}
+.facts{margin:10px 0 0;padding-left:20px;max-width:76ch}.facts li{margin:0 0 5px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#03050F;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.box h3{margin:0 0 6px;font-size:1.15rem}.box p{margin:0 0 8px}
+.notes{font-size:14.5px;color:var(--muted);max-width:80ch;margin-top:30px}
+
+.half{position:relative;aspect-ratio:830/933;overflow:hidden;background:#03050F}
+.half img{position:absolute;top:0;height:100%;width:auto;max-width:none}
+.half.l img{left:0}.half.r img{right:0}
+figure video{display:block;width:100%;height:auto;background:#03050F}
+.skywrap{position:relative;background:#03050F}
+.skywrap img{display:block;width:100%;height:auto}
+.skywrap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12.5px;line-height:1.2;color:#E8ECFF;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none}
+.sl.sun{color:#FFD166;font-weight:600;font-size:13.5px}.sl.mo{color:#FFE2A8;font-size:11px;opacity:.9}.sl.gc{color:#FFB37A}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 14px 0;font-size:15px}
+.ctl input[type=range]{width:min(320px,70vw);accent-color:var(--accent)}
+.ins{margin:6px 0 0;padding-left:20px}.ins li{margin:0 0 4px}
+@media (max-width:600px){.sl{font-size:10.5px}.sl.mo,.sl.dir{display:none}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html" aria-current="page">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav><div class="wrap">
+<span class="tag">नमुना पान · Sample page</span>
+<h1>गाया दालन<small>Gaia's Milky Way: a short gallery</small></h1>
+<p class="lead">Seven of ESA's best pictures and videos of our galaxy from the Gaia mission, each with a few lines on what it shows. Tap a picture for ESA's full-size original. For the full story of the new data, see <a href="galaxy-gaia.html">Gaia's new picture of the Milky Way</a>; to explore the galaxy yourself, use <a href="milky-way.html#above">our galaxy map</a>.</p>
+
+<h2 class="sec">आकाशगंगेचा नकाशा<span>1. The best Milky Way map, by Gaia (labelled)</span></h2>
+<figure><a class="im" href="https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/the_best_milky_way_map_by_gaia_labelled/26532035-1-eng-GB/284522/image-thumb__284522__fit_large/The_Milky_Way_map_by_Gaia_labelled.96ec4ec7.webp" alt="ESA's labelled map of the Milky Way seen from above, based on Gaia data" loading="lazy" referrerpolicy="no-referrer" width="1920" height="1080"></a>
+<figcaption><ul class="ins"><li>Our galaxy seen from above, drawn by an artist from Gaia's measurements; no camera can leave the galaxy to photograph it.</li><li>Gaia showed there are more than two spiral arms, and that they are fainter and more broken than the bold two-armed pictures of the past.</li><li>The central bar is tilted more steeply relative to the Sun's direction than astronomers thought.</li></ul><span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO · January 2025</span></figcaption></figure>
+
+<h2 class="sec">आकाशगंगेची रचना<span>2. Anatomy of the Milky Way: from above and from the side</span></h2>
+<div class="g2">
+<figure><a class="im" href="https://www.esa.int/media/anatomy-of-the-milky-way" target="_blank" rel="noopener"><div class="half l"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/09/anatomy_of_the_milky_way/16112027-5-eng-GB/190231/image-thumb__190231__fit_large/Anatomy_of_the_Milky_Way.c5db60f3.webp" alt="The Milky Way seen face-on, with the Sun marked" loading="lazy" referrerpolicy="no-referrer"></div></a>
+<figcaption><b>From above</b><ul class="ins"><li>A barred spiral galaxy about 13 billion years old, with a few hundred billion stars.</li><li>The disc is about 100,000 light years across; the Sun sits roughly halfway from the centre to the edge.</li></ul></figcaption></figure>
+<figure><a class="im" href="https://www.esa.int/media/anatomy-of-the-milky-way" target="_blank" rel="noopener"><div class="half r"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/09/anatomy_of_the_milky_way/16112027-5-eng-GB/190231/image-thumb__190231__fit_large/Anatomy_of_the_Milky_Way.c5db60f3.webp" alt="The Milky Way seen edge-on, with the bulge, disc, halo, globular clusters and the Sun labelled" loading="lazy" referrerpolicy="no-referrer"></div></a>
+<figcaption><b>From the side</b><ul class="ins"><li>A thin disc about 700 light years thick sits inside a thick disc of older stars about 3,000 light years thick, and the disc is warped.</li><li>The bulge holds about 10 billion mostly old, red stars, with a peanut-shaped bar about 10,000 light years long on each side.</li><li>Around it all, a roughly round halo of old stars and globular clusters reaches about 100,000 light years, inside a larger halo of dark matter.</li></ul></figcaption></figure>
+</div>
+<p class="hint" style="font-size:13px;color:var(--muted);margin:6px 2px 0">Both halves of one ESA picture: ESA/Gaia/DPAC, S. Payne-Wardenaar · CC BY-SA 3.0 IGO.</p>
+
+<h2 class="sec">गायाची कृष्णविवरे<span>3. The 26 black holes Gaia has found</span></h2>
+<div class="g2">
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822735/BHFaceOnFull_WithLegend-2026-11-05.jpeg/9b22d4e7-d630-f5e3-ed1b-1a4f94393520?t=1794953847826" alt="Face-on map of the Milky Way with the positions of the 26 black holes found by Gaia" loading="lazy" referrerpolicy="no-referrer" width="5000" height="5000"></a>
+<figcaption><b>Across the galaxy</b><ul class="ins"><li>These black holes are "asleep": they swallow no gas and give off no light. Gaia caught them through the wobble they cause in a companion star.</li><li>Three were known before; Data Release 4 (December 2026) adds 23, with 111 more candidates.</li><li>All lie in our part of the galaxy, where Gaia can measure such small wobbles.</li></ul></figcaption></figure>
+<figure><a class="im" href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes" target="_blank" rel="noopener"><img src="https://www.cosmos.esa.int/documents/29201/25822735/BHFaceOnZoom_WithLegend-2026-11-05.png/5b5ec861-5e55-3ea5-e74a-32c598cfdd45?t=1794953853819" alt="Zoomed map centred on the Sun with nearby black holes found by Gaia" loading="lazy" referrerpolicy="no-referrer" width="5000" height="5000"></a>
+<figcaption><b>Zoomed in, with the Sun at the centre</b><ul class="ins"><li>The closest, Gaia BH21, is about 650 light years away: about 10 times the Sun's mass, circling with a white dwarf.</li><li>The heaviest, Gaia BH15, is about 37 times the Sun's mass, about 9,000 light years away, with a red-giant companion on a 7.2-year orbit.</li></ul></figcaption></figure>
+</div>
+<p class="hint" style="font-size:13px;color:var(--muted);margin:6px 2px 0">ESA/Gaia/DPAC; S. Faes, P. Panuzzo, J. Sahlmann; background Milky Way by S. Payne-Wardenaar · CC BY-SA 3.0 IGO.</p>
+
+<h2 class="sec">आपली दीर्घिका आणि शेजारी<span>4. Gaia's new map of our galaxy and its neighbours (video)</span></h2>
+<figure><video controls preload="none" playsinline poster="https://media.esa.int/global/public/on-demand/video/2026/11/402850/image-thumb__402850__fit_large/gaia-s-new-map-of-our-galaxy-and-its-neighbours~-~time-5.be1cbfa7.webp" src="https://media.esa.int/global/public/on-demand/video/2026/11/402850/video-thumb__402850__web/gaia-s-new-map-of-our-galaxy-and-its-neighbours.mp4" width="1920" height="1080"></video>
+<figcaption><ul class="ins"><li>A flight from the neighbouring galaxies, the Large and Small Magellanic Clouds, through the Milky Way and home to the Solar System (4 minutes).</li><li>ESA calls it the best visualisation of our galaxy ever made, because it includes the new data from Gaia's fourth release.</li></ul><span class="cr">ESA/Gaia/DPAC · December 2026 · <a href="https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-map-of-our-galaxy-and-its-neighbours" target="_blank" rel="noopener">ESA page and licence</a></span></figcaption></figure>
+
+<h2 class="sec">गायाचे आकाशगंगा चलचित्र<span>5. The best Milky Way animation, by Gaia (video)</span></h2>
+<figure><video controls preload="none" playsinline poster="https://media.esa.int/legacy/web/images/esa_multimedia/videos/2025/01/the_best_milky_way_animation_by_gaia/26531043-2-eng-GB/367865/image-thumb__367865__fit_large/The_best_Milky_Way_animation_by_Gaia.8bae6c73.webp" src="https://media.esa.int/legacy/delivery/public/videos/2025/01/009/2501_009_AR_EN.mp4" width="768" height="432"></video>
+<figcaption><ul class="ins"><li>An artist's animation of the whole galaxy built on Gaia's measurements (2 minutes), turning to show the bar, the arms and the disc from different angles.</li><li>It is the moving version of the map in section 1.</li></ul><span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO · January 2025</span></figcaption></figure>
+
+<h2 class="sec">गायाचे रंगीत आकाश<span>6. The Milky Way in full colour from Gaia DR4, with the Sun's position</span></h2>
+<figure><div class="skywrap" id="sky"><a href="https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4" target="_blank" rel="noopener"><img src="https://media.esa.int/global/public/common/image/2026/11/402784/image-thumb__402784__fit_large/gaia-dr4-rgb-cartesian-2000x1000.6ca46ae2.webp" alt="Gaia's full-colour map of the whole sky with the Milky Way across the middle" loading="lazy" referrerpolicy="no-referrer" width="1660" height="830"></a><svg viewBox="0 0 1660 830" preserveAspectRatio="none" id="skysvg"></svg></div>
+<div class="ctl"><label>Date <input type="range" id="sd" min="0" max="364" step="1"></label><output id="sdo"></output><button class="btnn" id="stoday" style="font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer">Today</button></div>
+<figcaption><ul class="ins"><li>The whole sky as seen from the Sun's neighbourhood, built from more than two billion stars measured by Gaia: the Milky Way's disc runs across the middle, with the galaxy's centre in the middle of the picture. Our Sun sits inside that disc, so this is the view from home.</li><li>The <b style="color:#E0A21A">yellow dotted line</b> is the Sun's yearly path across our sky (the ecliptic, the path of the rashis), and the <b style="color:#E0A21A">yellow dot</b> is where the Sun stands on the chosen date. Move the slider through the year.</li><li>Around 18–21 December the Sun passes within a few degrees of the galaxy's centre, so the bright core of the Milky Way is up only in daylight. Six months later the Sun is on the opposite side of the sky, and the core is high in the night: that is why June to August is Milky Way season from Pune.</li></ul><span class="cr">ESA/Gaia/DPAC; acknowledgements S. Moreira, A. Moitinho, GAVS · CC BY-SA 3.0 IGO · December 2026. The Sun's path and labels are added by this site.</span></figcaption></figure>
+
+<h2 class="sec">बाजूने आकाशगंगा<span>7. The Milky Way edge-on (2025)</span></h2>
+<figure style="max-width:760px"><a class="im" href="https://www.esa.int/media/the-best-milky-way-map-by-gaia-edge-on" target="_blank" rel="noopener"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/01/the_best_milky_way_map_by_gaia_edge-on/26531727-1-eng-GB/284454/image-thumb__284454__fit_large/The_best_Milky_Way_map_by_Gaia_edge-on.c5e0dec8.webp" alt="Artist's edge-on view of the Milky Way based on Gaia data" loading="lazy" referrerpolicy="no-referrer" width="1080" height="1080"></a>
+<figcaption><ul class="ins"><li>The galaxy from the side: a very thin, dusty disc with a glowing bulge at its centre.</li><li>Look closely and the disc is not flat: it carries a hint of the warp and of the "great wave" that Gaia found rippling through the outer disc in 2025.</li></ul><span class="cr">ESA/Gaia/DPAC, Stefan Payne-Wardenaar · CC BY-SA 3.0 IGO · January 2025</span></figcaption></figure>
+
+<p class="notes">This is a sample page. All pictures and videos belong to the European Space Agency and are shown unchanged, directly from ESA's websites, with the credits given; tap a picture for the original and its licence. The maps of the galaxy from above and from the side are artist's impressions based on Gaia data, not photographs. Numbers are from ESA's Gaia pages: <a href="https://www.cosmos.esa.int/web/gaia/dr4-black-holes">DR4 black holes</a>, <a href="https://www.esa.int/media/anatomy-of-the-milky-way">Anatomy of the Milky Way</a> and <a href="https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia">The best Milky Way map by Gaia</a>.</p>
+</div>
+<script>
+/* the Sun's position and yearly path on Gaia's all-sky map (galactic longitude 0 at the centre, increasing to the left) */
+(function(){const D=Math.PI/180,W=1660,H=830,svg=document.getElementById("skysvg"),box=document.getElementById("sky"),NS="http://www.w3.org/2000/svg";
+const xy=(l,b)=>{let lp=((l+180)%360+360)%360-180;return[W/2-lp*W/360,H/2-b*H/180];};
+function gal(ra,dec){const aG=192.85948*D,dG=27.12825*D,lN=122.93192;ra*=D;dec*=D;const sb=Math.sin(dec)*Math.sin(dG)+Math.cos(dec)*Math.cos(dG)*Math.cos(ra-aG);const b=Math.asin(sb);
+ const l=lN-Math.atan2(Math.cos(dec)*Math.sin(ra-aG),Math.sin(dec)*Math.cos(dG)-Math.cos(dec)*Math.sin(dG)*Math.cos(ra-aG))/D;return[((l%360)+360)%360,b/D];}
+function ecl2gal(lam){const e=23.4393*D,L=lam*D;const ra=Math.atan2(Math.sin(L)*Math.cos(e),Math.cos(L))/D,dec=Math.asin(Math.sin(e)*Math.sin(L))/D;return gal(ra,dec);}
+function sunLon(ms){const n=ms/86400000+2440587.5-2451545,g=(357.528+0.9856003*n)*D;return((280.46+0.9856474*n+1.915*Math.sin(g)+0.02*Math.sin(2*g))%360+360)%360;}
+const y0=Date.UTC(new Date().getUTCFullYear(),0,1);
+// the path, split where it wraps round the edges of the map
+let d="",prev=null;for(let k=0;k<=360;k+=1){const[l,b]=ecl2gal(k),[x,y]=xy(l,b);d+=(prev===null||Math.abs(x-prev)>W/2?"M":"L")+x.toFixed(1)+" "+y.toFixed(1);prev=x;}
+const path=document.createElementNS(NS,"path");path.setAttribute("d",d);path.setAttribute("fill","none");path.setAttribute("stroke","#FFD166");path.setAttribute("stroke-width","2");path.setAttribute("stroke-dasharray","3 7");path.setAttribute("vector-effect","non-scaling-stroke");path.setAttribute("opacity",".85");svg.appendChild(path);
+const edge=(s,x)=>{const f=x/W;s.style.transform=f>0.82?"translate(-100%,-50%)":f<0.18?"translate(0,-50%)":"";};
+const lab=(t,l,b,cls,dy=0)=>{const[x,y]=xy(l,b);const s=document.createElement("div");s.className="sl "+(cls||"");s.style.left=(x/W*100)+"%";s.style.top=((y+dy)/H*100)+"%";s.textContent=t;edge(s,x);box.appendChild(s);return s;};
+// month marks on the path
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+MON.forEach((m,i)=>{const ms=Date.UTC(new Date().getUTCFullYear(),i,1);const[l,b]=ecl2gal(sunLon(ms)),[x,y]=xy(l,b);const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","4");c.setAttribute("fill","#FFD166");c.setAttribute("opacity",".8");svg.appendChild(c);lab("1 "+m,l,b,"mo",b>0?-22:22);});
+lab("दीर्घिकेचे केंद्र · Galactic centre",0,0,"gc",-40);
+lab("मोठा मॅगेलनिक मेघ · LMC",280.5,-32.9,"",26);lab("SMC",302.8,-44.3,"",22);
+lab("← towards Cygnus: the way the Sun is moving",90,0,"dir",58);
+lab("वृषभ–मिथुन · away from the centre →",172,0,"dir",-34);
+// the Sun on the chosen date
+const g=document.createElementNS(NS,"g");g.innerHTML='<circle r="22" fill="rgba(255,209,102,.25)"/><circle r="9" fill="#FFD166" stroke="#3A2A00" stroke-width="2"/>';svg.appendChild(g);
+const sunL=lab("",0,0,"sun",-34);
+const sd=document.getElementById("sd"),so=document.getElementById("sdo");
+function set(day){const ms=y0+day*86400000;const[l,b]=ecl2gal(sunLon(ms)),[x,y]=xy(l,b);g.setAttribute("transform",`translate(${x} ${y})`);const t=new Date(ms).toUTCString().slice(5,11);sunL.textContent="सूर्य · the Sun, "+t;sunL.style.left=(x/W*100)+"%";edge(sunL,x);sunL.style.top=((y-38)/H*100)+"%";so.textContent=t;}
+const today=Math.floor((Date.now()-y0)/86400000);sd.value=today;set(today);
+sd.addEventListener("input",()=>set(+sd.value));document.getElementById("stoday").onclick=()=>{sd.value=today;set(today);};})();
+</script>
+</body>
+</html>
