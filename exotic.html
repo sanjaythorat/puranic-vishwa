@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>विलक्षण वस्तू · Neutron stars, pulsars, black holes and quasars</title>
+<meta name="description" content="Neutron stars, pulsars, magnetars, white dwarfs, black holes, quasars and supernovae: how they form, how big they are next to Pune, a pulsar you can hear, and the best-known examples with what you can see of them from Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.lead a,.facts a,.tips a,.xo a,.notes a{color:var(--link)}
+.lifebox svg{display:block;width:100%;height:auto}
+.lifebox{overflow-x:auto;border-radius:14px}
+.lifebox svg{min-width:640px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
+.facts>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts h3{margin:0 0 4px;font-size:1.1rem}.facts p{margin:0;font-size:15.5px}
+.scale2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:780px){.scale2{grid-template-columns:1fr}}
+.scale2 figure{margin:0}.scale2 svg{display:block;width:100%;height:auto;border-radius:14px}
+.scale2 figcaption{font-size:14.5px;color:var(--muted);margin-top:6px}
+#pune-svg .pl{font:13px Mukta,"Noto Sans Devanagari",sans-serif;fill:#DCE2FA;paint-order:stroke;stroke:#0E1A2E;stroke-width:3px}
+#pune-svg .lb{font:600 14px Mukta,sans-serif;paint-order:stroke;stroke:#0E1A2E;stroke-width:3px}
+.psr canvas{display:block;width:100%;height:auto;border-radius:14px;background:#060A1C}
+.psr-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:15.5px}
+.btn{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.cnt{font-size:14.5px;color:var(--muted);margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.xo{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;scroll-margin-top:12px}
+.xo.wd{--c:#BFD3FF}.xo.ns{--c:#4FD8E8}.xo.bh{--c:#FFB347}.xo.q{--c:#FF6FD8}.xo.x{--c:#F2C14E}
+.xo .tt{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.xo .star{color:#E0A21A}
+.xo h3{margin:2px 0 8px;font-size:1.18rem;line-height:1.25}
+.xo h3 small{display:block;font-size:.8em;font-weight:400;color:var(--muted)}
+.xo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 6px;font-size:14.5px}
+.xo dt{color:var(--muted);font-weight:600}.xo dd{margin:0}
+.xo p{margin:6px 0 0;font-size:15.5px}
+.xo .see{background:var(--chip);border-radius:8px;padding:6px 9px;font-size:15px}
+.xo .see.no{background:none;padding:0;color:var(--muted);font-size:14px}
+.xo .lk{font-weight:600;font-size:14.5px}
+.tips{margin:0;padding-left:20px;max-width:80ch}
+.tips li{margin:0 0 8px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html" aria-current="page">विलक्षण वस्तू · Exotic objects</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>विलक्षण वस्तू<small>Neutron stars, pulsars, black holes, quasars and other extreme objects</small></h1>
+<p class="lead">When stars die they leave behind some of the strangest things in nature: white dwarfs the size of Earth, neutron stars the size of a city, and black holes from which not even light escapes. Feeding black holes light up galaxies as quasars, and the deaths of stars make supernovae, gamma-ray bursts and gravitational waves. This page shows how they form, how big they are next to Pune, and the best-known examples, with what you can actually see of them from here.</p>
+
+<h2 class="sec" id="life">ताऱ्यांचा शेवट<span>How stars end: the star's mass decides</span></h2>
+<div class="lifebox"><svg viewBox="0 0 1000 330" id="life-svg" role="img" aria-label="Three paths: a Sun-like star becomes a red giant, then a planetary nebula and a white dwarf; a star of 8 to about 20 Suns becomes a red supergiant, explodes as a supernova and leaves a neutron star; a heavier star leaves a black hole">
+<defs><radialGradient id="gS"><stop offset="0" stop-color="#FFF4C8"/><stop offset="1" stop-color="#FFC24A"/></radialGradient><radialGradient id="gR"><stop offset="0" stop-color="#FFB37A"/><stop offset="1" stop-color="#C8431F"/></radialGradient><radialGradient id="gB"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FB8FF"/></radialGradient><radialGradient id="gN"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".5" stop-color="#FF6FD8" stop-opacity=".55"/><stop offset="1" stop-color="#4FD8E8" stop-opacity="0"/></radialGradient><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8F9AC4"/></marker></defs>
+<rect width="1000" height="330" rx="14" fill="#0B1230"/>
+<g font-family="Mukta,'Noto Sans Devanagari',sans-serif" font-size="15" fill="#DCE2FA" text-anchor="middle">
+<text x="80" y="30" fill="#8F9AC4" font-size="13.5">Star at birth</text><text x="330" y="30" fill="#8F9AC4" font-size="13.5">Old age</text><text x="590" y="30" fill="#8F9AC4" font-size="13.5">The end</text><text x="860" y="30" fill="#8F9AC4" font-size="13.5">What is left</text>
+<circle cx="80" cy="85" r="18" fill="url(#gS)"/><text x="80" y="128">Like the Sun</text><text x="80" y="146" font-size="13" fill="#A6AECB">up to 8 Suns</text>
+<circle cx="330" cy="85" r="34" fill="url(#gR)"/><text x="330" y="140">Red giant</text>
+<circle cx="590" cy="85" r="32" fill="url(#gN)"/><circle cx="590" cy="85" r="4" fill="#fff"/><text x="590" y="140">Planetary nebula</text><text x="590" y="158" font-size="13" fill="#A6AECB">outer layers drift away</text>
+<circle cx="860" cy="85" r="7" fill="#F4F6FF"/><text x="860" y="128">White dwarf</text><text x="860" y="146" font-size="13" fill="#A6AECB">size of Earth</text>
+<circle cx="80" cy="205" r="24" fill="url(#gB)"/><text x="80" y="250">Massive star</text><text x="80" y="268" font-size="13" fill="#A6AECB">8 to about 20 Suns</text>
+<circle cx="330" cy="205" r="44" fill="url(#gR)"/><text x="330" y="270">Red supergiant</text>
+<g transform="translate(590 205)"><path d="M0 -40L9 -12L38 -14L15 4L26 32L0 15L-26 32L-15 4L-38 -14L-9 -12Z" fill="#FFD166"/><circle r="10" fill="#fff"/></g><text x="590" y="270">Supernova</text><text x="590" y="288" font-size="13" fill="#A6AECB">outshines a whole galaxy for weeks</text>
+<circle cx="860" cy="185" r="4" fill="#BFD3FF"/><path d="M860 185L840 165M860 185L880 205" stroke="#4FD8E8" stroke-width="2"/><text x="860" y="225">Neutron star</text><text x="860" y="243" font-size="13" fill="#A6AECB">size of a city</text>
+<circle cx="860" cy="275" r="10" fill="#000" stroke="#FFB347" stroke-width="2"/><text x="860" y="310">Black hole</text><text x="860" y="326" font-size="13" fill="#A6AECB">from the heaviest stars</text>
+</g>
+<g stroke="#8F9AC4" stroke-width="2" marker-end="url(#ar)"><line x1="110" y1="85" x2="285" y2="85"/><line x1="375" y1="85" x2="545" y2="85"/><line x1="630" y1="85" x2="840" y2="85"/><line x1="115" y1="205" x2="275" y2="205"/><line x1="385" y1="205" x2="540" y2="205"/><line x1="640" y1="200" x2="845" y2="187"/><line x1="640" y1="215" x2="840" y2="268"/></g>
+</svg></div>
+<div class="facts">
+<div><h3>श्वेत बटू · White dwarf</h3><p>About the Sun's mass in a ball the size of Earth. A teaspoon of it would weigh about 5 tonnes. It no longer makes energy and slowly cools. It cannot be heavier than about 1.4 Suns: the <a href="astronomers.html#chandrasekhar">Chandrasekhar limit</a>.</p></div>
+<div><h3>न्यूट्रॉन तारा · Neutron star</h3><p>1.4 to about 2 Suns crushed into a ball 20–25 km across, made mostly of neutrons. A teaspoon would weigh billions of tonnes. Many spin fast and sweep beams across space like a lighthouse: we see these as <b>pulsars</b>.</p></div>
+<div><h3>कृष्णविवर · Black hole</h3><p>Matter squeezed so far that nothing, not even light, can climb out from inside its edge, the event horizon. For a black hole of 10 Suns the horizon is about 60 km across. Giant ones of millions to billions of Suns sit at the centres of galaxies.</p></div>
+</div>
+
+<h2 class="sec" id="scale">पुण्याच्या तुलनेत<span>How big? A neutron star and a black hole on the map of Pune</span></h2>
+<div class="scale2">
+<figure class="pune"><svg viewBox="0 0 600 470" id="pune-svg" role="img" aria-label="Map of the Pune area drawn to scale, with a circle 22 km across for a neutron star and a circle 59 km across for a black hole of 10 Suns, both centred on Pune station"></svg>
+<figcaption>Drawn to scale, centred on Pune station. A typical neutron star, about 22 km across, is roughly as wide as Pune city. The event horizon of a black hole of 10 Suns, 59 km across, would cover all of Pune and PCMC, from Chakan in the north to Sinhagad in the south. Each holds more mass than the Sun.</figcaption></figure>
+<figure class="ewd"><svg viewBox="0 0 300 220" role="img" aria-label="Earth and the white dwarf Sirius B drawn to scale: nearly the same size"><rect width="300" height="220" rx="12" fill="#0B1230"/><circle cx="90" cy="100" r="60" fill="#2D63B8"/><path d="M60 70q20 -10 35 5t25 30q-15 20 -40 5t-20 -40z" fill="#3E8E4E" opacity=".85"/><circle cx="215" cy="100" r="55" fill="#F4F6FF"/><g font-family="Mukta,sans-serif" font-size="14" text-anchor="middle" fill="#DCE2FA"><text x="90" y="190">पृथ्वी · Earth</text><text x="90" y="207" font-size="12" fill="#A6AECB">12,700 km</text><text x="215" y="190">Sirius B</text><text x="215" y="207" font-size="12" fill="#A6AECB">11,700 km</text></g></svg>
+<figcaption>The white dwarf Sirius B is a little smaller than Earth but 350,000 times heavier.</figcaption></figure>
+</div>
+
+<h2 class="sec" id="pulsar">पल्सार: अवकाशातील दीपगृह<span>A pulsar is a cosmic lighthouse</span></h2>
+<p class="sub">A neutron star's beams come out along its magnetic poles, which are tilted from its spin axis. Each time a beam sweeps across Earth, a radio telescope records a pulse. Pick a real pulsar; press the sound button to hear its pulses at their true speed, as radio astronomers do.</p>
+<div class="psr">
+<div class="filters" role="group" aria-label="Pulsar" id="psr-pick"></div>
+<canvas id="psr-cv" width="1000" height="360" aria-label="Animation of a spinning neutron star sweeping two beams past Earth, with the pulses drawn on a chart below"></canvas>
+<div class="psr-bar"><button class="btn" id="psr-snd" aria-pressed="false">🔊 Hear it</button><span id="psr-txt"></span></div>
+</div>
+
+<h2 class="sec" id="list">प्रसिद्ध उदाहरणे<span>The best-known examples</span></h2>
+<div class="filters" role="group" aria-label="Type" id="ft"></div>
+<div class="filters" role="group" aria-label="How many" id="fk"><button data-k="key" aria-pressed="true">★ प्रसिद्ध · Best known</button><button data-k="all" aria-pressed="false">सर्व · Show all</button><button data-k="see" aria-pressed="false">🔭 What I can see from Pune</button></div>
+<p class="cnt" id="cnt" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+
+<h2 class="sec" id="india">भारत आणि पुणे<span>India and Pune in this story</span></h2>
+<ul class="tips">
+<li><b>The Chandrasekhar limit.</b> <a href="astronomers.html#chandrasekhar">S. Chandrasekhar</a> showed in 1930 that a white dwarf cannot be heavier than about 1.4 Suns, which is why heavier star cores become neutron stars or black holes.</li>
+<li><b>GMRT, near Pune.</b> The Giant Metrewave Radio Telescope at Khodad near Narayangaon, run by NCRA in Pune, has found dozens of new pulsars. With it, the Indian Pulsar Timing Array times millisecond pulsars as cosmic clocks; in 2023 it was one of the teams that reported evidence for very slow gravitational waves filling the universe.</li>
+<li><b>Gravitational waves.</b> IUCAA in Pune is a member of the LIGO collaboration that detected the first black-hole and neutron-star mergers. LIGO-India, a new detector for the worldwide network, was approved in 2023 and is planned at Aundha in Hingoli district, Maharashtra.</li>
+<li><b>AstroSat.</b> India's space observatory, launched in 2015, studies X-rays from black holes and neutron stars feeding on companion stars, such as Cygnus X-1.</li>
+</ul>
+
+<p class="notes">Facts on this page come from NASA, ESA, the Event Horizon Telescope, LIGO and the published discovery papers; distances and masses of many of these objects are uncertain and get revised. The heights above Pune's horizon and the best months are worked out for Pune (18.5° N); "best month" means when the object is highest at about 9 pm. Pulsar periods: PSR B1919+21 1.337 s, Vela 89 ms, Crab 33.7 ms, PSR J1748−2446ad 1.40 ms.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),LAT=18.52;
+/* [id, type, best known?, Marathi name, English name, RA, Dec (J2000, degrees; null if not one spot), constellation, distance, found, facts (HTML), how to see it from Pune (null = not with amateur equipment), link [href, text]]
+   types: wd white dwarf, ns neutron star or pulsar, bh black hole, q quasar or active galaxy, x explosion, burst or star near its end */
+const X=[
+["siriusb","wd",1,"व्याधाचा साथी","Sirius B",101.29,-16.72,"बृहल्लुब्धक · Canis Major","8.6 light years","Predicted by Bessel in 1844 from Sirius's wobble; first seen by Alvan Clark in 1862",
+ "The nearest white dwarf, circling व्याध (Sirius) every 50 years. It has about as much mass as the Sun squeezed into a ball the size of Earth, and a surface at about 25,000 °C. It is the glowing core left when a Sun-like star ran out of fuel.",
+ "A real challenge: in the late 2020s it is near its widest, about 11″ from Sirius, but Sirius's glare hides it. Try an 8-inch or larger telescope on a night of very steady air, high power, Sirius high in the south (January–March evenings).",null],
+["eri40b","wd",0,"","40 Eridani B",63.82,-7.65,"Eridanus","16 light years","Seen in 1783 by William Herschel; recognised as a white dwarf in 1914",
+ "Part of a triple star. Its tiny size was the first clue to white dwarfs: in 1914 astronomers saw it was hot and white yet very faint, so it had to be very small.",
+ "The easiest white dwarf to see: magnitude 9.5, 83″ from its orange primary. Any small telescope shows it on December–January evenings.",null],
+["crab","ns",1,"खेकडा तेजोमेघ आणि पल्सार","Crab Nebula and Crab Pulsar (M1)",83.633,22.015,"वृषभ · Taurus, near the southern horn","6,500 light years","Supernova seen in 1054; pulsar found in 1968",
+ "Chinese astronomers recorded a 'guest star' here on 4 July 1054, bright enough to see in daylight for 23 days. The cloud is that star's wreck, still expanding at 1,500 km a second. At its heart a neutron star spins 30 times a second, sweeping beams of radio waves, light and X-rays past Earth, and its energy makes the whole nebula glow.",
+ "The nebula (magnitude 8.4) is a faint grey smudge in a small telescope from a dark site, 1° north-west of the southern horn star ζ Tauri, on December–February evenings. The pulsar itself (magnitude 16) needs a large telescope.",["star-tables.html","Deep-sky objects"]],
+["b1919","ns",1,"पहिला पल्सार","PSR B1919+21, the first pulsar",290.44,21.88,"Vulpecula, near the head of हंस (Cygnus)","not well known, perhaps 1,000–2,300 light years","Found by Jocelyn Bell Burnell in 1967",
+ "A research student, Jocelyn Bell, noticed 'a bit of scruff' on her radio chart: pulses exactly every 1.337 seconds. It was so regular that the team half-jokingly labelled it LGM-1, 'little green men'. It was the first pulsar: a spinning neutron star. Her supervisor Antony Hewish shared the 1974 Nobel Prize; she later received the Breakthrough Prize (2018) and gave the money to help students.",
+ null,["astronomers.html","Astronomers"]],
+["vela","ns",0,"","Vela Pulsar",128.836,-45.176,"Vela","about 950 light years","1968",
+ "Born in a supernova about 11,000 years ago, it spins 11 times a second. It is one of the brightest gamma-ray sources in the sky and is famous for 'glitches': every few years it suddenly spins slightly faster, probably as its crust and inner fluid shift.",
+ null,null],
+["hulse","ns",0,"","Hulse–Taylor binary pulsar (PSR B1913+16)",288.87,16.11,"गरुड · Aquila","about 21,000 light years","Found at Arecibo in 1974",
+ "A pulsar circling another neutron star every 7.75 hours. Their orbit shrinks by about 3.5 m a year, exactly as Einstein predicted if the pair is losing energy as gravitational waves. This was the first evidence of gravitational waves, and won Hulse and Taylor the 1993 Nobel Prize.",
+ null,null],
+["fastest","ns",0,"","PSR J1748−2446ad, the fastest spinner",267.02,-24.78,"धनु · Sagittarius, in the globular cluster Terzan 5","about 18,000 light years","2004",
+ "It spins 716 times a second: a point on its equator moves at about a quarter of the speed of light. It was spun up by swallowing gas from a companion star, which makes it a 'millisecond pulsar'.",
+ null,null],
+["double","ns",0,"","The Double Pulsar (PSR J0737−3039A/B)",114.46,-30.66,"Puppis","about 2,400 light years","2003–2004, Parkes, Australia",
+ "The only known system where both neutron stars have been seen as pulsars. They circle each other every 2.4 hours and will merge in about 85 million years. It has tested Einstein's general relativity more precisely than any other system.",
+ null,null],
+["magnetar","ns",1,"मॅग्नेटार","Magnetar SGR 1806−20",272.16,-20.41,"धनु · Sagittarius","about 30,000–50,000 light years","Giant flare on 27 December 2004",
+ "A magnetar is a neutron star with a magnetic field about a thousand trillion times Earth's. On 27 December 2004 a 'starquake' on this one released, in a fraction of a second, more energy than the Sun gives out in 100,000 years. The flash, from across the galaxy, disturbed Earth's upper atmosphere.",
+ null,null],
+["cygx1","bh",1,"","Cygnus X-1",299.59,35.2,"हंस · Cygnus, near η Cygni","7,200 light years","X-ray source found in 1964; recognised as a black hole in the early 1970s",
+ "The first object widely accepted as a black hole, about 21 times the Sun's mass. It pulls gas from a blue supergiant companion; the gas heats to millions of degrees as it spirals in, and shines in X-rays. Stephen Hawking bet Kip Thorne it was not a black hole, and conceded in 1990.",
+ "You can't see the black hole, but you can see its companion star, HDE 226868 (magnitude 8.9), in binoculars about half a degree from η Cygni, high in the north on August–October evenings.",null],
+["gaiabh","bh",0,"गायाची सुप्त कृष्णविवरे","Gaia's sleeping black holes (Gaia BH1 to BH3, and DR4)",294.83,14.93,"गरुड · Aquila (Gaia BH3)","about 1,900 light years (BH3)","2022–2026",
+ "These black holes swallow nothing and give off no light. Gaia found them from the tiny wobble they cause in a companion star. Gaia BH3 (2024) is about 33 times the Sun's mass. Gaia's 2026 data release brought the total to 26, including Gaia BH15 at about 37 Suns; the nearest, Gaia BH21, is about 650 light years away.",
+ null,["galaxy-gaia.html","Gaia's black-hole maps"]],
+["sgra","bh",1,"आकाशगंगेचे केंद्र","Sagittarius A*, the Milky Way's black hole",266.417,-29.008,"धनु · Sagittarius","26,700 light years","Radio source found in 1974; image by the Event Horizon Telescope in 2022",
+ "A black hole of about 4 million Suns at the centre of our galaxy. Stars near it, such as S2, swing round it on tight 16-year orbits; tracking them proved it is there, and won Reinhard Genzel and Andrea Ghez the 2020 Nobel Prize. In 2022 the Event Horizon Telescope released a picture of its shadow.",
+ "You can point to the spot: just above the spout of the 'Teapot' of धनु (Sagittarius), in the brightest part of the Milky Way, high in the south on June–August evenings. Dust hides it from view.",["milky-way.html","The Milky Way"]],
+["m87","bh",1,"","M87*, the first black hole pictured",187.706,12.391,"कन्या · Virgo","55 million light years","Image released on 10 April 2019",
+ "A black hole of 6.5 billion Suns at the heart of the giant galaxy M87. It shoots a jet of particles about 5,000 light years long. The Event Horizon Telescope, a network of radio dishes as wide as Earth, made the first-ever image of a black hole's shadow from it.",
+ "The galaxy M87 (magnitude 8.6) is a small round glow in a small telescope, in the Virgo galaxy cluster, high in the south on March–May evenings.",null],
+["gw150914","bh",1,"गुरुत्वीय लहरी","GW150914, the first gravitational waves",null,null,"Somewhere in the southern sky (poorly located)","1.3 billion light years","Detected by LIGO on 14 September 2015",
+ "Two black holes of about 36 and 29 Suns spiralled together and merged into one of 62 Suns. The missing 3 Suns' worth of mass turned into gravitational waves, which stretched and squeezed LIGO's 4 km arms by less than a hundredth of a proton's width. It won the 2017 Nobel Prize. IUCAA in Pune is part of the LIGO collaboration.",
+ null,null],
+["3c273","q",1,"पहिला क्वेसार","3C 273, the first quasar identified",187.278,2.052,"कन्या · Virgo","2.4 billion light years","Identified by Maarten Schmidt in 1963",
+ "It looks like a faint star, but its spectrum showed it is 2.4 billion light years away, so it must shine as brightly as about 4 trillion Suns. The power comes from gas falling into a black hole of nearly 900 million Suns. Quasars are the brightest lasting objects in the universe.",
+ "Magnitude about 12.9: an 8-inch telescope from a dark site shows it as a dim star. It is probably the most distant thing you can see with your own eyes through an amateur telescope. Best on April–May evenings.",null],
+["cena","q",0,"","Centaurus A",201.365,-43.019,"नरतुरंग · Centaurus","12 million light years","Radio source identified in 1949",
+ "The nearest big galaxy with an active black hole at its centre, probably the result of two galaxies merging. A dark lane of dust crosses it, and radio jets stretch about a million light years.",
+ "Magnitude 6.8: a fuzzy glow in binoculars, low in the south (at most 28° up from Pune) on April–June evenings, from a dark site with a clear southern horizon.",null],
+["ton618","q",1,"","TON 618",186.95,31.48,"Canes Venatici","about 10 billion light years (light-travel distance)","Catalogued in 1957; known as a quasar since 1970",
+ "One of the most massive black holes known, estimated at about 66 billion Suns. Its event horizon would be about 40 times wider than Neptune's orbit.",
+ null,null],
+["j0529","q",0,"","J0529−4351, the brightest quasar",82.32,-43.85,"Columba–Pictor, in the far south","light that left it about 12 billion years ago","Recognised as a quasar in 2024",
+ "The most luminous object known, shining as brightly as about 500 trillion Suns. Its black hole, about 17 billion Suns, grows by roughly one Sun's worth of gas every day. It had been in catalogues for decades, mistaken for an ordinary star.",
+ null,null],
+["betelgeuse","x",1,"आर्द्रा","Betelgeuse, a supernova to come",88.793,7.407,"मृग · Orion","about 550 light years","",
+ "A red supergiant so big that, in place of the Sun, it would swallow the orbit of Mars or beyond. It will explode as a supernova some time in the next 100,000 years and leave a neutron star; for weeks it would shine about as bright as a half Moon and be visible by day. In 2019–2020 it faded noticeably (the 'Great Dimming') when it threw off a cloud of dust.",
+ "Easy: the bright orange star at Orion's shoulder, high in the south on December–March evenings. It is the nakshatra star of आर्द्रा.",["nakshatra-map.html","आर्द्रा on the sky map"]],
+["etacar","x",0,"","Eta Carinae",161.265,-59.685,"नौकातल · Carina","7,500 light years","Great Eruption in the 1840s",
+ "A pair of huge stars, together about 100 times the Sun's mass. In the 1840s it erupted and became the second-brightest star in the sky, throwing off the double cloud called the Homunculus. It is likely to end as a supernova or even a black hole.",
+ "Magnitude about 4: visible to the naked eye, but only about 12° above Pune's southern horizon at best, on February–April evenings. You need a dark site with a clear, low southern view.",null],
+["casa","x",0,"","Cassiopeia A",350.85,58.815,"शर्मिष्ठा · Cassiopeia","11,000 light years","Radio source found in 1948",
+ "The youngest known supernova remnant in our galaxy: its light reached Earth around 1680, though hardly anyone noticed. It is the brightest radio source in the sky outside the Solar System, and in 1999 the Chandra X-ray telescope's first picture found the neutron star at its centre.",
+ null,null],
+["sn1987a","x",1,"","Supernova 1987A",83.866,-69.27,"Dorado, in the Large Magellanic Cloud","168,000 light years","23 February 1987",
+ "The nearest supernova seen since the telescope was invented, visible to the naked eye from the southern hemisphere. Detectors in Japan and the USA caught about two dozen neutrinos from the collapsing core hours before the light arrived. In 2024 the James Webb Space Telescope found signs of the neutron star it left behind.",
+ null,["milky-way.html#above","The Magellanic Clouds"]],
+["gw170817","x",1,"किलोनोव्हा","GW170817, colliding neutron stars",197.45,-23.38,"वासुकी · Hydra, in the galaxy NGC 4993","130 million light years","17 August 2017",
+ "Two neutron stars merged. LIGO and Virgo caught the gravitational waves, a burst of gamma rays followed 1.7 seconds later, and telescopes worldwide then watched the glowing debris, a 'kilonova'. It showed that such collisions make much of the universe's gold, platinum and other heavy elements.",
+ null,null],
+["frb","x",0,"","Fast radio bursts and SGR 1935+2154",293.73,21.9,"Vulpecula","about 30,000 light years (SGR 1935+2154)","First burst reported in 2007; the galactic one on 28 April 2020",
+ "Fast radio bursts are flashes of radio waves lasting a few thousandths of a second, mostly from distant galaxies; thousands are now known. On 28 April 2020 one came from a magnetar in our own galaxy, SGR 1935+2154, showing that magnetars can make them.",
+ null,null],
+["grb","x",0,"","GRB 221009A, the 'brightest of all time'",288.26,19.77,"Sagitta","2.4 billion light years","9 October 2022",
+ "Gamma-ray bursts are the most powerful explosions known, made when a massive star collapses into a black hole or neutron stars merge. This one was the brightest ever recorded, probably a once-in-10,000-years event. Its gamma rays disturbed Earth's upper atmosphere from 2.4 billion light years away.",
+ null,null]
+];
+
+const TYPES=[["all","सर्व · All"],["wd","श्वेत बटू · White dwarfs"],["ns","न्यूट्रॉन तारे, पल्सार · Neutron stars and pulsars"],["bh","कृष्णविवरे · Black holes"],["q","क्वेसार · Quasars"],["x","स्फोट आणि शेवटचे टप्पे · Explosions and bursts"]];
+const TNAME={wd:"White dwarf",ns:"Neutron star",bh:"Black hole",q:"Quasar / active galaxy",x:"Explosion or burst"};
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// from Pune: highest altitude and the month when it is highest at about 9 pm IST
+function fromPune(ra,dec){if(ra==null)return"";if(dec<LAT-90)return"Never rises above Pune's horizon.";
+ const mx=90-Math.abs(LAT-dec),dir=Math.abs(LAT-dec)<6?"nearly overhead":dec<LAT?"in the south":"in the north";
+ let d=((ra-100.46-233.14-73.86)/0.98565647)%365.2422;if(d<0)d+=365.2422;const t=new Date(Date.UTC(2000,0,1,12)+d*86400000);
+ return`Rises to ${Math.round(mx)}° ${dir}; highest at about 9 pm in ${MON[t.getUTCMonth()]}.`;}
+let ty="all",kk="key";try{const v=localStorage.getItem("ex-k");if(v==="all"||v==="see")kk=v;}catch(e){}
+const show=o=>(ty==="all"||o[1]===ty)&&(kk==="all"||(kk==="key"&&o[2])||(kk==="see"&&o[11]));
+function render(){const L=X.filter(show);
+ $("#grid").innerHTML=L.map(([id,t,k,mr,en,ra,dec,con,dist,found,facts,see,lk])=>`<article class="xo ${t}" id="${id}"><div class="tt">${TNAME[t]}${k?' · <span class="star">★</span>':""}</div><h3>${mr?esc(mr)+"<small>"+esc(en)+"</small>":esc(en)}</h3>
+<dl><dt>Where</dt><dd>${esc(con)}</dd><dt>Distance</dt><dd>${esc(dist)}</dd>${found?`<dt>Found</dt><dd>${esc(found)}</dd>`:""}${ra!=null?`<dt>From Pune</dt><dd>${fromPune(ra,dec)}</dd>`:""}</dl>
+<p>${facts}</p>${see?`<p class="see"><b>🔭 Seeing it:</b> ${esc(see)}</p>`:`<p class="see no">Not visible with ordinary telescopes: it is studied with radio, X-ray or gravitational-wave instruments.</p>`}${lk?`<p class="lk"><a href="${lk[0]}">${esc(lk[1])} →</a></p>`:""}</article>`).join("")||`<p>Nothing in this group matches; try “Show all”.</p>`;
+ const n=X.filter(o=>ty==="all"||o[1]===ty).length;$("#cnt").textContent=kk==="key"?`Showing ${L.length} best-known objects of ${n}. Choose “Show all” for the rest.`:kk==="see"?`${L.length} you can see (or find the place of) from Pune with your eyes, binoculars or a telescope.`:`Showing all ${L.length}.`;}
+$("#ft").innerHTML=TYPES.map(([v,t])=>`<button data-t="${v}" aria-pressed="${v===ty}">${t}</button>`).join("");
+$("#ft").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;ty=b.dataset.t;$("#ft").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===kk));
+$("#fk").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;kk=b.dataset.k;try{localStorage.setItem("ex-k",kk);}catch(x){}$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+render();
+if(location.hash){const id=location.hash.slice(1),o=X.find(z=>z[0]===id);if(o&&!show(o)){kk="all";$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k==="all"));render();}const el=document.getElementById(id);if(el)el.scrollIntoView();}
+
+// ---- Pune to scale ----
+(function(){const svg=$("#pune-svg");if(!svg)return;const W=600,H=470,c0=[18.528,73.874],KM=5.4,cx=300,cy=245;
+ const P=([la,lo])=>[cx+(lo-c0[1])*111.32*Math.cos(c0[0]*Math.PI/180)*KM,cy-(la-c0[0])*110.57*KM];
+ const PL=[["पुणे स्टेशन · Pune station",[18.528,73.874],1],["निगडी · Nigdi",[18.651,73.770]],["हिंजवडी · Hinjewadi",[18.591,73.739]],["हडपसर · Hadapsar",[18.503,73.926]],["सिंहगड · Sinhagad",[18.366,73.755]],["लोणावळा · Lonavala",[18.753,73.405]],["चाकण · Chakan",[18.760,73.863]],["सासवड · Saswad",[18.346,74.032]],["खडकवासला · Khadakwasla",[18.442,73.771]]];
+ let o=`<rect width="${W}" height="${H}" rx="14" fill="#0E1A2E"/>`;
+ // grid every 10 km
+ for(let k=-60;k<=60;k+=10){o+=`<line x1="${cx+k*KM}" y1="0" x2="${cx+k*KM}" y2="${H}" stroke="#1C2B48"/><line x1="0" y1="${cy+k*KM}" x2="${W}" y2="${cy+k*KM}" stroke="#1C2B48"/>`;}
+ o+=`<circle cx="${cx}" cy="${cy}" r="${29.5*KM}" fill="rgba(0,0,0,.55)" stroke="#FFB347" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${11*KM}" fill="rgba(143,184,255,.35)" stroke="#BFD3FF" stroke-width="2.5"/>`;
+ PL.forEach(([n,ll,main])=>{const[x,y]=P(ll);o+=`<circle cx="${x}" cy="${y}" r="${main?5:3.5}" fill="#FFE9B0"/><text x="${x+7}" y="${y+4}" class="pl">${n}</text>`;});
+ o+=`<text x="${cx}" y="${cy+11*KM+18}" text-anchor="middle" class="lb" fill="#BFD3FF">neutron star, 22 km</text><text x="${cx}" y="${cy-29.5*KM-8}" text-anchor="middle" class="lb" fill="#FFB347">black hole of 10 Suns: event horizon 59 km</text>`;
+ o+=`<g transform="translate(20 ${H-24})"><line x1="0" y1="0" x2="${20*KM}" y2="0" stroke="#DCE2FA" stroke-width="2"/><line x1="0" y1="-5" x2="0" y2="5" stroke="#DCE2FA"/><line x1="${10*KM}" y1="-4" x2="${10*KM}" y2="4" stroke="#DCE2FA"/><line x1="${20*KM}" y1="-5" x2="${20*KM}" y2="5" stroke="#DCE2FA"/><text x="${10*KM}" y="-9" text-anchor="middle" class="pl">20 km</text></g><text x="${W-14}" y="22" text-anchor="end" class="pl" fill="#8F9AC4">N ↑ · grid 10 km</text>`;
+ svg.innerHTML=o;})();
+
+// ---- the pulsar lighthouse ----
+(function(){const cv=$("#psr-cv");if(!cv)return;const x=cv.getContext("2d");
+ const PS=[["b1919","PSR B1919+21",1.3373],["vela","Vela",0.0893],["crab","Crab",0.0337],["fast","PSR J1748−2446ad",0.0013966]];
+ let cur=PS[0],slow=1,t0=performance.now(),hist=[],lastPulse=-1,ac=null,src=null;
+ $("#psr-pick").innerHTML=PS.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===0}">${p[1]}</button>`).join("");
+ function pick(i){cur=PS[i];slow=cur[2]>=0.5?1:Math.ceil(0.9/cur[2]/5)*5;hist=[];t0=performance.now();lastPulse=-1;
+  $("#psr-pick").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+  const f=1/cur[2];$("#psr-txt").innerHTML=`Spins every ${cur[2]>=0.1?cur[2].toFixed(3)+" s":(cur[2]*1000).toFixed(cur[2]<0.01?2:1)+" ms"}: <b>${f<10?f.toFixed(2):Math.round(f)} times a second</b>.${slow>1?` Animation shown ${slow}× slower; the sound is real speed.`:""}`;
+  if(src)startSound();}
+ $("#psr-pick").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)pick(+b.dataset.p);});
+ function startSound(){stopSound();ac=ac||new (window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate,n=Math.max(8,Math.round(cur[2]*sr)),buf=ac.createBuffer(1,n,sr),d=buf.getChannelData(0);
+  const L=Math.min(n,Math.round(sr*0.004));for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(L/4))*0.8;
+  src=ac.createBufferSource();src.buffer=buf;src.loop=true;const g=ac.createGain();g.gain.value=0.35;src.connect(g).connect(ac.destination);src.start();}
+ function stopSound(){if(src){try{src.stop();}catch(e){}src=null;}}
+ $("#psr-snd").onclick=()=>{const on=$("#psr-snd").getAttribute("aria-pressed")!=="true";$("#psr-snd").setAttribute("aria-pressed",on);if(on)startSound();else stopSound();};
+ const stars=Array.from({length:90},()=>[Math.random()*1000,Math.random()*230,Math.random()*1.2+0.3]);
+ function draw(now){const W=1000,H=360,el=(now-t0)/1000/slow,ph=(el/cur[2])%1,ang=ph*2*Math.PI;x.fillStyle="#060A1C";x.fillRect(0,0,W,H);
+  stars.forEach(([a,b,r])=>{x.fillStyle="rgba(200,210,255,.5)";x.fillRect(a,b,r,r);});
+  const cx=300,cy=118;// beams: the magnetic axis turns round the vertical spin axis; seen from the side, the beam to the right is strongest when facing us
+  const bx=Math.cos(ang),tilt=0.55;
+  [1,-1].forEach(sg=>{const dx=sg*bx,dy=-sg*tilt,len=420,w=0.16;const ex=cx+dx*len,ey=cy+dy*len*0.55;const gr=x.createLinearGradient(cx,cy,ex,ey);gr.addColorStop(0,"rgba(120,230,255,.75)");gr.addColorStop(1,"rgba(120,230,255,0)");
+   x.fillStyle=gr;x.beginPath();x.moveTo(cx,cy);const nx=-(ey-cy),ny=ex-cx,nl=Math.hypot(nx,ny)||1;x.lineTo(ex+nx/nl*len*w,ey+ny/nl*len*w);x.lineTo(ex-nx/nl*len*w,ey-ny/nl*len*w);x.fill();});
+  x.strokeStyle="rgba(255,255,255,.35)";x.setLineDash([4,5]);x.beginPath();x.moveTo(cx,cy-95);x.lineTo(cx,cy+95);x.stroke();x.setLineDash([]);
+  const g=x.createRadialGradient(cx,cy,2,cx,cy,22);g.addColorStop(0,"#FFFFFF");g.addColorStop(1,"#6F9BFF");x.fillStyle=g;x.beginPath();x.arc(cx,cy,14,0,7);x.fill();
+  x.font='14px Mukta,"Noto Sans Devanagari",sans-serif';x.fillStyle="#A6AECB";x.textAlign="center";x.fillText("spin axis",cx,cy-102);x.fillText("न्यूट्रॉन तारा · neutron star, 20 km",cx,cy+120);
+  // Earth and the pulse: when the right-hand beam swings towards us
+  const hit=Math.exp(-Math.pow(Math.atan2(Math.sin(ang),Math.cos(ang))/0.22,2));
+  x.fillStyle="#2D63B8";x.beginPath();x.arc(900,cy,16,0,7);x.fill();x.fillStyle=`rgba(255,255,255,${hit})`;x.beginPath();x.arc(900,cy,26,0,7);x.lineWidth=3;x.strokeStyle=`rgba(255,243,176,${hit})`;x.stroke();
+  x.fillStyle="#A6AECB";x.fillText("पृथ्वी · Earth",900,cy+45);x.fillText("(very far away)",900,cy+62);
+  // chart recorder
+  const span=4*cur[2];hist.push([el,hit,Math.random()*2]);while(hist.length&&el-hist[0][0]>span)hist.shift();
+  const y0=H-28;x.fillStyle="#0B1230";x.fillRect(20,H-118,W-40,104);x.strokeStyle="#2C3566";x.strokeRect(20,H-118,W-40,104);
+  x.strokeStyle="#FFD166";x.lineWidth=2;x.beginPath();hist.forEach(([te,h,nz],i)=>{const px=W-20-(el-te)/span*(W-40),py=y0-h*70-nz;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+  x.fillStyle="#8F9AC4";x.textAlign="left";x.fillText("radio telescope signal",30,H-100);x.lineWidth=1;
+  requestAnimationFrame(draw);}
+ pick(0);requestAnimationFrame(draw);})();
+})();
+</script>
+</body>
+</html>

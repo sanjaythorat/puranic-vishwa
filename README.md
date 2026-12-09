@@ -11,6 +11,7 @@ Interactive pages, all plain static HTML:
 - `moon-eclipses.html` (+ `moon-eclipses.js`, `land-data.js`, `lib/`) – Moon orbit with Rahu–Ketu, phases, coming eclipses from Pune, Sun–Moon distances and sizes, the ISS on its real orbit (CelesTrak elements) with visible passes over Pune
 - `meteor-showers.html` (+ `meteor-data.js`, `lib/`) – the ten main meteor showers: next peaks, Moon, best hours from Pune and radiants (also drawn on the sky map); shower data from the IMO calendar
 - `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates
+- `exotic.html` – white dwarfs, neutron stars and pulsars (with sound), black holes, quasars and stellar explosions, to scale against Pune, with what is visible from Pune
 - `astronomers.html` – short introductions to historical astronomers of India and the world, with a timeline
 - `galaxy-gaia.html`, `gaia-gallery.html` – ESA Gaia pictures and videos of the Milky Way (hotlinked from ESA, credits on the pages)
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
