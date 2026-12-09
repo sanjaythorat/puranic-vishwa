@@ -1,6 +1,6 @@
 # पुराण आणि आकाश · Puranic lineages and the sky
 
-Nine interactive pages, all plain static HTML:
+Interactive pages, all plain static HTML:
 
 - `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date
 - `milky-way.html` – the Milky Way across the zodiac, and a zoomable map of our galaxy from above with the Local Group (pictures hotlinked from Wikimedia Commons, credits on the page); `galaxy.html` now redirects here
@@ -9,7 +9,10 @@ Nine interactive pages, all plain static HTML:
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
 - `sky-3d.html` (+ `sky-data.js`, `zodiac-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, zodiac and the navagraha around the Sun, equatorial vs alt-az mounts
 - `moon-eclipses.html` (+ `moon-eclipses.js`, `land-data.js`, `lib/`) – Moon orbit with Rahu–Ketu, phases, coming eclipses from Pune, Sun–Moon distances and sizes, the ISS on its real orbit (CelesTrak elements) with visible passes over Pune
+- `meteor-showers.html` (+ `meteor-data.js`, `lib/`) – the ten main meteor showers: next peaks, Moon, best hours from Pune and radiants (also drawn on the sky map); shower data from the IMO calendar
 - `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates
+- `astronomers.html` – short introductions to historical astronomers of India and the world, with a timeline
+- `galaxy-gaia.html`, `gaia-gallery.html` – ESA Gaia pictures and videos of the Milky Way (hotlinked from ESA, credits on the pages)
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
 
 Hosted with GitHub Pages; no build step needed.

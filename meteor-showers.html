@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>उल्कावर्षाव · Meteor showers from Pune</title>
+<meta name="description" content="The ten best meteor showers of the year with their next peak dates, the Moon, the radiant's constellation and nearby bright star, and the best hours to watch from Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☄️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.hint{font-size:14.5px;color:var(--muted);max-width:80ch;margin:8px 0 0}
+.lead a,.hint a,.tips a,.ms a,.next a{color:var(--link)}
+.next{margin:22px 0 0}
+.next>div{background:linear-gradient(120deg,#0E1638,#1B2660);color:#EEF0FA;border-radius:16px;padding:16px 18px;max-width:820px}
+.next h2{margin:4px 0 4px;font-size:1.5rem;line-height:1.2}
+.next p{margin:4px 0 0;font-size:16px}
+.next a{color:#4FD8E8}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;background:rgba(255,209,102,.18);color:#FFD166;border-radius:999px;padding:1px 10px}
+td small{color:var(--muted)}
+td a{text-decoration:none}
+.out{display:inline-block;border-radius:6px;padding:0 7px;font-size:13.5px;font-weight:700;color:#111;white-space:nowrap}
+.out.g4{background:#6FD39A}.out.g3{background:#B8E07A}.out.g2{background:#F2C14E}.out.g1{background:#E8A598}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:16px;align-items:start}
+.ms{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;scroll-margin-top:12px}
+.ms h3{margin:0 0 8px;font-size:1.25rem;line-height:1.25;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ms dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 8px;font-size:15px}
+.ms dt{color:var(--muted);font-weight:600}
+.ms dd{margin:0}
+.ms p{margin:6px 0 0;font-size:15.5px}
+.ms .chart{margin-top:10px}
+.nchart{display:block;width:100%;height:auto;border-radius:10px;background:#0A1030}
+.nchart .ax{font:12px Mukta,"Noto Sans Devanagari",sans-serif;fill:#B8C2E8}
+.ms .lk{font-weight:600}
+.how{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+figure.rad{margin:0}
+figure.rad svg{display:block;width:100%;height:auto}
+figure.rad figcaption{font-size:14.5px;color:var(--muted);margin-top:6px}
+.tips{margin:0;padding-left:20px;max-width:76ch}
+.tips li{margin:0 0 8px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html" aria-current="page">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>उल्कावर्षाव<small>The ten best meteor showers, and when to see them from Pune</small></h1>
+<p class="lead">A meteor, a "shooting star" (उल्का), is a grain of comet dust, usually smaller than a grain of sand, burning up 80–120 km above us. Comets leave trails of dust along their orbits, and Earth crosses the same trails on the same dates every year. Then meteors seem to fly out of one small patch of sky, the <b>radiant</b>, and we get a shower (उल्कावर्षाव). This page works out each shower's next peak, the Moon on that night, and the best hours to watch from Pune. You can also <a href="nakshatra-map.html?m=GEM#poles">see the radiants on the sky map</a>.</p>
+
+<div class="next" id="next" aria-live="polite"></div>
+
+<h2 class="sec" id="calendar">दिनदर्शिका<span>Calendar of peaks, worked out for Pune</span></h2>
+<div class="filters" role="group" aria-label="Which dates" id="yrs"></div>
+<div class="tbl"><table id="tbl"><thead><tr><th>Shower</th><th>Peak (IST)</th><th>Active</th><th>Peak rate</th><th>Radiant</th><th>Best time from Pune</th><th>Moon at the peak</th><th>Outlook</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Peak rate is the ZHR: the number an observer would see in an hour under a perfectly dark sky with the radiant overhead. Real counts are lower; the <b>Best time</b> column gives what you can expect near the best hour from a dark site, and in brackets from inside Pune city. Peak times come from the solar longitudes in the International Meteor Organization's list; real peaks can come a few hours early or late.</p>
+
+<h2 class="sec" id="showers">एकेक वर्षाव<span>The showers one by one</span></h2>
+<p class="sub">Each chart shows the peak night from 6 pm to 7 am IST. The yellow line is the height of the radiant above Pune's horizon, the grey dashed line the Moon. The sky is shaded from day (pale) through twilight to full dark. The white tick marks the peak itself.</p>
+<div class="cards" id="cards"></div>
+
+<h2 class="sec" id="how">कसे पाहावे<span>How to watch from Pune</span></h2>
+<div class="how">
+<figure class="rad"><svg viewBox="0 0 320 220" role="img" aria-label="Meteors drawn as streaks that all point back to one spot, the radiant"><rect width="320" height="220" rx="12" fill="#0B1230"/>
+<g fill="#E8ECFF"><circle cx="30" cy="30" r="1.3"/><circle cx="280" cy="40" r="1.1"/><circle cx="250" cy="180" r="1.4"/><circle cx="60" cy="190" r="1"/><circle cx="140" cy="20" r="1"/><circle cx="300" cy="120" r="1.2"/></g>
+<g stroke="#FFF3B0" stroke-linecap="round"><line x1="175" y1="95" x2="230" y2="70" stroke-width="2"/><line x1="185" y1="122" x2="262" y2="160" stroke-width="2.4"/><line x1="140" y1="132" x2="80" y2="185" stroke-width="1.8"/><line x1="135" y1="98" x2="60" y2="60" stroke-width="2"/><line x1="162" y1="85" x2="172" y2="30" stroke-width="1.6"/><line x1="150" y1="140" x2="140" y2="205" stroke-width="1.4"/></g>
+<g stroke="#FFD166" stroke-dasharray="2 4" opacity=".55"><line x1="160" y1="110" x2="175" y2="95"/><line x1="160" y1="110" x2="185" y2="122"/><line x1="160" y1="110" x2="140" y2="132"/><line x1="160" y1="110" x2="135" y2="98"/><line x1="160" y1="110" x2="162" y2="85"/><line x1="160" y1="110" x2="150" y2="140"/></g>
+<circle cx="160" cy="110" r="6" fill="none" stroke="#FFD166" stroke-width="2"/><text x="160" y="214" text-anchor="middle" font-size="12.5" fill="#FFD166" font-family="Mukta,sans-serif">trace each streak back: they meet at the radiant</text></svg>
+<figcaption>The meteors are really moving side by side, like railway lines; perspective makes them seem to spread from one point, just as rails seem to meet in the distance. Meteors can appear anywhere in the sky, not only near the radiant.</figcaption></figure>
+<ul class="tips">
+<li><b>Get away from the city lights.</b> From central Pune or PCMC you may see only the brightest one in five. An hour's drive to <a href="dark-sky.html">Pawna, Bhamburde, Velhe or Bhandardara</a> can triple your count.</li>
+<li><b>No telescope or binoculars.</b> Meteors flash across a wide area of sky in a second; you need just your eyes. Lie back on a mat or a reclining chair.</li>
+<li><b>Look about 40° away from the radiant</b>, and halfway up the sky: the meteors there are longer and easier to see than those right at the radiant.</li>
+<li><b>Give your eyes 20 minutes</b> to adapt to the dark, and keep your phone away or use a red screen filter. One glance at a white screen undoes the adaptation.</li>
+<li><b>Watch the Moon.</b> A bright Moon in the sky drowns all but the brightest meteors. If the peak falls near full moon, try the nights a few days before, or the hours after moonset.</li>
+<li><b>After midnight is usually better.</b> After midnight your side of Earth faces forward along its orbit, so it sweeps up more meteors, like a car windscreen in rain. The Geminids and Draconids are the exceptions, with radiants that are up in the evening.</li>
+<li><b>Mind the season.</b> The Perseids and delta-Aquariids come in the monsoon, so cloud is the usual problem over Pune; the October to January showers come with clear, dry skies.</li>
+<li><b>Be patient and comfortable.</b> Even in a good shower meteors come in bunches with quiet gaps. Plan for at least an hour, and take a warm layer: December and January nights on the ghats can drop below 10 °C.</li>
+</ul>
+</div>
+
+<h2 class="sec">आणखी दोन<span>Two more worth knowing</span></h2>
+<p class="sub"><b>Ursids</b> (about 22–23 December, from near Kochab in लघु ऋक्ष, Ursa Minor) give about 10 an hour, but from Pune the radiant stays low in the north all night, so they are better left to northern observers. <b>alpha-Capricornids</b> (late July, from मकर, Capricornus) give only a few an hour, but they are slow and often bright fireballs; they are active together with the delta-Aquariids.</p>
+
+<p class="notes">Shower dates, radiants, speeds, population indices and rates: International Meteor Organization, <a href="https://www.imo.net/resources/calendar/">Meteor Shower Calendar</a> (2027 edition, working list of visual showers). Peak times are found from the IMO solar longitudes, and the positions of the Sun, Moon and radiants for Pune (18.52° N, 73.86° E) are worked out in your browser with the <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> library. Hourly rates use the IMO formula: rate = ZHR × sin(radiant height) ÷ r<sup>(6.5 − limiting magnitude)</sup>, with limiting magnitude 6.5 at a dark site and 4.5 in the city, made worse by the Moon when it is up. These are estimates: real rates vary from year to year.</p>
+</div>
+<script src="lib/astronomy.min.js"></script>
+<script src="meteor-data.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),A=window.Astronomy,M=window.METEORS,IST=5.5*3600000,DAY=86400000;
+const OBS=new A.Observer(18.52,73.86,560);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const ist=ms=>new Date(ms+IST);
+const fmtD=ms=>{const d=ist(ms);return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear();};
+const fmtT=ms=>{const d=ist(ms);let h=d.getUTCHours(),m=d.getUTCMinutes();const ap=h<12?"am":"pm";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// peak: the time the Sun reaches the shower's solar longitude (IMO gives it for the J2000 equinox; Astronomy Engine works in the equinox of date)
+function peak(lam,fromMs){const y=new Date(fromMs).getUTCFullYear()+0.5,l=((lam+1.397*(y-2000)/100)%360+360)%360;const t=A.SearchSunLongitude(l,A.MakeTime(new Date(fromMs)),370);return t?t.date.getTime():null;}
+function alt(body,ms){const t=A.MakeTime(new Date(ms)),e=A.Equator(body,t,OBS,true,true);return A.Horizon(t,OBS,e.ra,e.dec,"normal").altitude;}
+function radAlt(m,ms){const t=A.MakeTime(new Date(ms));return A.Horizon(t,OBS,m.ra/15,m.dec,null).altitude;}
+function moonInfo(ms){const t=A.MakeTime(new Date(ms)),ph=A.MoonPhase(t),k=(1-Math.cos(ph*Math.PI/180))/2;const n=Math.floor(ph/12),wax=ph<180;
+ let tithi=wax?(n===14?"पौर्णिमा":"शुक्ल "+TITHI[n]):(n===29?"अमावस्या":"कृष्ण "+TITHI[n-15]);
+ const en=k<0.04?"new moon":k>0.96?"full moon":(wax?"waxing ":"waning ")+(k<0.45?"crescent":k<0.55?"half":"gibbous");return{k,ph,tithi,en};}
+// one night, 6 pm to 7 am IST, every 10 minutes
+function night(m,base){const t0=base+6*3600000,S=[];
+ for(let i=0;i<=78;i++){const ms=t0+i*600000,sun=alt("Sun",ms),moon=alt("Moon",ms),ra=radAlt(m,ms);S.push({ms,sun,moon,ra});}return{t0,S};}
+// how sharply activity falls away from the peak: ZHR x 10^(-B x days from the peak)
+const B={QUA:2.5,LYR:0.8,ETA:0.08,SDA:0.1,PER:0.35,DRA:1,ORI:0.12,TAU:0.03,LEO:0.5,GEM:0.45};
+function rate(m,s,k,lmBase,pk){if(s.ra<=0||s.sun>-12)return 0;const dLM=s.moon>0?2.2*k*Math.min(1,(s.moon+3)/25):0;const tw=s.sun>-18?(s.sun+18)/6*1.5:0;const lm=lmBase-dLM-tw;
+ const f=Math.pow(10,-(B[m.id]||0.2)*Math.abs(s.ms-pk)/DAY);return m.zhr*f*Math.sin(s.ra*Math.PI/180)/Math.pow(m.r,6.5-lm);}
+function analyse(m,fromMs){const pk=peak(m.lam,fromMs),mo=moonInfo(pk);const d=ist(pk);let base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12)-IST;if(pk<base)base-=DAY;
+ // try the night that contains the peak and the night before it, and keep the better one
+ let pick=null;for(const b0 of [base,base-DAY]){const N=night(m,b0);let best=null;N.S.forEach(s=>{const hr=rate(m,s,mo.k,6.5,pk);if(hr>0&&(!best||hr>best.hr))best={...s,hr,city:rate(m,s,mo.k,4.5,pk)};});
+  if(!pick||(best&&(!pick.best||best.hr>pick.best.hr*1.15)))pick={N,best};}
+ const{N,best}=pick,pk2=m.lam2!=null?peak(m.lam2,fromMs):null;
+ const out=best?best.hr>=40?["Excellent","g4"]:best.hr>=15?["Good","g3"]:best.hr>=5?["Fair","g2"]:["Poor","g1"]:["Poor","g1"];
+ return{m,pk,pk2,N,mo,best,out};}
+const nightOf=t0=>{const a=ist(t0),b=ist(t0+DAY);return a.getUTCMonth()===b.getUTCMonth()?`Night of ${a.getUTCDate()}–${b.getUTCDate()} ${MON[a.getUTCMonth()]}`:`Night of ${a.getUTCDate()} ${MON[a.getUTCMonth()]} – ${b.getUTCDate()} ${MON[b.getUTCMonth()]}`;};
+const actTxt=m=>`${m.act[0][1]} ${MON[m.act[0][0]-1]} – ${m.act[1][1]} ${MON[m.act[1][0]-1]}`;
+const r0=n=>n<1?"<1":n<10?n.toFixed(0):String(Math.round(n/5)*5);
+function moonTxt(R){const pct=Math.round(R.mo.k*100);return`${R.mo.tithi} · ${pct}% lit`;}
+function bestTxt(R){if(!R.best)return"radiant not up in darkness";return`${fmtT(R.best.ms)}: radiant ${Math.round(R.best.ra)}° up · about ${r0(R.best.hr)} an hour (${r0(R.best.city)} in the city)`;}
+function moonWord(R){const b=R.best;if(R.mo.k<0.15)return"dark: little moonlight";if(!b)return"";return b.moon>0?`Moon up at the best time (${Math.round(b.moon)}°)`:"Moon set by the best time";}
+// the night chart
+function chart(R){const W=560,H=176,L=30,T=8,PW=W-L-8,PH=H-T-26,X=ms=>L+(ms-R.N.t0)/(13*3600000)*PW,Y=a=>T+PH-Math.max(0,a)/90*PH;let o=`<svg viewBox="0 0 ${W} ${H}" class="nchart" role="img" aria-label="Height of the ${esc(R.m.en)} radiant and the Moon over Pune through the peak night">`;
+ R.N.S.forEach((s,i)=>{if(i===R.N.S.length-1)return;const c=s.sun>-0.8?"#5E7DB8":s.sun>-6?"#33477F":s.sun>-12?"#1F2B5C":s.sun>-18?"#141C44":"#0A1030";o+=`<rect x="${X(s.ms).toFixed(1)}" y="${T}" width="${(PW/78+0.6).toFixed(2)}" height="${PH}" fill="${c}"/>`;});
+ for(const a of [30,60])o+=`<line x1="${L}" y1="${Y(a)}" x2="${L+PW}" y2="${Y(a)}" stroke="#ffffff" stroke-opacity=".12"/><text x="${L-4}" y="${Y(a)+4}" text-anchor="end" class="ax">${a}°</text>`;
+ o+=`<text x="${L-4}" y="${Y(0)+4}" text-anchor="end" class="ax">0°</text>`;
+ for(let h=0;h<=13;h+=2){const x=L+h/13*PW,hr=(18+h)%24;o+=`<text x="${x}" y="${H-8}" text-anchor="middle" class="ax">${hr===0?"12 am":hr<12?hr+" am":hr===12?"12 pm":(hr-12)+" pm"}</text>`;}
+ const path=k=>R.N.S.map((s,i)=>(i?"L":"M")+X(s.ms).toFixed(1)+" "+Y(s[k]).toFixed(1)).join("");
+ if(R.mo.k>0.03)o+=`<path d="${path("moon")}" fill="none" stroke="#C9CEDF" stroke-width="2" stroke-dasharray="5 4"/>`;
+ o+=`<path d="${path("ra")}" fill="none" stroke="#FFD166" stroke-width="2.6"/>`;
+ [R.pk,R.pk2].forEach(p=>{if(p&&p>=R.N.t0&&p<=R.N.t0+13*3600000){const x=X(p);o+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+PH}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${Math.min(x+4,W-30)}" y="${T+13}" class="ax" fill="#fff">peak</text>`;}});
+ if(R.best)o+=`<circle cx="${X(R.best.ms)}" cy="${Y(R.best.ra)}" r="5" fill="#FFD166" stroke="#0A1030" stroke-width="2"/>`;
+ o+=`<line x1="${L}" y1="${Y(0)}" x2="${L+PW}" y2="${Y(0)}" stroke="#FFB347" stroke-width="1.2"/></svg>`;return o;}
+function card(R){const m=R.m,pkTxt=m.lam2!=null?`South ${fmtD(R.pk)}, North ${fmtD(R.pk2)}`:`${fmtD(R.pk)}, ${fmtT(R.pk)}`;
+ const mapT=R.best?R.best.ms:R.pk;
+ return`<article class="ms" id="${m.id}"><h3>${esc(m.mr)} · ${esc(m.en)}<span class="out ${R.out[1]}">${R.out[0]}</span></h3>
+<dl><dt>Next peak</dt><dd>${pkTxt} IST</dd><dt>Active</dt><dd>${actTxt(m)}</dd><dt>Peak rate</dt><dd>ZHR ${m.zhrNote}</dd><dt>Radiant</dt><dd>${esc(m.con)}</dd><dt>Find it</dt><dd>${esc(m.star)}${m.near?". "+esc(m.near):""}</dd><dt>Speed</dt><dd>${m.v} km/s</dd><dt>Parent</dt><dd>${esc(m.parent)}</dd><dt>Moon</dt><dd>${moonTxt(R)}, ${R.mo.en}; ${moonWord(R)}</dd><dt>Best time</dt><dd>${R.best?nightOf(R.N.t0)+", ":""}${bestTxt(R)}</dd></dl>
+<p>${esc(m.look)}</p><p><b>From Pune:</b> ${esc(m.pune)}</p>
+<div class="chart">${chart(R)}</div>
+<p class="lk"><a href="nakshatra-map.html?m=${m.id}&t=${Math.round(mapT)}#poles">Show the radiant on the sky map →</a></p></article>`;}
+let mode="next";
+function render(){const now=Date.now();let from;if(mode==="next")from=now-2*DAY;else from=Date.UTC(+mode,0,1)-IST-12*DAY;
+ // in a calendar year, a shower whose peak search starts in late December would land in the next year; keep it inside the year
+ let R=M.map(m=>analyse(m,from));if(mode!=="next"){const y=+mode;R=R.map(r=>new Date(r.pk+IST).getUTCFullYear()<y?analyse(r.m,r.pk+20*DAY):r);}
+ R.sort((a,b)=>a.pk-b.pk);
+ $("#tbl tbody").innerHTML=R.map(r=>{const m=r.m;return`<tr><td><a href="#${m.id}"><b>${esc(m.mr)}</b><br>${esc(m.en)}</a></td><td>${fmtD(r.pk)}<br><small>${m.lam2!=null?"N: "+fmtD(r.pk2):fmtT(r.pk)}</small></td><td>${actTxt(m)}</td><td>${m.zhr}</td><td>${esc(m.con.split(",")[0])}</td><td>${r.best?`${fmtT(r.best.ms)}, ${Math.round(r.best.ra)}° up<br><small>${nightOf(r.N.t0).replace("Night of ","night of ")}<br>about ${r0(r.best.hr)}/hour (${r0(r.best.city)} in the city)</small>`:"—"}</td><td>${r.mo.tithi}<br><small>${Math.round(r.mo.k*100)}% lit</small></td><td><span class="out ${r.out[1]}">${r.out[0]}</span>${m.id==="PER"||m.id==="SDA"?"<br><small>monsoon cloud</small>":""}</td></tr>`;}).join("");
+ $("#cards").innerHTML=R.map(card).join("");
+ if(mode==="next"){const n=R.find(r=>r.pk>now-DAY)||R[0],dd=Math.round((n.pk-now)/DAY);
+  $("#next").innerHTML=`<div><span class="tag">पुढचा वर्षाव · Next up</span><h2>${esc(n.m.mr)} · ${esc(n.m.en)}</h2><p>Peak ${fmtD(n.pk)} at ${fmtT(n.pk)} IST${dd>1?`, in ${dd} days`:dd>=0?", in the next day or two":""}. ${n.best?`Best from Pune on the ${nightOf(n.N.t0).toLowerCase()} around ${fmtT(n.best.ms)}, when the radiant is ${Math.round(n.best.ra)}° up: about ${r0(n.best.hr)} meteors an hour from a dark site.`:""} Moon: ${moonTxt(n)}.</p><p><a href="#${n.m.id}">Details and chart →</a></p></div>`;}
+ if(location.hash&&location.hash.length===4){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}}
+const y0=new Date(Date.now()+IST).getUTCFullYear(),opts=[["next","Next 12 months"]].concat([1,2,3].map(k=>[String(y0+k),String(y0+k)]));
+$("#yrs").innerHTML=opts.map(([v,t])=>`<button data-y="${v}" aria-pressed="${v===mode}">${t}</button>`).join("");
+$("#yrs").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;mode=b.dataset.y;$("#yrs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+if(!A){$("#tbl tbody").innerHTML='<tr><td colspan="8">The calculation library did not load.</td></tr>';return;}
+render();})();
+</script>
+</body>
+</html>

@@ -35,7 +35,7 @@ svg.pole .pbn{font-size:21px;fill:#C9D4F2}svg.pole .phn{font-size:23px;font-weig
 @media (max-width:600px){svg.pole .phn{font-size:34px}svg.pole .prs{font-size:28px}svg.pole .ppn{font-size:27px}svg.pole .pcn{font-size:26px}svg.pole .pce,svg.pole .pbn,svg.pole .psn,svg.pole .prh{display:none}svg.pole .phz{display:none}}
 svg.pole.few .pce,svg.pole.few .pbn,svg.pole.few .psn,svg.pole.few .fs,svg.pole.few .prs2{display:none}svg.pole.few .pcn{font-size:21px;opacity:.75}svg.pole .cl{opacity:.5}
 svg.pole .phl{cursor:pointer}svg.pole .phl:hover .phn,svg.pole .phl:focus .phn{fill:#fff}svg.pole .phl:focus{outline:none}
-svg.map .pl{cursor:pointer}svg.map .pln{font:700 24px Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#0B1230;stroke-width:5px}svg.map .pl:focus{outline:none}svg.map .pl:focus circle{stroke:#fff}
+svg.map .pl{cursor:pointer}svg.map .pln{font:700 24px Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#0B1230;stroke-width:5px}.mtr{cursor:pointer}.mtr:focus{outline:none}.mtn{font:600 21px Mukta,"Noto Sans Devanagari",sans-serif;fill:#7CF0D0;paint-order:stroke;stroke:#0B1230;stroke-width:5px}svg.map .pl:focus{outline:none}svg.map .pl:focus circle{stroke:#fff}
 button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .jumps{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
 .jumps button{flex:0 0 auto;font:inherit;font-size:15px;border:none;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
@@ -90,7 +90,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html" aria-current="page">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html" aria-current="page">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>आकाशातील राशी आणि नक्षत्रे<small>The 12 rashis and 27 nakshatras in the real sky</small></h1>
 <p class="lead">सूर्य, चंद्र आणि ग्रह आकाशात एकाच पट्ट्यातून फिरतात. The Sun, Moon and planets all travel along the dashed white line; their positions for any date are shown as coloured dots (℞ means retrograde). That path is divided into <b style="color:#E07A10">12 rashis</b> of 30° each and <b style="color:#0E9DB0">27 nakshatras</b> of 13°20′ each, so every rashi holds exactly 2¼ nakshatras. The pale gold stick figures are the real star patterns, and pink marks show the best-known galaxies, star clusters and nebulae, drawn from star positions.</p>
@@ -114,6 +114,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 <div class="legend">
   <div><svg class="sw" viewBox="0 0 34 14"><circle cx="9" cy="7" r="5" fill="#FFB347"/><circle cx="25" cy="7" r="4" fill="#9FBCFF"/></svg>Coloured dots: Sun, Moon, planets, Rahu and Ketu on the chosen date (℞ retrograde)</div>
+  <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="17" cy="7" r="2" fill="#7CF0D0"/><path d="M21 7H24M10 7H13M17 3V0.5M17 11V13.5M20 4L22 2M14 10L12 12M20 10L22 12M14 4L12 2" stroke="#7CF0D0" stroke-width="1.3"/></svg>Mint star-burst: a meteor shower radiant (उल्कावर्षाव), the point its meteors seem to fly from; tap it, or see <a href="meteor-showers.html">all ten showers</a></div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><line x1="17" y1="0" x2="17" y2="14" stroke="#FF9F43" stroke-width="3"/></svg>Orange: rashi names and boundaries, every 30°</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><line x1="17" y1="0" x2="17" y2="14" stroke="#4FD8E8" stroke-width="1.5" stroke-dasharray="3 3"/></svg>Cyan: nakshatra names and boundaries, every 13°20′</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="12" cy="7" r="3" fill="#FFE9B0"/><circle cx="12" cy="7" r="5.5" fill="none" stroke="#4FD8E8" stroke-width="1.5"/><circle cx="26" cy="7" r="2" fill="#F4F6FF"/></svg>Cyan ring: each nakshatra’s main star (yogatara)</div>
@@ -140,6 +141,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   <div><svg class="sw" viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#E5533D" stroke-width="2" stroke-dasharray="5 3"/></svg>Red circle: stars that never rise above Pune's horizon</div>
   <div><svg class="sw" viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#FFB347" stroke-width="3"/></svg>Orange: Pune's horizon at the chosen time</div>
   <div><svg class="sw" viewBox="0 0 34 14"><line x1="2" y1="7" x2="32" y2="7" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/></svg>Ecliptic with the rashis, as on the band map</div>
+  <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="17" cy="7" r="2" fill="#7CF0D0"/><path d="M21 7H24M10 7H13M17 3V0.5M17 11V13.5M20 4L22 2M14 10L12 12M20 10L22 12M14 4L12 2" stroke="#7CF0D0" stroke-width="1.3"/></svg>Meteor shower radiants; the Quadrantids, Lyrids and Draconids are far from the zodiac and appear only here</div>
 </div>
 <div class="info" id="p-info" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap a highlighted star or group on the two maps to see its story and how to find it from Pune.</p></div>
 
@@ -249,6 +251,7 @@ $("#nt").innerHTML=T.naks.map((n,i)=>`<tr data-k="n" data-i="${i}"><td>${i+1}</t
 setSize();window.addEventListener("resize",setSize);window.addEventListener("load",()=>scrollToLon(15,false));requestAnimationFrame(()=>scrollToLon(15,false));
 </script>
 <script src="lib/astronomy.min.js"></script>
+<script src="meteor-data.js"></script>
 <script>
 /* the navagraha on the map, at their real sidereal positions for a chosen date */
 (function(){if(!window.Astronomy)return;
@@ -351,7 +354,7 @@ function starCol(bv){return bv<0?"#BFD3FF":bv<0.4?"#F4F6FF":bv<0.8?"#FFF4D6":bv<
 function altAz(ra,dec,lst){const H=(lst-ra)*D2R,d=dec*D2R,p=LAT*D2R;return Math.asin(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(H))/D2R;}
 // ---- zoomable view, and labels laid out on screen so they never overlap ----
 const VB={N:{x:-20,y:-20,w:1040},S:{x:-20,y:-20,w:1040}};const MC=document.createElement("canvas").getContext("2d");
-const FS={hl:[15,600,"#FFD166"],pl:[13,600,null],rs:[13,600,"#FF9F43"],sg:[12.5,400,"#FFE2A8"],bn:[12,400,"#D5DCF5"],cn:[12.5,400,"#9FB2EE"],hz:[12,400,"#FFB347"],hr:[11,400,"#7F8BB8"]};
+const FS={mt:[12.5,600,"#7CF0D0"],hl:[15,600,"#FFD166"],pl:[13,600,null],rs:[13,600,"#FF9F43"],sg:[12.5,400,"#FFE2A8"],bn:[12,400,"#D5DCF5"],cn:[12.5,400,"#9FB2EE"],hz:[12,400,"#FFB347"],hr:[11,400,"#7F8BB8"]};
 function build(h){const svg=$("#pole-"+h);if(!svg||svg.closest("figure").hidden&&svg.dataset.drawn)return;svg.dataset.drawn=1;
  const v=VB[h],pxW=svg.clientWidth||700,u=v.w/pxW,z=1040/v.w;svg.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.w}`);
  const ms=when(),lst0=((gmst(ms)+LON)%360+360)%360,lst=turn?lst0:0,ay=ayan(ms);
@@ -388,16 +391,19 @@ function build(h){const svg=$("#pole-"+h);if(!svg||svg.closest("figure").hidden&
  if(window.PLANETS){const P=window.PLANETS.pos(ms);window.PLANETS.G.forEach(([k,mr,en,c,r])=>{const p=P[k];const[ra,dec]=ecl2eq(p.l+ay,p.b);if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);
   marks+=`<g class="pl" data-pl="${k}" tabindex="0" role="button" aria-label="${en}"><circle cx="${x}" cy="${y}" r="${(r*0.62*u).toFixed(2)}" fill="${c}" stroke="#0B1230" stroke-width="${sw(1)}"/><circle cx="${x}" cy="${y}" r="${(18*u).toFixed(2)}" fill="transparent"/></g>`;
   L.push({t:mr,x,y,k:"pl",p:9,pt:1,c,pl:k});});}
+ if(window.MT_SHOW&&window.MT_PTS)MT_PTS().forEach(([k,ra,dec,mr,en])=>{if(!inH(dec))return;const[x,y]=proj(h,ra,dec,lst);let d="";for(let i=0;i<8;i++){const a=i*Math.PI/4;d+=`M${(x+Math.cos(a)*4.5*u).toFixed(2)} ${(y+Math.sin(a)*4.5*u).toFixed(2)}L${(x+Math.cos(a)*10*u).toFixed(2)} ${(y+Math.sin(a)*10*u).toFixed(2)}`;}
+  marks+=`<g class="mtr" data-mt="${k}" tabindex="0" role="button" aria-label="${en} radiant"><circle cx="${x}" cy="${y}" r="${(2.8*u).toFixed(2)}" fill="#7CF0D0"/><path d="${d}" stroke="#7CF0D0" stroke-width="${sw(1.6)}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${(18*u).toFixed(2)}" fill="transparent"/></g>`;
+  L.push({t:mr,x,y,k:"mt",p:8.5,pt:1,mt:k});});
  o+=marks+`</g>`;
  // place every label in screen space: try beside the point, then above/below; skip it if nothing fits
  const placed=[];const fit=(b)=>b.x0>v.x+2*u&&b.x1<v.x+v.w-2*u&&b.y0>v.y+2*u&&b.y1<v.y+v.w-2*u&&!placed.some(q=>!(b.x1<q.x0||b.x0>q.x1||b.y1<q.y0||b.y0>q.y1));
  // marks themselves are obstacles for lower-priority text
- L.filter(l=>l.pt&&(l.k==="hl"||l.k==="pl")).forEach(l=>placed.push({x0:l.x-6*u,x1:l.x+6*u,y0:l.y-6*u,y1:l.y+6*u}));
+ L.filter(l=>l.pt&&(l.k==="hl"||l.k==="pl"||l.k==="mt")).forEach(l=>{const r=(l.k==="mt"?10:6)*u;placed.push({x0:l.x-r,x1:l.x+r,y0:l.y-r,y1:l.y+r});});
  L.sort((a,b)=>b.p-a.p);let txt="";
  for(const l of L){if(!inV(l.x,l.y,0))continue;const[f,wgt,col]=FS[l.k];MC.font=`${l.it?"italic ":""}${wgt} ${f}px Mukta,"Noto Sans Devanagari",sans-serif`;const tw=MC.measureText(l.t).width*u,th=f*1.15*u,g=5*u;
-  const cand=l.pt?[[g+4*u,th*0.35,"start"],[-(g+4*u),th*0.35,"end"],[0,-(g+2*u),"middle"],[0,th+g,"middle"],[g,-(g+2*u),"start"],[-g,th+g,"end"]]:[[0,th*0.35,"middle"],[0,-th*0.8,"middle"],[0,th*1.3,"middle"]];
+  const e=l.k==="mt"?5*u:0,cand=l.pt?[[g+4*u+e,th*0.35,"start"],[-(g+4*u+e),th*0.35,"end"],[0,-(g+2*u+e),"middle"],[0,th+g+e,"middle"],[g+e,-(g+2*u+e),"start"],[-g-e,th+g+e,"end"]]:[[0,th*0.35,"middle"],[0,-th*0.8,"middle"],[0,th*1.3,"middle"]];
   for(const[dx,dy,an] of cand){const x0=an==="start"?l.x+dx:an==="end"?l.x+dx-tw:l.x+dx-tw/2;const b={x0:x0-1.5*u,x1:x0+tw+1.5*u,y0:l.y+dy-th*0.82,y1:l.y+dy+th*0.22};if(!fit(b))continue;placed.push(b);
-   const attrs=l.pk?` class="phl ptx" data-pk="${l.pk}"`:l.pl?` class="pl ptx" data-pl="${l.pl}"`:` class="ptx"`;
+   const attrs=l.mt?` class="mtr ptx" data-mt="${l.mt}"`:l.pk?` class="phl ptx" data-pk="${l.pk}"`:l.pl?` class="pl ptx" data-pl="${l.pl}"`:` class="ptx"`;
    txt+=`<text${attrs} x="${(l.x+dx).toFixed(2)}" y="${(l.y+dy).toFixed(2)}" text-anchor="${an}" font-size="${(f*u).toFixed(3)}" font-weight="${wgt}"${l.it?' font-style="italic"':""} fill="${l.c||col}" stroke-width="${sw(2.4)}">${l.t}</text>`;break;}}
  o+=txt;
  for(let hr=0;hr<24;hr+=2){const[x,y]=proj(h,hr*15,h==="N"?-3.4:3.4,lst);if(inV(x,y,0))o+=`<text class="ptx" x="${x}" y="${y+4*u}" text-anchor="middle" font-size="${(11*u).toFixed(3)}" fill="#7F8BB8" stroke-width="${sw(2)}">${hr}h</text>`;}
@@ -432,6 +438,49 @@ document.querySelectorAll("[data-pole]").forEach(b=>b.onclick=()=>{document.quer
 
 document.addEventListener("planets",()=>{const d=new Date(when()+IST);$("#p-time").value=d.getUTCHours()*60+d.getUTCMinutes();all();});
 all();})();
+</script>
+<script>
+/* meteor shower radiants on the band map and the two polar maps (data in meteor-data.js) */
+(function(){if(!window.METEORS)return;
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg",IST=5.5*3600000,DAY=86400000,D2R=Math.PI/180,EPS=23.4393*D2R,A=window.Astronomy;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PTS=[];METEORS.forEach(m=>{if(m.ra2!=null){PTS.push([m.id,m.ra,m.dec,"द. टॉरिड","Southern Taurids"]);PTS.push([m.id,m.ra2,m.dec2,"उ. टॉरिड","Northern Taurids"]);}else PTS.push([m.id,m.ra,m.dec,m.mr,m.en]);});
+window.MT_PTS=()=>PTS;let show=true;try{show=localStorage.getItem("mt-show")!=="0";}catch(e){}window.MT_SHOW=show;
+function eq2ecl(ra,dec){const a=ra*D2R,d=dec*D2R;const x=Math.cos(d)*Math.cos(a),y=Math.cos(d)*Math.sin(a)*Math.cos(EPS)+Math.sin(d)*Math.sin(EPS),z=-Math.cos(d)*Math.sin(a)*Math.sin(EPS)+Math.sin(d)*Math.cos(EPS);return[((Math.atan2(y,x)/D2R)%360+360)%360,Math.asin(z)/D2R];}
+function xy(id,l,b){if(id==="m-vert"){let lu=((l-322)%360+360)%360;return[[638-b*10,lu*10]].concat(lu<28?[[638-b*10,(lu+360)*10]]:[]);}
+ const xs=id==="m-sky"?L=>(374-L)*10:L=>(L+14)*10;const out=[[xs(l),494-b*10]];if(l<14)out.push([xs(l+360),494-b*10]);if(l>346)out.push([xs(l-360),494-b*10]);return out;}
+const burst=(x,y,r0,r1)=>{let d="";for(let i=0;i<8;i++){const a=i*Math.PI/4;d+=`M${(x+Math.cos(a)*r0).toFixed(1)} ${(y+Math.sin(a)*r0).toFixed(1)}L${(x+Math.cos(a)*r1).toFixed(1)} ${(y+Math.sin(a)*r1).toFixed(1)}`;}return d;};
+// the band map: radiants within the band (the Perseids, Aquariids, Orionids, Taurids, Leonids and Geminids)
+const layers=[];
+["m-sky","m-read","m-vert"].forEach(id=>{const svg=document.getElementById(id);if(!svg)return;const g=document.createElementNS(NS,"g");g.setAttribute("class","mtl");
+ PTS.forEach(([k,ra,dec,mr,en])=>{const[lam,b]=eq2ecl(ra,dec),l=((lam-23.853)%360+360)%360;if(Math.abs(b)>47)return;
+  xy(id,l,b).forEach(([x,y])=>{const a=document.createElementNS(NS,"g");a.setAttribute("class","mtr");a.setAttribute("data-mt",k);a.setAttribute("tabindex","0");a.setAttribute("role","button");a.setAttribute("aria-label",en+" radiant");
+   a.innerHTML=`<circle cx="${x}" cy="${y}" r="4.5" fill="#7CF0D0"/><path d="${burst(x,y,8,17)}" stroke="#7CF0D0" stroke-width="2.4" stroke-linecap="round"/><text x="${x}" y="${y+38}" text-anchor="middle" class="mtn">☄ ${mr}</text><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>`;g.appendChild(a);});});
+ svg.appendChild(g);layers.push(g);});
+function setShow(v){show=v;window.MT_SHOW=v;try{localStorage.setItem("mt-show",v?"1":"0");}catch(e){}
+ layers.forEach(g=>v?g.removeAttribute("display"):g.setAttribute("display","none"));document.querySelectorAll(".mt-tog").forEach(b=>b.setAttribute("aria-pressed",v));document.dispatchEvent(new Event("planets"));}
+// a toggle beside the planets button and beside the polar-map buttons
+[".pl-bar",".ctl-p"].forEach(q=>{const bar=$(q);if(!bar)return;const b=document.createElement("button");b.className="btn mt-tog";b.type="button";b.textContent="☄ उल्का · Meteor radiants";b.setAttribute("aria-pressed",show);b.onclick=()=>setShow(!show);bar.appendChild(b);});
+// details
+const fmt=ms=>{const d=new Date(ms+IST);let h=d.getUTCHours();const ap=h<12?"am":"pm";h=h%12||12;return`${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${h}:${String(d.getUTCMinutes()).padStart(2,"0")} ${ap}`;};
+function nextPeak(lam){if(!A)return null;const y=new Date().getUTCFullYear()+0.5,l=((lam+1.397*(y-2000)/100)%360+360)%360;const t=A.SearchSunLongitude(l,A.MakeTime(new Date(Date.now()-2*DAY)),370);return t?t.date.getTime():null;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function info(k,box){const m=METEORS.find(x=>x.id===k);if(!m)return;const pk=nextPeak(m.lam),pk2=m.lam2!=null?nextPeak(m.lam2):null;
+ const ms=window.PLANETS?PLANETS.when:Date.now();let up="";if(A){const t=A.MakeTime(new Date(ms)),o=new A.Observer(18.52,73.86,560),h=A.Horizon(t,o,m.ra/15,m.dec,null).altitude;up=h>0?`${h.toFixed(0)}° above Pune's horizon`:"below Pune's horizon";}
+ const d=new Date(ms+IST);
+ $(box).innerHTML=`<h2 class="ob" style="color:#2BB39A">☄ ${esc(m.mr)}<span>${esc(m.en)} · meteor shower radiant</span></h2><dl><dt>Next peak</dt><dd>${pk2?`Southern branch ${fmt(pk).split(",")[0]}, northern ${fmt(pk2).split(",")[0]}`:pk?fmt(pk)+" IST":""}</dd><dt>Active</dt><dd>${m.act[0][1]} ${MON[m.act[0][0]-1]} – ${m.act[1][1]} ${MON[m.act[1][0]-1]}</dd><dt>Peak rate</dt><dd>ZHR ${esc(m.zhrNote)}</dd><dt>Radiant</dt><dd>${esc(m.con)}</dd><dt>Find it</dt><dd>${esc(m.star)}</dd><dt>Parent</dt><dd>${esc(m.parent)}</dd><dt>At ${d.toISOString().slice(11,16)} IST, ${d.toUTCString().slice(5,11)}</dt><dd>${up}</dd></dl><p>${esc(m.pune)}</p><p class="st-src"><a href="meteor-showers.html#${m.id}">Peak dates, the Moon and the best hours from Pune →</a></p>`;
+ $(box).scrollIntoView({block:"nearest",behavior:"smooth"});}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-mt]");if(!a)return;e.stopPropagation();info(a.dataset.mt,a.closest("#poles-wrap,.poles")?"#p-info":"#info");},true);
+document.addEventListener("keydown",e=>{const a=e.target.closest&&e.target.closest("[data-mt]");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();info(a.dataset.mt,a.closest(".poles")?"#p-info":"#info");}});
+if(!show)layers.forEach(g=>g.setAttribute("display","none"));
+// opened from the meteor page: ?m=GEM&t=<time> sets the date and time, picks the right polar map and shows the shower
+const q=new URLSearchParams(location.search),mk=q.get("m"),mt=+q.get("t");
+if(mk&&METEORS.some(x=>x.id===mk)){const m=METEORS.find(x=>x.id===mk);if(!show)setShow(true);
+ if(mt&&window.PLANETS){PLANETS.setWhen(mt);const pd=$("#pl-date");if(pd)pd.value=new Date(mt+IST).toISOString().slice(0,10);}
+ const pole=m.dec<0?"S":"N",btn=document.querySelector(`[data-pole="${pole}"]`);if(btn)btn.click();
+ info(mk,"#p-info");setTimeout(()=>{const el=document.getElementById("poles");if(el&&location.hash==="#poles")el.scrollIntoView();},300);}
+else document.dispatchEvent(new Event("planets"));
+})();
 </script>
 
 
