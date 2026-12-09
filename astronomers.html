@@ -56,6 +56,7 @@ h2.era span{display:block;font-size:.66em;font-weight:400;color:var(--muted)}
 .ac p{margin:6px 0 0;font-size:15.5px}
 .ac p.key2{border-top:1px dashed var(--line);padding-top:6px}
 .ac .lk{font-size:14.5px;font-weight:600}
+.ac .star{color:#E0A21A}.cnt{font-size:14.5px;color:var(--muted);margin:4px 0 0}
 .ac.hit{box-shadow:0 0 0 3px var(--accent)}
 
 </style>
@@ -65,9 +66,11 @@ h2.era span{display:block;font-size:.66em;font-weight:400;color:var(--muted)}
 <div class="wrap">
 <h1>खगोलशास्त्रज्ञ<small>Astronomers who changed how we see the sky, in India and around the world</small></h1>
 <p class="lead">From the Vedanga Jyotisha to radio telescopes near Pune: a short introduction to some of the people who measured the sky, explained it, and changed our place in it. The timeline shows when they lived; tap a name to jump to their card. Where something on this site builds on their work, the card links to it.</p>
-<div class="filters" role="group" aria-label="Show" id="flt" style="margin-top:16px"><button data-f="all" aria-pressed="true">सर्व · All</button><button data-f="in" aria-pressed="false">भारत · India</button><button data-f="w" aria-pressed="false">जग · World</button></div>
+<div class="filters" role="group" aria-label="Show" id="flt" style="margin-top:16px;margin-bottom:6px"><button data-f="all" aria-pressed="true">सर्व · All</button><button data-f="in" aria-pressed="false">भारत · India</button><button data-f="w" aria-pressed="false">जग · World</button></div>
+<div class="filters" role="group" aria-label="How many" id="fam"><button data-k="key" aria-pressed="true">★ प्रसिद्ध · Best known</button><button data-k="all" aria-pressed="false">सर्व खगोलशास्त्रज्ञ · Show all</button></div>
+<p class="cnt" id="cnt" aria-live="polite"></p>
 <div class="tl" id="tl"></div>
-<div class="key"><span><i style="background:#F2A541"></i>भारत · India (above the line)</span><span><i style="background:#6FA4F0"></i>जग · Rest of the world (below)</span><span>The scale is stretched after 1500, when there are more names.</span></div>
+<div class="key"><span><i style="background:#F2A541"></i>भारत · India (above the line)</span><span><i style="background:#6FA4F0"></i>जग · Rest of the world (below)</span><span>★ best known</span><span>The scale is stretched after 1500, when there are more names.</span></div>
 <div id="eras"></div>
 <p class="notes">This is a short, personal selection of people no longer living, not a ranking; many more deserve a place. Dates before about 1500 are often approximate, and the date of the Vedanga Jyotisha is debated by scholars. Sources include the standard histories of astronomy, S. B. Dikshit's <i>Bharatiya Jyotish Shastra</i>, and the biographies published by the Indian Academy of Sciences, IUCAA and NCRA.</p>
 </div>
@@ -223,10 +226,13 @@ const P=[
 ];
 
 const ERAS=[[-2000,500,"प्राचीन काळ","Before 500 CE"],[500,1500,"मध्ययुग","500 to 1500: the siddhantas, Baghdad, Samarkand and Kerala"],[1500,1830,"दुर्बिणीचे युग","1500 to 1830: Sun at the centre, and the telescope"],[1830,2100,"आधुनिक काळ","From 1830: what stars are, and how far"]];
-let filt="all";
+let filt="all",fam="key";
+// the best-known names, for a shorter list
+const KEY=new Set(["aryabhata","varahamihira","brahmagupta","bhaskara","jaisingh","saha","chandrasekhar","narlikar","hipparchus","ptolemy","copernicus","tycho","galileo","kepler","newton","halley","herschel","hubble"]);
+const show=p=>(filt==="all"||p[1]===filt)&&(fam==="all"||KEY.has(p[0]));
 const SHORT={aristarchus:"Aristarchus",zhangheng:"Zhang Heng",alsufi:"al-Sufi",ulughbeg:"Ulugh Beg",tycho:"Tycho",galileo:"Galileo",herschel:"the Herschels",payne:"Payne",cannon:"Cannon",ptolemy:"Ptolemy"};
-function cards(){$("#eras").innerHTML=ERAS.map(([a,b,mr,en])=>{const L=P.filter(p=>p[5]>=a&&p[5]<b&&(filt==="all"||p[1]===filt));if(!L.length)return"";
- return`<h2 class="era">${mr}<span>${en}</span></h2><div class="grid">`+L.map(([id,rg,mr,en,yrs,y,place,intro,key,lk])=>`<article class="ac ${rg}" id="${id}"><h3>${mr}<small>${en}</small></h3><div class="yr">${yrs} · ${place}</div><p>${intro}</p><p class="key2">${key}</p>${lk?`<p class="lk"><a href="${lk[0]}">${lk[1]} →</a></p>`:""}</article>`).join("")+`</div>`;}).join("");}
+function cards(){$("#eras").innerHTML=ERAS.map(([a,b,mr,en])=>{const L=P.filter(p=>p[5]>=a&&p[5]<b&&show(p));if(!L.length)return"";
+ return`<h2 class="era">${mr}<span>${en}</span></h2><div class="grid">`+L.map(([id,rg,mr,en,yrs,y,place,intro,key,lk])=>`<article class="ac ${rg}" id="${id}"><h3>${KEY.has(id)?'<span class="star" title="Best known">★</span> ':""}${mr}<small>${en}</small></h3><div class="yr">${yrs} · ${place}</div><p>${intro}</p><p class="key2">${key}</p>${lk?`<p class="lk"><a href="${lk[0]}">${lk[1]} →</a></p>`:""}</article>`).join("")+`</div>`;}).join("");}
 // timeline: India above the line, the rest of the world below; labels stacked in lanes so they never overlap
 function tl(){const W=1060,MID=150,H=300,L=20,R=W-20;
  const X=y=>{const s=[[-1500,L],[0,L+(R-L)*0.17],[1000,L+(R-L)*0.34],[1500,L+(R-L)*0.47],[2030,R]];for(let i=1;i<s.length;i++)if(y<=s[i][0]){const[a,xa]=s[i-1],[b,xb]=s[i];return xa+(y-a)/(b-a)*(xb-xa);}return R;};
@@ -234,14 +240,17 @@ function tl(){const W=1060,MID=150,H=300,L=20,R=W-20;
  let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of astronomers from about 1400 BCE to today"><line x1="${L}" y1="${MID}" x2="${R}" y2="${MID}" stroke="#5D6AA6" stroke-width="2"/>`;
  for(const y of [-1000,-500,1,500,1000,1500,1600,1700,1800,1900,2000]){const x=X(y);o+=`<line x1="${x}" y1="${MID-5}" x2="${x}" y2="${MID+5}" stroke="#5D6AA6"/><text x="${x}" y="${MID+20}" text-anchor="middle" class="ax">${y<0?(-y)+" BCE":y===1?"1 CE":y}</text>`;}
  const lanes={in:[],w:[]};
- [...P].sort((a,b)=>a[5]-b[5]).forEach(([id,rg,mr,en,yrs,y])=>{if(filt!=="all"&&rg!==filt)return;const x=X(y),t=rg==="in"?mr:(SHORT[id]||en.split(" ").slice(-1)[0]);const w=C.measureText(t).width+10;
+ [...P].sort((a,b)=>a[5]-b[5]).forEach(([id,rg,mr,en,yrs,y])=>{if(!show([id,rg]))return;const x=X(y),t=rg==="in"?mr:(SHORT[id]||en.split(" ").slice(-1)[0]);const w=C.measureText(t).width+10;
   const ln=lanes[rg];let k=0;while(ln[k]!=null&&ln[k]>x-2)k++;ln[k]=x+w;const up=rg==="in",col=up?"#F2A541":"#6FA4F0",ly=up?MID-26-k*19:MID+38+k*19;
   o+=`<line x1="${x}" y1="${MID}" x2="${x}" y2="${ly+(up?4:-12)}" stroke="${col}" stroke-opacity=".45"/><circle class="dot" data-go="${id}" cx="${x}" cy="${MID}" r="5" fill="${col}"/><text class="lb" data-go="${id}" x="${x+3}" y="${ly}" fill="${col}">${t}</text>`;});
  o+=`</svg>`;$("#tl").innerHTML=o;}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;const el=document.getElementById(g.dataset.go);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});document.querySelectorAll(".ac.hit").forEach(x=>x.classList.remove("hit"));el.classList.add("hit");});
-$("#flt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$("#flt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cards();tl();});
-cards();tl();if(document.fonts)document.fonts.ready.then(tl);
-if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+$("#fam").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;fam=b.dataset.k;try{localStorage.setItem("astro-fam",fam);}catch(x){}$("#fam").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cards();tl();count();});
+function count(){const n=P.filter(show).length;$("#cnt").textContent=fam==="key"?`Showing the ${n} best-known astronomers. Choose “Show all” for all ${P.length}.`:`Showing ${n} of ${P.length}`;}
+try{const v=localStorage.getItem("astro-fam");if(v==="all"){fam="all";$("#fam").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k==="all"));}}catch(x){}
+$("#flt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$("#flt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cards();tl();count();});
+cards();tl();count();if(document.fonts)document.fonts.ready.then(tl);
+if(location.hash){const id=location.hash.slice(1);if(fam==="key"&&P.some(p=>p[0]===id)&&!KEY.has(id))$('#fam [data-k="all"]').click();const el=document.getElementById(id);if(el)el.scrollIntoView();}
 })();
 </script>
 </body>
