@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>खगोल छायाचित्रण · Astrophotography basics from Pune</title>
+<meta name="description" content="Astrophotography step by step: what a phone, a camera on a tripod, a star tracker and a telescope can capture, your first Milky Way photo, an exposure and field-of-view calculator, free software, and notes for shooting from Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.lead a,.lv a,.steps a,.tips a,td a,.sw a,.sub a{color:var(--link)}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:14.5px}
+nav.jump a:hover{border-color:var(--accent)}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.lv article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.lv .n{position:absolute;right:14px;top:10px;font:700 2rem/1 Mukta,sans-serif;color:var(--accent);opacity:.5}
+.lv h3{margin:0 0 8px;font-size:1.15rem;padding-right:30px}
+.lv p{margin:6px 0 0;font-size:15.5px}.lv p.g{color:var(--muted);font-size:15px}
+.lv ul{margin:8px 0 0;padding-left:18px;font-size:15px}.lv li{margin:0 0 5px}
+ol.steps{max-width:80ch;padding-left:22px;margin:0}
+ol.steps li{margin:0 0 10px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc .in{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:15px;font-weight:600}.calc label[hidden]{display:none}
+.calc select,.calc input{font:inherit;font-weight:400;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+.calc .out{background:linear-gradient(140deg,#0E1638,#1B2660);color:#EEF0FA;border-radius:14px;padding:16px}
+.calc .big{display:flex;flex-direction:column;margin-bottom:8px}.calc .big span{color:#A6AECB;font-size:14.5px}.calc .big b{font-size:2.2rem;line-height:1.1;color:#FFD166}
+.calc .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.12);padding:6px 0;font-size:15px}
+.calc .row span{color:#A6AECB}.calc .row b{text-align:right;font-weight:600}
+.calc .fit{margin:8px 0 0;font-size:14.5px;color:#DCE2FA}
+td small{color:var(--muted)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.sw>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sw h3{margin:0 0 4px;font-size:1.05rem}.sw p{margin:0;font-size:15px}
+.tips{margin:0;padding-left:20px;max-width:80ch}.tips li{margin:0 0 8px}
+.tips.warn li:first-child{color:var(--ink);background:rgba(229,83,61,.12);border-radius:8px;padding:6px 10px;list-style:none;margin-left:-20px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html" aria-current="page">खगोल छायाचित्रण · Astrophotography</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>खगोल छायाचित्रण<small>Astrophotography: the basics, step by step, from Pune</small></h1>
+<p class="lead">You can photograph the night sky with the phone in your pocket, and every step up in gear brings in more. This page explains the five levels, walks through a first Milky Way photo, gives a calculator for exposure times and what your lens or telescope can frame, and adds notes for shooting from Pune.</p>
+<nav class="jump"><a href="#levels">Five levels</a><a href="#first">Your first Milky Way photo</a><a href="#calc">Exposure calculator</a><a href="#targets">What to shoot when</a><a href="#software">Software</a><a href="#pune">Pune notes</a><a href="#safety">Safety</a></nav>
+
+<h2 class="sec" id="levels">पाच पायऱ्या<span>Five levels: what each kind of gear can do</span></h2>
+<div class="lv">
+<article><div class="n">1</div><h3>मोबाईल · Phone</h3>
+<p class="g"><b>Gear:</b> any recent phone, a small tripod or phone clamp. Optional: a phone adapter for binoculars or a telescope.</p>
+<p><b>Good for:</b> the Moon, bright planets and conjunctions, constellations over a landscape, star trails, and the Moon or planets through a telescope eyepiece.</p>
+<ul><li>Put the phone on a tripod and use Night mode; many phones take longer exposures when they sense they are steady (Google Pixel's Astrophotography mode, Samsung's Expert RAW astro mode, iPhone Night mode up to 30 s).</li><li>Tap on a bright star or the Moon to focus, and lower the exposure for the Moon.</li><li>Through a telescope: hold or clamp the phone lens right at the eyepiece (afocal method) and record a short video of the Moon or Jupiter.</li></ul></article>
+<article><div class="n">2</div><h3>कॅमेरा आणि ट्रायपॉड · Camera on a tripod</h3>
+<p class="g"><b>Gear:</b> DSLR or mirrorless camera, a wide, fast lens (14–24 mm, f/2.8 or faster), sturdy tripod, remote or intervalometer.</p>
+<p><b>Good for:</b> the Milky Way over a landscape, constellations, star trails, meteors, the ISS crossing the sky.</p>
+<ul><li>Manual mode, RAW files, lens wide open, ISO 1600–6400.</li><li>Exposure: as long as the stars stay points; use the <a href="#calc">calculator</a> (usually 10–25 s).</li><li>Take 20–50 frames and stack them to cut noise.</li></ul></article>
+<article><div class="n">3</div><h3>स्टार ट्रॅकर · Star tracker</h3>
+<p class="g"><b>Gear:</b> a small motorised mount that turns with the sky, on a tripod; camera with a 35–200 mm lens.</p>
+<p><b>Good for:</b> rich Milky Way detail, the Orion Nebula, Andromeda Galaxy, the Pleiades, the colourful clouds around Antares.</p>
+<ul><li>Lets you expose for 1–4 minutes at lower ISO, for far cleaner images.</li><li>It must be aligned with the celestial pole. From Pune Polaris is only 18.5° up, often in haze: use the polar scope and a phone app showing where Polaris should sit.</li></ul></article>
+<article><div class="n">4</div><h3>ग्रह आणि चंद्र · Planets and the Moon</h3>
+<p class="g"><b>Gear:</b> a telescope (ideally on a tracking mount), a small planetary camera or your camera's video mode, a 2× or 3× Barlow lens.</p>
+<p><b>Good for:</b> craters on the Moon, Jupiter's belts and moons, Saturn's rings, Mars near opposition.</p>
+<ul><li><b>Lucky imaging:</b> record 1–2 minutes of video at a high frame rate; the air is steady for a few frames at a time, and software keeps only the sharpest 5–20% and stacks them.</li><li>A good focal ratio is about 5 times the camera's pixel size in micrometres (for 2.9 µm pixels, about f/15).</li><li>Shoot when the planet is highest; keep Jupiter videos under about 2 minutes, because it spins fast.</li></ul></article>
+<article><div class="n">5</div><h3>दीर्घिका आणि तेजोमेघ · Deep sky</h3>
+<p class="g"><b>Gear:</b> an equatorial GoTo mount, a small refractor (60–100 mm), a dedicated astronomy camera (often cooled), a guide scope and camera, a laptop or control box.</p>
+<p><b>Good for:</b> faint galaxies and nebulae in full colour.</p>
+<ul><li>Many exposures of 2–5 minutes each, adding up to hours on one target.</li><li>Guiding keeps the mount on target; plate solving finds targets automatically.</li><li>Calibration frames (darks, flats, bias) remove sensor noise, dust shadows and vignetting.</li><li>From Pune, a dual-band (H-alpha and O-III) filter lets you photograph emission nebulae through city light.</li></ul></article>
+</div>
+
+<h2 class="sec" id="first">पहिला आकाशगंगेचा फोटो<span>Step by step: your first Milky Way photo</span></h2>
+<ol class="steps">
+<li><b>Pick the night.</b> Choose a moonless night around new moon (see the <a href="dark-sky.html#moons">new-moon dates</a>). From Pune the bright core of the Milky Way, in Sagittarius and Scorpius, is up before dawn from about February, all night in May–July, and in the evening until about October. The monsoon clouds over June to September, so March–May mornings and October evenings are the best bets.</li>
+<li><b>Pick the place.</b> Go at least 40–60 km from the city lights, with a clear view to the south. See the <a href="dark-sky.html">dark-sky sites near Pune</a>. Look at the place in daylight first.</li>
+<li><b>Pack.</b> Camera, the widest fast lens you have, tripod, spare charged batteries (cold drains them), remote or intervalometer, red torch, warm clothes, and a lens heater or hand warmer and rubber band against dew.</li>
+<li><b>Set the camera.</b> Manual mode, RAW, lens at its widest aperture, ISO 3200, white balance about 4000 K, image stabilisation and long-exposure noise reduction off, and a 2-second self-timer or remote.</li>
+<li><b>Focus.</b> Autofocus fails in the dark. Switch to manual focus, point at a bright star or planet, zoom the live view 10× and turn the focus ring until the star is the smallest, sharpest point. Tape the ring so it can't move.</li>
+<li><b>Compose and test.</b> Frame the Milky Way with some foreground. Take a test exposure at the time the <a href="#calc">calculator</a> gives. Check the histogram: the hump should sit about a quarter to a third of the way from the left.</li>
+<li><b>Shoot a series.</b> Take 20–50 identical frames for the sky, then a few longer ones at lower ISO for the foreground. With the lens cap on, take 10–20 frames at the same settings: these are "darks" that record the sensor's own noise.</li>
+<li><b>Stack.</b> Load the frames into Sequator (Windows), Starry Landscape Stacker (Mac) or Siril (all systems). They align the stars and average the frames, which cuts the noise many times over.</li>
+<li><b>Process.</b> In any RAW editor: set the white balance, raise the contrast with curves, reduce noise gently, and bring out the Milky Way without making the sky grey or the stars bloated. Less is more.</li>
+</ol>
+
+<h2 class="sec" id="calc">गणक<span>Exposure and field-of-view calculator</span></h2>
+<p class="sub">How long can you expose on a fixed tripod before the stars smear into lines, and how much sky does your lens or telescope take in? The NPF rule is the more precise guide; the older "500 rule" gives longer times that show slight trailing on modern sensors.</p>
+<div class="calc">
+<div class="in">
+<label>Camera sensor <select id="c-sens"></select></label>
+<label class="cust" hidden>Sensor width (mm) <input id="c-w" type="number" value="23.5" step="0.1" min="2"></label>
+<label class="cust" hidden>Image width (pixels) <input id="c-px" type="number" value="6000" step="1" min="500"></label>
+<label>Focal length (mm) <input id="c-f" type="number" value="20" step="1" min="4" max="5000"></label>
+<label>Aperture (f-number) <input id="c-n" type="number" value="2.8" step="0.1" min="0.95" max="32"></label>
+<label>Where you are pointing <select id="c-dec"><option value="0">Near the celestial equator (Orion, the Milky Way core): strictest</option><option value="30">Mid-sky, about 30° from the equator</option><option value="60">Towards the north, about 60° (Cassiopeia, Saptarishi)</option></select></label>
+</div>
+<div class="out" id="c-out" aria-live="polite"></div>
+</div>
+
+<h2 class="sec" id="targets">काय, केव्हा<span>What to shoot, and when, from Pune</span></h2>
+<div class="tbl"><table><thead><tr><th>Target</th><th>Best months (evening)</th><th>Gear</th><th>Tip</th></tr></thead><tbody>
+<tr><td><b>Moon</b></td><td>Any month; the terminator (line between day and night) near first and last quarter</td><td>Phone at the eyepiece and up</td><td>Craters stand out along the terminator, not at full moon.</td></tr>
+<tr><td><b>Jupiter, Saturn, Mars</b></td><td>Around each planet's opposition; see the <a href="nakshatra-map.html">sky map</a> for where they are now</td><td>Telescope + video</td><td>Stack the best frames of a 1–2 minute video.</td></tr>
+<tr><td><b>Orion and the Orion Nebula (M42)</b></td><td>December–March</td><td>Tripod (Orion); tracker, 100–300 mm (M42)</td><td>M42's core is bright: blend short and long exposures.</td></tr>
+<tr><td><b>Pleiades (कृत्तिका)</b></td><td>November–January</td><td>Tracker, 135–300 mm</td><td>Long total exposure brings out the blue haze.</td></tr>
+<tr><td><b>Andromeda Galaxy (M31)</b></td><td>October–December</td><td>Tracker, 135–300 mm</td><td>Needs a dark site; it sits low in the north-east.</td></tr>
+<tr><td><b>Milky Way core</b></td><td>Pre-dawn March–May; evening August–October</td><td>Tripod or tracker, 14–35 mm</td><td>Avoid monsoon months; plan around new moon.</td></tr>
+<tr><td><b>Scorpius and Antares region</b></td><td>May–July</td><td>Tracker, 50–135 mm</td><td>Colourful dust clouds near Antares (ज्येष्ठा).</td></tr>
+<tr><td><b>Star trails</b></td><td>Any clear night</td><td>Tripod, intervalometer</td><td>Shoot 100–300 frames of 20–30 s and stack them; point north for circles round Dhruva.</td></tr>
+<tr><td><b>Meteor showers</b></td><td>See the <a href="meteor-showers.html">meteor calendar</a></td><td>Tripod, wide lens, continuous shooting</td><td>Aim about 45° from the radiant; most frames will be empty, that is normal.</td></tr>
+<tr><td><b>ISS passes</b></td><td>See the <a href="moon-eclipses.html#iss">ISS passes over Pune</a></td><td>Phone or tripod</td><td>Exposures of 10–30 s show it as a bright streak.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="software">सॉफ्टवेअर<span>Software, mostly free</span></h2>
+<div class="sw">
+<div><h3>Planning</h3><p><b>Stellarium</b> (free; computer and phone) shows the sky for any time and place. This site's <a href="nakshatra-map.html">sky map</a> and <a href="meteor-showers.html">meteor calendar</a> are worked out for Pune.</p></div>
+<div><h3>Stacking landscapes and Milky Way</h3><p><b>Sequator</b> (free, Windows), <b>Starry Landscape Stacker</b> (paid, Mac), <b>Siril</b> (free, all systems).</p></div>
+<div><h3>Deep sky</h3><p><b>Siril</b> and <b>DeepSkyStacker</b> (free) for stacking and calibration; <b>N.I.N.A.</b> (free, Windows) or <b>KStars/Ekos</b> (free) to control the camera and mount.</p></div>
+<div><h3>Planets and the Moon</h3><p><b>SharpCap</b> or <b>FireCapture</b> to record video; <b>PIPP</b> to prepare it; <b>AutoStakkert!</b> to stack; <b>RegiStax</b> to sharpen (all free for basic use).</p></div>
+<div><h3>Editing</h3><p>Any RAW editor; free options include <b>darktable</b> and <b>GIMP</b>.</p></div>
+</div>
+
+<h2 class="sec" id="pune">पुण्यासाठी टिपा<span>Notes for Pune</span></h2>
+<ul class="tips">
+<li><b>Light pollution:</b> the city sky is bright, so from home stick to the Moon, planets and bright clusters, or use a dual-band filter for nebulae. For the Milky Way, drive out to the <a href="dark-sky.html">dark sites</a>.</li>
+<li><b>Season:</b> October to February has the clearest, driest skies; the monsoon (June–September) is mostly cloudy, and the weeks after it bring dew.</li>
+<li><b>Low pole:</b> Polaris is only 18.5° up. Polar alignment needs a clear northern horizon, and star trails round the pole are shallow arcs, not full circles above you.</li>
+<li><b>The southern sky is yours:</b> Pune is far enough south to catch Omega Centauri, the Carina Nebula region and Eta Carinae low on the southern horizon in February–May, which most of Europe and the USA never see.</li>
+<li><b>Join others:</b> Pune has active amateur astronomy groups, including the Jyotirvidya Parisanstha, founded in 1944 and one of the oldest in India, which run observing sessions and star parties.</li>
+</ul>
+
+<h2 class="sec" id="safety">सुरक्षितता<span>Safety</span></h2>
+<ul class="tips warn">
+<li><b>Never point a camera, phone, binoculars or telescope at the Sun</b> without a certified solar filter covering the front. Even a brief look through optics can blind you instantly and can burn a camera sensor. Eclipse glasses are for eyes only, not for use behind optics.</li>
+<li>Go in a group to remote sites, tell someone where you are going, and carry water, a torch and a charged phone. On ghat roads at night watch for animals and drive slowly.</li>
+<li>Ask permission before setting up on farmland or at forts, and leave no litter behind.</li>
+</ul>
+<p class="notes">Exposure rules: the NPF rule of Frédéric Michaud (Société d'Astronomie Populaire) in its usual simplified form, t = (35 N + 30 p) ÷ f seconds, for aperture N, focal length f in mm and pixel pitch p in µm; its full form for pin-sharp stars, t = (16.856 N + 0.0997 f + 13.713 p) ÷ f. Both are divided by cos δ for stars at declination δ, since stars near the poles move more slowly. The 500 rule: t = 500 ÷ (f × crop factor). Image scale = 206.265 × p ÷ f arcseconds per pixel. Phone features change with each model and software update.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+// [label, sensor width mm, image width px, crop factor]
+const SENS=[["Full frame, 24 MP (e.g. Canon EOS R, Nikon Z6, Sony A7 III)",35.9,6000,1],["Full frame, 45–61 MP",35.9,8256,1],["APS-C, 24 MP (Nikon, Sony, Fujifilm)",23.5,6000,1.5],["APS-C, 24 MP (Canon)",22.3,6000,1.6],["Micro Four Thirds, 20 MP",17.3,5184,2],["1-inch sensor, 20 MP",13.2,5472,2.7],["Other (enter below)",null,null,null]];
+$("#c-sens").innerHTML=SENS.map((s,i)=>`<option value="${i}"${i===2?" selected":""}>${s[0]}</option>`).join("");
+const fmtT=t=>t>=60?`${(t/60).toFixed(1)} min`:t>=10?`${Math.round(t)} s`:`${t.toFixed(1)} s`;
+const fmtA=a=>a>=1?`${a.toFixed(a<10?1:0)}°`:a*60>=1?`${(a*60).toFixed(0)}′`:`${(a*3600).toFixed(0)}″`;
+function calc(){const i=+$("#c-sens").value,cu=SENS[i][1]==null;document.querySelectorAll(".cust").forEach(e=>e.hidden=!cu);
+ const W=cu?+$("#c-w").value:SENS[i][1],PX=cu?+$("#c-px").value:SENS[i][2],crop=cu?36/W:SENS[i][3];
+ const f=+$("#c-f").value,N=+$("#c-n").value,dec=+$("#c-dec").value;if(!(W>0&&PX>0&&f>0&&N>0)){$("#c-out").innerHTML="";return;}
+ const p=W/PX*1000,H=W*2/3,cosd=Math.cos(dec*Math.PI/180);
+ const npf=(35*N+30*p)/(f*cosd),strict=(16.856*N+0.0997*f+13.713*p)/(f*cosd),r500=500/(f*crop);
+ const fovW=2*Math.atan(W/2/f)*180/Math.PI,fovH=2*Math.atan(H/2/f)*180/Math.PI,scale=206.265*p/f,moonPx=1865/scale;
+ const fits=[["the whole of Orion",25],["the Saptarishi (Big Dipper)",25],["the Pleiades",2],["the Andromeda Galaxy",3],["the Orion Nebula",1],["the full Moon",0.52]].filter(([n,s])=>s<=Math.min(fovW,fovH)*0.85).map(x=>x[0]);
+ let adv="";if(f>=300)adv="At this focal length stars trail within a second or two on a fixed tripod: use a tracking mount, or short video frames for the Moon and planets.";else if(npf<4)adv="Very short: a star tracker will help a lot at this focal length.";else adv="Raise the ISO (1600–6400) if the frame is too dark at this time; don't lengthen the exposure.";
+ $("#c-out").innerHTML=`<div class="big"><span>Longest sharp exposure (NPF rule)</span><b>${fmtT(npf)}</b></div>
+<div class="row"><span>Pin-sharp even at 100% zoom</span><b>${fmtT(strict)}</b></div><div class="row"><span>Old 500 rule (looser)</span><b>${fmtT(r500)}</b></div>
+<div class="row"><span>Field of view</span><b>${fmtA(fovW)} × ${fmtA(fovH)}</b></div>
+<div class="row"><span>Pixel pitch · image scale</span><b>${p.toFixed(1)} µm · ${scale<60?scale.toFixed(1)+"″":(scale/60).toFixed(1)+"′"} per pixel</b></div>
+<div class="row"><span>The Moon would be</span><b>${moonPx>=10?Math.round(moonPx).toLocaleString("en-IN")+" pixels across":"a few pixels"}${moonPx>PX*0.6?" (bigger than the frame's height: use a shorter focal length)":""}</b></div>
+<p class="fit">${fits.length?`Fits in the frame: ${fits.join(", ")}.`:"Narrower than the full Moon: a planet or lunar close-up view."}</p><p class="fit">${adv}</p>`;}
+["#c-sens","#c-w","#c-px","#c-f","#c-n","#c-dec"].forEach(q=>$(q).addEventListener("input",calc));calc();
+})();
+</script>
+</body>
+</html>

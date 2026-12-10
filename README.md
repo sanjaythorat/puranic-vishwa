@@ -4,7 +4,7 @@ Interactive pages, all plain static HTML:
 
 - `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date
 - `milky-way.html` – the Milky Way across the zodiac, and a zoomable map of our galaxy from above with the Local Group (pictures hotlinked from Wikimedia Commons, credits on the page); `galaxy.html` now redirects here
-- `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility
+- `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility, and a table of the Marathi star names used on the site with their sources
 - `solar-system.html` (+ `solar-data.js`) – Sun, planets and moons to scale with real photos (hotlinked from Wikimedia Commons; credits on the page)
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
 - `sky-3d.html` (+ `sky-data.js`, `zodiac-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, zodiac and the navagraha around the Sun, equatorial vs alt-az mounts
@@ -12,6 +12,7 @@ Interactive pages, all plain static HTML:
 - `meteor-showers.html` (+ `meteor-data.js`, `lib/`) – the ten main meteor showers: next peaks, Moon, best hours from Pune and radiants (also drawn on the sky map); shower data from the IMO calendar
 - `dark-sky.html` – stargazing sites near Pune/PCMC, Bortle scale and estimator, new-moon dates
 - `exotic.html` – white dwarfs, neutron stars and pulsars (with sound), black holes, quasars and stellar explosions, to scale against Pune, with what is visible from Pune
+- `astrophotography.html` – astrophotography basics: five gear levels, a first Milky Way photo step by step, NPF/500-rule exposure and field-of-view calculator, software, Pune notes
 - `astronomers.html` – short introductions to historical astronomers of India and the world, with a timeline
 - `galaxy-gaia.html`, `gaia-gallery.html` – ESA Gaia pictures and videos of the Milky Way (hotlinked from ESA, credits on the pages)
 - `vamshavali.html` – family tree of gods, sages, asuras and kings
