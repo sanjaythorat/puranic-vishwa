@@ -79,14 +79,52 @@ h3.demo-h{margin:22px 0 8px;font-size:1.15rem}
 .demo-c label{display:flex;flex-direction:column;gap:4px}
 .demo-c label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:8px}
 .demo-c p{margin:0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.parts article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.parts .ic{font-size:1.6rem;line-height:1}
+.parts h3{margin:4px 0 6px;font-size:1.1rem}
+.parts ul{margin:0;padding-left:18px;font-size:15px}.parts li{margin:0 0 5px}
+.parts .why{margin:8px 0 0;font-size:14.5px;color:var(--muted)}.parts a,.ow a,.acc a,.mx a,.mx-info a{color:var(--link)}
+h3.sub-h{font-size:1.2rem;margin:26px 0 6px}
+.mx-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table.mx{border-collapse:collapse;width:100%;min-width:860px;font-size:14.5px}
+.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0;vertical-align:top;text-align:left}
+.mx thead th{background:var(--chip);padding:8px 10px;font-weight:600;font-size:14.5px}
+.mx th small,.mx td small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.mx th.rh{background:var(--chip);padding:8px 10px;width:150px;position:sticky;left:0;z-index:1}
+.mx th.corner{position:sticky;left:0;z-index:2;font-size:12.5px;color:var(--muted)}
+.mx button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;min-height:78px;padding:8px 10px;cursor:pointer}
+.mx button:hover,.mx button[aria-pressed="true"]{background:rgba(242,193,78,.18)}
+.mx button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mx button b{display:block;font-weight:600;line-height:1.3;margin-top:2px}
+.mx td.off{padding:8px 10px;color:var(--muted)}
+.dots{color:var(--accent);letter-spacing:1px;font-size:13px}.dots i{font-style:normal;opacity:.22}
+.na{color:var(--muted)}
+.cost{display:inline-block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.mx-info{margin-top:12px;background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:12px 15px}
+.mx-info h4{margin:0 0 6px;font-size:1.1rem}
+.mx-info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px}
+.mx-info dt{color:var(--muted);font-weight:600}.mx-info dd{margin:0}
+@media(max-width:600px){.mx-info dl{grid-template-columns:1fr}.mx-info dt{margin-top:4px}}
+.ow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:start}
+.ow article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ow article.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ow h3{margin:0 0 5px;font-size:1.05rem}.ow p{margin:0;font-size:15px}.ow p.con{margin-top:6px;color:var(--muted);font-size:14.5px}
+.acc{margin-top:12px;background:var(--chip);border-radius:12px;padding:10px 14px;font-size:15.5px;max-width:90ch}.acc p{margin:0}
+ol.path{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+ol.path li{counter-increment:p;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative;font-size:15px}
+ol.path li::before{content:counter(p);position:absolute;left:14px;top:10px;font:700 1.6rem/1 Mukta,sans-serif;color:var(--accent)}
+ol.path li span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.ow.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+@media(max-width:600px){.mx th.rh{width:92px;font-size:13px;padding:6px 7px}.mx th.rh small{display:none}table.mx{min-width:720px}.mx th.corner{font-size:11px}}
 </style>
 </head>
 <body>
 <nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html" aria-current="page">खगोल छायाचित्रण · Astrophotography</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>खगोल छायाचित्रण<small>Astrophotography: the basics, step by step, from Pune</small></h1>
-<p class="lead">You can photograph the night sky with the phone in your pocket, and every step up in gear brings in more. This page starts with the principles (exposure, the turning sky, ISO, stacking, calibration), then explains the five levels of gear, walks through a first Milky Way photo, gives a calculator for exposure times and what your lens or telescope can frame, and adds notes for shooting from Pune.</p>
-<nav class="jump"><a href="#principles">Principles</a><a href="#levels">Five levels</a><a href="#first">Your first Milky Way photo</a><a href="#calc">Exposure calculator</a><a href="#targets">What to shoot when</a><a href="#software">Software</a><a href="#pune">Pune notes</a><a href="#safety">Safety</a></nav>
+<p class="lead">You can photograph the night sky with the phone in your pocket, and every step up in gear brings in more. This page starts with the <b>principles</b> (exposure, the turning sky, ISO, stacking, calibration), then lays out <b>every kind of setup</b> as three choices, camera, optics and mount, with what each combination can photograph. After that come other ways in (smart telescopes, spectroscopy, remote telescopes), a step-by-step first Milky Way photo, an exposure calculator, and notes for shooting from Pune.</p>
+<nav class="jump"><a href="#principles">Principles</a><a href="#setups">Choose a setup</a><a href="#other">Other ways</a><a href="#scopes">Telescopes and accessories</a><a href="#path">Where to start</a><a href="#first">First Milky Way photo</a><a href="#calc">Calculator</a><a href="#targets">What to shoot when</a><a href="#software">Software</a><a href="#pune">Pune notes</a><a href="#safety">Safety</a></nav>
 
 <h2 class="sec" id="principles">मूलतत्त्वे<span>The principles: what is really going on</span></h2>
 <p class="sub">Astrophotography is mostly a signal-processing problem. The objects are faint, so each pixel collects only a handful of photons per second, and everything you do, from choosing the exposure to stacking and editing, is about collecting more signal than noise. If you think in terms of sampling, noise models and averaging, most of it will feel familiar.</p>
@@ -125,29 +163,49 @@ h3.demo-h{margin:22px 0 8px;font-size:1.15rem}
 </div>
 </div>
 
-<h2 class="sec" id="levels">पाच पायऱ्या<span>Five levels: what each kind of gear can do</span></h2>
-<div class="lv">
-<article><div class="n">1</div><h3>मोबाईल · Phone</h3>
-<p class="g"><b>Gear:</b> any recent phone, a small tripod or phone clamp. Optional: a phone adapter for binoculars or a telescope.</p>
-<p><b>Good for:</b> the Moon, bright planets and conjunctions, constellations over a landscape, star trails, and the Moon or planets through a telescope eyepiece.</p>
-<ul><li>Put the phone on a tripod and use Night mode; many phones take longer exposures when they sense they are steady (Google Pixel's Astrophotography mode, Samsung's Expert RAW astro mode, iPhone Night mode up to 30 s).</li><li>Tap on a bright star or the Moon to focus, and lower the exposure for the Moon.</li><li>Through a telescope: hold or clamp the phone lens right at the eyepiece (afocal method) and record a short video of the Moon or Jupiter.</li></ul></article>
-<article><div class="n">2</div><h3>कॅमेरा आणि ट्रायपॉड · Camera on a tripod</h3>
-<p class="g"><b>Gear:</b> DSLR or mirrorless camera, a wide, fast lens (14–24 mm, f/2.8 or faster), sturdy tripod, remote or intervalometer.</p>
-<p><b>Good for:</b> the Milky Way over a landscape, constellations, star trails, meteors, the ISS crossing the sky.</p>
-<ul><li>Manual mode, RAW files, lens wide open, ISO 1600–6400.</li><li>Exposure: as long as the stars stay points; use the <a href="#calc">calculator</a> (usually 10–25 s).</li><li>Take 20–50 frames and stack them to cut noise.</li></ul></article>
-<article><div class="n">3</div><h3>स्टार ट्रॅकर · Star tracker</h3>
-<p class="g"><b>Gear:</b> a small motorised mount that turns with the sky, on a tripod; camera with a 35–200 mm lens.</p>
-<p><b>Good for:</b> rich Milky Way detail, the Orion Nebula, Andromeda Galaxy, the Pleiades, the colourful clouds around Antares.</p>
-<ul><li>Lets you expose for 1–4 minutes at lower ISO, for far cleaner images.</li><li>It must be aligned with the celestial pole. From Pune Polaris is only 18.5° up, often in haze: use the polar scope and a phone app showing where Polaris should sit.</li></ul></article>
-<article><div class="n">4</div><h3>ग्रह आणि चंद्र · Planets and the Moon</h3>
-<p class="g"><b>Gear:</b> a telescope (ideally on a tracking mount), a small planetary camera or your camera's video mode, a 2× or 3× Barlow lens.</p>
-<p><b>Good for:</b> craters on the Moon, Jupiter's belts and moons, Saturn's rings, Mars near opposition.</p>
-<ul><li><b>Lucky imaging:</b> record 1–2 minutes of video at a high frame rate; the air is steady for a few frames at a time, and software keeps only the sharpest 5–20% and stacks them.</li><li>A good focal ratio is about 5 times the camera's pixel size in micrometres (for 2.9 µm pixels, about f/15).</li><li>Shoot when the planet is highest; keep Jupiter videos under about 2 minutes, because it spins fast.</li></ul></article>
-<article><div class="n">5</div><h3>दीर्घिका आणि तेजोमेघ · Deep sky</h3>
-<p class="g"><b>Gear:</b> an equatorial GoTo mount, a small refractor (60–100 mm), a dedicated astronomy camera (often cooled), a guide scope and camera, a laptop or control box.</p>
-<p><b>Good for:</b> faint galaxies and nebulae in full colour.</p>
-<ul><li>Many exposures of 2–5 minutes each, adding up to hours on one target.</li><li>Guiding keeps the mount on target; plate solving finds targets automatically.</li><li>Calibration frames (darks, flats, bias) remove sensor noise, dust shadows and vignetting.</li><li>From Pune, a dual-band (H-alpha and O-III) filter lets you photograph emission nebulae through city light.</li></ul></article>
+<h2 class="sec" id="setups">तुमची साधनसामग्री<span>Every setup is three choices: camera, optics, mount</span></h2>
+<p class="sub">However simple or advanced, an astrophotography setup is made of three parts. Seeing them separately makes the options easy to compare: the camera records the light, the optics gather and focus it, and the mount holds everything still or turns it with the sky.</p>
+<div class="parts">
+<article><div class="ic" aria-hidden="true">📷</div><h3>1. Camera: what records the light</h3><ul><li><b>Smartphone:</b> tiny sensor, but clever software that stacks frames for you.</li><li><b>DSLR or mirrorless camera:</b> a large sensor and RAW files; the workhorse.</li><li><b>Dedicated astronomy camera:</b> no screen or controls, run from a computer. <i>Planetary</i> ones shoot hundreds of frames a second; <i>cooled deep-sky</i> ones chill the sensor to cut noise.</li></ul><p class="why">Sets the noise and how much of each frame you can trust (<a href="#principles">principles 1, 4, 7</a>).</p></article>
+<article><div class="ic" aria-hidden="true">🔭</div><h3>2. Optics: what gathers the light</h3><ul><li><b>The phone's own lens</b>, or a <b>camera lens</b>: wide angle (14–24 mm) for the Milky Way, telephoto (135–600 mm) for the Moon and bigger nebulae.</li><li><b>Binoculars or a telescope</b>, with the phone held at the eyepiece or the camera attached in place of the eyepiece.</li></ul><p class="why">Sets how much sky fits in the frame, how much light is collected, and the finest detail (<a href="#principles">principle 5</a>).</p></article>
+<article><div class="ic" aria-hidden="true">🧭</div><h3>3. Mount: what holds it</h3><ul><li><b>Handheld:</b> only for bright, quick shots.</li><li><b>Tripod or a non-tracking telescope mount</b> (such as a Dobsonian): steady, but the sky drifts.</li><li><b>Star tracker:</b> a small motor that turns the camera with the sky.</li><li><b>Motorised equatorial (GoTo) mount:</b> carries a telescope, finds targets and tracks for hours.</li></ul><p class="why">Sets how long each exposure can be before stars trail (<a href="#principles">principle 3</a>).</p></article>
 </div>
+
+<h3 class="sub-h" id="grid">सर्व पर्याय एका नजरेत · All the combinations at a glance</h3>
+<p class="sub">Columns are the camera and optics, rows are the mount. Dots show how much each combination can do (●●●● = the most); a dash means it isn't practical. <b>Tap any cell</b> for what you can photograph, how, and the catch. The ₹ signs are rough relative cost.</p>
+<div class="mx-wrap"><table class="mx" id="mx"></table></div>
+<div class="mx-info" id="mx-info" aria-live="polite"></div>
+
+<h2 class="sec" id="other">इतर मार्ग<span>Other ways in: all-in-one, special instruments, and doing it without your own telescope</span></h2>
+<div class="ow four">
+<article class="hi"><h3>Smart telescopes: the shortcut</h3><p>All-in-one units run from a phone app, such as the ZWO Seestar, Vaonis Vespera and Unistellar models. They level and align themselves, find the target, take short exposures and stack them live, with built-in filters for city skies. They are the quickest way to photograph nebulae and galaxies, even from a Pune balcony.</p><p class="con"><b>Catch:</b> small aperture, a fixed field of view and image size, and a closed system you can't easily upgrade.</p></article>
+<article><h3>Sun, safely</h3><p>A certified white-light solar filter over the front of a lens or telescope shows sunspots. A dedicated hydrogen-alpha solar telescope shows prominences and flares at the Sun's edge. <a href="#safety">Never improvise.</a></p></article>
+<article><h3>Spectroscopy</h3><p>A low-cost diffraction grating screwed in front of a camera or astro camera spreads each star into a spectrum: you can tell hot blue stars from cool red ones, and see the lines of hydrogen, much as <a href="astronomers.html#cannon">Annie Jump Cannon</a> and <a href="astronomers.html#saha">Meghnad Saha</a> did.</p></article>
+<article><h3>Measuring, not just picturing</h3><p>With a camera and a telephoto lens on a tracker you can measure the brightness of variable stars (for the AAVSO) or time the tiny dip as an exoplanet crosses its star. It is careful work with software, well suited to an engineer.</p></article>
+<article><h3>Meteor and all-sky cameras</h3><p>A Raspberry Pi with a small camera, pointed at the sky every night, can join the Global Meteor Network, which works out the orbits of meteors seen from several stations. See the <a href="meteor-showers.html">meteor calendar</a>.</p></article>
+<article><h3>Radio astronomy</h3><p>A software-defined radio and a small dish or horn antenna can pick up the 21 cm radio glow of hydrogen in the Milky Way, the same signal the <a href="exotic.html#india">GMRT near Pune</a> studies with far bigger dishes.</p></article>
+<article><h3>Remote telescopes</h3><p>Rent time on large telescopes at very dark sites (for example iTelescope or Telescope Live), or share their data, and do the processing at home.</p></article>
+<article><h3>Public data</h3><p>Raw images from Hubble, JWST and ESA missions are free to download. With Python (astropy) and your own pipeline you can calibrate, align, combine and colour them, a pure software route into astrophotography.</p></article>
+</div>
+
+<h2 class="sec" id="scopes">दुर्बीण आणि उपकरणे<span>If you add a telescope: which kind, and the accessories that matter</span></h2>
+<div class="ow four">
+<article><h3>Small apochromatic refractor</h3><p>60–100 mm, f/5–f/7. The easiest telescope for deep-sky photos: wide field, sharp stars, little upkeep. Needs a field flattener.</p></article>
+<article><h3>Newtonian reflector</h3><p>150–200 mm, f/4–f/5. The most aperture for the money and fast. Needs a coma corrector and occasional mirror alignment, and it is bulky on a mount.</p></article>
+<article><h3>Schmidt-Cassegrain or Maksutov</h3><p>Long focal length in a short tube: best for the Moon and planets, too narrow and slow for most nebulae.</p></article>
+<article><h3>Dobsonian</h3><p>A Newtonian on a simple rocker base. Superb to look through and fine for phone pictures of the Moon and planets, but it doesn't track, so it can't take long exposures (tracking versions exist).</p></article>
+</div>
+<div class="acc">
+<p><b>Accessories that make the biggest difference:</b> a <b>dew heater strip</b> (Pune's post-monsoon nights are damp); spare <b>batteries or a power bank</b>; for a camera, an <b>intervalometer</b>; for deep sky from the city, a <b>dual-band filter</b>; for long exposures, <b>autoguiding</b> (a small guide scope and camera, run by the free PHD2); and a <b>control computer</b> (a mini PC or control box running N.I.N.A. or KStars/Ekos) for plate solving, focusing and sequencing. An <b>astro-modified</b> camera, or a dedicated astro camera, records the red hydrogen glow of nebulae that ordinary cameras mostly block.</p>
+</div>
+
+<h2 class="sec" id="path">कुठून सुरुवात करावी<span>A sensible path from Pune</span></h2>
+<ol class="path">
+<li><b>Phone on a tripod</b> at a dark site: learn the sky, the Moon and star trails. <span>₹</span></li>
+<li><b>Camera on a tripod:</b> Milky Way landscapes and meteors, and learn stacking and editing. <span>₹₹</span></li>
+<li><b>Add a star tracker:</b> the best value step, bringing in the Orion Nebula, Andromeda and the colourful Milky Way. <span>₹₹₹</span></li>
+<li><b>Then choose by interest:</b> for planets, a long-focus telescope with a planetary camera; for deep sky from home, a smart telescope, or a small refractor on a GoTo equatorial mount with a dual-band filter and guiding. <span>₹₹₹–₹₹₹₹₹</span></li>
+</ol>
 
 <h2 class="sec" id="first">पहिला आकाशगंगेचा फोटो<span>Step by step: your first Milky Way photo</span></h2>
 <ol class="steps">
@@ -178,16 +236,16 @@ h3.demo-h{margin:22px 0 8px;font-size:1.15rem}
 
 <h2 class="sec" id="targets">काय, केव्हा<span>What to shoot, and when, from Pune</span></h2>
 <div class="tbl"><table><thead><tr><th>Target</th><th>Best months (evening)</th><th>Gear</th><th>Tip</th></tr></thead><tbody>
-<tr><td><b>Moon</b></td><td>Any month; the terminator (line between day and night) near first and last quarter</td><td>Phone at the eyepiece and up</td><td>Craters stand out along the terminator, not at full moon.</td></tr>
-<tr><td><b>Jupiter, Saturn, Mars</b></td><td>Around each planet's opposition; see the <a href="nakshatra-map.html">sky map</a> for where they are now</td><td>Telescope + video</td><td>Stack the best frames of a 1–2 minute video.</td></tr>
-<tr><td><b>Orion and the Orion Nebula (M42)</b></td><td>December–March</td><td>Tripod (Orion); tracker, 100–300 mm (M42)</td><td>M42's core is bright: blend short and long exposures.</td></tr>
-<tr><td><b>Pleiades (कृत्तिका)</b></td><td>November–January</td><td>Tracker, 135–300 mm</td><td>Long total exposure brings out the blue haze.</td></tr>
-<tr><td><b>Andromeda Galaxy (M31)</b></td><td>October–December</td><td>Tracker, 135–300 mm</td><td>Needs a dark site; it sits low in the north-east.</td></tr>
-<tr><td><b>Milky Way core</b></td><td>Pre-dawn March–May; evening August–October</td><td>Tripod or tracker, 14–35 mm</td><td>Avoid monsoon months; plan around new moon.</td></tr>
-<tr><td><b>Scorpius and Antares region</b></td><td>May–July</td><td>Tracker, 50–135 mm</td><td>Colourful dust clouds near Antares (ज्येष्ठा).</td></tr>
-<tr><td><b>Star trails</b></td><td>Any clear night</td><td>Tripod, intervalometer</td><td>Shoot 100–300 frames of 20–30 s and stack them; point north for circles round Dhruva.</td></tr>
-<tr><td><b>Meteor showers</b></td><td>See the <a href="meteor-showers.html">meteor calendar</a></td><td>Tripod, wide lens, continuous shooting</td><td>Aim about 45° from the radiant; most frames will be empty, that is normal.</td></tr>
-<tr><td><b>ISS passes</b></td><td>See the <a href="moon-eclipses.html#iss">ISS passes over Pune</a></td><td>Phone or tripod</td><td>Exposures of 10–30 s show it as a bright streak.</td></tr>
+<tr><td><b>Moon</b></td><td>Any month; the terminator (line between day and night) near first and last quarter</td><td>Phone + telescope or binoculars; camera + telephoto lens</td><td>Craters stand out along the terminator, not at full moon.</td></tr>
+<tr><td><b>Jupiter, Saturn, Mars</b></td><td>Around each planet's opposition; see the <a href="nakshatra-map.html">sky map</a> for where they are now</td><td>Phone or planetary camera + telescope (video)</td><td>Stack the best frames of a 1–2 minute video.</td></tr>
+<tr><td><b>Orion and the Orion Nebula (M42)</b></td><td>December–March</td><td>Camera + tripod (Orion); camera + star tracker, 100–300 mm (M42)</td><td>M42's core is bright: blend short and long exposures.</td></tr>
+<tr><td><b>Pleiades (कृत्तिका)</b></td><td>November–January</td><td>Camera + star tracker, 135–300 mm; smart telescope</td><td>Long total exposure brings out the blue haze.</td></tr>
+<tr><td><b>Andromeda Galaxy (M31)</b></td><td>October–December</td><td>Camera + star tracker, 135–300 mm; smart telescope</td><td>Needs a dark site; it sits low in the north-east.</td></tr>
+<tr><td><b>Milky Way core</b></td><td>Pre-dawn March–May; evening August–October</td><td>Phone or camera + tripod; camera + star tracker, 14–35 mm</td><td>Avoid monsoon months; plan around new moon.</td></tr>
+<tr><td><b>Scorpius and Antares region</b></td><td>May–July</td><td>Camera + star tracker, 50–135 mm</td><td>Colourful dust clouds near Antares (ज्येष्ठा).</td></tr>
+<tr><td><b>Star trails</b></td><td>Any clear night</td><td>Phone or camera + tripod, intervalometer</td><td>Shoot 100–300 frames of 20–30 s and stack them; point north for circles round Dhruva.</td></tr>
+<tr><td><b>Meteor showers</b></td><td>See the <a href="meteor-showers.html">meteor calendar</a></td><td>Camera + tripod, wide lens, continuous shooting</td><td>Aim about 45° from the radiant; most frames will be empty, that is normal.</td></tr>
+<tr><td><b>ISS passes</b></td><td>See the <a href="moon-eclipses.html#iss">ISS passes over Pune</a></td><td>Phone or camera + tripod</td><td>Exposures of 10–30 s show it as a bright streak.</td></tr>
 </tbody></table></div>
 
 <h2 class="sec" id="software">सॉफ्टवेअर<span>Software, mostly free</span></h2>
@@ -260,6 +318,42 @@ function calc(){const i=+$("#c-sens").value,cu=SENS[i][1]==null;document.querySe
   document.getElementById("st-n").textContent=N;const snr=NEB/SIG*Math.sqrt(N);
   document.getElementById("st-txt").innerHTML=`Noise is ${Math.sqrt(N).toFixed(N===1?0:1)}× lower than in one frame; the nebula's brightest part has an SNR of about <b>${snr.toFixed(1)}</b> (1 frame: ${(NEB/SIG).toFixed(1)}). ${N>=3&&!ck.checked?"Without outlier rejection the satellite trail survives, only dimmer.":N>=3?"Sigma-clipping has removed the satellite trail.":"With fewer than 3 frames there is nothing to compare, so the trail stays."}`;}
  sl.addEventListener("input",draw);ck.addEventListener("change",draw);draw();})();
+</script>
+<script>
+/* the setup grid: camera + optics (columns) × mount (rows) */
+(function(){const $=s=>document.querySelector(s);if(!$("#mx"))return;
+const COLS=[["ph","📱 Phone","its own lens"],["cam","📷 DSLR / mirrorless","camera lens"],["phs","📱 Phone + binoculars or telescope","held at the eyepiece"],["cs","📷 Camera + telescope","attached in place of the eyepiece"],["ac","🖥️ Astro camera + telescope","dedicated camera"]];
+const ROWS=[["hand","Handheld",""],["tri","Tripod","or a telescope mount that doesn't track (e.g. Dobsonian)"],["trk","Star tracker","small motor, light loads"],["eq","Motorised equatorial (GoTo) mount","tracks for hours, carries a telescope"]];
+// [rating 0-4, cost, short label, what you can photograph, how, the catch]
+const C={
+"hand|ph":[1,"₹","Moon, bright planets","The Moon with the phone's telephoto, bright planets and conjunctions as points, the Moon over a skyline at dusk.","Use Night mode, brace the phone against something solid, tap the Moon and slide the exposure down.","Hand shake: no stars beyond the brightest, no Milky Way."],
+"hand|cam":[1,"₹₹","Moon with a telephoto","The Moon with a 200–600 mm lens, twilight scenes with planets and the crescent Moon.","Fast shutter (1/250 s or faster), ISO 100–400, image stabilisation on.","Little else is bright enough for handheld exposures."],
+"hand|phs":[1,"₹","Moon through binoculars","Moon close-ups through binoculars.","Line the phone lens up with one eyepiece; a clip-on adapter helps a lot.","Wobbly and fiddly; the Moon only, really."],
+"hand|cs":[0,"","","","",""],"hand|ac":[0,"","","","",""],
+"tri|ph":[2,"₹","Constellations, star trails, Milky Way","Constellations, star trails, ISS streaks, the odd meteor, timelapses, and the Milky Way from a dark site on recent phones.","Astro or Night mode on a tripod (30 s to 4 min, the phone stacks frames itself), or a manual 'pro' mode app; turn off the flash and screen brightness.","Small sensor, so noise and soft detail; wide lens only."],
+"tri|cam":[3,"₹₹","Milky Way landscapes, star trails, meteors","Milky Way over landscapes, constellations, star trails, meteor showers, timelapses, lunar eclipse sequences, and the Moon with a telephoto.","14–24 mm f/2.8 lens, exposures from the <a href=\"#calc\">calculator</a> (10–25 s), ISO 1600–6400, RAW; stack 20–50 frames (<a href=\"#first\">step by step</a>).","Exposures must stay short, so faint nebulae stay out of reach."],
+"tri|phs":[3,"₹–₹₹","Moon and planets","The Moon in great detail; Jupiter's belts and moons, Saturn's rings and Mars at opposition, through a Dobsonian or any telescope.","A phone adapter at the eyepiece; for planets record 30–60 s of video and stack the sharpest frames in AutoStakkert!.","You must nudge the telescope as the planet drifts; deep sky is too faint."],
+"tri|cs":[1,"₹₹₹","Moon and Sun (filtered)","Full-disc Moon, and the Sun through a proper solar filter.","Camera on a T-ring adapter at prime focus; short exposures; for planets, crop video mode with a Barlow lens.","Without tracking, objects drift out of the frame in seconds."],
+"tri|ac":[2,"₹₹₹","Planets on a Dobsonian","Sharp planets and lunar close-ups with a planetary camera, even on a Dobsonian.","Record short bursts of high-speed video, nudge the scope between bursts, stack the best frames.","Deep sky needs tracking: not possible here."],
+"trk|ph":[1,"₹₹","Small gain over a tripod","Somewhat cleaner Milky Way, or Orion and the Pleiades with the phone's telephoto lens.","Phone on a ball head on the tracker; longer manual exposures; stack on a computer.","Phones already stack internally, so the gain is modest: mostly a learning step towards a camera."],
+"trk|cam":[3,"₹₹₹","The sweet spot: nebulae and rich Milky Way","Detailed Milky Way, the Orion Nebula, Andromeda Galaxy, the Pleiades, the coloured clouds around Antares, Barnard's Loop, comets.","Polar-align the tracker, use a 14–200 mm lens, expose 1–4 minutes at ISO 400–1600, take many frames plus darks and flats; blend a tracked sky with an untracked foreground.","Polar alignment from Pune is fiddly (Polaris only 18.5° up), and payload is limited to a few kilograms."],
+"trk|phs":[0,"","","","",""],
+"trk|cs":[2,"₹₹₹","A small refractor, lightly","Smaller nebulae and galaxies with a light 60–70 mm refractor.","Balance carefully; keep exposures short (30–90 s); some trackers accept a guide camera.","At the edge of the tracker's load and accuracy; a proper mount is the next step."],
+"trk|ac":[2,"₹₹₹₹","Light deep-sky rig","A small refractor with an astro camera and guiding, on a tracker that accepts it.","Short guided exposures, run from a laptop or control box.","Load and accuracy limits, as with the camera."],
+"eq|ph":[1,"₹₹₹","Overkill for a phone","Much the same as with a star tracker.","","A GoTo mount is wasted on a phone's own lens; put the phone at a telescope instead (next column)."],
+"eq|cam":[3,"₹₹₹₹","Heavy telephotos, hours of data","Smaller nebulae and galaxies with 200–600 mm lenses, and long sessions on one target.","GoTo finds the target; add autoguiding for 2–5 minute exposures; collect hours in total.","Heavy; setting up takes 20–40 minutes."],
+"eq|phs":[3,"₹₹₹","Easy planets and Moon","The Moon and planets as above, but the target stays centred; the Orion Nebula's bright core with Night mode.","Phone adapter at the eyepiece, video for planets.","The phone is still the weak link for faint objects."],
+"eq|cs":[3,"₹₹₹₹","Classic deep sky","Nebulae, galaxies and clusters in colour; Moon and Sun mosaics; planets with a Barlow.","A refractor with a field flattener, camera at prime focus, autoguiding, 2–5 minute exposures, calibration frames, hours in total. An astro-modified camera shows the red nebulae far better.","Ordinary cameras block much of the red hydrogen light, and they warm up and get noisier through long sessions."],
+"eq|ac":[4,"₹₹₹₹₹","The best results","The finest deep-sky images: faint galaxies, narrowband nebulae even from the city; with a planetary camera, the sharpest planets.","Cooled astro camera (colour, or mono with a filter wheel for separate colour and narrowband frames), guiding, plate solving, an electronic focuser, all run by N.I.N.A., KStars/Ekos or a control box.","Cost and complexity: a small observatory's worth of gear and software."]};
+const dots=n=>n?'<span class="dots">'+"●".repeat(n)+'<i>'+"●".repeat(4-n)+'</i></span>':'<span class="na">—</span>';
+let h=`<thead><tr><th class="corner">Mount ↓ · Camera and optics →</th>${COLS.map(c=>`<th>${c[1]}<small>${c[2]}</small></th>`).join("")}</tr></thead><tbody>`;
+ROWS.forEach(r=>{h+=`<tr><th class="rh">${r[1]}<small>${r[2]}</small></th>`;COLS.forEach(c=>{const k=r[0]+"|"+c[0],v=C[k];h+=v[0]?`<td><button data-k="${k}">${dots(v[0])}<b>${v[2]}</b><span class="cost">${v[1]}</span></button></td>`:`<td class="off">${dots(0)}<small>not practical</small></td>`;});h+=`</tr>`;});
+$("#mx").innerHTML=h+"</tbody>";
+function show(k){const v=C[k],[rk,ck]=k.split("|"),r=ROWS.find(x=>x[0]===rk),c=COLS.find(x=>x[0]===ck);
+ document.querySelectorAll("#mx button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ $("#mx-info").innerHTML=`<h4>${c[1]} · ${r[1]} ${dots(v[0])} <span class="cost">${v[1]}</span></h4><dl><dt>You can photograph</dt><dd>${v[3]}</dd>${v[4]?`<dt>How</dt><dd>${v[4]}</dd>`:""}<dt>The catch</dt><dd>${v[5]}</dd></dl>`;}
+$("#mx").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){show(b.dataset.k);if(innerWidth<760)$("#mx-info").scrollIntoView({block:"nearest",behavior:"smooth"});}});
+show("trk|cam");})();
 </script>
 </body>
 </html>
