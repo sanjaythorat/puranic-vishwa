@@ -65,14 +65,65 @@ td small{color:var(--muted)}
 .tips{margin:0;padding-left:20px;max-width:80ch}.tips li{margin:0 0 8px}
 .tips.warn li:first-child{color:var(--ink);background:rgba(229,83,61,.12);border-radius:8px;padding:6px 10px;list-style:none;margin-left:-20px}
 
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+.pr article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.pr h3{margin:0 0 6px;font-size:1.1rem}
+.pr p{margin:0 0 6px;font-size:15.5px}
+.pr p.eng{margin:8px 0 0;font-size:14.5px;background:var(--chip);border-radius:8px;padding:6px 9px}
+.pr a{color:var(--link)}
+h3.demo-h{margin:22px 0 8px;font-size:1.15rem}
+.demo{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.demo canvas{display:block;width:100%;height:auto;border-radius:12px;background:#000;image-rendering:auto}
+.demo-c{display:flex;flex-direction:column;gap:10px;font-size:15.5px}
+.demo-c label{display:flex;flex-direction:column;gap:4px}
+.demo-c label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:8px}
+.demo-c p{margin:0}
 </style>
 </head>
 <body>
 <nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html" aria-current="page">खगोल छायाचित्रण · Astrophotography</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>खगोल छायाचित्रण<small>Astrophotography: the basics, step by step, from Pune</small></h1>
-<p class="lead">You can photograph the night sky with the phone in your pocket, and every step up in gear brings in more. This page explains the five levels, walks through a first Milky Way photo, gives a calculator for exposure times and what your lens or telescope can frame, and adds notes for shooting from Pune.</p>
-<nav class="jump"><a href="#levels">Five levels</a><a href="#first">Your first Milky Way photo</a><a href="#calc">Exposure calculator</a><a href="#targets">What to shoot when</a><a href="#software">Software</a><a href="#pune">Pune notes</a><a href="#safety">Safety</a></nav>
+<p class="lead">You can photograph the night sky with the phone in your pocket, and every step up in gear brings in more. This page starts with the principles (exposure, the turning sky, ISO, stacking, calibration), then explains the five levels of gear, walks through a first Milky Way photo, gives a calculator for exposure times and what your lens or telescope can frame, and adds notes for shooting from Pune.</p>
+<nav class="jump"><a href="#principles">Principles</a><a href="#levels">Five levels</a><a href="#first">Your first Milky Way photo</a><a href="#calc">Exposure calculator</a><a href="#targets">What to shoot when</a><a href="#software">Software</a><a href="#pune">Pune notes</a><a href="#safety">Safety</a></nav>
+
+<h2 class="sec" id="principles">मूलतत्त्वे<span>The principles: what is really going on</span></h2>
+<p class="sub">Astrophotography is mostly a signal-processing problem. The objects are faint, so each pixel collects only a handful of photons per second, and everything you do, from choosing the exposure to stacking and editing, is about collecting more signal than noise. If you think in terms of sampling, noise models and averaging, most of it will feel familiar.</p>
+<div class="pr">
+<article><h3>1. Light is a counting problem</h3><p>A pixel counts photons. Photons arrive at random (a Poisson process), so a pixel that collects on average S photons varies by about √S from frame to frame: this <b>shot noise</b> is unavoidable. The quality of an image is its <b>signal-to-noise ratio (SNR)</b>. Collect 4 times more light and the SNR doubles.</p>
+<p class="eng"><b>For engineers:</b> SNR ≈ S ÷ √(S + B + D + R²), where B is the sky background, D the sensor's thermal (dark) signal and R the read noise per exposure. Light pollution raises B, and its noise swamps faint targets.</p></article>
+<article><h3>2. Exposure: how long each frame collects light</h3><p>A longer exposure gathers more photons per frame and lifts faint detail above the read noise. Its limits: stars drift and trail (next card), bright stars and the city sky glow fill up (saturate) the pixels, and one aeroplane or wobble spoils a long frame. So you take many shorter frames ("subs") instead of one very long one.</p>
+<p class="eng"><b>Rule of thumb:</b> expose each sub just long enough that the sky background sits clearly off the left edge of the histogram (about a quarter to a third of the way across). Beyond that, adding more subs helps more than lengthening each one.</p></article>
+<article><h3>3. The sky turns</h3><p>Earth spins once in 23 h 56 min, so the stars move 15 arcseconds every second near the celestial equator, and more slowly towards the poles (times cos of the declination). On a fixed tripod a star crosses one pixel in well under a second at long focal lengths, so it turns into a short line. Three fixes: keep exposures short (the <a href="#calc">NPF rule</a>), use a <b>tracking mount</b> that turns with the sky, or take video and stack.</p>
+<p class="eng"><b>The numbers:</b> drift in pixels = 15.04 × t × cos δ ÷ image scale (arcsec per pixel). A tracking mount must be aligned with Earth's axis (polar alignment; from Pune Polaris is only 18.5° up). A mount that only turns left-right and up-down (alt-az) also rotates the field over long exposures.</p></article>
+<article><h3>4. ISO is gain, not sensitivity</h3><p>The sensor catches the same photons whatever the ISO. ISO only amplifies the signal before it is digitised. Raising it makes faint signal rise above the electronics' read noise, but it also clips bright stars sooner and reduces dynamic range. On most modern cameras the benefit stops somewhere around ISO 800–3200 ("ISO-invariant" sensors), so higher ISO just brightens the preview.</p>
+<p class="eng"><b>For engineers:</b> analog gain before the ADC. Above the gain where read noise is negligible, multiplying in software gives the same result as multiplying in hardware, with more headroom.</p></article>
+<article><h3>5. Aperture and focal ratio</h3><p><b>Aperture</b> (lens or telescope diameter) sets how much light is collected and how fine the detail can be: a 100 mm telescope resolves about 1.2″ (Dawes limit, 116 ÷ D in mm). <b>Focal ratio</b> (f-number) sets how fast a spread-out object like a nebula fills each pixel: f/2 is 4 times faster than f/4. This is why fast wide lenses suit the Milky Way.</p>
+<p class="eng"><b>For engineers:</b> light per pixel from an extended source ∝ 1/N²; the image scale in arcsec per pixel = 206.265 × pixel size (µm) ÷ focal length (mm).</p></article>
+<article><h3>6. Frames and stacking</h3><p>Averaging N aligned frames keeps the signal and reduces random noise by √N: 16 frames give 4 times the SNR of one, 100 frames 10 times. <b>Total integration time</b> (number of frames × exposure) is what counts. Software first <b>registers</b> (aligns) the frames by matching star patterns, then combines them, rejecting outliers such as satellite trails, aircraft lights and hot pixels.</p>
+<p class="eng"><b>For engineers:</b> registration is an affine or homography fit to matched stars; combining uses sigma-clipping or winsorised means, i.e. robust estimation. Try the demo below.</p></article>
+<article><h3>7. Calibration frames</h3><p>The sensor adds its own patterns. <b>Darks</b> (lens capped, same exposure, ISO and temperature) record thermal glow and hot pixels, and are subtracted. <b>Flats</b> (an evenly lit white field) record vignetting and dust shadows, and the image is divided by them. <b>Bias</b> frames (shortest exposure) record the read-out offset. <b>Dithering</b>, shifting the aim a few pixels between frames, stops the remaining fixed patterns from adding up.</p>
+<p class="eng"><b>For engineers:</b> calibrated = (light − dark) ÷ normalised(flat − bias): offset subtraction and per-pixel gain normalisation. Dithering decorrelates fixed-pattern noise so that averaging can remove it.</p></article>
+<article><h3>8. RAW, linear data and stretching</h3><p>Shoot RAW: 12–14 bits per pixel, with values proportional to the light. JPEGs are already 8-bit, curved and noise-filtered. After stacking, the faint galaxy or Milky Way sits in the darkest few per cent of the range; a non-linear <b>stretch</b> (curves, levels, asinh) lifts it into view. Stack and calibrate while the data are still linear; stretch last.</p>
+<p class="eng"><b>For engineers:</b> a stretch is a monotonic transfer function, like gamma or log scaling a feature. Background extraction fits and subtracts a smooth gradient (a low-order surface) left by light pollution.</p></article>
+<article><h3>9. Seeing and sampling</h3><p>Turbulence in the air ("seeing") blurs stars to about 2–3 arcseconds on an ordinary night, more at low altitude. There is no point having pixels much finer than half the blur; coarser pixels gather light faster. For planets, <b>lucky imaging</b> takes thousands of very short frames and keeps only the moments when the air was steady.</p>
+<p class="eng"><b>For engineers:</b> Nyquist sampling of the point-spread function; lucky imaging is top-k selection by a sharpness metric (e.g. local contrast or Laplacian energy), followed by alignment and averaging.</p></article>
+<article><h3>10. Light pollution and filters</h3><p>City light adds a bright background whose own shot noise hides faint objects; you cannot subtract the noise, only the average glow. Dark sites help most. Emission nebulae shine at a few exact wavelengths (hydrogen-alpha at 656 nm, oxygen-III at 501 nm), so <b>narrowband or dual-band filters</b> pass those and block most city light. Galaxies and star clusters emit across the spectrum, so filters help them much less.</p></article>
+<article><h3>11. AI and automation in the workflow</h3><p><b>Plate solving</b> works out exactly where the camera points by matching star patterns against a catalogue (astrometry.net uses geometric hashing of star quadrilaterals). Neural-network tools now remove noise, remove stars to process nebulae separately (for example StarNet), and sharpen (deconvolution). They are powerful but can invent plausible detail that isn't there, so use them gently and compare with the original.</p>
+<p class="eng"><b>For engineers:</b> classic deconvolution needs a point-spread function estimate (from the stars in the frame); the AI tools learn priors from training data, which is exactly why they can hallucinate.</p></article>
+<article><h3>12. Colour and white balance</h3><p>A colour camera puts a red, green or blue filter over each pixel (Bayer pattern) and interpolates the rest (debayering). Many cameras block most hydrogen-alpha red light, so nebulae look weak; astro-modified or dedicated cameras let it through. Set white balance so that a G-type star like the Sun comes out white, and remove the colour cast of sky glow.</p></article>
+</div>
+
+<h3 class="demo-h">Try it: stacking in action</h3>
+<div class="demo">
+<canvas id="st-cv" width="640" height="320" aria-label="Simulated faint nebula and stars: one frame on the left, a stack of frames on the right"></canvas>
+<div class="demo-c">
+<label>Frames stacked: <b id="st-n">1</b><input type="range" id="st-sl" min="0" max="7" value="0" step="1"></label>
+<label><input type="checkbox" id="st-clip" checked> Sigma-clip outliers (one frame has a satellite trail)</label>
+<p id="st-txt"></p>
+</div>
+</div>
 
 <h2 class="sec" id="levels">पाच पायऱ्या<span>Five levels: what each kind of gear can do</span></h2>
 <div class="lv">
@@ -183,12 +234,32 @@ function calc(){const i=+$("#c-sens").value,cu=SENS[i][1]==null;document.querySe
  let adv="";if(f>=300)adv="At this focal length stars trail within a second or two on a fixed tripod: use a tracking mount, or short video frames for the Moon and planets.";else if(npf<4)adv="Very short: a star tracker will help a lot at this focal length.";else adv="Raise the ISO (1600–6400) if the frame is too dark at this time; don't lengthen the exposure.";
  $("#c-out").innerHTML=`<div class="big"><span>Longest sharp exposure (NPF rule)</span><b>${fmtT(npf)}</b></div>
 <div class="row"><span>Pin-sharp even at 100% zoom</span><b>${fmtT(strict)}</b></div><div class="row"><span>Old 500 rule (looser)</span><b>${fmtT(r500)}</b></div>
+<div class="row"><span>Star drift on a fixed tripod</span><b>${(15.04*cosd/scale).toFixed(scale<5?0:1)} pixels per second</b></div>
 <div class="row"><span>Field of view</span><b>${fmtA(fovW)} × ${fmtA(fovH)}</b></div>
 <div class="row"><span>Pixel pitch · image scale</span><b>${p.toFixed(1)} µm · ${scale<60?scale.toFixed(1)+"″":(scale/60).toFixed(1)+"′"} per pixel</b></div>
 <div class="row"><span>The Moon would be</span><b>${moonPx>=10?Math.round(moonPx).toLocaleString("en-IN")+" pixels across":"a few pixels"}${moonPx>PX*0.6?" (bigger than the frame's height: use a shorter focal length)":""}</b></div>
 <p class="fit">${fits.length?`Fits in the frame: ${fits.join(", ")}.`:"Narrower than the full Moon: a planet or lunar close-up view."}</p><p class="fit">${adv}</p>`;}
 ["#c-sens","#c-w","#c-px","#c-f","#c-n","#c-dec"].forEach(q=>$(q).addEventListener("input",calc));calc();
 })();
+</script>
+<script>
+/* stacking demo: averaging N frames cuts random noise by √N; sigma-clipping drops the one frame with a satellite trail */
+(function(){const cv=document.getElementById("st-cv");if(!cv)return;const x=cv.getContext("2d"),G=160,SC=2,sig=new Float32Array(G*G);
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};const gau=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+ const blob=(cx,cy,s,a)=>{for(let j=0;j<G;j++)for(let i=0;i<G;i++){const d=((i-cx)**2+(j-cy)**2)/(2*s*s);sig[j*G+i]+=a*Math.exp(-d);}};
+ blob(80,82,26,0.05);blob(66,70,10,0.05);blob(98,96,14,0.04);blob(58,104,8,0.03);
+ for(let k=0;k<70;k++){const b=Math.pow(rnd(),3);blob(rnd()*G,rnd()*G,0.7+b*1.1,0.12+b*1.2);}
+ const SIG=0.06,NEB=0.05;
+ function panel(ox,N,clip,label){const img=x.createImageData(G*SC,G*SC),d=img.data,sd=SIG/Math.sqrt(N),streak=(!clip||N<3)?0.9/N:0;
+  for(let j=0;j<G;j++)for(let i=0;i<G;i++){let v=sig[j*G+i]+0.02+gau()*sd;const dl=Math.abs((j-20)-(i*0.55));if(N>=1&&dl<0.9)v+=streak;
+   v=Math.max(0,v);const s=Math.min(1,Math.asinh(v*30)/Math.asinh(30*0.35));const r=Math.round(255*Math.min(1,s*1.05)),g=Math.round(255*s*0.92),b=Math.round(255*Math.min(1,s*1.15));
+   for(let dy=0;dy<SC;dy++)for(let dx=0;dx<SC;dx++){const p=((j*SC+dy)*G*SC+(i*SC+dx))*4;d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;}}
+  x.putImageData(img,ox,0);x.font='600 14px Mukta,sans-serif';x.fillStyle="rgba(5,8,24,.7)";x.fillRect(ox+6,6,150,24);x.fillStyle="#FFD166";x.fillText(label,ox+12,23);}
+ const sl=document.getElementById("st-sl"),ck=document.getElementById("st-clip");
+ function draw(){const N=Math.pow(2,+sl.value);seed=11;panel(0,1,true,"1 frame");seed=29;panel(320,N,ck.checked,N===1?"1 frame":`${N} frames stacked`);
+  document.getElementById("st-n").textContent=N;const snr=NEB/SIG*Math.sqrt(N);
+  document.getElementById("st-txt").innerHTML=`Noise is ${Math.sqrt(N).toFixed(N===1?0:1)}× lower than in one frame; the nebula's brightest part has an SNR of about <b>${snr.toFixed(1)}</b> (1 frame: ${(NEB/SIG).toFixed(1)}). ${N>=3&&!ck.checked?"Without outlier rejection the satellite trail survives, only dimmer.":N>=3?"Sigma-clipping has removed the satellite trail.":"With fewer than 3 frames there is nothing to compare, so the trail stays."}`;}
+ sl.addEventListener("input",draw);ck.addEventListener("change",draw);draw();})();
 </script>
 </body>
 </html>
