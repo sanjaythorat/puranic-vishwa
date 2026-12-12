@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>दुर्बिणींचा इतिहास · The story of the telescope</title>
+<meta name="description" content="How telescopes evolved from Galileo's spyglass to JWST and the 39 m ELT: milestones, the people who built them, what they discovered, beyond-visible-light telescopes, and India's telescopes from the Jantar Mantars to the GMRT near Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.lead a,.tips a,.notes a,.ev a,.sub a{color:var(--link)}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:14.5px}
+.chart{background:#0B1230;border-radius:14px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:720px;height:auto}
+.chart .ax{font:12px Mukta,sans-serif;fill:#8F9AC4}
+.chart .lb{font:600 12.5px Mukta,"Noto Sans Devanagari",sans-serif;paint-order:stroke;stroke:#0B1230;stroke-width:3px}
+.chart .pt{cursor:pointer}.chart .pt:hover circle{stroke:#fff}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.eras article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.eras .yr{font-size:13px;font-weight:600;color:var(--accent)}
+.eras h3{margin:2px 0 4px;font-size:1.1rem}.eras p{margin:0;font-size:15.5px}
+.cnt{font-size:14px;color:var(--muted);margin:4px 0 8px}
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:94px;top:0;bottom:0;width:2px;background:var(--line)}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;margin:0 0 12px;position:relative;scroll-margin-top:80px}
+.ev .dt{text-align:right;padding-top:10px}.ev .dt b{display:block;font-size:15px;line-height:1.2}.ev .dt span{font-size:18px}
+.ev .bd{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 14px;position:relative}
+.ev .bd::before{content:"";position:absolute;left:-15px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.ev.o{--c:#E0A21A}.ev.r{--c:#9C6BFF}.ev.s{--c:#3DAA6A}.ev.n{--c:#8F9AC4}
+.ev.in .bd{background:linear-gradient(90deg,rgba(255,153,51,.10),transparent 60%),var(--panel)}
+.ev h3{margin:0 0 4px;font-size:1.08rem}.ev p{margin:4px 0 0;font-size:15.5px}
+.ev .ppl{font-size:14.5px;color:var(--muted)}.ev .lk{font-size:14.5px;font-weight:600}
+.flag{font-size:12px;font-weight:600;background:#FF9933;color:#111;border-radius:6px;padding:0 6px;vertical-align:2px}
+.ev.hit .bd{box-shadow:0 0 0 3px var(--accent)}
+@media(max-width:600px){ol.tl::before{left:6px}.ev{grid-template-columns:1fr;gap:4px;padding-left:22px}.ev .dt{text-align:left;padding:0;display:flex;gap:8px;align-items:center}.ev .bd::before{left:-21px}}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.bands article{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:10px 13px}
+.bands h3{margin:0 0 2px;font-size:1.05rem}.bands p{margin:3px 0 0;font-size:14.5px}.bands .wl{color:var(--muted)}
+.tips{margin:0;padding-left:20px;max-width:80ch}.tips li{margin:0 0 8px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html" aria-current="page">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>दुर्बिणींचा इतिहास<small>The telescope: four centuries from Galileo's spyglass to the giants of today</small></h1>
+<p class="lead">In 1609 Galileo looked through a tube 3 cm wide. Today's telescopes are 10 m across, the size of Earth when linked by radio, or a million kilometres out in space. Each step showed the universe to be bigger and stranger than anyone had thought. This page follows that story: how telescopes grew, the people who built them, what each one revealed, and India's part in it.</p>
+<nav class="jump"><a href="#grow">How they grew</a><a href="#eras">Turning points</a><a href="#time">Full timeline</a><a href="#bands">Beyond visible light</a><a href="#india">India</a></nav>
+
+<h2 class="sec" id="grow">दुर्बिणी मोठ्या होत गेल्या<span>How big telescopes grew: four centuries in one picture</span></h2>
+<p class="sub">Each dot is a famous optical telescope; the height is the diameter of its main lens or mirror, on a scale where each line is ten times larger than the one below. A bigger opening collects more light: Keck's 10 m mirror gathers about 2 million times more than the pupil of your eye. Tap a dot to see it in the timeline.</p>
+<div class="chart" id="ap"></div>
+<div class="key"><span><i style="background:#4FD8E8"></i>Lens (refractor)</span><span><i style="background:#FFD166"></i>Single mirror</span><span><i style="background:#FF9F43"></i>Segmented mirror</span><span><i style="background:#8BE28B"></i>In space</span><span><i style="background:#FF6FD8"></i>In India</span><span><i style="background:none;border:2px dashed #DCE2FA"></i>Planned</span></div>
+
+<h2 class="sec" id="eras">मोठी वळणे<span>The turning points</span></h2>
+<div class="eras">
+<article><div class="yr">1608–1700</div><h3>Lenses</h3><p>The first refractors magnified a few tens of times and immediately overturned the old picture of the sky: moons around Jupiter, phases of Venus, rings around Saturn. But simple lenses blur colours, so telescopes grew absurdly long.</p></article>
+<article><div class="yr">1668–1850</div><h3>Mirrors</h3><p>Newton showed that a curved mirror avoids colour blur. Herschel and Lord Rosse built metal-mirror giants that found Uranus and the spiral shapes of galaxies, while new achromatic lenses made refractors sharp.</p></article>
+<article><div class="yr">1840–1900</div><h3>Cameras and spectra</h3><p>Photography let telescopes collect light for hours, and spectroscopy revealed what stars are made of and how they move. Astronomy became astrophysics.</p></article>
+<article><div class="yr">1900–1990</div><h3>Giant mirrors on mountains</h3><p>Lenses reached their limit at Yerkes (1 m). Silvered glass mirrors on clear mountain tops grew to 2.5 m, then 5 m: enough to find that the Milky Way is one galaxy among billions, in an expanding universe.</p></article>
+<article><div class="yr">1932 onwards</div><h3>Invisible light</h3><p>Radio dishes, then X-ray, infrared and ultraviolet telescopes in space, opened windows the eye can't see: pulsars, quasars, black holes and the afterglow of the Big Bang.</p></article>
+<article><div class="yr">1990 onwards</div><h3>Space and segments</h3><p>Telescopes went above the air (Hubble, Chandra, JWST, Gaia), while on the ground mirrors split into computer-controlled segments and adaptive optics removed the twinkle. The next giants will be 25–39 m across.</p></article>
+</div>
+
+<h2 class="sec" id="time">कालरेषा<span>The full timeline</span></h2>
+<div class="filters" role="group" aria-label="Show" id="flt"><button data-f="all" aria-pressed="true">सर्व · All</button><button data-f="o" aria-pressed="false">🔭 Optical telescopes</button><button data-f="r" aria-pressed="false">📡 Radio and beyond</button><button data-f="s" aria-pressed="false">🛰️ In space</button><button data-f="n" aria-pressed="false">👁️ Before the telescope</button><button data-f="in" aria-pressed="false">🇮🇳 India</button></div>
+<div class="filters" role="group" aria-label="How many" id="fk"><button data-k="key" aria-pressed="true">★ Key milestones</button><button data-k="all" aria-pressed="false">Show all</button></div>
+<p class="cnt" id="cnt"></p>
+<ol class="tl" id="tl"></ol>
+
+<h2 class="sec" id="bands">दृश्य प्रकाशापलीकडे<span>Beyond visible light: a telescope for every kind of light</span></h2>
+<p class="sub">Light comes in a huge range of wavelengths, and our eyes see only a thin slice. The air blocks most of the rest, so some telescopes must go to space.</p>
+<div class="bands" id="bandbox"></div>
+
+<h2 class="sec" id="india">भारत<span>India's telescopes</span></h2>
+<p class="sub">From the Jantar Mantars to the GMRT near Pune, India has a long thread in this story. Use the 🇮🇳 India filter above to see all of them in the timeline. Highlights:</p>
+<ul class="tips">
+<li><b>Jantar Mantars</b> (1724–1734): the finest naked-eye observatories of their time.</li>
+<li><b>Madras (1786) and Kodaikanal (1899)</b>: among the first modern observatories in Asia; the Evershed effect in sunspots (1909).</li>
+<li><b>Ooty Radio Telescope (1970) and GMRT (1990s)</b>, both conceived by Govind Swarup; GMRT is run from Pune.</li>
+<li><b>Vainu Bappu Telescope (1986), Himalayan Chandra Telescope (2001), IUCAA's Girawali telescope near Pune (2006) and the 3.6 m Devasthal telescope (2016).</b></li>
+<li><b>In space:</b> AstroSat (2015) and the Aditya-L1 solar observatory (2023).</li>
+<li><b>Next:</b> partnerships in the Thirty Meter Telescope and the Square Kilometre Array, and LIGO-India in Maharashtra.</li>
+</ul>
+<p class="notes">Dates are those usually given for first use or completion; some projects took years to build. Telescope sizes are the diameter of the main lens or mirror. See also <a href="optics.html">how lenses, mirrors and telescopes work</a> and <a href="astronomers.html">the astronomers behind them</a>.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* milestones: [year, label year, category, title, text, people, India?, link [href,text] or null]
+   categories: o optical, r radio and beyond, s space, n naked-eye (before the telescope) */
+const M=[
+[-150,"c. 150 BCE","n","Measuring the sky by eye","Before telescopes, astronomers measured star positions with sighting instruments: armillary spheres, quadrants and sundials. Hipparchus catalogued about 850 stars and discovered precession.","Hipparchus",0,["astronomers.html#hipparchus","Hipparchus"]],
+[1576,"1576","n","Tycho's naked-eye observatory","On the island of Hven, Tycho Brahe built giant instruments and measured planets to about one arcminute, the limit of the human eye. His data let Kepler work out the true orbits of the planets.","Tycho Brahe",0,["astronomers.html#tycho","Tycho Brahe"]],
+[1724,"1724–1734","n","The Jantar Mantars","Sawai Jai Singh II built five observatories of huge masonry instruments, at Delhi, Jaipur, Ujjain, Varanasi and Mathura, at a time when Europe already had telescopes. The Samrat Yantra at Jaipur, a 27 m sundial, reads local time to about 2 seconds.","Sawai Jai Singh II",1,["astronomers.html#jaisingh","Sawai Jai Singh"]],
+[1608,"1608","o","The first telescope","In October 1608 the Dutch spectacle-maker Hans Lipperhey applied for a patent on a tube with two lenses that made distant things look about three times closer. The idea spread across Europe within months.","Hans Lipperhey",0,null],
+[1609,"1609–1610","o","Galileo turns it to the sky","Galileo built telescopes magnifying about 20 times and saw mountains on the Moon, four moons circling Jupiter, the phases of Venus and countless stars in the Milky Way. His <i>Sidereus Nuncius</i> (March 1610) changed astronomy for ever.","Galileo Galilei",0,["astronomers.html#galileo","Galileo"]],
+[1611,"1611","o","Kepler's better design","Kepler described a telescope with two convex lenses: the view is upside down, but the field is wider and it can hold crosshairs for measuring. Almost all later refractors and eyepieces follow his design.","Johannes Kepler",0,["optics.html","How lenses work"]],
+[1655,"1655–1659","o","Titan and Saturn's rings","With a better telescope he ground himself, Christiaan Huygens discovered Titan, Saturn's largest moon, and explained that Saturn's strange 'ears' are a thin, flat ring.","Christiaan Huygens",0,null],
+[1673,"1670s","o","Very long telescopes","Simple lenses blur colours; the cure was very long focal lengths. Johannes Hevelius built a telescope 45 m long hung from a mast, and Huygens used tubeless 'aerial' telescopes. Giovanni Cassini found the gap in Saturn's rings in 1675.","Johannes Hevelius, Giovanni Cassini",0,null],
+[1668,"1668","o","Newton's mirror telescope","Isaac Newton replaced the main lens with a curved metal mirror, which reflects all colours equally and so has no colour fringes. His tiny reflector, 3.3 cm across, is the ancestor of nearly every large telescope today. James Gregory (1663) and Laurent Cassegrain (1672) proposed other mirror designs.","Isaac Newton, James Gregory, Laurent Cassegrain",0,["astronomers.html#newton","Newton"]],
+[1758,"1758","o","The achromatic lens","Combining two kinds of glass cancels most of the colour blur. Chester Moor Hall worked it out around 1733; John Dollond patented and sold achromatic lenses from 1758, and short, sharp refractors became possible.","Chester Moor Hall, John Dollond",0,["optics.html","Colour and lenses"]],
+[1781,"1781","o","A new planet","William Herschel, with a homemade 16 cm reflector, discovered Uranus: the first planet found with a telescope. He went on to build ever bigger telescopes with his sister Caroline.","William and Caroline Herschel",0,["astronomers.html#herschel","The Herschels"]],
+[1786,"1786","o","Madras Observatory","One of the first modern observatories in Asia, begun privately by William Petrie in Madras (Chennai) and taken over by the East India Company in 1792. Its work later moved to Kodaikanal.","William Petrie",1,null],
+[1789,"1789","o","Herschel's 40-foot giant","Herschel's largest telescope had a 1.26 m metal mirror, the biggest in the world for more than 50 years. In its first weeks he found two new moons of Saturn, Enceladus and Mimas.","William Herschel",0,null],
+[1824,"1814–1824","o","Fraunhofer: precision glass and spectra","Joseph von Fraunhofer made the finest lenses of his time and saw dark lines in the Sun's spectrum (1814). His 24 cm refractor at Dorpat (Tartu) was the first with a clock drive that followed the stars: the ancestor of every tracking mount.","Joseph von Fraunhofer",0,null],
+[1838,"1838","o","The first distance to a star","Using a precision Fraunhofer instrument, Friedrich Bessel measured the tiny yearly shift (parallax) of the star 61 Cygni: about 11 light years away. The universe suddenly had a scale.","Friedrich Bessel",0,null],
+[1840,"1840–1850","o","Astronomy meets photography","John William Draper photographed the Moon in 1840. In 1850 the Harvard Great Refractor took the first photograph of a star, Vega. Photographs could add up light far beyond what the eye sees.","John William Draper, William Bond, John Whipple",0,["astrophotography.html","Astrophotography today"]],
+[1845,"1845","o","The Leviathan of Parsonstown","Lord Rosse's 1.83 m reflector in Ireland was the largest telescope in the world for 72 years. With it he saw for the first time that some 'nebulae', like M51, have a spiral shape.","William Parsons, 3rd Earl of Rosse",0,["milky-way.html","Spiral galaxies"]],
+[1846,"1846","o","Neptune found by calculation","Urbain Le Verrier predicted where an unseen planet must be to explain Uranus's wobbles. Johann Galle pointed the Berlin refractor there and found Neptune within an hour.","Urbain Le Verrier, Johann Galle",0,["solar-system.html","The Solar System"]],
+[1857,"1857","o","Silvered glass mirrors","Léon Foucault and Carl August von Steinheil replaced heavy, tarnishing metal mirrors with glass coated in a thin layer of silver: lighter, brighter and easy to re-coat. Every big mirror since uses this idea.","Léon Foucault, Carl August von Steinheil",0,null],
+[1859,"1859","o","Reading starlight: spectroscopy","Gustav Kirchhoff and Robert Bunsen showed that each element leaves its own lines in a spectrum. Telescopes could now tell what stars are made of, how hot they are and how fast they move.","Gustav Kirchhoff, Robert Bunsen",0,["star-tables.html","Star colours"]],
+[1880,"1880","o","The first nebula photograph","Henry Draper photographed the Orion Nebula with a 51-minute exposure: the beginning of deep-sky photography.","Henry Draper",0,null],
+[1888,"1888–1897","o","The great refractors","The 91 cm Lick refractor (1888), on a California mountain top, and the 1.02 m Yerkes refractor (1897) near Chicago were the largest lens telescopes ever made. Bigger lenses sag under their own weight, so after Yerkes the future belonged to mirrors.","George Ellery Hale and others",0,null],
+[1899,"1899–1909","o","Kodaikanal Solar Observatory","The Madras Observatory's work moved to the clear air of Kodaikanal to study the Sun. There, in 1909, John Evershed discovered the outward flow of gas in sunspots, the 'Evershed effect'.","John Evershed",1,null],
+[1917,"1908–1917","o","Mount Wilson's mirrors","George Ellery Hale built the 1.5 m (1908) and 2.5 m Hooker (1917) reflectors on Mount Wilson. With the Hooker, Edwin Hubble showed in the 1920s that the Andromeda 'nebula' is a separate galaxy and that the universe is expanding.","George Ellery Hale, Edwin Hubble",0,["astronomers.html#hubble","Hubble"]],
+[1930,"1930","o","The Schmidt camera","Bernhard Schmidt designed a telescope-camera that photographs a wide field sharply from edge to edge, ideal for sky surveys. Today's fast astrographs follow his idea.","Bernhard Schmidt",0,null],
+[1948,"1948","o","The Hale 200-inch at Palomar","Hale's last project, a 5.08 m mirror on Palomar Mountain, was the largest effective telescope in the world for over four decades and studied quasars, galaxies and the expanding universe.","George Ellery Hale",0,null],
+[1932,"1932","r","Radio waves from the Milky Way","Karl Jansky, tracking down radio static for a telephone company, found a hiss that came from the centre of the Milky Way. Radio astronomy was born.","Karl Jansky",0,null],
+[1937,"1937","r","The first radio dish","Grote Reber built a 9 m dish in his back garden and made the first radio maps of the sky.","Grote Reber",0,null],
+[1957,"1957","r","Jodrell Bank's giant dish","Bernard Lovell's 76 m steerable dish in England, then the largest in the world, became famous for tracking the rocket of Sputnik, the first satellite.","Bernard Lovell",0,null],
+[1963,"1963","r","Arecibo","A 305 m dish set in a natural hollow in Puerto Rico; for 53 years the world's largest single radio dish, used to find the first binary pulsar and planets around a pulsar. It collapsed in 2020.","William Gordon",0,["exotic.html#hulse","The Hulse–Taylor pulsar"]],
+[1965,"1964–1965","r","The afterglow of the Big Bang","Arno Penzias and Robert Wilson found a faint microwave glow from every direction: the cosmic microwave background, left over from the hot early universe.","Arno Penzias, Robert Wilson",0,null],
+[1967,"1967","r","Pulsars discovered","With a field of radio aerials she helped build, Jocelyn Bell Burnell found the regular pulses of the first pulsar, a spinning neutron star.","Jocelyn Bell Burnell, Antony Hewish",0,["exotic.html#b1919","The first pulsar"]],
+[1970,"1970","r","Ooty Radio Telescope","Govind Swarup's 530 m cylindrical telescope lies on a hillside sloping at Ooty's latitude, so its long axis is parallel to Earth's axis. It measured the sizes of hundreds of distant radio sources.","Govind Swarup",1,["astronomers.html#swarup","Govind Swarup"]],
+[1980,"1980","r","The Very Large Array","27 dishes in New Mexico working together as one telescope up to 36 km wide, using aperture synthesis to make sharp radio images.","",0,null],
+[1999,"1990s","r","GMRT near Pune","The Giant Metrewave Radio Telescope: 30 dishes, each 45 m across, spread over 25 km near Narayangaon, about 80 km north of Pune, run by NCRA. Planned by Govind Swarup, it was the world's largest radio telescope at its wavelengths, and still finds pulsars and distant galaxies.","Govind Swarup",1,["exotic.html#india","GMRT and pulsars"]],
+[2013,"2013","r","ALMA","66 high-precision dishes at 5,000 m in Chile's Atacama desert, observing millimetre waves from cold gas, dust and planets forming around young stars.","",0,null],
+[2016,"2016","r","FAST, 500 m","China's Five-hundred-metre Aperture Spherical Telescope, built in a natural limestone bowl, is the largest single-dish radio telescope, and has found hundreds of new pulsars.","",0,null],
+[2019,"2019","r","A picture of a black hole","The Event Horizon Telescope linked radio dishes across the world into an Earth-sized telescope and imaged the shadow of the black hole in M87, then Sagittarius A* in 2022.","",0,["exotic.html#m87","M87*"]],
+[2015,"2015","r","Gravitational waves","LIGO's two 4 km detectors caught ripples in space from two merging black holes: a new way of observing the universe, without light. IUCAA in Pune is part of the LIGO team, and LIGO-India is planned in Maharashtra.","Rainer Weiss, Barry Barish, Kip Thorne",1,["exotic.html#gw150914","GW150914"]],
+[1946,"1946","s","The idea of a space telescope","Lyman Spitzer argued that a telescope above the atmosphere would see far sharper, and in wavelengths the air blocks. It took 44 years to happen.","Lyman Spitzer",0,null],
+[1970,"1970","s","Uhuru: the X-ray sky","The first satellite dedicated to X-ray astronomy mapped hundreds of sources, including Cygnus X-1, the first strong black-hole candidate.","Riccardo Giacconi",0,["exotic.html#cygx1","Cygnus X-1"]],
+[1983,"1983","s","IRAS: the infrared sky","The first all-sky survey in infrared light revealed dust disks around stars and hidden star-forming regions.","",0,null],
+[1990,"1990","s","Hubble Space Telescope","A 2.4 m telescope in orbit. Its mirror turned out to be slightly mis-shaped, and astronauts fitted corrective optics in 1993. Since then it has measured the age of the universe and shown galaxies billions of light years away.","",0,null],
+[1989,"1989–2013","s","Hipparcos and Gaia","Hipparcos (1989) measured the positions and distances of over 100,000 stars. Gaia (2013) went on to about 2 billion, mapping the Milky Way in 3D; its 2026 data release is the largest yet.","",0,["galaxy-gaia.html","Gaia's Milky Way"]],
+[1999,"1999","s","Chandra X-ray Observatory","NASA's sharpest X-ray telescope, named after S. Chandrasekhar, studies black holes, neutron stars and hot gas in galaxy clusters.","",1,["astronomers.html#chandrasekhar","S. Chandrasekhar"]],
+[2009,"2009","s","Kepler: planets by the thousand","By watching 150,000 stars for tiny dips as planets pass in front, the Kepler telescope found thousands of exoplanets and showed that planets are common.","",0,null],
+[2015,"2015","s","AstroSat","India's first dedicated space observatory, launched by ISRO, sees ultraviolet, optical and X-ray light at the same time.","",1,["exotic.html#india","AstroSat"]],
+[2021,"2021","s","James Webb Space Telescope","A 6.5 m gold-coated, folding mirror, 1.5 million km from Earth, seeing infrared light. Since 2022 it has shown the earliest galaxies and analysed the air of exoplanets.","",0,null],
+[2023,"2023","s","Aditya-L1","India's first solar observatory in space, launched in September 2023 to a point 1.5 million km away, where it watches the Sun without interruption.","",1,null],
+[1986,"1986","o","Vainu Bappu Telescope","The 2.34 m telescope at Kavalur, Tamil Nadu, then the largest in Asia, built under Vainu Bappu's leadership.","Vainu Bappu",1,["astronomers.html#bappu","Vainu Bappu"]],
+[1993,"1993","o","Keck: mirrors in segments","Instead of one giant mirror, Keck uses 36 hexagonal segments working as one 10 m mirror, each held in shape by computer-controlled actuators. Every giant telescope since is built this way.","Jerry Nelson",0,null],
+[1995,"1990s","o","Adaptive optics","A thin mirror that changes shape hundreds of times a second cancels the twinkling of the atmosphere, letting ground telescopes see almost as sharply as in space.","",0,null],
+[2001,"2001","o","Himalayan Chandra Telescope","A 2 m telescope at Hanle, Ladakh, at about 4,500 m, one of the highest observatories in the world, operated remotely from Bengaluru.","",1,null],
+[2006,"2006","o","IUCAA Girawali Observatory","A 2 m telescope near Pune run by IUCAA, used by Indian university astronomers.","",1,null],
+[2016,"2016","o","Devasthal 3.6 m telescope","India's largest optical telescope, at ARIES near Nainital, built with Belgium.","",1,null],
+[2025,"2025","o","Vera C. Rubin Observatory","An 8.4 m wide-field telescope in Chile with the largest digital camera ever built, which will photograph the whole southern sky every few nights for ten years.","",0,null],
+[2030,"Coming","o","The Extremely Large Telescope","ESO's 39 m telescope in Chile, made of 798 mirror segments, is planned to begin observing around the end of this decade. India is a partner in two other giants, the Thirty Meter Telescope and the Square Kilometre Array radio telescope.","",1,null]
+];
+/* optical telescope apertures for the chart: [year, aperture in metres, label, kind] kind: l lens, m mirror, s segmented, p planned, i India, sp space */
+const AP=[[1610,0.03,"Galileo","l"],[1655,0.057,"Huygens","l"],[1668,0.033,"Newton","m"],[1721,0.15,"Hadley","m"],[1781,0.16,"Herschel (Uranus)","m"],[1789,1.26,"Herschel 40-ft","m"],[1824,0.24,"Fraunhofer, Dorpat","l"],[1845,1.83,"Lord Rosse","m"],[1888,0.91,"Lick","l"],[1897,1.02,"Yerkes","l"],[1908,1.52,"Mt Wilson 60-inch","m"],[1917,2.54,"Hooker","m"],[1948,5.08,"Hale, Palomar","m"],[1976,6.0,"BTA-6","m"],[1986,2.34,"Vainu Bappu","i"],[1990,2.4,"Hubble","sp"],[1993,10,"Keck, GTC","s"],[2016,3.6,"Devasthal","i"],[2021,6.5,"JWST","sp"],[2030,39.3,"ELT (planned)","p"]];
+
+const CAT={o:["🔭","Optical"],r:["📡","Radio and beyond"],s:["🛰️","Space"],n:["👁️","Before the telescope"]};
+const ID=(m,i)=>"m"+i;
+let filt="all",key=true;try{if(localStorage.getItem("tel-key")==="all")key=false;}catch(e){}
+const KEYT=["The first telescope","Galileo turns it to the sky","Newton's mirror telescope","The achromatic lens","A new planet","Fraunhofer: precision glass and spectra","Astronomy meets photography","The Leviathan of Parsonstown","Reading starlight: spectroscopy","The great refractors","Mount Wilson's mirrors","The Hale 200-inch at Palomar","Radio waves from the Milky Way","The afterglow of the Big Bang","Pulsars discovered","GMRT near Pune","Hubble Space Telescope","Keck: mirrors in segments","James Webb Space Telescope","The Jantar Mantars","Hipparcos and Gaia","A picture of a black hole","Gravitational waves","The Extremely Large Telescope"];
+function render(){const L=M.map((m,i)=>[m,i]).filter(([m])=>(filt==="all"||(filt==="in"?m[6]:m[2]===filt))&&(!key||KEYT.includes(m[3]))).sort((a,b)=>a[0][0]-b[0][0]);
+ $("#tl").innerHTML=L.map(([[y,yl,c,t,txt,ppl,ind,lk],i])=>`<li class="ev ${c}${ind?" in":""}" id="m${i}"><div class="dt"><b>${yl}</b><span>${CAT[c][0]}</span></div><div class="bd"><h3>${t}${ind?' <span class="flag">India</span>':""}</h3><p>${txt}</p>${ppl?`<p class="ppl"><b>Who:</b> ${ppl}</p>`:""}${lk?`<p class="lk"><a href="${lk[0]}">${lk[1]} on this site →</a></p>`:""}</div></li>`).join("");
+ $("#cnt").textContent=key?`Showing ${L.length} key milestones. Choose “Show all” for every one.`:`Showing all ${L.length} milestones.`;}
+$("#flt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;$("#flt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.k==="key")===key));
+$("#fk").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;key=b.dataset.k==="key";try{localStorage.setItem("tel-key",key?"key":"all");}catch(x){}$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+render();
+// aperture chart: year (1600-2035) against diameter, log scale 1 cm to 50 m
+(function(){const W=1000,H=420,L=60,R=20,T=20,B=40,PW=W-L-R,PH=H-T-B,X=y=>L+(y-1600)/(2035-1600)*PW,Y=d=>T+PH-(Math.log10(d)-Math.log10(0.005))/(Math.log10(60)-Math.log10(0.005))*PH;
+ const COL={l:"#4FD8E8",m:"#FFD166",s:"#FF9F43",sp:"#8BE28B",i:"#FF6FD8",p:"#DCE2FA"};
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diameter of famous telescopes from 1610 to the 2030s, on a log scale, rising from 3 cm to 39 m">`;
+ for(const[d,lab] of [[0.01,"1 cm"],[0.1,"10 cm"],[1,"1 m"],[10,"10 m"]]){o+=`<line x1="${L}" y1="${Y(d)}" x2="${W-R}" y2="${Y(d)}" stroke="#2C3566"/><text x="${L-8}" y="${Y(d)+4}" text-anchor="end" class="ax">${lab}</text>`;}
+ for(let y=1600;y<=2000;y+=50){o+=`<line x1="${X(y)}" y1="${T}" x2="${X(y)}" y2="${T+PH}" stroke="#1C2550"/><text x="${X(y)}" y="${H-14}" text-anchor="middle" class="ax">${y}</text>`;}
+ o+=`<line x1="${L}" y1="${Y(0.007)}" x2="${W-R}" y2="${Y(0.007)}" stroke="#FFFFFF" stroke-dasharray="4 5" opacity=".5"/><text x="${W-R-4}" y="${Y(0.007)-6}" text-anchor="end" class="ax">your eye's pupil, 7 mm</text>`;
+ // trend line through the record holders
+ const rec=AP.filter(a=>["Galileo","Hadley","Herschel 40-ft","Lord Rosse","Hooker","Hale, Palomar","Keck, GTC","ELT (planned)"].includes(a[2]));
+ o+=`<path d="${rec.map((a,i)=>(i?"L":"M")+X(a[0]).toFixed(1)+" "+Y(a[1]).toFixed(1)).join("")}" fill="none" stroke="#FFD166" stroke-width="1.5" opacity=".35"/>`;
+ const placed=[];
+ AP.forEach(([y,d,lab,k])=>{const x=X(y),yy=Y(d),c=COL[k];const idx=M.findIndex(m=>m[3].includes(lab.split(" ")[0])||(m[5]||"").includes(lab.split(" ")[0]));
+  o+=`<g class="pt" data-go="${idx>=0?"m"+idx:""}" tabindex="0" role="button" aria-label="${lab}, ${y}, ${d} m">${k==="p"?`<circle cx="${x}" cy="${yy}" r="7" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 2"/>`:`<circle cx="${x}" cy="${yy}" r="6.5" fill="${c}" stroke="#0B1230" stroke-width="2"/>`}`;
+  const tl=lab+" · "+(d>=1?d.toFixed(d<10?1:0)+" m":Math.round(d*100)+" cm"),tw=tl.length*6.6;
+  const cands=[[x,yy-12,"middle"],[x+11,yy+4,"start"],[x-11,yy+4,"end"],[x,yy+20,"middle"],[x+11,yy-12,"start"],[x-11,yy-12,"end"],[x+11,yy+20,"start"],[x-11,yy+20,"end"],[x,yy-28,"middle"],[x,yy+36,"middle"]];
+  const box=([cx,cy,an])=>{const x0=an==="start"?cx:an==="end"?cx-tw:cx-tw/2;return[x0-2,cy-11,x0+tw+2,cy+3];};
+  const hit=bx=>bx[0]<L||bx[2]>W-4||bx[1]<4||placed.some(p=>!(bx[2]<p[0]||bx[0]>p[2]||bx[3]<p[1]||bx[1]>p[3]))||AP.some(q=>{const qx=X(q[0]),qy=Y(q[1]);return qx>bx[0]-6&&qx<bx[2]+6&&qy>bx[1]-6&&qy<bx[3]+6;});
+  let pick=cands.find(c=>!hit(box(c)))||cands[0];placed.push(box(pick));const[tx,ty,ta]=pick;
+  o+=`<text x="${tx}" y="${ty}" text-anchor="${ta}" class="lb" fill="${c}">${tl}</text></g>`;});
+ o+=`</svg>`;$("#ap").innerHTML=o;
+ $("#ap").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g||!g.dataset.go)return;if(filt!=="all"||key){filt="all";key=false;$("#fk").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k==="all"));$("#flt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));render();}const el=document.getElementById(g.dataset.go);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),2200);}});})();
+// the bands of light
+(function(){const BD=[["Radio","रेडिओ","metres to millimetres","Ground: GMRT near Pune, FAST, the VLA, ALMA","Pulsars, hydrogen gas, quasars, black-hole jets, the Big Bang's afterglow","#B48CFF"],["Infrared","अवरक्त","thousandths of a millimetre","Space: JWST, Spitzer; some from high mountains","Dust-hidden star birth, the first galaxies, exoplanet atmospheres","#FF6B4A"],["Visible","दृश्य","0.4–0.7 thousandths of a mm","Ground and space: your eye, every optical telescope, Hubble, Gaia","Stars, planets, nebulae, galaxies","#FFD166"],["Ultraviolet","अतिनील","below 0.4 thousandths of a mm","Space only: Hubble, AstroSat","Hot young stars, the Sun's outer layers","#8FB8FF"],["X-ray","क्ष-किरण","atom-sized","Space only: Chandra, AstroSat","Gas falling into black holes, neutron stars, million-degree gas in galaxy clusters","#4FD8E8"],["Gamma ray","गॅमा","smaller than an atom","Space only: Fermi","Gamma-ray bursts, the most violent explosions","#8BE28B"]];
+ $("#bandbox").innerHTML=BD.map(([en,mr,wl,where,sees,c])=>`<article style="--c:${c}"><h3>${mr} · ${en}</h3><p class="wl">Wavelength: ${wl}</p><p><b>Telescopes:</b> ${where}</p><p><b>Shows:</b> ${sees}</p></article>`).join("");})();
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+})();
+</script>
+</body>
+</html>
