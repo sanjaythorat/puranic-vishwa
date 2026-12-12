@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>परग्रह · Exoplanets: worlds around other stars</title>
+<meta name="description" content="Exoplanets explained: how they are found (with transit and wobble animations), the kinds of worlds, the habitable zone, famous exoplanets from 51 Pegasi b to TRAPPIST-1, planet-hosting stars you can see from Pune, and India's discoveries.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 6px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:72ch}
+.sub a,.notes a,.src a,td a{color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.lead a,.tips a,.notes a,.xp a,.sub a{color:var(--link)}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0 0}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.6rem;line-height:1.1;color:var(--accent)}.stats span{font-size:14.5px;color:var(--muted)}
+.demo2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.demo2 article,.meth article,.kinds article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px}
+.demo2 h3,.meth h3,.kinds h3{margin:0 0 5px;font-size:1.1rem}.demo2 p,.meth p,.kinds p{margin:0 0 8px;font-size:15.5px}
+.demo2 canvas{display:block;width:100%;height:auto;border-radius:10px;background:#060A1C;margin:6px 0 8px}
+.demo2 .out{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+.meth,.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.sizes svg,.hzbox svg{display:block;width:100%;height:auto;border-radius:14px}
+.sizes,.hzbox{overflow-x:auto}.sizes svg{min-width:700px}.hzbox svg{min-width:720px}
+svg .lb{font:600 14px Mukta,"Noto Sans Devanagari",sans-serif;fill:#DCE2FA}svg .sm{font:12.5px Mukta,sans-serif;fill:#A6AECB}
+.cnt{font-size:14.5px;color:var(--muted);margin:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.xp{background:var(--panel);border:1px solid var(--line);border-top:4px solid #6FA4F0;border-radius:12px;padding:12px 14px;scroll-margin-top:12px}
+.xp .yr{font-size:13px;font-weight:600;color:var(--accent)}
+.xp h3{margin:2px 0 8px;font-size:1.15rem;line-height:1.25}.xp h3 small{display:block;font-size:.8em;font-weight:400;color:var(--muted)}
+.xp dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 6px;font-size:14.5px}.xp dt{color:var(--muted);font-weight:600}.xp dd{margin:0}
+.xp p{margin:6px 0 0;font-size:15.5px}.xp .lk{font-weight:600;font-size:14.5px}
+.tips{margin:0;padding-left:20px;max-width:80ch}.tips li{margin:0 0 8px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html" aria-current="page">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>परग्रह<small>Exoplanets: worlds around other stars</small></h1>
+<p class="lead">Every star you see at night is a sun, and most of them have planets. Until 1992 we knew of none beyond our own Solar System; now thousands are known, from lava worlds with years shorter than a day to planets in the "habitable zone" where water could be liquid. This page explains how astronomers find planets they cannot see, what kinds of worlds they have found, the most famous ones, and which planet-hosting stars you can see from Pune.</p>
+<div class="stats">
+<div><b>6,476</b><span>confirmed exoplanets (NASA Exoplanet Archive, 3 December 2026)</span></div>
+<div><b>4,800+</b><span>more candidates from the TESS telescope waiting to be confirmed</span></div>
+<div><b>1992</b><span>the first ones, around a pulsar; 1995 the first around a Sun-like star</span></div>
+<div><b>4.2 ly</b><span>the nearest, Proxima Centauri b</span></div>
+</div>
+<nav class="jump"><a href="#find">How we find them</a><a href="#kinds">Kinds of worlds</a><a href="#hz">Habitable zone</a><a href="#famous">Famous exoplanets</a><a href="#pune">Seen from Pune</a><a href="#india">India</a><a href="#next">What's next</a></nav>
+
+<h2 class="sec" id="find">ते कसे सापडतात<span>How do we find planets we can't see?</span></h2>
+<p class="sub">A planet is tiny and dim next to its star: in visible light the Sun outshines Earth about ten billion times. So almost all exoplanets are found indirectly, by their effect on the star's light.</p>
+
+<div class="demo2">
+<article><h3>1. The transit method: a tiny shadow</h3><p>If a planet's orbit is lined up edge-on to us, it passes in front of its star once per orbit and blocks a little of its light. The dip shows the planet's size (depth = (planet ÷ star width)²) and its year. About three-quarters of known exoplanets were found this way, mostly by the Kepler and TESS telescopes.</p>
+<canvas id="tr-cv" width="640" height="330" aria-label="A planet crossing its star, with the star's brightness drawn below"></canvas>
+<div class="filters" role="group" aria-label="Example" id="tr-pick"></div><p class="out" id="tr-out"></p></article>
+<article><h3>2. The wobble method: a star that sways</h3><p>A planet and its star both circle their common centre of mass, so the star wobbles towards and away from us. Its light shifts slightly blue, then red (the Doppler effect), which a precise spectrograph can measure. This gives the planet's mass and orbit. About a fifth of known exoplanets were found this way.</p>
+<canvas id="rv-cv" width="640" height="330" aria-label="A star wobbling as a planet orbits it, with its spectrum lines shifting blue and red"></canvas>
+<div class="filters" role="group" aria-label="Example" id="rv-pick"></div><p class="out" id="rv-out"></p></article>
+</div>
+<div class="meth">
+<article><h3>Direct imaging</h3><p>Block the star's light with a mask (coronagraph) and photograph the planet itself. Works best for young, hot giants far from their stars. Fewer than a hundred planets have been imaged.</p></article>
+<article><h3>Microlensing</h3><p>When a star passes exactly in front of a more distant star, its gravity acts as a lens and brightens the background star for a few weeks. A planet adds a short extra blip. It finds cold planets far from their stars, and even planets drifting alone in space.</p></article>
+<article><h3>Astrometry</h3><p>Measure the star's wobble sideways across the sky instead of towards us. It needs extreme precision; Gaia's 2026 data release brought the first large batch of planet candidates found this way.</p></article>
+<article><h3>Timing</h3><p>A planet tugs on a pulsar (whose pulses are perfect clocks) or on other planets (changing the moments of their transits). This is how the very first exoplanets were found in 1992.</p></article>
+</div>
+
+<h2 class="sec" id="kinds">ग्रहांचे प्रकार<span>Kinds of worlds: most have no twin in our Solar System</span></h2>
+<div class="sizes"><svg id="sz" viewBox="0 0 1000 265" role="img" aria-label="Planet sizes to scale: Earth, a super-Earth, a mini-Neptune, Neptune, Jupiter and an inflated hot Jupiter"></svg></div>
+<div class="kinds">
+<article><h3>Hot Jupiters</h3><p>Giant planets in orbits of a few days, scorching at over 1,000 °C. Easy to find, so they were among the first discovered, though only about 1 star in 100 has one.</p></article>
+<article><h3>Super-Earths</h3><p>Rocky or partly rocky planets 1.2 to about 1.7 times Earth's width. Among the most common planets in the galaxy, yet our Solar System has none.</p></article>
+<article><h3>Mini-Neptunes</h3><p>About 2 to 4 times Earth's width, with thick gas envelopes or deep water layers. Very common, also missing from our Solar System.</p></article>
+<article><h3>Earth-size rocky worlds</h3><p>Small and rocky, like Earth or Venus. Hard to find; the best known are around small red dwarf stars, such as TRAPPIST-1.</p></article>
+<article><h3>Lava worlds</h3><p>Rocky planets so close to their stars that the dayside is molten, like 55 Cancri e.</p></article>
+<article><h3>Circumbinary planets</h3><p>Planets orbiting two stars at once, with two suns in the sky, like Kepler-16 b.</p></article>
+<article><h3>Rogue planets</h3><p>Planets thrown out of their systems that drift through the galaxy with no star at all, found by microlensing and by infrared telescopes.</p></article>
+<article><h3>Puffy planets</h3><p>"Super-puffs" the size of Saturn with the density of candy floss, perhaps with hazy, bloated atmospheres.</p></article>
+</div>
+
+<h2 class="sec" id="hz">जीवनयोग्य पट्टा<span>The habitable zone: not too hot, not too cold</span></h2>
+<p class="sub">The habitable zone ("Goldilocks zone") is the range of distances from a star where a planet like Earth could have liquid water on its surface. It is close in for small cool stars and farther out for big hot ones. Being in it doesn't mean a planet is habitable: it also needs the right size, atmosphere and protection from stellar flares.</p>
+<div class="hzbox"><svg id="hz-svg" viewBox="0 0 1000 305" role="img" aria-label="The habitable zone around three kinds of star, on a scale of distance, with famous planets marked"></svg></div>
+
+<h2 class="sec" id="famous">प्रसिद्ध परग्रह<span>Famous exoplanets</span></h2>
+<div class="filters" role="group" aria-label="Show" id="fg"></div>
+<div class="filters" role="group" aria-label="How many" id="fk"><button data-k="key" aria-pressed="true">★ Best known</button><button data-k="all" aria-pressed="false">Show all</button></div>
+<p class="cnt" id="cnt"></p>
+<div class="grid" id="grid"></div>
+
+<h2 class="sec" id="pune">पुण्यातून दिसणारे<span>Stars with planets that you can see from Pune</span></h2>
+<p class="sub">You can't see the planets themselves, but you can see their stars. Next time you look at Pollux, one of the पुनर्वसू twins, remember it has a giant planet.</p>
+<div class="tbl"><table id="hosts"><thead><tr><th>Star</th><th>Constellation</th><th>Brightness</th><th>Distance</th><th>Its planets</th><th>From Pune</th><th>How to see it</th></tr></thead><tbody></tbody></table></div>
+
+<h2 class="sec" id="india">भारत<span>India in the hunt</span></h2>
+<ul class="tips">
+<li><b>India's own discoveries:</b> astronomers at the Physical Research Laboratory (PRL), Ahmedabad, found India's first exoplanet, K2-236 b (2018), with the PARAS spectrograph at Mount Abu, and later TOI-4603 b (2023) with PARAS-2.</li>
+<li><b>Naming:</b> in the IAU's NameExoWorlds 2019, India named the star HD 86081 <i>Bibhā</i> after physicist Bibha Chowdhuri, and its planet <i>Santamasa</i>.</li>
+<li><b>Indian astronomers</b> at research institutes across the country, including IUCAA in Pune, study exoplanet atmospheres and statistics using data from JWST, TESS and ground telescopes.</li>
+</ul>
+
+<h2 class="sec" id="next">पुढे काय<span>What's next</span></h2>
+<div class="kinds">
+<article><h3>JWST (now)</h3><p>Reading the atmospheres of transiting planets: water, carbon dioxide, methane, sulphur dioxide, and checking whether rocky worlds keep any air.</p></article>
+<article><h3>Nancy Grace Roman Space Telescope</h3><p>Launched in 2026 and released its first images in December 2026. Its survey of the Milky Way's crowded centre is expected to find thousands of planets by microlensing, including cold and free-floating ones.</p></article>
+<article><h3>PLATO (ESA)</h3><p>Planned for launch in 2027: 26 cameras watching bright Sun-like stars for Earth-sized planets in Earth-like orbits.</p></article>
+<article><h3>Ariel, ELT and beyond</h3><p>ESA's Ariel (planned for 2029) will survey the atmospheres of about a thousand planets; the 39 m ELT may photograph rocky planets around nearby stars; NASA's planned Habitable Worlds Observatory aims to look for signs of life on Earth-like planets around Sun-like stars.</p></article>
+</div>
+<p class="notes">Numbers: NASA Exoplanet Archive (confirmed planets and TESS candidates, as of early December 2026). Shares by method are approximate. Planet names in the second line are the official IAU names where they exist. Distances in light years (ly). See also <a href="telescopes.html">the telescopes behind these discoveries</a> and <a href="exotic.html">pulsars and other exotic objects</a>.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),LAT=18.52,MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* famous exoplanets: [id, groups (f=first, h=habitable zone, s=strange world, j=JWST atmosphere, i=India, d=directly imaged), best known?, name, IAU / other name, year, method, distance, where, size, orbit, text, link] */
+const P=[
+["psr1257","f s",1,"PSR B1257+12 b, c, d","Draugr, Poltergeist and Phobetor, around the pulsar Lich",1992,"Pulsar timing","about 2,300 ly","कन्या · Virgo","from twice the Moon's mass to about 4 Earth masses","25 to 98 days",
+ "The first exoplanets ever confirmed, found by Aleksander Wolszczan and Dale Frail from tiny changes in a pulsar's clock-like radio pulses. They circle a dead star, the neutron star left by a supernova, so they are not places for life.",["exotic.html","Pulsars"]],
+["51peg","f",1,"51 Pegasi b","Dimidium",1995,"Radial velocity","50 ly","महाश्व · Pegasus","about half Jupiter's mass","4.2 days",
+ "The first planet found around a Sun-like star, by Michel Mayor and Didier Queloz (Nobel Prize 2019). A giant planet closer to its star than Mercury is to the Sun: a 'hot Jupiter', a kind nobody had expected.",null],
+["hd209458","f j",1,"HD 209458 b","Osiris",1999,"Transit (first seen to transit)","159 ly","महाश्व · Pegasus","1.4 times Jupiter's size","3.5 days",
+ "The first planet seen passing in front of its star (1999), and in 2001 the first with a detected atmosphere: Hubble saw sodium in its starlight. Its atmosphere is boiling off into a comet-like tail.",null],
+["upsand","f",0,"Upsilon Andromedae b, c, d","Saffar, Samh and Majriti, around Titawin",1999,"Radial velocity","44 ly","देवयानी · Andromeda","giants, 0.7 to 14 Jupiter masses","4.6 days to 3.5 years",
+ "The first multi-planet system found around a Sun-like star.",null],
+["2m1207","f d",0,"2M1207 b","",2004,"Direct imaging","about 170 ly","नरतुरंग · Centaurus","about 5 Jupiter masses","very wide orbit",
+ "The first exoplanet ever photographed directly (VLT, 2004): a young, glowing giant beside a brown dwarf.",null],
+["hr8799","d",1,"HR 8799 b, c, d, e","",2008,"Direct imaging","133 ly","महाश्व · Pegasus","4 giants, 5 to 10 Jupiter masses","45 to 460 years",
+ "Four young giant planets photographed around their star. Astronomers have since made short movies of them moving along their orbits.",null],
+["kepler16","s",1,"Kepler-16 b","'Tatooine'",2011,"Transit","245 ly","हंस · Cygnus","about Saturn's mass","229 days",
+ "The first planet found circling two stars at once, like Tatooine in Star Wars: from its surface you would see two suns set.",null],
+["kepler22","h",0,"Kepler-22 b","",2011,"Transit","about 640 ly","हंस · Cygnus","2.4 Earth widths","290 days",
+ "The first planet Kepler found in its star's habitable zone, probably a mini-Neptune rather than a rocky world.",null],
+["kepler452","h",0,"Kepler-452 b","",2015,"Transit","about 1,400 ly","हंस · Cygnus","1.6 Earth widths","385 days",
+ "Nicknamed Earth's 'older cousin': a world a bit bigger than Earth, with a year of 385 days around a Sun-like star.",null],
+["proxb","h f",1,"Proxima Centauri b","",2016,"Radial velocity","4.2 ly","नरतुरंग · Centaurus","at least 1.07 Earth masses","11.2 days",
+ "The nearest exoplanet, around the nearest star to the Sun. It lies in the habitable zone of a small red dwarf, but the star's violent flares may have stripped its air. A smaller planet, Proxima d, was found in 2022.",["exotic.html","Alpha Centauri on the sky map"]],
+["trappist1","h j",1,"TRAPPIST-1 b to h","",2017,"Transit","40 ly","कुंभ · Aquarius","seven Earth-size worlds","1.5 to 19 days",
+ "Seven rocky, Earth-sized planets around a tiny cool star, three of them (e, f, g) in the habitable zone. The whole system would fit inside Mercury's orbit. JWST found that the two innermost probably have no thick atmosphere; the outer ones are next.",null],
+["55cnce","s j",1,"55 Cancri e","Janssen",2004,"Radial velocity, then transit","41 ly","कर्क · Cancer","about 8 Earth masses","17.7 hours",
+ "A lava world: its year lasts less than a day, and its dayside is hot enough to melt rock. JWST has found hints of a thin atmosphere above the magma.",null],
+["wasp12","s",0,"WASP-12 b","",2008,"Transit","about 1,400 ly","सारथी · Auriga","nearly twice Jupiter's width","1.1 days",
+ "So close to its star that it is stretched into an egg shape and is slowly spiralling inwards; it may be swallowed in a few million years.",null],
+["wasp39","j",1,"WASP-39 b","Bocaprins",2011,"Transit","about 700 ly","कन्या · Virgo","1.3 times Jupiter's size","4.1 days",
+ "In 2022 it became the first exoplanet in which JWST clearly detected carbon dioxide, and later sulphur dioxide made by starlight acting on its air: chemistry read from 700 light years away.",null],
+["k218b","h j",1,"K2-18 b","",2015,"Transit","124 ly","सिंह · Leo","2.6 Earth widths, 8.6 Earth masses","33 days",
+ "A habitable-zone world between Earth and Neptune in size. Hubble found water vapour (2019); JWST found methane and carbon dioxide. One team reported hints of a gas that on Earth is made by life (dimethyl sulphide), but other teams' analyses do not support that claim, and it remains unconfirmed.",null],
+["toi700d","h",0,"TOI-700 d and e","",2020,"Transit","101 ly","Dorado","about Earth-size","37 and 28 days",
+ "TESS's first Earth-sized planets in a habitable zone, around a quiet red dwarf.",null],
+["lhs1140b","h j",0,"LHS 1140 b","",2017,"Transit and radial velocity","48 ly","Cetus","1.7 Earth widths","25 days",
+ "A possible 'water world' in the habitable zone of a red dwarf. JWST observations (2024) hint at an atmosphere, perhaps nitrogen-rich; more data are needed.",null],
+["pds70","d",1,"PDS 70 b, c (and e)","",2018,"Direct imaging","about 370 ly","नरतुरंग · Centaurus","giants, a few Jupiter masses","about 110 and 230 years (b, c)",
+ "The first planets photographed while still forming, inside the disc of gas and dust around a young star; c even has its own moon-forming disc. A third planet, PDS 70 e, was among the first confirmed from Gaia's December 2026 data.",null],
+["gaia4b","f",0,"Gaia-4 b","",2025,"Astrometry","about 240 ly","","about 12 Jupiter masses","about 570 days",
+ "The first planet discovered from Gaia's precise measurements of how its star wobbles across the sky, confirmed in 2025. Gaia's 2026 data release brought the first large batch of such candidates.",["galaxy-gaia.html","Gaia"]],
+["k2236b","i",1,"K2-236 b","",2018,"Radial velocity (with Kepler K2 transits)","about 600 ly","","about 6 Earth widths, 27 Earth masses","19.5 days",
+ "India's first exoplanet discovery, by astronomers at the Physical Research Laboratory (PRL), Ahmedabad, using the PARAS spectrograph on the 1.2 m telescope at Mount Abu.",null],
+["toi4603b","i s",0,"TOI-4603 b","",2023,"Radial velocity (with TESS transits)","about 730 ly","","about 13 Jupiter masses","7.2 days",
+ "Found by PRL with the PARAS-2 spectrograph at Mount Abu: one of the most massive and densest giant planets known, close to the line between planets and brown dwarfs.",null],
+["hd86081","i",0,"HD 86081 b","Santamasa, around the star Bibhā",2006,"Radial velocity","about 300 ly","Sextans","about 1.5 Jupiter masses","2.1 days",
+ "A hot Jupiter named by India in the IAU's NameExoWorlds 2019 contest: the star Bibhā honours physicist Bibha Chowdhuri, and Santamasa means 'clouded' in Sanskrit.",["star-tables.html#names","Indian star names"]],
+["elias224","s",0,"Elias 2-24 b","",2026,"Direct imaging","about 450 ly","Ophiuchus","giant","wide orbit",
+ "Possibly the youngest planet known, perhaps less than a million years old, still embedded in its birth disc.",null]
+];
+/* planet-host stars you can see from Pune: [name, Marathi/constellation, magnitude, RA, Dec, distance, planets, how to see] */
+const HOSTS=[
+["Pollux (β Geminorum)","पुनर्वसू · मिथुन (Gemini)",1.1,116.33,28.03,"34 ly","Thestias, a giant about 2–3 Jupiter masses, 590-day orbit","Naked eye, even from the city"],
+["Epsilon Eridani","Eridanus",3.7,53.23,-9.46,"10.5 ly","AEgir, a Jupiter-like planet, about 7-year orbit; a dusty debris disc","Naked eye from a fairly dark sky"],
+["Gamma Cephei (Errai)","वृषपर्वा · Cepheus",3.2,354.84,77.63,"45 ly","Tadmor, a giant in a binary star system","Naked eye, low in the north; never sets from Pune"],
+["Beta Pictoris","Pictor",3.9,86.82,-51.07,"63 ly","Two young giants, b and c, photographed directly; a famous dust disc","Naked eye, low in the south (about 20° up)"],
+["Upsilon Andromedae (Titawin)","देवयानी · Andromeda",4.1,24.2,41.41,"44 ly","At least three giant planets","Naked eye from a dark sky"],
+["Tau Boötis","भूतप · Boötes",4.5,206.82,17.46,"51 ly","A hot Jupiter, about 6 Jupiter masses, 3.3-day orbit","Naked eye from a dark sky"],
+["47 Ursae Majoris (Chalawan)","सप्तर्षी · Ursa Major",5.0,164.87,40.43,"46 ly","Two or three giants on Jupiter-like orbits","Naked eye from a dark sky, or binoculars"],
+["51 Pegasi (Helvetios)","महाश्व · Pegasus",5.5,344.37,20.77,"50 ly","Dimidium, the first hot Jupiter","Binoculars, or naked eye from a very dark site"],
+["55 Cancri (Copernicus)","कर्क · Cancer",6.0,133.15,28.33,"41 ly","Five planets, including the lava world Janssen","Binoculars"],
+["HD 209458","महाश्व · Pegasus",7.6,330.79,18.88,"159 ly","Osiris, the first transiting planet","Binoculars or a small telescope"]];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dark=()=>getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase()==="#0f1430";
+
+// ---- transit demo ----
+(function(){const cv=$("#tr-cv");if(!cv)return;const x=cv.getContext("2d"),W=640,H=330;
+ const TR=[["Earth and the Sun",0.00917,"0.008%: like a mosquito crossing a car headlight"],["Jupiter and the Sun",0.1005,"1%: what an alien astronomer would see of Jupiter"],["A hot Jupiter (HD 209458 b)",0.1155,"1.3%, every 3.5 days"],["TRAPPIST-1 e",0.0708,"0.5%: an Earth-size planet is easy to spot around a tiny star"]];
+ let k=1,t0=performance.now();
+ $("#tr-pick").innerHTML=TR.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===k}">${p[0]}</button>`).join("");
+ $("#tr-pick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;k=+b.dataset.i;$("#tr-pick").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));t0=performance.now();});
+ function frame(now){const r=TR[k][1],R=78,cx=W/2,cy=100,ph=((now-t0)/6000)%1,px=cx+(ph-0.5)*2*(R+160),pr=Math.max(1.6,r*R);
+  x.fillStyle="#060A1C";x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(cx,cy,5,cx,cy,R);g.addColorStop(0,"#FFF6D8");g.addColorStop(0.8,"#FFC24A");g.addColorStop(1,"#E88A1F");x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  x.fillStyle="#0A0E22";x.beginPath();x.arc(px,cy+8,pr,0,7);x.fill();if(pr<4){x.strokeStyle="#8FB8FF";x.lineWidth=1;x.beginPath();x.arc(px,cy+8,pr+5,0,7);x.stroke();}
+  // light curve: exaggerated scale shown on the left
+  const depth=r*r,top=215,bot=305,sc=Math.max(depth*1.6,0.0004);x.strokeStyle="#2C3566";x.strokeRect(20,top-15,W-40,bot-top+20);
+  x.font='12px Mukta,sans-serif';x.fillStyle="#8F9AC4";x.fillText("brightness",28,top-3);x.fillText(`dip ${(depth*100<0.1?(depth*100).toFixed(4):(depth*100).toFixed(2))}% (vertical scale stretched)`,W-260,top-3);
+  x.strokeStyle="#FFD166";x.lineWidth=2;x.beginPath();
+  for(let i=0;i<=200;i++){const p=i/200,xx=cx+(p-0.5)*2*(R+160),d=Math.abs(xx-cx);let f=0;if(d<R+pr){f=d<R-pr?depth*(1-0.25*(d/R)**2)/0.92:depth*0.5*(R+pr-d)/(2*pr);}const y=top+10+f/sc*(bot-top-15);const X=30+p*(W-60);i?x.lineTo(X,y):x.moveTo(X,y);}x.stroke();
+  const mx=30+ph*(W-60);x.fillStyle="#fff";x.beginPath();x.arc(mx,top+10+(()=>{const d=Math.abs(px-cx);let f=0;if(d<R+pr){f=d<R-pr?depth*(1-0.25*(d/R)**2)/0.92:depth*0.5*(R+pr-d)/(2*pr);}return f/sc*(bot-top-15);})(),4,0,7);x.fill();
+  requestAnimationFrame(frame);}
+ function out(){$("#tr-out").textContent=`${TR[k][0]}: the star dims by ${TR[k][2]}.`;}
+ $("#tr-pick").addEventListener("click",out);out();requestAnimationFrame(frame);})();
+
+// ---- wobble demo ----
+(function(){const cv=$("#rv-cv");if(!cv)return;const x=cv.getContext("2d"),W=640,H=330;
+ const RV=[["Jupiter tugging the Sun",12.5,"12.5 m/s, about walking pace: a 12-year cycle"],["Earth tugging the Sun",0.09,"9 cm/s, slower than a crawling baby: beyond today's instruments"],["51 Pegasi b",56,"56 m/s every 4.2 days: the 1995 discovery"]];
+ let k=0,t0=performance.now();
+ $("#rv-pick").innerHTML=RV.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===k}">${p[0]}</button>`).join("");
+ $("#rv-pick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;k=+b.dataset.i;$("#rv-pick").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));t0=performance.now();out();});
+ const lines=[0.12,0.2,0.33,0.41,0.55,0.62,0.71,0.84,0.9];
+ function frame(now){const a=((now-t0)/5000)*2*Math.PI,cx=W/2,cy=95;x.fillStyle="#060A1C";x.fillRect(0,0,W,H);
+  const sw=18,sx=cx-Math.cos(a)*sw,sy=cy+Math.sin(a)*sw*0.35,pxx=cx+Math.cos(a)*190,pyy=cy-Math.sin(a)*190*0.35;
+  x.strokeStyle="rgba(255,255,255,.15)";x.beginPath();x.ellipse(cx,cy,190,190*0.35,0,0,7);x.stroke();x.beginPath();x.ellipse(cx,cy,sw,sw*0.35,0,0,7);x.stroke();
+  x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,2,0,7);x.fill();
+  const v=Math.sin(a);// + = moving away (red), - = towards (blue)
+  const g=x.createRadialGradient(sx,sy,4,sx,sy,40);g.addColorStop(0,"#FFF6D8");g.addColorStop(1,v>0?"#FF8A5C":"#8FB8FF");x.fillStyle=g;x.beginPath();x.arc(sx,sy,40,0,7);x.fill();
+  x.fillStyle="#C9A26B";x.beginPath();x.arc(pxx,pyy,9,0,7);x.fill();
+  x.font='12px Mukta,sans-serif';x.fillStyle="#8F9AC4";x.textAlign="center";x.fillText("to Earth ↓",cx,180);x.textAlign="left";
+  // spectrum strip
+  const y0=200,hgt=34,X0=30,X1=W-30;for(let i=0;i<=X1-X0;i++){const f=i/(X1-X0),hue=270-f*270;x.fillStyle=`hsl(${hue},85%,55%)`;x.fillRect(X0+i,y0,1,hgt);}
+  const shift=v*16;x.fillStyle="#000";lines.forEach(l=>{x.fillRect(X0+l*(X1-X0)+shift-1.5,y0,3,hgt);});
+  x.fillStyle="#DCE2FA";x.fillText(v>0.3?"moving away: lines shift to red":v<-0.3?"moving towards us: lines shift to blue":"",X0,y0+hgt+16);
+  // velocity curve
+  const vy=290,amp=22;x.strokeStyle="#2C3566";x.beginPath();x.moveTo(X0,vy);x.lineTo(X1,vy);x.stroke();x.strokeStyle="#FFD166";x.lineWidth=2;x.beginPath();for(let i=0;i<=200;i++){const p=i/200,yy=vy-Math.sin(p*4*Math.PI)*amp;i?x.lineTo(X0+p*(X1-X0),yy):x.moveTo(X0+p*(X1-X0),yy);}x.stroke();x.lineWidth=1;
+  const pp=((a/(4*Math.PI))%1+1)%1;x.fillStyle="#fff";x.beginPath();x.arc(X0+pp*(X1-X0),vy-Math.sin(pp*4*Math.PI)*amp,4,0,7);x.fill();
+  x.fillStyle="#8F9AC4";x.fillText("star's speed towards / away from us (shift greatly exaggerated)",X0,vy+30);
+  requestAnimationFrame(frame);}
+ function out(){$("#rv-out").textContent=`${RV[k][0]}: the star moves back and forth at ${RV[k][2]}.`;}
+ out();requestAnimationFrame(frame);})();
+
+// ---- sizes to scale ----
+(function(){const s=$("#sz");if(!s)return;const SZ=[["Earth",1,"#4A90D9"],["Super-Earth",1.5,"#B8875A"],["Mini-Neptune",2.6,"#6FC3C9"],["Neptune",3.9,"#4F7FD8"],["Jupiter",11.2,"#D9A76A"],["Inflated hot Jupiter",21,"#E8613A"]];
+ const k=4.4,base=215;let x0=30,o=`<rect width="1000" height="265" rx="14" fill="#0B1230"/>`;
+ SZ.forEach(([n,r,c])=>{const R=r*k,cx=x0+Math.max(R,55);o+=`<circle cx="${cx}" cy="${base-R}" r="${R}" fill="${c}"/><text x="${cx}" y="${base+18}" text-anchor="middle" class="lb">${n}</text><text x="${cx}" y="${base+32}" text-anchor="middle" class="sm">${r}× Earth</text>`;x0+=2*Math.max(R,55)+30;});
+ s.innerHTML=o;})();
+
+// ---- habitable zone ----
+(function(){const s=$("#hz-svg");if(!s)return;const W=1000,L=170,R=980,X=au=>L+(Math.log10(au)+2.3)/(Math.log10(12)+2.3)*(R-L);
+ const ST=[["Tiny red dwarf","TRAPPIST-1",[0.024,0.05],"#FF7A5C",[["e",0.029],["f",0.038],["g",0.047]]],["Red dwarf","Proxima Centauri",[0.042,0.082],"#FF9A6A",[["Proxima b",0.0485]]],["Sun-like star","the Sun",[0.95,1.67],"#FFD166",[["Venus",0.72],["Earth",1],["Mars",1.52]]],["Hotter, bigger star","an F-type star",[1.9,3.3],"#DCE8FF",[]]];
+ let o=`<rect width="1000" height="305" rx="14" fill="#0B1230"/>`;
+ for(const[au,lab] of [[0.01,"0.01 AU"],[0.1,"0.1 AU"],[1,"1 AU (Earth–Sun)"],[10,"10 AU"]]){o+=`<line x1="${X(au)}" y1="20" x2="${X(au)}" y2="262" stroke="#1C2550"/><text x="${X(au)}" y="282" text-anchor="middle" class="sm">${lab}</text>`;}
+ ST.forEach(([t,ex,[a,b],c,pl],i)=>{const y=50+i*62;
+  o+=`<text x="14" y="${y-2}" class="lb" fill="${c}">${t}</text><text x="14" y="${y+14}" class="sm">e.g. ${ex}</text>`;
+  o+=`<rect x="${X(a)}" y="${y-14}" width="${X(b)-X(a)}" height="28" rx="6" fill="rgba(80,200,120,.28)" stroke="rgba(120,230,150,.6)"/>`;
+  o+=`<circle cx="${L-6}" cy="${y}" r="${6+i*2}" fill="${c}"/>`;
+  pl.forEach(([n,au],j)=>{o+=`<circle cx="${X(au)}" cy="${y}" r="4.5" fill="#fff"/><text x="${X(au)}" y="${y+27}" text-anchor="middle" class="sm" fill="#fff">${n}</text>`;});});
+ o+=`<text x="${R}" y="18" text-anchor="end" class="sm" fill="#8BE28B">green band = habitable zone (approximate)</text>`;
+ s.innerHTML=o;})();
+
+// ---- famous exoplanets ----
+const GR=[["all","सर्व · All"],["f","Firsts"],["h","Habitable zone"],["s","Strange worlds"],["j","Atmospheres (JWST and Hubble)"],["d","Photographed directly"],["i","🇮🇳 India"]];
+let gf="all",key=true;try{if(localStorage.getItem("exo-k")==="all")key=false;}catch(e){}
+$("#fg").innerHTML=GR.map(([v,t])=>`<button data-g="${v}" aria-pressed="${v===gf}">${t}</button>`).join("");
+$("#fk").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.k==="key")===key));
+function render(){const L=P.filter(p=>(gf==="all"||p[1].split(" ").includes(gf))&&(!key||p[2]||gf==="i")).sort((a,b)=>a[5]-b[5]);
+ $("#grid").innerHTML=L.map(([id,g,k,n,iau,yr,m,d,where,size,orb,txt,lk])=>`<article class="xp" id="${id}"><div class="yr">${yr} · ${esc(m)}</div><h3>${esc(n)}${iau?`<small>${esc(iau)}</small>`:""}</h3><dl><dt>Distance</dt><dd>${esc(d)}${where?" · "+esc(where):""}</dd><dt>Size</dt><dd>${esc(size)}</dd><dt>Year length</dt><dd>${esc(orb)}</dd></dl><p>${txt}</p>${lk?`<p class="lk"><a href="${lk[0]}">${esc(lk[1])} →</a></p>`:""}</article>`).join("");
+ const n=P.filter(p=>gf==="all"||p[1].split(" ").includes(gf)).length;$("#cnt").textContent=key&&gf!=="i"?`Showing ${L.length} best-known of ${n}. Choose “Show all” for the rest.`:`Showing all ${L.length}.`;}
+$("#fg").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;gf=b.dataset.g;$("#fg").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));render();});
+$("#fk").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;key=b.dataset.k==="key";try{localStorage.setItem("exo-k",key?"key":"all");}catch(x){}$("#fk").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));render();});
+render();
+
+// ---- planet-host stars from Pune ----
+function fromPune(ra,dec){if(dec<LAT-90)return"never rises";const mx=90-Math.abs(LAT-dec),dir=Math.abs(LAT-dec)<6?"nearly overhead":dec<LAT?"south":"north";
+ let d=((ra-100.46-233.14-73.86)/0.98565647)%365.2422;if(d<0)d+=365.2422;const t=new Date(Date.UTC(2000,0,1,12)+d*86400000);return`up to ${Math.round(mx)}° (${dir}); best ${MON[t.getUTCMonth()]} evenings`;}
+$("#hosts tbody").innerHTML=HOSTS.map(([n,c,m,ra,de,dist,pl,how])=>`<tr><td><b>${esc(n)}</b></td><td>${esc(c)}</td><td>mag ${m}</td><td>${dist}</td><td>${esc(pl)}</td><td>${fromPune(ra,de)}</td><td>${esc(how)}</td></tr>`).join("");
+if(location.hash){const id=location.hash.slice(1),p=P.find(z=>z[0]===id);if(p&&!p[2]&&key){key=false;$("#fk").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z.dataset.k==="all"));render();}const el=document.getElementById(id);if(el)el.scrollIntoView();}
+})();
+</script>
+</body>
+</html>
