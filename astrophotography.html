@@ -106,6 +106,13 @@ table.mx{border-collapse:collapse;width:100%;min-width:860px;font-size:14.5px}
 .mx-info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px}
 .mx-info dt{color:var(--muted);font-weight:600}.mx-info dd{margin:0}
 @media(max-width:600px){.mx-info dl{grid-template-columns:1fr}.mx-info dt{margin-top:4px}}
+.kit{margin-top:12px;border-top:1px solid var(--line,rgba(128,128,128,.3));padding-top:10px}
+.kit h5{margin:0 0 6px;font-size:1rem}.kit h5 span{font-weight:400;color:var(--muted);font-size:13.5px;margin-left:6px}
+.kit table{width:100%;border-collapse:collapse;font-size:15px}.kit td{padding:4px 0;border-bottom:1px dashed rgba(128,128,128,.25);vertical-align:top}
+.kit td small{display:block;color:var(--muted);font-size:12.5px}.kit td.pr{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.kit tr.tot td{border-bottom:0;border-top:2px solid var(--accent);font-weight:700;padding-top:6px}
+.kit table.add{opacity:.85}.kit-h{margin:10px 0 2px;font-weight:600;font-size:14px;color:var(--muted)}
+.kit-tip{margin:8px 0 0;font-size:14.5px}.kit-note{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .ow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:start}
 .ow article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ow article.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
@@ -349,9 +356,60 @@ const dots=n=>n?'<span class="dots">'+"●".repeat(n)+'<i>'+"●".repeat(4-n)+'<
 let h=`<thead><tr><th class="corner">Mount ↓ · Camera and optics →</th>${COLS.map(c=>`<th>${c[1]}<small>${c[2]}</small></th>`).join("")}</tr></thead><tbody>`;
 ROWS.forEach(r=>{h+=`<tr><th class="rh">${r[1]}<small>${r[2]}</small></th>`;COLS.forEach(c=>{const k=r[0]+"|"+c[0],v=C[k];h+=v[0]?`<td><button data-k="${k}">${dots(v[0])}<b>${v[2]}</b><span class="cost">${v[1]}</span></button></td>`:`<td class="off">${dots(0)}<small>not practical</small></td>`;});h+=`</tr>`;});
 $("#mx").innerHTML=h+"</tbody>";
+
+// suggested intermediate kits: [item, price ₹ incl. GST, 1 = typical price (estimate), note]
+const R100=["Canon EOS R100 + RF-S 18–45 mm kit",46990,0,"entry mirrorless, good RAW files"],
+ S14=["Samyang 14 mm f/2.8 (Canon RF)",31199,0,"manual-focus wide lens for the Milky Way"],
+ S135=["Samyang 135 mm f/2 (Canon EF)",49811,0,"the classic deep-sky lens; ₹49.8–52.6k"],
+ EFRF=["Canon EF–RF mount adapter",2500,1],
+ TRI=["Sturdy photo tripod (Benro / Digitek class)",6000,1],
+ INT=["Intervalometer / wired remote",1500,1],
+ DEW=["USB dew-heater strap",2500,1,"Pune's post-monsoon nights are damp"],
+ SA2=["Sky-Watcher Star Adventurer 2i",46420,0,"Tanotis, 2-year warranty (≈₹46,020 at Tejraj)"],
+ WEDGE=["Equatorial wedge for the tracker",10000,1,"skip if your pack includes one"],
+ BALL=["Ball head",2500,1],CW=["Counterweight + declination bracket",4000,1],
+ SAGTI=["Sky-Watcher Star Adventurer GTi kit",65136,0,"GoTo tracker; accepts a guide camera"],
+ RC51=["William Optics RedCat 51",94872,0,"250 mm f/4.9, flat field built in"],
+ DOB6=["GSO 6-inch f/8 Dobsonian",34338,0,"long focal length suits planets"],
+ NEX=["Celestron NexYZ DX phone adapter",14635,0],BAR=["GSO 2× Barlow lens",3328,0],
+ TR=["Canon RF T-ring + 1.25″/2″ T-adapter",2500,1],
+ G120=["ZWO ASI120MM Mini guide camera",29480,0],GS=["30 mm guide scope",10000,1],
+ AIR=["ZWO ASIAIR Plus control box",37052,0,"runs camera, guiding, plate solving from a phone"],
+ PWR=["12 V power pack",8000,1],FLAT=["Field flattener for the refractor",20000,1],
+ LEN=["Optolong L-eNhance filter",17346,0,"cuts city glow, passes nebula light"],
+ EAF=["ZWO EAF electronic focuser",20000,1];
+const KIT={
+"hand|ph":{i:[["Your phone (one with a 3×–5× telephoto lens is best)",0,0]],tip:"Nothing to buy: learn Night mode on the Moon first."},
+"hand|cam":{i:[R100,["Canon RF 75–300 mm telephoto",22000,1,"budget telephoto for the Moon"]]},
+"hand|phs":{i:[["10×50 binoculars (Celestron / Olympus class)",6000,1],["Universal phone-to-eyepiece clip",1500,1]]},
+"tri|ph":{i:[["Phone tripod with clamp",1500,1]],tip:"A free manual camera app (e.g. Open Camera, ProCam) adds RAW and long exposures."},
+"tri|cam":{i:[R100,S14,TRI,INT,DEW],add:[S135]},
+"tri|phs":{i:[DOB6,NEX,BAR]},
+"tri|cs":{i:[["Your Celestron PowerSeeker 70EQ",0,0,"already owned"],R100,TR,BAR,["Baader AstroSolar film (to make a Sun filter)",3000,1,"never point at the Sun without it"]]},
+"tri|ac":{i:[["ZWO ASI662MC planetary camera",24780,0],DOB6,BAR,["Your laptop",0,0,"to record the video"]]},
+"trk|ph":{i:[SA2,WEDGE,BALL,TRI,["Phone clamp for the ball head",500,1]],tip:"Worth it only if a camera will go on the tracker later."},
+"trk|cam":{i:[R100,S135,EFRF,SA2,WEDGE,BALL,CW,TRI,INT,DEW],add:[S14],tip:"Already have a DSLR and lens? Drop those lines and the tracker side comes to about ₹73,000."},
+"trk|cs":{i:[SAGTI,RC51,R100,TR,INT,DEW],tip:"Cheaper: a 135 mm lens frames most of the same targets for about ₹50,000 less."},
+"trk|ac":{i:[SAGTI,RC51,["ZWO ASI585MC Pro (cooled colour)",89255,0],AIR,G120,GS,PWR,DEW]},
+"eq|ph":{i:[],tip:"Don't buy a GoTo mount for a phone's own lens; see Phone + telescope on a motorised mount."},
+"eq|cam":{i:[["ZWO AM3N mount",173460,0,"light strain-wave GoTo mount"],["Tripod for the AM3/AM5",30000,1],R100,S135,EFRF,AIR,G120,GS,PWR,DEW],tip:"Cheaper: a Star Adventurer GTi (₹65,136) also carries a 135 mm lens with a guide camera."},
+"eq|phs":{i:[["Sky-Watcher Virtuoso GTi 130P",86690,0,"tabletop telescope that tracks (alt-az, not equatorial)"],NEX,BAR],tip:"Tracking alt-az is fine for the Moon and planets; you don't need an equatorial mount for a phone."},
+"eq|cs":{i:[["Sky-Watcher EQ6-R Pro",203196,0,"carries bigger telescopes later"],["Sky-Watcher Evostar 72ED",76125,0,"420 mm f/5.8 apochromat"],FLAT,R100,TR,LEN,AIR,G120,GS,PWR,DEW]},
+"eq|ac":{i:[["ZWO AM5N mount",232932,0],["Tripod for the AM5",30000,1],["William Optics ZenithStar 81",88500,0,"81 mm apochromat"],FLAT,["ZWO ASI533MC Pro (cooled colour)",113280,0],LEN,AIR,EAF,G120,GS,PWR,DEW],
+ add:[["ZWO ASI2600MM Pro (cooled mono) instead",325215,0],["ZWO electronic filter wheel",50268,0],["Narrowband filter set (Hα, OIII, SII)",60000,1]],addH:"Step up to mono and narrowband later"}};
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+function kitHtml(k){const K=KIT[k];if(!K)return"";
+ const row=x=>`<tr><td>${x[0]}${x[3]?`<small>${x[3]}</small>`:""}</td><td class="pr">${x[1]?(x[2]?"~":"")+rs(x[1]):x[0].startsWith("Your")?"have":"free"}</td></tr>`;
+ let h=`<div class="kit"><h5>Suggested kit <span>balanced for cost and results</span></h5>`;
+ if(K.i.length){const t=K.i.reduce((a,x)=>a+x[1],0),est=K.i.some(x=>x[2]);
+  h+=`<table>${K.i.map(row).join("")}<tr class="tot"><td>Total</td><td class="pr">${t?(est?"≈ ":"")+rs(t):"₹0"}</td></tr></table>`;}
+ if(K.add)h+=`<p class="kit-h">${K.addH||"Add later"}</p><table class="add">${K.add.map(row).join("")}</table>`;
+ if(K.tip)h+=`<p class="kit-tip">${K.tip}</p>`;
+ if(K.i.length)h+=`<p class="kit-note">Indian prices, Dec 2026, including GST, from Indian astronomy shops (Tejraj, Tanotis) and online retailers. ~ marks a typical price for that kind of item. Prices and stock change, so check before buying.</p>`;
+ return h+"</div>";}
 function show(k){const v=C[k],[rk,ck]=k.split("|"),r=ROWS.find(x=>x[0]===rk),c=COLS.find(x=>x[0]===ck);
  document.querySelectorAll("#mx button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $("#mx-info").innerHTML=`<h4>${c[1]} · ${r[1]} ${dots(v[0])} <span class="cost">${v[1]}</span></h4><dl><dt>You can photograph</dt><dd>${v[3]}</dd>${v[4]?`<dt>How</dt><dd>${v[4]}</dd>`:""}<dt>The catch</dt><dd>${v[5]}</dd></dl>`;}
+ $("#mx-info").innerHTML=`<h4>${c[1]} · ${r[1]} ${dots(v[0])} <span class="cost">${v[1]}</span></h4><dl><dt>You can photograph</dt><dd>${v[3]}</dd>${v[4]?`<dt>How</dt><dd>${v[4]}</dd>`:""}<dt>The catch</dt><dd>${v[5]}</dd></dl>`+kitHtml(k);}
 $("#mx").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){show(b.dataset.k);if(innerWidth<760)$("#mx-info").scrollIntoView({block:"nearest",behavior:"smooth"});}});
 show("trk|cam");})();
 </script>
