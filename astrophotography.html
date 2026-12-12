@@ -179,7 +179,7 @@ ol.path li span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 </div>
 
 <h3 class="sub-h" id="grid">सर्व पर्याय एका नजरेत · All the combinations at a glance</h3>
-<p class="sub">Columns are the camera and optics, rows are the mount. Dots show how much each combination can do (●●●● = the most); a dash means it isn't practical. <b>Tap any cell</b> for what you can photograph, how, and the catch. The ₹ signs are rough relative cost.</p>
+<p class="sub">Columns are the camera and optics, rows are the mount. Dots show how much each combination can do (●●●● = the most); a dash means it isn't practical. <b>Tap any cell</b> for what you can photograph, how, and the catch. The amount in each cell is the total for a suggested kit, balanced for cost and results (Indian prices incl. GST; ≈ means some items are typical prices); tap the cell for the item list.</p>
 <div class="mx-wrap"><table class="mx" id="mx"></table></div>
 <div class="mx-info" id="mx-info" aria-live="polite"></div>
 
@@ -353,10 +353,6 @@ const C={
 "eq|cs":[3,"₹₹₹₹","Classic deep sky","Nebulae, galaxies and clusters in colour; Moon and Sun mosaics; planets with a Barlow.","A refractor with a field flattener, camera at prime focus, autoguiding, 2–5 minute exposures, calibration frames, hours in total. An astro-modified camera shows the red nebulae far better.","Ordinary cameras block much of the red hydrogen light, and they warm up and get noisier through long sessions."],
 "eq|ac":[4,"₹₹₹₹₹","The best results","The finest deep-sky images: faint galaxies, narrowband nebulae even from the city; with a planetary camera, the sharpest planets.","Cooled astro camera (colour, or mono with a filter wheel for separate colour and narrowband frames), guiding, plate solving, an electronic focuser, all run by N.I.N.A., KStars/Ekos or a control box.","Cost and complexity: a small observatory's worth of gear and software."]};
 const dots=n=>n?'<span class="dots">'+"●".repeat(n)+'<i>'+"●".repeat(4-n)+'</i></span>':'<span class="na">—</span>';
-let h=`<thead><tr><th class="corner">Mount ↓ · Camera and optics →</th>${COLS.map(c=>`<th>${c[1]}<small>${c[2]}</small></th>`).join("")}</tr></thead><tbody>`;
-ROWS.forEach(r=>{h+=`<tr><th class="rh">${r[1]}<small>${r[2]}</small></th>`;COLS.forEach(c=>{const k=r[0]+"|"+c[0],v=C[k];h+=v[0]?`<td><button data-k="${k}">${dots(v[0])}<b>${v[2]}</b><span class="cost">${v[1]}</span></button></td>`:`<td class="off">${dots(0)}<small>not practical</small></td>`;});h+=`</tr>`;});
-$("#mx").innerHTML=h+"</tbody>";
-
 // suggested intermediate kits: [item, price ₹ incl. GST, 1 = typical price (estimate), note]
 const R100=["Canon EOS R100 + RF-S 18–45 mm kit",46990,0,"entry mirrorless, good RAW files"],
  S14=["Samyang 14 mm f/2.8 (Canon RF)",31199,0,"manual-focus wide lens for the Milky Way"],
@@ -407,9 +403,15 @@ function kitHtml(k){const K=KIT[k];if(!K)return"";
  if(K.tip)h+=`<p class="kit-tip">${K.tip}</p>`;
  if(K.i.length)h+=`<p class="kit-note">Indian prices, Dec 2026, including GST, from Indian astronomy shops (Tejraj, Tanotis) and online retailers. ~ marks a typical price for that kind of item. Prices and stock change, so check before buying.</p>`;
  return h+"</div>";}
+const kTot=k=>{const K=KIT[k];return K&&K.i.length?[K.i.reduce((a,x)=>a+x[1],0),K.i.some(x=>x[2])]:null};
+const short=n=>n>=1e5?"₹"+(n/1e5).toFixed(2).replace(/\.?0+$/,"")+" L":n>=1e4?"₹"+Math.round(n/1e3)+"k":n>=1e3?"₹"+(n/1e3).toFixed(1).replace(/\.0$/,"")+"k":"₹"+n;
+const cellCost=k=>{const t=kTot(k);if(!t)return"no kit";if(!t[0])return"free";return(t[1]?"≈ ":"")+short(t[0]);};
+let h=`<thead><tr><th class="corner">Mount ↓ · Camera and optics →</th>${COLS.map(c=>`<th>${c[1]}<small>${c[2]}</small></th>`).join("")}</tr></thead><tbody>`;
+ROWS.forEach(r=>{h+=`<tr><th class="rh">${r[1]}<small>${r[2]}</small></th>`;COLS.forEach(c=>{const k=r[0]+"|"+c[0],v=C[k];h+=v[0]?`<td><button data-k="${k}">${dots(v[0])}<b>${v[2]}</b><span class="cost" title="Suggested kit total">${cellCost(k)}</span></button></td>`:`<td class="off">${dots(0)}<small>not practical</small></td>`;});h+=`</tr>`;});
+$("#mx").innerHTML=h+"</tbody>";
 function show(k){const v=C[k],[rk,ck]=k.split("|"),r=ROWS.find(x=>x[0]===rk),c=COLS.find(x=>x[0]===ck);
  document.querySelectorAll("#mx button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
- $("#mx-info").innerHTML=`<h4>${c[1]} · ${r[1]} ${dots(v[0])} <span class="cost">${v[1]}</span></h4><dl><dt>You can photograph</dt><dd>${v[3]}</dd>${v[4]?`<dt>How</dt><dd>${v[4]}</dd>`:""}<dt>The catch</dt><dd>${v[5]}</dd></dl>`+kitHtml(k);}
+ $("#mx-info").innerHTML=`<h4>${c[1]} · ${r[1]} ${dots(v[0])} <span class="cost">${cellCost(k)}</span></h4><dl><dt>You can photograph</dt><dd>${v[3]}</dd>${v[4]?`<dt>How</dt><dd>${v[4]}</dd>`:""}<dt>The catch</dt><dd>${v[5]}</dd></dl>`+kitHtml(k);}
 $("#mx").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b){show(b.dataset.k);if(innerWidth<760)$("#mx-info").scrollIntoView({block:"nearest",behavior:"smooth"});}});
 show("trk|cam");})();
 </script>
