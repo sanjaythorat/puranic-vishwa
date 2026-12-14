@@ -134,7 +134,7 @@ tr:last-child td{border-bottom:0}
 <div class="wrap">
 <h1>स्वयमचा खगोल अभ्यासक्रम<small>Swayam's astronomy quest · 12 weeks to a new telescope</small></h1>
 <p class="lead">Four levels, one test each, then the final telescope test. Every week below says exactly what to do and how Dad checks it. Tick things off as you go; your ticks are saved in this browser.</p>
-<nav class="toc" aria-label="On this page"><a href="#now">This week</a><a href="#how">How it works</a><a href="#weeks">Week-by-week plan</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#final">Final test</a><a href="#dad">Notes for Dad</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#now">This week</a><a href="#how">How it works</a><a href="#logbook">Logbook</a><a href="#weeks">Week-by-week plan</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#final">Final test</a><a href="#dad">Notes for Dad</a></nav>
 
 <div class="dash" id="now">
  <div class="card now" id="nowcard"></div>
@@ -154,11 +154,16 @@ tr:last-child td{border-bottom:0}
 </div>
 <p class="rule"><b>Sun rule:</b> never point a telescope, binoculars or your eyes at the Sun. Breaking this rule restarts the level.</p>
 <ul class="plain">
- <li><b>Log it or it didn't happen.</b> Every observation goes in the logbook: date, time, object, eyepiece, sky (clear or hazy), what I saw, sketch.</li>
+ <li><b>Log it or it didn't happen.</b> Every observation and activity goes in the logbook, using the fields in the <a href="#logbook">logbook section</a> for that activity.</li>
  <li><b>Cloudy night?</b> Do that week's indoor tasks with <a href="https://stellarium.org/">Stellarium</a> or the <a href="nakshatra-map.html">sky map</a> on this site.</li>
  <li><b>School nights end at 9:30 pm.</b> Late-night and early-morning sessions are for weekends and holidays.</li>
  <li><b>Fast track:</b> indoor tasks can be done faster, but sky tasks need real nights, so the shortest honest path is about 5 weeks.</li>
 </ul>
+
+<h2 class="sec" id="logbook">नोंदवही<span>Logbook: what to write down</span></h2>
+<p class="sub">Use one notebook, with a page type for each activity. Every entry starts with the same header line: <b>date · time · place · sky (clear, hazy or cloudy) · Moon phase</b>. Each filled row counts as one entry towards the final test.</p>
+<div class="tbl"><table><thead><tr><th>Activity</th><th>Columns to rule on the page</th><th>Weeks</th></tr></thead><tbody id="logrows"></tbody></table></div>
+<p class="sub" style="margin-top:10px"><b>Sketch pages:</b> draw an 8 cm circle for the eyepiece view, mark north, and write the eyepiece and magnification under it. Draw only what you see, using a pencil.</p>
 
 <h2 class="sec">चार स्तर<span>The four levels</span></h2>
 <div class="levels" id="levels"></div>
@@ -179,7 +184,7 @@ tr:last-child td{border-bottom:0}
  <li><b>Keep it a quest, not homework:</b> praise the hunting and noticing more than the ticking off.</li>
  <li><b>Sky events to plan around:</b> Ursid meteors around 22 Dec; Quadrantids around 3–4 Jan 2027; Makar Sankranti on 14 Jan; Jupiter and Mars at their best around February 2027. Saturn sinks into the evening twilight by March, so see it early. Check dates on the <a href="meteor-showers.html">meteor showers</a> and <a href="moon-eclipses.html">Moon</a> pages.</li>
  <li><b>Weather:</b> December to February is Pune's clearest season. Use the <a href="dark-sky.html">dark-sky page</a> for a darker site on one weekend.</li>
- <li><b>Logbook:</b> a plain notebook works. Columns: date, time, object, eyepiece, sky, what I saw, sketch.</li>
+ <li><b>Logbook:</b> a plain ruled notebook works. Rule the columns for each page type from the <a href="#logbook">logbook section</a> before a session, so he can write in the dark with a red torch.</li>
  <li><b>The reward:</b> the telescope report teaches why aperture, weight and ease of use matter. A 6" Dobsonian is light enough for him to carry and point alone; most 8" and 10" Dobsonians are a two-person carry. See the <a href="optics.html">optics</a> and <a href="telescopes.html">telescope</a> pages for background.</li>
 </ul>
 <p class="notes">Positions are approximate (J2000, rounded). Nakshatra and rashi names follow the sidereal (Lahiri) zodiac used on the <a href="nakshatra-map.html">sky map</a>. Saptarishi names follow the most common Indian identification of the seven stars; some texts order them differently.</p>
@@ -227,12 +232,20 @@ const LV=[
  {t:"Moon diary",w:"1–4",items:[
   ["mo1","Draw the Moon every clear night for 4 weeks; write the phase and the tithi under each drawing",1],
   ["mo2","Note which nakshatra it is in each night, and how far it moved",1]]},
+ {t:"Earth coordinates (with Dad and a globe)",w:3,fig:"globe",note:"The Earth's address system comes first, because the sky's address system in Level 2 copies it.",items:[
+  ["eg1","On the globe, find the equator, the North and South Poles, and the Prime Meridian through Greenwich",3],
+  ["eg2","Latitude: how far north or south of the equator, from 0° at the equator to 90° at each pole",3],
+  ["eg3","Longitude: how far east or west of Greenwich, from 0° to 180° east or west",3],
+  ["eg4","Find Pune at about 18.5° N, 73.9° E, then Delhi (28.6° N, 77.2° E), London (51.5° N, 0°) and the North Pole (90° N)",3],
+  ["eg5","Spin the globe west to east and explain why the Sun and stars rise in the east",3],
+  ["eg6","Time zones: 15° of longitude = 1 hour, because Earth turns 360° in 24 hours. India's clock time is set for 82.5° E",3],
+  ["eg7","Stand a pencil upright on Pune: the sky straight above Pune is also at 18.5° north. Keep this for Level 2",3]]},
  {t:"Explain to Dad",w:"2–3",items:[
   ["ex1","Why the Moon has phases (ball and torch in a dark room)",2],
   ["ex2","Why stars twinkle and planets don't",3],
   ["ex3","Why stars have different colours (blue is hot, red is cooler)",3]]}
  ],
- test:"Dad points at 20 random stars, nakshatras and constellations; Swayam names at least 18 and finds Dhruva and Sirius in under a minute each. He draws Saptarishi with all 14 names and says the 12 rashis in order from memory."},
+ test:"Dad points at 20 random stars, nakshatras and constellations; Swayam names at least 18 and finds Dhruva and Sirius in under a minute each. He draws Saptarishi with all 14 names and says the 12 rashis in order from memory. He finds Pune's latitude and longitude on the globe."},
 {id:"L2",n:2,c:"--l2",mr:"दुर्बीण",en:"Master your telescope",weeks:"Weeks 4–6",reward:"A Moon filter or a new eyepiece",
  goal:"Run the 70 mm telescope alone and find objects by their sky address. These skills carry straight over to any bigger telescope.",
  groups:[
@@ -241,7 +254,7 @@ const LV=[
   ["te2","Work out magnification: 700 mm ÷ eyepiece focal length, for each eyepiece, with and without the Barlow",4],
   ["te3","Learn the limit: about 2× the aperture in mm, so about 140× for 70 mm. Explain why going higher looks bigger but blurrier",4],
   ["te4","Align the finder in daylight on a distant tower top (never near the Sun)",4]]},
- {t:"Sky coordinates: RA and Dec",w:"5–6",fig:"sphere",note:"The sky has an address system, like latitude and longitude on Earth. The equatorial mount is built around it.",items:[
+ {t:"Sky coordinates: RA and Dec",w:"5–6",fig:"sphere",note:"The sky has an address system that copies Earth's latitude and longitude from Level 1. The equatorial mount is built around it.",items:[
   ["rd1","Celestial sphere: on a real ball, mark the north celestial pole (near Dhruva), the south pole and the celestial equator",5],
   ["rd2","Declination (Dec) is like latitude: 0° on the celestial equator, +90° at the north pole, −90° at the south pole",5],
   ["rd3","Right ascension (RA) is like longitude, measured in hours from 0h to 24h because the sky turns once a day. 1 hour = 15°",5],
@@ -306,9 +319,9 @@ const LV=[
 const WK=[
 [1,"15–21 Dec","L1",["Learn the 7 Saptarishi stars, Indian and Western names","Use the pointer stars to find Dhruva","Find Shravana, Dhanishta and Shatabhisha after sunset","Start the Moon diary"],"Draws Saptarishi with all 14 names; points out the 3 nakshatras"],
 [2,"22–28 Dec","L1",["Find Purva Bhadrapada, Uttara Bhadrapada and Revati","Learn the 12 rashis in order with their symbols","Draw the 6 evening rashis (Kumbha to Karka)","Watch for Ursid meteors on 22 Dec","Explain Moon phases with a ball and a torch"],"Says the 12 rashis in order; 6 drawings; the phases demo"],
-[3,"29 Dec–4 Jan","L1",["Learn the 10 winter constellations","Learn the 15 bright stars and their colours","Do the 3 star-hops","Watch for Quadrantid meteors on 3–4 Jan","Explain twinkling and star colours"],"Level 1 Dad test passed (pre-dawn items wait for week 8)"],
+[3,"29 Dec–4 Jan","L1",["Learn the 10 winter constellations","Learn the 15 bright stars and their colours","Do the 3 star-hops","Watch for Quadrantid meteors on 3–4 Jan","Explain twinkling and star colours","Learn latitude and longitude on a globe with Dad"],"Finds Pune on the globe by latitude and longitude; Level 1 Dad test passed (pre-dawn items wait for week 8)"],
 [4,"5–11 Jan","L2",["Name every telescope part","Work out magnification for each eyepiece","Align the finder in daylight"],"Labels a parts sketch; sums correct; finder hits the target"],
-[5,"12–18 Jan","L2",["Learn RA and Dec on a ball","Find out why Dhruva sits 18.5° up in Pune","Set up the mount and point its polar axis at Dhruva","Link Makar Sankranti (14 Jan) to the Sun entering Makara"],"Explains RA and Dec on a ball; mount set up correctly"],
+[5,"12–18 Jan","L2",["Turn the globe's latitude and longitude into RA and Dec on a ball","Find out why Dhruva sits 18.5° up in Pune","Set up the mount and point its polar axis at Dhruva","Link Makar Sankranti (14 Jan) to the Sun entering Makara"],"Explains RA and Dec on a ball; mount set up correctly"],
 [6,"19–25 Jan","L2",["Look up RA and Dec of 5 objects in Stellarium and find them","Keep a planet in view for 2 minutes with the slow-motion cables","Practise telescope care"],"Level 2 Dad test passed"],
 [7,"26 Jan–1 Feb","L3",["On half-Moon to gibbous nights, find the 10 Moon features","See Saturn early in the evening","Star-hop to 4 deep-sky targets"],"5 Moon features sketched; Saturn logged; 4 targets logged"],
 [8,"2–8 Feb","L3",["One early weekend morning: the Scorpius and Sagittarius nakshatras, the last 5 rashis and Venus's phase","Star-hop to 4 more deep-sky targets"],"All 27 nakshatras seen; Venus sketched; 8 targets logged"],
@@ -324,6 +337,7 @@ const SAPTA=[["Kratu","क्रतु","Dubhe","α",11.062,61.75,1.8],["Pulaha"
 const RASHI=[["Mesha","मेष","Aries","Ram","♈"],["Vrishabha","वृषभ","Taurus","Bull","♉"],["Mithuna","मिथुन","Gemini","Twins","♊"],["Karka","कर्क","Cancer","Crab","♋"],["Simha","सिंह","Leo","Lion","♌"],["Kanya","कन्या","Virgo","Maiden","♍"],["Tula","तूळ","Libra","Scales","♎"],["Vrishchika","वृश्चिक","Scorpius","Scorpion","♏"],["Dhanu","धनु","Sagittarius","Archer","♐"],["Makara","मकर","Capricornus","Sea-goat","♑"],["Kumbha","कुंभ","Aquarius","Water-carrier","♒"],["Meena","मीन","Pisces","Fish","♓"]];
 const RADEC=[["Dhruva (Polaris)","3h","+89°"],["Andromeda Galaxy","0h 43m","+41°"],["Pleiades","3h 47m","+24°"],["Betelgeuse","5h 55m","+7°"],["Sirius","6h 45m","−17°"]];
 const DSO=[["Pleiades (M45, Krittika)","Taurus","Count the stars: more than by eye"],["Hyades","Taurus","V-shape around Aldebaran"],["Orion Nebula (M42)","Orion's sword","Glowing cloud with 4 Trapezium stars"],["Andromeda Galaxy (M31)","Andromeda","Oval glow; its light left 2.5 million years ago"],["Beehive (M44, Pushya)","Cancer","A swarm of stars"],["M35","Gemini","Cluster near Castor's feet"],["M36, M37, M38","Auriga","Three clusters in a row"],["M41","Below Sirius","Cluster with an orange star"],["Double Cluster","Perseus","Two clusters side by side"],["Mizar and Alcor","Saptarishi","Double; Mizar splits again in the telescope"],["Castor","Gemini","Challenge: split it into two stars"],["Albireo","Cygnus, early evening","Gold and blue pair"]];
+const LOG=[["Sky by eye (stars, constellations, nakshatras, rashis)","Object · direction (N, E, S, W) · height (low, halfway, overhead) · colour and brightness · how I found it · Dad checked ✓","1–3, 8"],["Moon diary","Drawing of the phase · tithi · nakshatra the Moon is in · how far it moved since last time","1–4"],["Globe and coordinates","Place or object · latitude or Dec · longitude or RA · where it is tonight · found it?","3, 5–6"],["Telescope practice","Task (finder, focus, mount) · eyepiece in mm · magnification · what went wrong · what I'll try next","4–6"],["Setup timing","Start time · first object in focus · minutes taken · what slowed me down","5–6, test"],["Telescope view (planets, Moon, deep sky)","Object · rashi or constellation · eyepiece · magnification · steadiness of the air (1 shaky to 5 steady) · what I saw · sketch","7–9"],["Star-hop","Target · starting star · stars on the way · time taken · found it?","3, 7–9"],["Jupiter's moons","Sketch of Jupiter with its moons as dots · their names left to right (Io, Europa, Ganymede, Callisto) · which moon is hidden","9"],["Meteor watch","Start and end time · count every 15 minutes · brightest meteor (direction, colour) · which shower","2–3"],["Science notes and talks","Question · my answer in 3 lines · drawing · Dad's question back","1–3, 10–11"],["Sky tour plan","Object · what I'll say · minutes","12"]];
 const FINAL=[["fq","Sky quiz","Name stars, nakshatras, rashis, Saptarishi stars, constellations and planets Dad points to, and give the rough RA and Dec of 3 of them","25 of 30"],["fs","Setup","Box to first object in focus, alone","Under 15 minutes"],["fh","Hunt","Find objects Dad picks from the Level 3 list","5 in 30 minutes"],["fl","Logbook","Dated entries and sketches","40 entries, 10 sketches"],["fe","Explain","Explain 3 of the Level 4 science ideas in his own words","Dad understands all 3"],["fc","Care","Packs away, dust caps on, no lens touched, Sun rule kept all along","Every time"]];
 
 /* ---------- figures ---------- */
@@ -341,6 +355,26 @@ function figSapta(){
  const [mx,my]=pts[5];
  const alc=`<circle cx="${mx+6}" cy="${my-8}" r="1.8" fill="#DDE6FF"/>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Saptarishi with Indian and Western star names"><rect width="${W}" height="${H}" fill="#0A1030"/>${line}${stars}${alc}<text x="12" y="${H-12}" fill="#7F8AB4" font-size="12">Looking north-east, late evening. Pointers: Pulaha → Kratu → Dhruva</text></svg>`;
+}
+function figGlobe(){
+ const W=520,H=420,cx=250,cy=215,R=160,L0=40,rad=Math.PI/180;
+ const P=(la,lo)=>[cx+R*Math.cos(la*rad)*Math.sin((lo-L0)*rad),cy-R*Math.sin(la*rad)];
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#123A6B" stroke="#5D8BD6" stroke-width="1.5"/>`;
+ [-60,-30,30,60].forEach(la=>{const y=cy-R*Math.sin(la*rad),w=R*Math.cos(la*rad);g+=`<line x1="${cx-w}" y1="${y}" x2="${cx+w}" y2="${y}" stroke="#7FA7E8" stroke-width="1" stroke-dasharray="4 4"/><text x="${cx+w+6}" y="${y+4}" fill="#A6C3F0" font-size="12">${Math.abs(la)}°${la>0?"N":"S"}</text>`});
+ g+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#4FD8E8" stroke-width="2.2"/><text x="${cx+R+6}" y="${cy+4}" fill="#4FD8E8" font-size="13">Equator 0°</text>`;
+ const mer=lo=>{let d="";for(let la=-90;la<=90;la+=5){const [x,y]=P(la,lo);d+=(la===-90?"M":"L")+x.toFixed(1)+" "+y.toFixed(1)}return d};
+ [10,70,100].forEach(lo=>g+=`<path d="${mer(lo)}" fill="none" stroke="#3E6CB5" stroke-width="1"/>`);
+ g+=`<path d="${mer(0)}" fill="none" stroke="#FF9F43" stroke-width="2"/>`;const [gx,gy]=P(51.5,0);
+ g+=`<circle cx="${gx}" cy="${gy}" r="4" fill="#FF9F43"/><text x="${gx-8}" y="${gy-8}" text-anchor="end" fill="#FF9F43" font-size="12.5">Greenwich 0°</text>`;
+ const [px,py]=P(18.5,73.9),[ex,ey]=P(0,73.9);
+ g+=`<line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="3 3"/><text x="${ex+5}" y="${(py+ey)/2+4}" fill="#FFD166" font-size="12">18.5°</text>`;
+ const ux=(px-cx)/R,uy=(py-cy)/R,ax=px+ux*90,ay=py+uy*90;
+ g+=`<line x1="${px}" y1="${py}" x2="${ax}" y2="${ay}" stroke="#EEF0FA" stroke-width="2" marker-end="url(#ga)"/><text x="${ax-4}" y="${ay-10}" text-anchor="end" fill="#EEF0FA" font-size="12.5">up from Pune → the sky at Dec +18.5°</text>`;
+ g+=`<circle cx="${px}" cy="${py}" r="6" fill="#FFD166" stroke="#0A1030"/><text x="${px-10}" y="${py-10}" text-anchor="end" fill="#FFE9B0" font-size="14" font-weight="700">पुणे Pune 18.5°N, 73.9°E</text>`;
+ const [nx,ny]=P(90,0);g+=`<circle cx="${nx}" cy="${ny}" r="4" fill="#fff"/><text x="${nx+8}" y="${ny-4}" fill="#EEF0FA" font-size="12.5">North Pole 90°N</text>`;
+ g+=`<defs><marker id="ga" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EEF0FA"/></marker></defs>`;
+ g+=`<text x="14" y="${H-14}" fill="#A6AECB" font-size="12.5">Latitude = north or south of the equator. Longitude = east or west of Greenwich.</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Globe showing the equator, Greenwich and Pune's latitude and longitude"><rect width="${W}" height="${H}" fill="#0A1030"/>${g}</svg>`;
 }
 function figRashi(){
  const W=520,H=520,c=260,R1=245,R2=170,R3=110;let g="";
@@ -387,6 +421,7 @@ function tbl(head,rows){return `<div class="tbl"><table><thead><tr>${head.map(h=
 function extra(g){
  if(g.fig==="sapta")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figSapta()}</div></div><div>${tbl(["#","Indian name","Western name","Greek"],SAPTA.map((s,i)=>[i+1,`<b>${s[0]}</b> · ${s[1]}${i===5?" (with Arundhati)":""}`,s[2]+(i===5?" (with Alcor)":""),s[3]]))}<p class="figcap">Kratu and Pulaha form the bowl's outer edge and point to Dhruva. Saptarishi rises in the north-east late in the evening; by February it is up by about 9 pm.</p></div></div>`;
  if(g.fig==="rashi")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figRashi()}</div></div><div>${tbl(["#","Rashi","Western","Picture"],RASHI.map((r,i)=>[i+1,`<span class="sym">${r[4]}</span> <b>${r[0]}</b> · ${r[1]}`,r[2],r[3]]))}<p class="figcap">The rashis are the band of sky the Sun, Moon and planets travel through. See them in the real sky on the <a href="nakshatra-map.html">sky map</a>.</p></div></div>`;
+ if(g.fig==="globe")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figGlobe()}</div></div><div>${tbl(["Place","Latitude","Longitude"],[["Pune","18.5° N","73.9° E"],["Delhi","28.6° N","77.2° E"],["London (Greenwich)","51.5° N","0°"],["North Pole","90° N","any"],["Equator","0°","any"]])}<p class="figcap">In Level 2, latitude becomes declination (Dec) and longitude becomes right ascension (RA), measured in hours instead of degrees.</p></div></div>`;
  if(g.fig==="sphere")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figSphere()}</div><p class="figcap">Watch it turn on the <a href="sky-3d.html">3D sky</a> page, which also shows how an equatorial mount follows the stars.</p></div><div>${tbl(["Object","RA (approx.)","Dec (approx.)"],RADEC)}</div></div>`;
  if(g.tbl==="dso")return `<div style="margin:6px 0 10px">${tbl(["Object","Where","What to look for"],DSO)}</div>`;
  return "";
@@ -399,6 +434,7 @@ ${l.groups.map(g=>`<div class="grp"><h3>${g.t}<small>week ${g.w}</small></h3>${g
 
 $("#weeklist").innerHTML=WK.map(([n,d,lv,tasks,done])=>`<div class="wk" id="wk${n}" style="--c:${lvColor(lv)}"><div class="d"><b>${n<13?"Week "+n:"Test"}</b>${d}<br><small>${lv==="F"?"Final":"Level "+lv.slice(1)}</small></div><div class="m"><ul>${tasks.map(t=>`<li>${t}</li>`).join("")}</ul><div class="dn"><b>Done when:</b> ${done}</div><label class="wdone"><input type="checkbox" data-id="wk${n}"${S["wk"+n]?" checked":""}> Week done (Sunday review)</label></div></div>`).join("");
 
+$("#logrows").innerHTML=LOG.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="white-space:nowrap">${r[2]}</td></tr>`).join("");
 $("#finalrows").innerHTML=FINAL.map(([id,p,w,m])=>`<tr><td><b>${p}</b></td><td>${w}</td><td>${m}</td><td><input type="checkbox" aria-label="${p} passed" data-id="${id}"${S[id]?" checked":""}></td></tr>`).join("");
 
 /* current week */
