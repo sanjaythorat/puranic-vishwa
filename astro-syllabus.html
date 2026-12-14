@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>खगोल अभ्यासक्रम · Swayam's Astronomy Quest</title>
+<meta name="description" content="A 12-week astronomy learning plan for a young stargazer in Pune: nakshatras, rashis, Saptarishi, sky coordinates, telescope skills, planets, Moon and deep sky, with a week-by-week plan, checklists and tests.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--ok:#2E7D4F;--l1:#C4610A;--l2:#0A8FA3;--l3:#7A4FD0;--l4:#2E7D4F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD49A;--l1:#FF9F43;--l2:#4FD8E8;--l3:#C9A6FF;--l4:#6BD49A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD49A;--l1:#FF9F43;--l2:#4FD8E8;--l3:#C9A6FF;--l4:#6BD49A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:70ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:44px 0 6px;scroll-margin-top:12px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+h3{font-size:1.15rem;margin:22px 0 6px}
+.sub{margin:0 0 12px;max-width:72ch}
+a{color:var(--link)}
+.muted{color:var(--muted);font-size:15px}
+/* top dashboard */
+.dash{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:22px}
+@media(max-width:820px){.dash{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.now .tag{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;font-size:13.5px;border-radius:999px;padding:1px 10px}
+.now h3{margin:8px 0 4px;font-size:1.3rem}
+.now ul{margin:6px 0 0;padding-left:20px}
+.now li{margin:0 0 4px}
+.now .done{margin-top:10px;font-size:15px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:10px;font-size:15px}
+.bar .t{height:12px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:999px;width:0;transition:width .3s}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.total{font-size:1.6rem;font-weight:700;margin:0 0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+button.b:hover{border-color:var(--accent)}
+/* steps how it works */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;margin-bottom:6px}
+.step p{margin:0;font-size:15.5px}
+.rule{background:#FFE7E0;color:#7A1A00;border:1px solid #F0B4A0;border-radius:12px;padding:10px 14px;margin:14px 0 0;max-width:76ch}
+:root[data-theme="dark"] .rule{background:#3A1A16;color:#FFC9B8;border-color:#7A3A2A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rule{background:#3A1A16;color:#FFC9B8;border-color:#7A3A2A}}
+ul.plain{max-width:76ch;padding-left:20px;margin:8px 0 0}
+ul.plain li{margin:0 0 6px}
+/* levels overview */
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.lv{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;display:block}
+.lv:hover{box-shadow:0 6px 18px rgba(11,18,48,.15)}
+.lv .k{font-size:13.5px;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lv h3{margin:2px 0 4px}
+.lv p{margin:0;font-size:15px}
+.lv .rw{margin-top:8px;font-size:14px;color:var(--muted)}
+/* week timeline */
+.weeks{display:flex;flex-direction:column;gap:8px}
+.wk{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;overflow:hidden}
+.wk .d{padding:10px 10px;background:var(--chip);font-size:14px;line-height:1.3}
+.wk .d b{display:block;font-size:1.05rem}
+.wk .m{padding:10px 14px}
+.wk .m ul{margin:0;padding-left:18px}
+.wk .m li{margin:0 0 3px;font-size:15.5px}
+.wk .m .dn{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.wk .m .dn b{color:var(--ink)}
+.wk.cur{box-shadow:0 0 0 2px var(--accent) inset}
+.wk.cur .d{background:var(--accent);color:var(--bg)}
+.wk label.wdone{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;margin-top:6px;cursor:pointer}
+.wk.ok{opacity:.72}
+/* checklists */
+.lvhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:3px solid var(--c);padding-bottom:6px;margin:48px 0 10px;scroll-margin-top:12px}
+.lvhead h2{margin:0;font-size:1.5rem}
+.lvhead h2 span{font-size:.62em;color:var(--muted);font-weight:400;margin-left:6px}
+.lvhead .p{margin-left:auto;font-weight:700;color:var(--c)}
+.goal{margin:0 0 10px;max-width:76ch}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+.grp h3{margin:2px 0 6px;font-size:1.08rem;display:flex;justify-content:space-between;gap:8px}
+.grp h3 small{color:var(--muted);font-weight:400;font-size:.85em;white-space:nowrap}
+.grp .note{font-size:15px;color:var(--muted);margin:0 0 6px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px dashed var(--line);cursor:pointer}
+.ck:first-of-type{border-top:0}
+.ck input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ok);cursor:pointer}
+.ck span{font-size:16px}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(127,140,180,.6)}
+.ck .wtag{font-size:12.5px;color:var(--muted);background:var(--chip);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap;text-decoration:none;display:inline-block}
+.test{border:2px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--panel);margin:6px 0 0}
+.test h3{margin:0 0 4px;color:var(--c)}
+.test p{margin:0}
+.test .pass{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-size:15px}
+.test input[type=date]{font:inherit;font-size:14.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 6px}
+.stamp{display:none;font-weight:700;color:var(--ok)}
+.test.passed .stamp{display:inline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.fig{background:#0A1030;border-radius:12px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 2px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+tr:last-child td{border-bottom:0}
+.sym{font-size:1.2em}
+/* final test */
+.final td:last-child{white-space:nowrap}
+.final td input{width:20px;height:20px;accent-color:var(--ok)}
+.notes{font-size:14.5px;color:var(--muted);max-width:78ch;margin-top:26px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.toc a{font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.toc a:hover{border-color:var(--accent)}
+@media print{
+ .sitenav,.tools,.toc,button{display:none!important}
+ body{background:#fff;color:#000;font-size:12pt}
+ .card,.grp,.wk,.lv,.step,.test,.tbl{break-inside:avoid;background:#fff}
+ .fig{background:#0A1030;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .lvhead{break-before:page}
+}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html" aria-current="page">खगोल अभ्यासक्रम · Learning plan</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>स्वयमचा खगोल अभ्यासक्रम<small>Swayam's astronomy quest · 12 weeks to a new telescope</small></h1>
+<p class="lead">Four levels, one test each, then the final telescope test. Every week below says exactly what to do and how Dad checks it. Tick things off as you go; your ticks are saved in this browser.</p>
+<nav class="toc" aria-label="On this page"><a href="#now">This week</a><a href="#how">How it works</a><a href="#weeks">Week-by-week plan</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#final">Final test</a><a href="#dad">Notes for Dad</a></nav>
+
+<div class="dash" id="now">
+ <div class="card now" id="nowcard"></div>
+ <div class="card">
+  <p class="total" id="total">0%</p>
+  <div class="bars" id="bars"></div>
+  <div class="tools"><button class="b" id="print">Print the plan</button><button class="b" id="export">Save progress to a file</button><button class="b" id="import">Load progress</button><button class="b" id="reset">Clear all ticks</button><input type="file" id="file" accept="application/json" hidden></div>
+ </div>
+</div>
+
+<h2 class="sec" id="how">हे कसे चालते<span>How it works</span></h2>
+<div class="steps">
+ <div class="step"><div class="n">1</div><p><b>3 sky sessions a week,</b> 30–45 minutes each: Friday, Saturday and one weekday.</p></div>
+ <div class="step"><div class="n">2</div><p><b>2 indoor sessions a week,</b> 20 minutes each, with Stellarium, a notebook or a book.</p></div>
+ <div class="step"><div class="n">3</div><p><b>Sunday review with Dad,</b> 15 minutes: show the week's "Done when" items and tick them off.</p></div>
+ <div class="step"><div class="n">4</div><p><b>Pass each level's Dad test,</b> then the final test. The new telescope comes after that.</p></div>
+</div>
+<p class="rule"><b>Sun rule:</b> never point a telescope, binoculars or your eyes at the Sun. Breaking this rule restarts the level.</p>
+<ul class="plain">
+ <li><b>Log it or it didn't happen.</b> Every observation goes in the logbook: date, time, object, eyepiece, sky (clear or hazy), what I saw, sketch.</li>
+ <li><b>Cloudy night?</b> Do that week's indoor tasks with <a href="https://stellarium.org/">Stellarium</a> or the <a href="nakshatra-map.html">sky map</a> on this site.</li>
+ <li><b>School nights end at 9:30 pm.</b> Late-night and early-morning sessions are for weekends and holidays.</li>
+ <li><b>Fast track:</b> indoor tasks can be done faster, but sky tasks need real nights, so the shortest honest path is about 5 weeks.</li>
+</ul>
+
+<h2 class="sec">चार स्तर<span>The four levels</span></h2>
+<div class="levels" id="levels"></div>
+
+<h2 class="sec" id="weeks">आठवड्याचे नियोजन<span>Week-by-week plan · 15 Dec 2026 to 15 Mar 2027</span></h2>
+<p class="sub">Each week's tasks link to the full checklists below. Tick "Week done" at the Sunday review.</p>
+<div class="weeks" id="weeklist"></div>
+
+<div id="levelsDetail"></div>
+
+<h2 class="sec" id="final">अंतिम परीक्षा<span>Final telescope test · 9–15 March 2027</span></h2>
+<p class="sub">Pass all six parts. Any part can be retried after a week.</p>
+<div class="tbl final"><table><thead><tr><th>Part</th><th>What Swayam does</th><th>Pass mark</th><th>Passed</th></tr></thead><tbody id="finalrows"></tbody></table></div>
+<p class="sub" style="margin-top:10px">After passing, Dad buys the telescope Swayam chose in his telescope report, if Dad agrees with his reasons.</p>
+
+<h2 class="sec" id="dad">पालकांसाठी<span>Notes for Dad</span></h2>
+<ul class="plain">
+ <li><b>Keep it a quest, not homework:</b> praise the hunting and noticing more than the ticking off.</li>
+ <li><b>Sky events to plan around:</b> Ursid meteors around 22 Dec; Quadrantids around 3–4 Jan 2027; Makar Sankranti on 14 Jan; Jupiter and Mars at their best around February 2027. Saturn sinks into the evening twilight by March, so see it early. Check dates on the <a href="meteor-showers.html">meteor showers</a> and <a href="moon-eclipses.html">Moon</a> pages.</li>
+ <li><b>Weather:</b> December to February is Pune's clearest season. Use the <a href="dark-sky.html">dark-sky page</a> for a darker site on one weekend.</li>
+ <li><b>Logbook:</b> a plain notebook works. Columns: date, time, object, eyepiece, sky, what I saw, sketch.</li>
+ <li><b>The reward:</b> the telescope report teaches why aperture, weight and ease of use matter. A 6" Dobsonian is light enough for him to carry and point alone; most 8" and 10" Dobsonians are a two-person carry. See the <a href="optics.html">optics</a> and <a href="telescopes.html">telescope</a> pages for background.</li>
+</ul>
+<p class="notes">Positions are approximate (J2000, rounded). Nakshatra and rashi names follow the sidereal (Lahiri) zodiac used on the <a href="nakshatra-map.html">sky map</a>. Saptarishi names follow the most common Indian identification of the seven stars; some texts order them differently.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="astroSyllabus.v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- content ---------- */
+const LV=[
+{id:"L1",n:1,c:"--l1",mr:"आकाश ओळख",en:"Know the sky",weeks:"Weeks 1–3",reward:"Red torch and a star chart of his own",
+ goal:"Find your way around the whole evening sky without an app, and know all 27 nakshatras, the 12 rashis and the 7 Saptarishi stars.",
+ groups:[
+ {t:"Saptarishi: the seven stars",w:1,fig:"sapta",items:[
+  ["sap1","Draw Saptarishi and write both names beside each star (see the table)"],
+  ["sap2","Show how Kratu and Pulaha point to Dhruva (Polaris)"],
+  ["sap3","Find Vasishtha and Arundhati (Mizar and Alcor) by eye, and tell their story"]]},
+ {t:"Nakshatras: the remaining 12",w:"1–2, 8",note:"Already known: Ashwini to Swati (15). Evening ones first; the pre-dawn group waits for week 8.",items:[
+  ["nk1","Evening, after sunset: Shravana (Altair), Dhanishta (Delphinus), Shatabhisha (in Kumbha)",1],
+  ["nk2","Evening: Purva Bhadrapada and Uttara Bhadrapada (the four stars of the Pegasus square), Revati",2],
+  ["nk3","Pre-dawn: Vishakha, Anuradha, Jyeshtha (Antares), Mula, Purva Ashadha, Uttara Ashadha. Learn them in Stellarium now, see them for real in week 8",8],
+  ["nk4","Say all 27 in order, and name the rashi each one falls in",8],
+  ["nk5","Bonus: Abhijit (Vega)",2]]},
+ {t:"The 12 rashis (zodiac signs)",w:"2, 5, 8",fig:"rashi",items:[
+  ["ra1","Say all 12 in order, with Indian and Western names",2],
+  ["ra2","Draw each one twice: its star stick-figure and its picture",2],
+  ["ra3","Evening sky now: find Kumbha, Meena, Mesha, Vrishabha, Mithuna, Karka",2],
+  ["ra4","Late evening and pre-dawn (Feb): find Simha, Kanya, Tula, Vrishchika, Dhanu. Makara is too close to the Sun to see now",8],
+  ["ra5","Write down which rashi each planet is in tonight",5],
+  ["ra6","Explain why the Sun enters Makara on Makar Sankranti (14 Jan)",5]]},
+ {t:"Constellations of the winter sky",w:3,items:[
+  ["co1","Orion (Mriga), Taurus, Gemini, Auriga, Canis Major, Canis Minor, Perseus, Cassiopeia, Andromeda, Pegasus",3],
+  ["co2","Late evening: Leo rising in the east, Saptarishi low in the north-east",3],
+  ["co3","Draw each one from memory, with its brightest star named",3]]},
+ {t:"15 bright stars and their colours",w:3,items:[
+  ["st1","Sirius, Canopus (low in the south, Feb evenings), Rigel, Betelgeuse, Procyon, Capella, Aldebaran, Pollux, Castor, Regulus, Dhruva, Vega, Altair, Deneb, Fomalhaut",3],
+  ["st2","Sort them by colour: blue-white, white, yellow, orange, red",3]]},
+ {t:"Star-hop by eye",w:3,items:[
+  ["sh1","Saptarishi's two pointer stars to Dhruva",1],
+  ["sh2","Orion's belt down-left to Sirius, and up-right to Aldebaran and the Pleiades",3],
+  ["sh3","Castor and Pollux to the Beehive cluster (Pushya)",3]]},
+ {t:"Moon diary",w:"1–4",items:[
+  ["mo1","Draw the Moon every clear night for 4 weeks; write the phase and the tithi under each drawing",1],
+  ["mo2","Note which nakshatra it is in each night, and how far it moved",1]]},
+ {t:"Explain to Dad",w:"2–3",items:[
+  ["ex1","Why the Moon has phases (ball and torch in a dark room)",2],
+  ["ex2","Why stars twinkle and planets don't",3],
+  ["ex3","Why stars have different colours (blue is hot, red is cooler)",3]]}
+ ],
+ test:"Dad points at 20 random stars, nakshatras and constellations; Swayam names at least 18 and finds Dhruva and Sirius in under a minute each. He draws Saptarishi with all 14 names and says the 12 rashis in order from memory."},
+{id:"L2",n:2,c:"--l2",mr:"दुर्बीण",en:"Master your telescope",weeks:"Weeks 4–6",reward:"A Moon filter or a new eyepiece",
+ goal:"Run the 70 mm telescope alone and find objects by their sky address. These skills carry straight over to any bigger telescope.",
+ groups:[
+ {t:"Know the telescope",w:4,items:[
+  ["te1","Name every part: objective lens, tube, focuser, eyepieces, Barlow lens, finder, mount, RA and Dec axes, slow-motion cables, counterweight",4],
+  ["te2","Work out magnification: 700 mm ÷ eyepiece focal length, for each eyepiece, with and without the Barlow",4],
+  ["te3","Learn the limit: about 2× the aperture in mm, so about 140× for 70 mm. Explain why going higher looks bigger but blurrier",4],
+  ["te4","Align the finder in daylight on a distant tower top (never near the Sun)",4]]},
+ {t:"Sky coordinates: RA and Dec",w:"5–6",fig:"sphere",note:"The sky has an address system, like latitude and longitude on Earth. The equatorial mount is built around it.",items:[
+  ["rd1","Celestial sphere: on a real ball, mark the north celestial pole (near Dhruva), the south pole and the celestial equator",5],
+  ["rd2","Declination (Dec) is like latitude: 0° on the celestial equator, +90° at the north pole, −90° at the south pole",5],
+  ["rd3","Right ascension (RA) is like longitude, measured in hours from 0h to 24h because the sky turns once a day. 1 hour = 15°",5],
+  ["rd4","Explain why Dhruva stays still while other stars circle it, and why it sits 18.5° above Pune's northern horizon (Pune's latitude)",5],
+  ["rd5","Explain why stars rise in the east and set in the west, moving 15° every hour",5],
+  ["rd6","Find the ecliptic in Stellarium: the Sun's yearly path through the 12 rashis",5],
+  ["rd7","Look up the 5 objects in the table in Stellarium and say roughly where each is",6],
+  ["rd8","On the mount: the RA axis follows a star across the sky, the Dec axis moves north and south",6]]},
+ {t:"Use the mount",w:"5–6",items:[
+  ["mt1","Set up: level the tripod, point the polar axis at Dhruva, tilt it to 18.5°, balance the tube with the counterweight",5],
+  ["mt2","Keep a planet in view for 2 minutes using only the slow-motion cables",6],
+  ["mt3","Telescope care: dust caps on, never touch a lens, let it cool 15 minutes outside, pack it away himself",6]]}
+ ],
+ test:"From the box to the first object in focus in under 15 minutes, alone; then find 5 objects Dad names within 30 minutes. Explain RA and Dec on a ball, and why Dhruva sits 18.5° up."},
+{id:"L3",n:3,c:"--l3",mr:"ग्रह, चंद्र आणि दूरचे आकाश",en:"Planets, Moon and deep sky",weeks:"Weeks 7–9",reward:"A visit to IUCAA or a planetarium",
+ goal:"Find and sketch planets, Moon features, clusters, nebulae and galaxies by star-hopping, without help.",
+ groups:[
+ {t:"Planets",w:"7–9",items:[
+  ["pl1","Saturn: the rings, the gap between rings and planet, and Titan. See it early in the evening, low in the west; it is gone by March",7],
+  ["pl2","Jupiter: the two main cloud bands; sketch its four big moons on 5 different nights and show how they moved",9],
+  ["pl3","Mars: its colour and size; best around February 2027",9],
+  ["pl4","Venus: in the pre-dawn sky; sketch its phase",8]]},
+ {t:"10 Moon features",w:7,note:"Best on half-Moon to gibbous nights, near the line between light and dark (the terminator).",items:[
+  ["mf1","Mare Tranquillitatis (Apollo 11 landed here), Mare Serenitatis, Mare Crisium, Mare Imbrium",7],
+  ["mf2","Craters Tycho (with bright rays), Copernicus, Plato, Clavius",7],
+  ["mf3","The Apennine mountains",7],
+  ["mf4","Explain why craters look sharpest near the terminator",7]]},
+ {t:"12 deep-sky targets, found by star-hopping",w:"7–9",tbl:"dso",items:[
+  ["ds1","Pleiades (Krittika), Hyades, Orion Nebula, Andromeda Galaxy",7],
+  ["ds2","Beehive (Pushya), M35, M36–M37–M38, M41",8],
+  ["ds3","Double Cluster, Mizar and Alcor, Castor (split it), Albireo",9]]}
+ ],
+ test:"25 log entries, 8 sketches (Moon, Jupiter's moons, a cluster), and all 12 deep-sky targets found by himself."},
+{id:"L4",n:4,c:"--l4",mr:"शोधा आणि समजवा",en:"Explore and explain",weeks:"Weeks 10–12",reward:"The new telescope, after the final test",
+ goal:"Understand why things in the sky look the way they do, and teach others.",
+ groups:[
+ {t:"One science idea a week, explained to the family in 5 minutes",w:"10–11",items:[
+  ["sc1","How big is the solar system? Walk a scale model in the society garden: if the Sun is a football, Earth is a peppercorn about 25 m away",10],
+  ["sc2","What is a light-year? Light from the Moon takes about 1 second, the Sun 8 minutes, Sirius 9 years, Andromeda 2.5 million years",10],
+  ["sc3","Life of a star: nebula (like M42), star, red giant (like Betelgeuse), and how big stars end",11],
+  ["sc4","How a telescope works: why a bigger lens or mirror shows fainter things, and why magnification is not the main thing",11],
+  ["sc5","Eclipses: why we don't get one every month (Rahu and Ketu on the Moon page)",11]]},
+ {t:"Make something",w:"10–11",items:[
+  ["mk1","A planisphere (rotating star wheel) for Pune, or a Moon-phase flip book",10],
+  ["mk2","A poster of the 27 nakshatras and 12 rashis in a circle",11]]},
+ {t:"Indian astronomy",w:11,items:[
+  ["in1","Aryabhata: said the Earth spins, and gave a value of pi",11],
+  ["in2","Varahamihira and Bhaskaracharya: one fact about each (see the astronomers page)",11],
+  ["in3","Visit IUCAA or a planetarium in Pune and write down 5 things learned",11]]},
+ {t:"Read",w:"10–12",items:[
+  ["rb1","The Stars: A New Way to See Them by H. A. Rey",10],
+  ["rb2","Turn Left at Orion by Consolmagno and Davis (with Dad)",12]]},
+ {t:"Teach",w:12,items:[
+  ["tc1","Give a 20-minute sky tour in the society garden: 5 constellations by eye and 3 objects through the telescope",12]]},
+ {t:"The telescope report",w:12,items:[
+  ["tr1","Compare 3 telescopes (for example a 6\" Dobsonian, an 8\" Dobsonian and a Seestar): aperture, focal length, highest useful magnification, weight, price",12],
+  ["tr2","Write what each would show that the 70 mm can't, and pick one with reasons",12]]}
+ ],
+ test:"The sky tour, with Dad watching, and the telescope report."}
+];
+
+const WK=[
+[1,"15–21 Dec","L1",["Learn the 7 Saptarishi stars, Indian and Western names","Use the pointer stars to find Dhruva","Find Shravana, Dhanishta and Shatabhisha after sunset","Start the Moon diary"],"Draws Saptarishi with all 14 names; points out the 3 nakshatras"],
+[2,"22–28 Dec","L1",["Find Purva Bhadrapada, Uttara Bhadrapada and Revati","Learn the 12 rashis in order with their symbols","Draw the 6 evening rashis (Kumbha to Karka)","Watch for Ursid meteors on 22 Dec","Explain Moon phases with a ball and a torch"],"Says the 12 rashis in order; 6 drawings; the phases demo"],
+[3,"29 Dec–4 Jan","L1",["Learn the 10 winter constellations","Learn the 15 bright stars and their colours","Do the 3 star-hops","Watch for Quadrantid meteors on 3–4 Jan","Explain twinkling and star colours"],"Level 1 Dad test passed (pre-dawn items wait for week 8)"],
+[4,"5–11 Jan","L2",["Name every telescope part","Work out magnification for each eyepiece","Align the finder in daylight"],"Labels a parts sketch; sums correct; finder hits the target"],
+[5,"12–18 Jan","L2",["Learn RA and Dec on a ball","Find out why Dhruva sits 18.5° up in Pune","Set up the mount and point its polar axis at Dhruva","Link Makar Sankranti (14 Jan) to the Sun entering Makara"],"Explains RA and Dec on a ball; mount set up correctly"],
+[6,"19–25 Jan","L2",["Look up RA and Dec of 5 objects in Stellarium and find them","Keep a planet in view for 2 minutes with the slow-motion cables","Practise telescope care"],"Level 2 Dad test passed"],
+[7,"26 Jan–1 Feb","L3",["On half-Moon to gibbous nights, find the 10 Moon features","See Saturn early in the evening","Star-hop to 4 deep-sky targets"],"5 Moon features sketched; Saturn logged; 4 targets logged"],
+[8,"2–8 Feb","L3",["One early weekend morning: the Scorpius and Sagittarius nakshatras, the last 5 rashis and Venus's phase","Star-hop to 4 more deep-sky targets"],"All 27 nakshatras seen; Venus sketched; 8 targets logged"],
+[9,"9–15 Feb","L3",["Track Jupiter's 4 moons on 5 nights","Observe Mars","Find the last 4 deep-sky targets"],"Level 3 Dad test passed"],
+[10,"16–22 Feb","L4",["Science ideas 1–2: walk the scale model, work out light-years","Start the planisphere or the nakshatra poster"],"Two family talks given; project half done"],
+[11,"23 Feb–1 Mar","L4",["Science ideas 3–5","Indian astronomers","Visit IUCAA or a planetarium (IUCAA usually opens around National Science Day, 28 Feb; check dates)"],"Three more talks; 5 facts from the visit; project finished"],
+[12,"2–8 Mar","L4",["Write the telescope report","Give the sky tour in the society garden"],"Level 4 Dad test passed"],
+[13,"9–15 Mar","F",["Final telescope test: all six parts"],"All six parts passed"]
+];
+const WSTART=Date.UTC(2026,11,15); // 15 Dec 2026
+
+const SAPTA=[["Kratu","क्रतु","Dubhe","α",11.062,61.75,1.8],["Pulaha","पुलह","Merak","β",11.031,56.38,2.4],["Pulastya","पुलस्त्य","Phecda","γ",11.897,53.69,2.4],["Atri","अत्रि","Megrez","δ",12.257,57.03,3.3],["Angiras","अंगिरस","Alioth","ε",12.900,55.96,1.8],["Vasishtha","वसिष्ठ","Mizar","ζ",13.399,54.93,2.2],["Marichi","मरीचि","Alkaid","η",13.792,49.31,1.9]];
+const RASHI=[["Mesha","मेष","Aries","Ram","♈"],["Vrishabha","वृषभ","Taurus","Bull","♉"],["Mithuna","मिथुन","Gemini","Twins","♊"],["Karka","कर्क","Cancer","Crab","♋"],["Simha","सिंह","Leo","Lion","♌"],["Kanya","कन्या","Virgo","Maiden","♍"],["Tula","तूळ","Libra","Scales","♎"],["Vrishchika","वृश्चिक","Scorpius","Scorpion","♏"],["Dhanu","धनु","Sagittarius","Archer","♐"],["Makara","मकर","Capricornus","Sea-goat","♑"],["Kumbha","कुंभ","Aquarius","Water-carrier","♒"],["Meena","मीन","Pisces","Fish","♓"]];
+const RADEC=[["Dhruva (Polaris)","3h","+89°"],["Andromeda Galaxy","0h 43m","+41°"],["Pleiades","3h 47m","+24°"],["Betelgeuse","5h 55m","+7°"],["Sirius","6h 45m","−17°"]];
+const DSO=[["Pleiades (M45, Krittika)","Taurus","Count the stars: more than by eye"],["Hyades","Taurus","V-shape around Aldebaran"],["Orion Nebula (M42)","Orion's sword","Glowing cloud with 4 Trapezium stars"],["Andromeda Galaxy (M31)","Andromeda","Oval glow; its light left 2.5 million years ago"],["Beehive (M44, Pushya)","Cancer","A swarm of stars"],["M35","Gemini","Cluster near Castor's feet"],["M36, M37, M38","Auriga","Three clusters in a row"],["M41","Below Sirius","Cluster with an orange star"],["Double Cluster","Perseus","Two clusters side by side"],["Mizar and Alcor","Saptarishi","Double; Mizar splits again in the telescope"],["Castor","Gemini","Challenge: split it into two stars"],["Albireo","Cygnus, early evening","Gold and blue pair"]];
+const FINAL=[["fq","Sky quiz","Name stars, nakshatras, rashis, Saptarishi stars, constellations and planets Dad points to, and give the rough RA and Dec of 3 of them","25 of 30"],["fs","Setup","Box to first object in focus, alone","Under 15 minutes"],["fh","Hunt","Find objects Dad picks from the Level 3 list","5 in 30 minutes"],["fl","Logbook","Dated entries and sketches","40 entries, 10 sketches"],["fe","Explain","Explain 3 of the Level 4 science ideas in his own words","Dad understands all 3"],["fc","Care","Packs away, dust caps on, no lens touched, Sun rule kept all along","Every time"]];
+
+/* ---------- figures ---------- */
+function figSapta(){
+ const W=520,H=395,cx=12.43,cd=55.5,sy=19,k=15*Math.cos(cd*Math.PI/180)*sy*0.76;
+ const pts=SAPTA.map(s=>[245-(s[4]-cx)*k,215-(s[5]-cd)*sy]);
+ let line=`<polyline points="${[1,2,3,0,1].map(i=>pts[i].join(",")).join(" ")}" fill="none" stroke="#5D6AA6" stroke-width="2"/><polyline points="${[3,4,5,6].map(i=>pts[i].join(",")).join(" ")}" fill="none" stroke="#5D6AA6" stroke-width="2"/>`;
+ const [bx,by]=pts[1],[ax,ay]=pts[0],dx=ax-bx,dy=ay-by,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,t=(ay-30)/-uy,ex=ax+ux*t,ey=30;
+ line+=`<line x1="${ax+ux*9}" y1="${ay+uy*9}" x2="${ex-ux*7}" y2="${ey-uy*7}" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="5 5"/><circle cx="${ex}" cy="${ey}" r="4.5" fill="#FFF7D6"/><text x="${ex-10}" y="${ey+5}" text-anchor="end" fill="#FFD166" font-size="14">ध्रुव Dhruva (Polaris)</text>`;
+ const pos=["r","r","b","t","t","b","r"];
+ const stars=SAPTA.map((s,i)=>{const [x,y]=pts[i],r=Math.max(2.5,7-s[6]*1.4),p=pos[i];
+  const tx=p==="r"?x+12:x,anc=p==="r"?"start":"middle",ty=p==="r"?y-2:p==="b"?y+22:y-26;
+  const sub=i===5?"ζ Mizar + Alcor":s[3]+" "+s[2];
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFFFFF"/><text x="${tx}" y="${ty}" text-anchor="${anc}" fill="#FFE9B0" font-size="14" font-weight="700">${s[1]} ${s[0]}</text><text x="${tx}" y="${ty+15}" text-anchor="${anc}" fill="#A6AECB" font-size="12.5">${sub}</text>`}).join("");
+ const [mx,my]=pts[5];
+ const alc=`<circle cx="${mx+6}" cy="${my-8}" r="1.8" fill="#DDE6FF"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Saptarishi with Indian and Western star names"><rect width="${W}" height="${H}" fill="#0A1030"/>${line}${stars}${alc}<text x="12" y="${H-12}" fill="#7F8AB4" font-size="12">Looking north-east, late evening. Pointers: Pulaha → Kratu → Dhruva</text></svg>`;
+}
+function figRashi(){
+ const W=520,H=520,c=260,R1=245,R2=170,R3=110;let g="";
+ for(let i=0;i<12;i++){const a0=(-90-i*30)*Math.PI/180,a1=(-90-(i+1)*30)*Math.PI/180,am=(a0+a1)/2;
+  const p=(r,a)=>[c+r*Math.cos(a),c+r*Math.sin(a)];
+  const [x0,y0]=p(R1,a0),[x1,y1]=p(R1,a1),[x2,y2]=p(R3,a1),[x3,y3]=p(R3,a0);
+  g+=`<path d="M${x0} ${y0}A${R1} ${R1} 0 0 0 ${x1} ${y1}L${x2} ${y2}A${R3} ${R3} 0 0 1 ${x3} ${y3}Z" fill="${i%2?"#141B3C":"#1B2450"}" stroke="#2C3566"/>`;
+  const [sx,sy]=p((R1+R2)/2+4,am),[nx,ny]=p((R2+R3)/2+2,am);
+  g+=`<text x="${sx}" y="${sy-4}" text-anchor="middle" fill="#FFD166" font-size="26">${RASHI[i][4]}</text><text x="${sx}" y="${sy+16}" text-anchor="middle" fill="#A6AECB" font-size="11.5">${RASHI[i][2]}</text>`;
+  g+=`<text x="${nx}" y="${ny-2}" text-anchor="middle" fill="#FFE9B0" font-size="14" font-weight="700">${RASHI[i][1]}</text><text x="${nx}" y="${ny+13}" text-anchor="middle" fill="#C9D4F2" font-size="11.5">${i+1}. ${RASHI[i][0]}</text>`;}
+ g+=`<circle cx="${c}" cy="${c}" r="${R3-6}" fill="#0A1030" stroke="#2C3566"/><text x="${c}" y="${c-8}" text-anchor="middle" fill="#EEF0FA" font-size="16" font-weight="700">१२ राशी</text><text x="${c}" y="${c+12}" text-anchor="middle" fill="#A6AECB" font-size="12.5">27 nakshatras</text><text x="${c}" y="${c+28}" text-anchor="middle" fill="#A6AECB" font-size="12.5">≈ 2¼ in each rashi</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wheel of the 12 rashis in order"><rect width="${W}" height="${H}" fill="#0A1030"/>${g}</svg>`;
+}
+function figSphere(){
+ const W=520,H=450,cx=260,cy=240,R=150;
+ // simple celestial sphere: pole up, equator ellipse, a star with Dec arc, horizon for Pune tilted
+ const ery=34;
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#121A44" stroke="#5D6AA6" stroke-width="1.5"/>`;
+ g+=`<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${ery}" fill="none" stroke="#4FD8E8" stroke-width="2"/><text x="${cx-R+4}" y="${cy-ery-6}" fill="#4FD8E8" font-size="13">celestial equator · Dec 0°</text>`;
+ // lines of RA (meridians) as ellipses vertical
+ [0.45,0.85].forEach(f=>g+=`<ellipse cx="${cx}" cy="${cy}" rx="${R*f}" ry="${R}" fill="none" stroke="#2C3566" stroke-width="1"/>`);
+ // dec circle +40
+ const d=40*Math.PI/180,yr=cy-R*Math.sin(d),rx=R*Math.cos(d);
+ g+=`<ellipse cx="${cx}" cy="${yr}" rx="${rx}" ry="${ery*Math.cos(d)}" fill="none" stroke="#C9A6FF" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${cx-rx-6}" y="${yr+4}" text-anchor="end" fill="#C9A6FF" font-size="13">Dec +40°</text>`;
+ // axis
+ g+=`<line x1="${cx}" y1="${cy-R-26}" x2="${cx}" y2="${cy+R+20}" stroke="#FFD166" stroke-width="1.5"/><circle cx="${cx}" cy="${cy-R}" r="5" fill="#FFF7D6"/><text x="${cx+10}" y="${cy-R-10}" fill="#FFD166" font-size="13.5">north celestial pole · ध्रुव · Dec +90°</text><text x="${cx+10}" y="${cy+R+16}" fill="#A6AECB" font-size="12.5">south pole · Dec −90°</text>`;
+ // earth
+ g+=`<circle cx="${cx}" cy="${cy}" r="16" fill="#2B6FD6"/><text x="${cx}" y="${cy+4}" text-anchor="middle" fill="#fff" font-size="10">Earth</text>`;
+ // star at dec 40 with RA marker
+ const sxp=cx+rx*Math.cos(0.6),syp=yr+ery*Math.cos(d)*Math.sin(0.6);
+ g+=`<circle cx="${sxp}" cy="${syp}" r="5.5" fill="#fff"/><text x="${sxp+9}" y="${syp-6}" fill="#EEF0FA" font-size="13">a star: RA 3h, Dec +40°</text>`;
+ // RA arrow along equator
+ g+=`<path d="M ${cx-R*0.2} ${cy+ery-1} Q ${cx+R*0.3} ${cy+ery+4} ${cx+R*0.7} ${cy+ery*0.7}" fill="none" stroke="#FF9F43" stroke-width="2" marker-end="url(#ah)"/><text x="${cx-R*0.35}" y="${cy+ery+24}" fill="#FF9F43" font-size="13">RA counts east in hours: 0h → 24h</text>`;
+ g+=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#FF9F43"/></marker></defs>`;
+ g+=`<text x="14" y="26" fill="#EEF0FA" font-size="14" font-weight="700">Sky address = RA (like longitude) + Dec (like latitude)</text><text x="14" y="${H-14}" fill="#A6AECB" font-size="12.5">From Pune, Dhruva stands 18.5° above the north horizon, equal to Pune's latitude.</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Celestial sphere with right ascension and declination"><rect width="${W}" height="${H}" fill="#0A1030"/>${g}</svg>`;
+}
+
+/* ---------- render ---------- */
+const lvColor=id=>({L1:"var(--l1)",L2:"var(--l2)",L3:"var(--l3)",L4:"var(--l4)",F:"var(--accent)"})[id];
+$("#levels").innerHTML=LV.map(l=>`<a class="lv" href="#${l.id}" style="--c:var(${l.c})"><div class="k">Level ${l.n} · ${l.weeks}</div><h3>${l.mr} · ${l.en}</h3><p>${l.goal}</p><div class="rw">Reward: ${l.reward}</div></a>`).join("");
+
+function tbl(head,rows){return `<div class="tbl"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function extra(g){
+ if(g.fig==="sapta")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figSapta()}</div></div><div>${tbl(["#","Indian name","Western name","Greek"],SAPTA.map((s,i)=>[i+1,`<b>${s[0]}</b> · ${s[1]}${i===5?" (with Arundhati)":""}`,s[2]+(i===5?" (with Alcor)":""),s[3]]))}<p class="figcap">Kratu and Pulaha form the bowl's outer edge and point to Dhruva. Saptarishi rises in the north-east late in the evening; by February it is up by about 9 pm.</p></div></div>`;
+ if(g.fig==="rashi")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figRashi()}</div></div><div>${tbl(["#","Rashi","Western","Picture"],RASHI.map((r,i)=>[i+1,`<span class="sym">${r[4]}</span> <b>${r[0]}</b> · ${r[1]}`,r[2],r[3]]))}<p class="figcap">The rashis are the band of sky the Sun, Moon and planets travel through. See them in the real sky on the <a href="nakshatra-map.html">sky map</a>.</p></div></div>`;
+ if(g.fig==="sphere")return `<div class="two" style="margin:6px 0 10px"><div><div class="fig">${figSphere()}</div><p class="figcap">Watch it turn on the <a href="sky-3d.html">3D sky</a> page, which also shows how an equatorial mount follows the stars.</p></div><div>${tbl(["Object","RA (approx.)","Dec (approx.)"],RADEC)}</div></div>`;
+ if(g.tbl==="dso")return `<div style="margin:6px 0 10px">${tbl(["Object","Where","What to look for"],DSO)}</div>`;
+ return "";
+}
+function ckRow(id,txt,w){return `<label class="ck"><input type="checkbox" data-id="${id}"${S[id]?" checked":""}><span>${txt}${w?`<a class="wtag" href="#wk${w}">week ${w}</a>`:""}</span></label>`}
+$("#levelsDetail").innerHTML=LV.map(l=>`<div class="lvhead" id="${l.id}" style="--c:var(${l.c})"><h2>Level ${l.n} · ${l.mr}<span>${l.en} · ${l.weeks}</span></h2><span class="p" data-lp="${l.id}">0%</span></div>
+<p class="goal"><b>Goal:</b> ${l.goal}</p>
+${l.groups.map(g=>`<div class="grp"><h3>${g.t}<small>week ${g.w}</small></h3>${g.note?`<p class="note">${g.note}</p>`:""}${extra(g)}${g.items.map(it=>ckRow(it[0],it[1],it[2])).join("")}</div>`).join("")}
+<div class="test" style="--c:var(${l.c})" data-test="${l.id}"><h3>Level ${l.n} Dad test</h3><p>${l.test}</p><div class="pass"><label class="ck" style="border:0;padding:0"><input type="checkbox" data-id="test${l.id}"${S["test"+l.id]?" checked":""}><span>Passed</span></label><label>on <input type="date" data-date="test${l.id}" value="${S["d_test"+l.id]||""}"></label><span class="stamp">✓ Reward: ${l.reward}</span></div></div>`).join("");
+
+$("#weeklist").innerHTML=WK.map(([n,d,lv,tasks,done])=>`<div class="wk" id="wk${n}" style="--c:${lvColor(lv)}"><div class="d"><b>${n<13?"Week "+n:"Test"}</b>${d}<br><small>${lv==="F"?"Final":"Level "+lv.slice(1)}</small></div><div class="m"><ul>${tasks.map(t=>`<li>${t}</li>`).join("")}</ul><div class="dn"><b>Done when:</b> ${done}</div><label class="wdone"><input type="checkbox" data-id="wk${n}"${S["wk"+n]?" checked":""}> Week done (Sunday review)</label></div></div>`).join("");
+
+$("#finalrows").innerHTML=FINAL.map(([id,p,w,m])=>`<tr><td><b>${p}</b></td><td>${w}</td><td>${m}</td><td><input type="checkbox" aria-label="${p} passed" data-id="${id}"${S[id]?" checked":""}></td></tr>`).join("");
+
+/* current week */
+function curWeek(){const ist=Date.now()+5.5*3600000;const n=Math.floor((ist-WSTART)/(7*86400000))+1;return n}
+function drawNow(){
+ const n=curWeek(),el=$("#nowcard");
+ if(n<1){el.innerHTML=`<span class="tag">Starts soon</span><h3>Week 1 begins on 15 December 2026</h3><p>Get ready: a notebook for the logbook, a red torch, and Stellarium on the phone or computer.</p>`;mark(1);return}
+ if(n>13){el.innerHTML=`<span class="tag">Plan finished</span><h3>All 12 weeks and the test window are over</h3><p>Check the final test table below. Keep the logbook going with your new telescope.</p>`;return}
+ const w=WK[n-1];
+ el.innerHTML=`<span class="tag">This week · ${w[1]}</span><h3>${n<13?"Week "+n:"Final test week"} · ${w[2]==="F"?"Final test":"Level "+w[2].slice(1)+" · "+LV[+w[2].slice(1)-1].en}</h3><ul>${w[3].map(t=>`<li>${t}</li>`).join("")}</ul><p class="done"><b>Done when:</b> ${w[4]}</p><p class="done"><a href="#wk${n}">See it in the plan</a> · <a href="#${w[2]==="F"?"final":w[2]}">Open the checklist</a></p>`;
+ mark(n);
+}
+function mark(n){document.querySelectorAll(".wk").forEach(e=>e.classList.toggle("cur",e.id==="wk"+n))}
+
+/* progress */
+function prog(){
+ let tot=0,dn=0;const rows=[];
+ LV.forEach(l=>{const ids=l.groups.flatMap(g=>g.items.map(i=>i[0])).concat("test"+l.id);const d=ids.filter(i=>S[i]).length;tot+=ids.length;dn+=d;const p=Math.round(d/ids.length*100);
+  rows.push(`<div class="bar"><span>Level ${l.n}</span><span class="t"><i style="width:${p}%;background:var(${l.c})"></i></span><b>${p}%</b></div>`);
+  const e=document.querySelector(`[data-lp="${l.id}"]`);if(e)e.textContent=`${d} of ${ids.length} done`;
+  const t=document.querySelector(`[data-test="${l.id}"]`);if(t)t.classList.toggle("passed",!!S["test"+l.id]);});
+ const fi=FINAL.map(f=>f[0]),fd=fi.filter(i=>S[i]).length;tot+=fi.length;dn+=fd;const fp=Math.round(fd/fi.length*100);
+ rows.push(`<div class="bar"><span>Final test</span><span class="t"><i style="width:${fp}%;background:var(--accent)"></i></span><b>${fp}%</b></div>`);
+ const wd=WK.filter(w=>S["wk"+w[0]]).length;
+ $("#bars").innerHTML=rows.join("");
+ $("#total").innerHTML=`${Math.round(dn/tot*100)}% <span class="muted" style="font-weight:400">done · ${dn} of ${tot} items · ${wd} of 13 weeks reviewed</span>`;
+ document.querySelectorAll(".wk").forEach(e=>e.classList.toggle("ok",!!S[e.id]));
+}
+
+document.addEventListener("change",e=>{
+ const id=e.target.dataset.id;if(id){S[id]=e.target.checked;if(!S[id])delete S[id];save();prog();}
+ const dt=e.target.dataset.date;if(dt){if(e.target.value)S["d_"+dt]=e.target.value;else delete S["d_"+dt];save();}
+});
+$("#print").onclick=()=>window.print();
+$("#reset").onclick=()=>{if(confirm("Clear every tick on this page?")){S={};save();location.reload()}};
+$("#export").onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="swayam-astronomy-progress.json";a.click();URL.revokeObjectURL(a.href)};
+$("#import").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t)||{};save();location.reload()}catch(err){alert("That file could not be read.")}})};
+drawNow();prog();
+</script>
+</body>
+</html>
