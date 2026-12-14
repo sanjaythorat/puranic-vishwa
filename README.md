@@ -3,6 +3,7 @@
 Interactive pages, all plain static HTML:
 
 - `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date
+- `sky-week.html` – the sky from Pune for the next seven nights: four all-sky maps a night (an hour and three hours after sunset, midnight, two hours before sunrise) marking stars about to set and newly risen stars, nightly Sun and Moon times, the week's highlights (Moon passes, planets, meteors, best dark nights), oppositions, elongations and eclipses ahead; computed live with Astronomy Engine
 - `milky-way.html` – the Milky Way across the zodiac, and a zoomable map of our galaxy from above with the Local Group (pictures hotlinked from Wikimedia Commons, credits on the page); `galaxy.html` now redirects here
 - `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility, and a table of the Marathi star names used on the site with their sources
 - `solar-system.html` (+ `solar-data.js`) – Sun, planets and moons to scale with real photos (hotlinked from Wikimedia Commons; credits on the page)

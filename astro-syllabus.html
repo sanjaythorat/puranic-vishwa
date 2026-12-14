@@ -369,8 +369,8 @@ function figGlobe(){
  const [px,py]=P(18.5,73.9),[ex,ey]=P(0,73.9);
  g+=`<line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="3 3"/><text x="${ex+5}" y="${(py+ey)/2+4}" fill="#FFD166" font-size="12">18.5°</text>`;
  const ux=(px-cx)/R,uy=(py-cy)/R,ax=px+ux*90,ay=py+uy*90;
- g+=`<line x1="${px}" y1="${py}" x2="${ax}" y2="${ay}" stroke="#EEF0FA" stroke-width="2" marker-end="url(#ga)"/><text x="${ax-4}" y="${ay-10}" text-anchor="end" fill="#EEF0FA" font-size="12.5">up from Pune → the sky at Dec +18.5°</text>`;
- g+=`<circle cx="${px}" cy="${py}" r="6" fill="#FFD166" stroke="#0A1030"/><text x="${px-10}" y="${py-10}" text-anchor="end" fill="#FFE9B0" font-size="14" font-weight="700">पुणे Pune 18.5°N, 73.9°E</text>`;
+ g+=`<line x1="${px}" y1="${py}" x2="${ax}" y2="${ay}" stroke="#EEF0FA" stroke-width="2" marker-end="url(#ga)"/><text x="${ax-4}" y="${ay-16}" text-anchor="end" fill="#EEF0FA" font-size="12.5">up from Pune → the sky at Dec +18.5°</text>`;
+ g+=`<circle cx="${px}" cy="${py}" r="6" fill="#FFD166" stroke="#0A1030"/><text x="${px-12}" y="${py+26}" text-anchor="end" fill="#FFE9B0" font-size="14" font-weight="700">पुणे Pune 18.5°N, 73.9°E</text>`;
  const [nx,ny]=P(90,0);g+=`<circle cx="${nx}" cy="${ny}" r="4" fill="#fff"/><text x="${nx+8}" y="${ny-4}" fill="#EEF0FA" font-size="12.5">North Pole 90°N</text>`;
  g+=`<defs><marker id="ga" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EEF0FA"/></marker></defs>`;
  g+=`<text x="14" y="${H-14}" fill="#A6AECB" font-size="12.5">Latitude = north or south of the equator. Longitude = east or west of Greenwich.</text>`;
