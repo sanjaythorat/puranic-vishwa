@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>आजचे आकाश व पंचांग · The Sky from Pune, Next 30 Hours</title>
+<meta name="description" content="The sky over Pune for the next 30 hours: four large zoomable all-sky maps from now on, with the rashis and nakshatras above the horizon, lagna, planets and Moon, plus the day's panchang (vaar, tithi, nakshatra, rashi, month, samvatsara, ritu, ayana, sunrise, sunset, moonrise and moonset).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--set:#D64545;--rise:#2E9B5F;--gold:#9A6A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 8px;scroll-margin-top:12px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+a{color:var(--link)}
+.muted{color:var(--muted)}
+button{font:inherit}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.ctl .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ctl input{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.pill{font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.pill:hover{border-color:var(--accent)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.jump a{font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;line-height:1.3}
+.jump a small{display:block;color:var(--muted);font-size:12.5px}
+/* panchang */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pc h3{margin:0 0 8px;font-size:1.2rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pc h3 span{font-size:.78em;color:var(--muted);font-weight:400}
+.pc dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 12px;margin:0;font-size:15.5px}
+.pc dt{color:var(--muted);font-size:14.5px}
+.pc dd{margin:0}
+.pc dd small{color:var(--muted)}
+.pnote{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:80ch}
+/* maps */
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 22px;scroll-margin-top:64px}
+.mc h3{margin:0;font-size:1.3rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mc h3 span{font-size:.75em;color:var(--muted);font-weight:400}
+.mc .why{margin:2px 0 8px;font-size:14.5px;color:var(--muted)}
+.tnudge{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.tnudge button{font-size:13.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px;cursor:pointer}
+.tnudge button:hover{border-color:var(--accent)}
+.chart{background:#070B1E;border-radius:12px;aspect-ratio:1;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.chart.zoomed{touch-action:none}
+.chart.drag{cursor:grabbing}
+.chart svg{display:block;width:100%;height:100%}
+.zc{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zc button{width:40px;height:40px;border-radius:10px;border:1px solid #3A4580;background:rgba(15,20,48,.85);color:#EEF0FA;font-size:22px;line-height:1;cursor:pointer}
+.zc button:hover{background:#26306A}
+.zl{position:absolute;left:10px;top:10px;font-size:12.5px;color:#A6AECB;background:rgba(15,20,48,.7);border-radius:6px;padding:2px 7px;z-index:2;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:rgba(10,14,40,.95);color:#EEF0FA;border:1px solid #3A4580;border-radius:8px;padding:4px 8px;font-size:13.5px;white-space:nowrap;transform:translate(-50%,-135%);display:none;z-index:3}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 18px;margin-top:12px;font-size:15px}
+.info h4{margin:0 0 3px;font-size:14.5px}
+.info h4.set{color:var(--set)}.info h4.rise{color:var(--rise)}
+.info ul{margin:0;padding-left:18px}
+.info li{margin:0 0 2px}
+.info p{margin:0}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px;border:1px solid currentColor}
+.tag.s{color:var(--set)}.tag.r{color:var(--rise)}.tag.l{color:var(--gold)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted);margin:4px 0 16px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:0 0 5px;font-size:15.5px}
+.when{color:var(--muted);font-size:14px}
+ul.tips{max-width:78ch;padding-left:20px}
+ul.tips li{margin:0 0 6px}
+.notes{font-size:14.5px;color:var(--muted);max-width:80ch;margin-top:26px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html" aria-current="page">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>आजचे आकाश व पंचांग<small>The sky from Pune over the next 30 hours, with the day's panchang</small></h1>
+<p class="lead">Four large maps of the whole sky over Pune at the next four useful times: an hour and three hours after sunset, midnight and two hours before sunrise. Each map lists the rashis and nakshatras above the horizon, the lagna, the planets and the Moon. Red rings mark what is about to set; green rings mark what has just risen. Zoom in with + and −, drag to move around, and shift any map's time.</p>
+
+<div class="ctl">
+ <span class="g">From <input type="datetime-local" id="start" aria-label="Start time (IST)"> <button class="pill" id="now">Now</button></span>
+ <span class="g">Names: <button class="pill" data-lang="mr">मराठी</button><button class="pill" data-lang="en">English</button></span>
+ <span class="g">Lines: <button class="pill" data-opt="lines">On</button></span>
+ <span class="g">Rashis: <button class="pill" data-opt="rashi">On</button></span>
+</div>
+<div class="jump" id="jump"></div>
+
+<h2 class="sec" id="panchang">पंचांग<span>Panchang for Pune (Maharashtra, amanta months, Shaka year)</span></h2>
+<div class="pgrid" id="pgrid"></div>
+<p class="pnote">How these are worked out: tithi, nakshatra and rashi use the sidereal (Lahiri) zodiac, as most Marathi panchangs do, and the day's vaar, tithi and nakshatra are the ones at sunrise. The months are amanta: each begins after amavasya, as in Maharashtra. The <b>lagna</b> is the rashi rising on the eastern horizon; it changes about every two hours, so each map shows its own. The Sun's rashi is a different thing: it changes once a month, at sankranti. Times are calculated, so they can differ by a minute or two from a printed panchang.</p>
+
+<h2 class="sec" id="maps">चार नकाशे<span id="mapsub">Four maps for the next 30 hours</span></h2>
+<p class="sub">How to read a map: the point overhead is in the middle and the horizon is at the edge. Face south and hold the map above your head with S (दक्षिण) at the bottom: east is on your left and west on your right. The dashed gold line is the ecliptic, the path of the Sun, Moon and planets, divided into the 12 rashis. Tap or hover over a dot for its name and how high it is.</p>
+<div class="key"><span><i style="background:#FFD166"></i>Nakshatra star</span><span><i style="background:#FFE9B0"></i>Bright star</span><span><i style="background:transparent;border:2px solid #FF7B7B"></i>Setting soon</span><span><i style="background:transparent;border:2px solid #6BD49A"></i>Just risen</span><span><i style="background:transparent;border:1.5px solid #8FB4FF"></i>Cluster, nebula or galaxy</span></div>
+<div id="maplist"></div>
+
+<h2 class="sec" id="highlights">या ३० तासांत<span>In these 30 hours</span></h2>
+<div class="hl" id="dayhl"></div>
+
+<h2 class="sec" id="month">महिना आणि पुढे<span>This month and coming up</span></h2>
+<div class="hl" id="monthhl"></div>
+
+<h2 class="sec" id="info">लक्षात ठेवा<span>Good to know</span></h2>
+<ul class="tips" id="tips"></ul>
+
+<p class="notes">Star positions and constellation lines from the Hipparcos catalogue via <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (Olaf Frohn, BSD licence). Planets, Moon, Sun, eclipses, panchang elements and rise and set times calculated with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT licence). Meteor shower peaks from the IMO calendar, as on the <a href="meteor-showers.html">meteor showers</a> page. Star positions are for epoch J2000, within half a degree of today's sky. Rashis and nakshatras use the Lahiri ayanamsa, as on the <a href="nakshatra-map.html">sky map</a>. Times are IST for Pune and assume a flat horizon.</p>
+</div>
+
+<script src="lib/astronomy.min.js"></script>
+<script src="sky-data.js"></script>
+<script src="objects.js"></script>
+<script src="meteor-data.js"></script>
+<script>
+(function(){
+const A=Astronomy,LAT=18.52,LON=73.86,OBS=new A.Observer(LAT,LON,560),IST=19800000,D2R=Math.PI/180,R2D=180/Math.PI,AY0=23.853;
+const $=s=>document.querySelector(s);
+let OPT={lang:"mr",lines:true,rashi:true};
+try{Object.assign(OPT,JSON.parse(localStorage.getItem("skytoday.opts")||"{}"))}catch(e){}
+const saveOpts=()=>{try{localStorage.setItem("skytoday.opts",JSON.stringify(OPT))}catch(e){}};
+
+/* ---------- names ---------- */
+const RASHI=[["मेष","Mesha"],["वृषभ","Vrishabha"],["मिथुन","Mithuna"],["कर्क","Karka"],["सिंह","Simha"],["कन्या","Kanya"],["तूळ","Tula"],["वृश्चिक","Vrishchika"],["धनु","Dhanu"],["मकर","Makara"],["कुंभ","Kumbha"],["मीन","Meena"]];
+const NAKS=[["अश्विनी","Ashwini"],["भरणी","Bharani"],["कृत्तिका","Krittika"],["रोहिणी","Rohini"],["मृग","Mrigashira"],["आर्द्रा","Ardra"],["पुनर्वसू","Punarvasu"],["पुष्य","Pushya"],["आश्लेषा","Ashlesha"],["मघा","Magha"],["पूर्वा फाल्गुनी","Purva Phalguni"],["उत्तरा फाल्गुनी","Uttara Phalguni"],["हस्त","Hasta"],["चित्रा","Chitra"],["स्वाती","Swati"],["विशाखा","Vishakha"],["अनुराधा","Anuradha"],["ज्येष्ठा","Jyeshtha"],["मूळ","Mula"],["पूर्वाषाढा","Purva Ashadha"],["उत्तराषाढा","Uttara Ashadha"],["श्रवण","Shravana"],["धनिष्ठा","Dhanishta"],["शततारका","Shatabhisha"],["पूर्वा भाद्रपदा","Purva Bhadrapada"],["उत्तरा भाद्रपदा","Uttara Bhadrapada"],["रेवती","Revati"]];
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const TITHI_EN=["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi"];
+const tithiName=i=>i===14?["पौर्णिमा","Purnima"]:i===29?["अमावास्या","Amavasya"]:[(i<15?"शुक्ल ":"कृष्ण ")+TITHI[i%15],(i<15?"Shukla ":"Krishna ")+TITHI_EN[i%15]];
+const MASA=[["चैत्र","Chaitra"],["वैशाख","Vaishakh"],["ज्येष्ठ","Jyeshtha"],["आषाढ","Ashadh"],["श्रावण","Shravan"],["भाद्रपद","Bhadrapad"],["आश्विन","Ashwin"],["कार्तिक","Kartik"],["मार्गशीर्ष","Margashirsha"],["पौष","Paush"],["माघ","Magh"],["फाल्गुन","Phalgun"]];
+const RITU=[["वसंत","Vasant (spring)"],["ग्रीष्म","Grishma (summer)"],["वर्षा","Varsha (monsoon)"],["शरद","Sharad (autumn)"],["हेमंत","Hemant (early winter)"],["शिशिर","Shishir (late winter)"]];
+const VAAR=[["रविवार","Sunday"],["सोमवार","Monday"],["मंगळवार","Tuesday"],["बुधवार","Wednesday"],["गुरुवार","Thursday"],["शुक्रवार","Friday"],["शनिवार","Saturday"]];
+const SAMV="प्रभव विभव शुक्ल प्रमोद प्रजापती अंगिरा श्रीमुख भाव युवा धाता ईश्वर बहुधान्य प्रमाथी विक्रम वृष चित्रभानु स्वभानु तारण पार्थिव व्यय सर्वजित सर्वधारी विरोधी विकृती खर नंदन विजय जय मन्मथ दुर्मुख हेमलंबी विलंबी विकारी शार्वरी प्लव शुभकृत शोभकृत क्रोधी विश्वावसु पराभव प्लवंग कीलक सौम्य साधारण विरोधकृत परिधावी प्रमादी आनंद राक्षस नल पिंगल कालयुक्त सिद्धार्थी रौद्र दुर्मती दुंदुभी रुधिरोद्गारी रक्ताक्षी क्रोधन क्षय".split(" ");
+const PL=[["Mercury","बुध","#C9C2B8"],["Venus","शुक्र","#FFF6D8"],["Mars","मंगळ","#FF8A5B"],["Jupiter","गुरू","#F5D9A8"],["Saturn","शनी","#E8CF8A"],["Uranus","युरेनस","#9FE3E8"],["Neptune","नेपच्यून","#8FA8FF"]];
+const EXTRA_MR={Polaris:"ध्रुव",Vega:"अभिजित",Canopus:"अगस्ती",Deneb:"डेनेब",Achernar:"अखेरनार",Mizar:"वसिष्ठ",Alcor:"अरुंधती",Adhara:"अधारा",Acrux:"त्रिशंकु",Thuban:"थुबान"};
+const short=s=>String(s).replace(/\s*\(.*$/,"").trim();
+const NAKSET=new Set(NAKS.map(n=>n[0]));
+const L=(p)=>OPT.lang==="mr"?p[0]:p[1];
+const B=(p)=>p[0]===p[1]?p[0]:`${p[0]} · ${p[1]}`;
+
+/* named stars, deep-sky objects, and the nakshatra stars */
+const NAMED=[],NAKSTAR={};
+for(const o of Object.values(window.OBJECTS||{})){
+ if(!o||o.ra==null||o.dec==null)continue;
+ const mr=short(o.name_mr),en=short(o.name_en);
+ const it={kind:o.kind,ra:o.ra*15,dec:o.dec,mr,en,nak:NAKSET.has(mr),mag:parseFloat(o.mag)};
+ if(o.kind==="star"||o.kind==="dso"){NAMED.push(it);if(it.nak&&!NAKSTAR[mr])NAKSTAR[mr]=it}
+}
+for(const [n,ra,dec,mag] of SKY.names){if(n==="Alcyone")continue;if(NAMED.some(o=>o.kind==="star"&&Math.abs(o.ra-ra)<0.6&&Math.abs(o.dec-dec)<0.6))continue;NAMED.push({kind:"star",ra,dec,mr:EXTRA_MR[n]||n,en:n,nak:false,mag})}
+const nm=o=>OPT.lang==="mr"?o.mr:o.en;
+const both=o=>o.mr&&o.mr!==o.en?`${o.mr} · ${o.en}`:o.en;
+
+/* ---------- time ---------- */
+const istD=d=>new Date(d.getTime()+IST);
+function fmtT(d){if(!d)return "—";const t=istD(d);let h=t.getUTCHours(),m=t.getUTCMinutes();const ap=h<12?"am":"pm";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`}
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtD(d,day=true){const t=istD(d);return `${day?DN[t.getUTCDay()]+" ":""}${t.getUTCDate()} ${MN[t.getUTCMonth()]}`}
+const fmtDT=d=>`${fmtT(d)}, ${fmtD(d)}`;
+const addM=(d,m)=>new Date(d.getTime()+m*60000);
+const dayStart=d=>{const t=istD(d);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-IST)};
+const dur=m=>m<=0?"none":`${Math.floor(m/60)} h ${String(Math.round(m%60)).padStart(2,"0")} m`;
+const rs=(body,dir,start,days=1)=>{try{const r=A.SearchRiseSet(body,OBS,dir,start,days);return r?r.date:null}catch(e){return null}};
+const sunAlt=(dir,start,alt)=>{try{const r=A.SearchAltitude(A.Body.Sun,OBS,dir,start,1,alt);return r?r.date:null}catch(e){return null}};
+
+/* ---------- astronomy ---------- */
+const ayan=ms=>AY0+(ms/86400000+2440587.5-2451545)/365.25*0.013969;
+const norm=x=>((x%360)+360)%360;
+const sunSid=d=>norm(A.Ecliptic(A.GeoVector(A.Body.Sun,d,true)).elon-ayan(d.getTime()));
+const moonSid=d=>norm(A.EclipticGeoMoon(d).lon-ayan(d.getTime()));
+const plSid=(P,d)=>norm(A.Ecliptic(A.GeoVector(A.Body[P],d,true)).elon-ayan(d.getTime()));
+const tithiIdx=d=>Math.floor(A.MoonPhase(d)/12);
+const lstDeg=d=>norm(A.SiderealTime(d)*15+LON);
+function altaz(ra,dec,lst){const H=(lst-ra)*D2R,dc=dec*D2R,ph=LAT*D2R;const sa=Math.sin(ph)*Math.sin(dc)+Math.cos(ph)*Math.cos(dc)*Math.cos(H);const alt=Math.asin(Math.max(-1,Math.min(1,sa)))*R2D;const az=norm(Math.atan2(-Math.cos(dc)*Math.sin(H),Math.sin(dc)*Math.cos(ph)-Math.cos(dc)*Math.cos(H)*Math.sin(ph))*R2D);return [alt,az]}
+function bodyHor(body,d){const eq=A.Equator(body,d,OBS,true,true);const h=A.Horizon(d,OBS,eq.ra,eq.dec,"normal");return {alt:h.altitude,az:h.azimuth,ra:eq.ra*15,dec:eq.dec}}
+const ECL=23.4393*D2R;
+const ecl2eq=l=>{const r=l*D2R;return [norm(Math.atan2(Math.sin(r)*Math.cos(ECL),Math.cos(r))*R2D),Math.asin(Math.sin(r)*Math.sin(ECL))*R2D]}; // J2000 frame
+const sid2eq=s=>ecl2eq(s+AY0);
+function lagnaSid(lst){let prev=null,best=null;for(let s=0;s<=360;s+=1){const [ra,de]=sid2eq(s),[al,az]=altaz(ra,de,lst);if(prev&&prev.al<0&&al>=0&&az<180){const f=-prev.al/(al-prev.al);best=norm(prev.s+f);break}if(prev&&prev.al>=0&&al<0&&az<180){}prev={s,al}}if(best==null){for(let s=0;s<360;s+=1){const [ra,de]=sid2eq(s),[al,az]=altaz(ra,de,lst),[ra2,de2]=sid2eq(s+1),[al2]=altaz(ra2,de2,lst);if(az<180&&((al<0&&al2>=0)||(al>=0&&al2<0))){best=s+0.5;break}}}return best}
+const DIR16=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const dirOf=az=>DIR16[Math.round(az/22.5)%16];
+function sep(r1,d1,r2,d2){const c=Math.sin(d1*D2R)*Math.sin(d2*D2R)+Math.cos(d1*D2R)*Math.cos(d2*D2R)*Math.cos((r1-r2)*D2R);return Math.acos(Math.max(-1,Math.min(1,c)))*R2D}
+function bvCol(bv){return bv<0?"#A9C4FF":bv<0.3?"#D4E0FF":bv<0.6?"#FFF6EA":bv<1.0?"#FFE6BC":bv<1.4?"#FFCB8F":"#FFAF76"}
+/* times when an integer-valued function changes, between t0 and t1 */
+function changes(fn,t0,t1,stepMin=60){const out=[];let a=t0,va=fn(a);while(a<t1){let b=addM(a,stepMin);if(b>t1)b=t1;const vb=fn(b);if(vb!==va){let lo=a,hi=b;while(hi-lo>30000){const mid=new Date((lo.getTime()+hi.getTime())/2);if(fn(mid)===va)lo=mid;else hi=mid}out.push({from:va,to:vb,t:hi});va=vb}a=b}return out}
+
+/* ---------- panchang for a civil day ---------- */
+function masaAt(d){
+ let nm=A.SearchMoonPhase(0,addM(d,-31*1440),32).date;let nx=A.SearchMoonPhase(0,addM(d,-31*1440),32);
+ // previous new moon at or before d
+ let prev=nm;while(true){const n2=A.SearchMoonPhase(0,addM(prev,60),32).date;if(n2>d)break;prev=n2}
+ const next=A.SearchMoonPhase(0,addM(prev,60),32).date;
+ const r0=Math.floor(sunSid(prev)/30),r1=Math.floor(sunSid(next)/30);
+ return {idx:(r0+1)%12,adhik:r0===r1,prev,next};
+}
+function shaka(d,masaIdx){const t=istD(d),y=t.getUTCFullYear(),m=t.getUTCMonth()+1;const s=(m<=4&&masaIdx>=9)?y-79:y-78;return {s,name:SAMV[(s+11)%60]}}
+function panchang(day){
+ const d0=day,d1=addM(day,1440);
+ const sunrise=rs(A.Body.Sun,+1,d0),sunset=rs(A.Body.Sun,-1,d0),nextRise=rs(A.Body.Sun,+1,addM(sunrise||d0,60));
+ const mrise=rs(A.Body.Moon,+1,d0),mset=rs(A.Body.Moon,-1,d0);
+ const sr=sunrise||addM(d0,390),nr=nextRise||addM(sr,1440);
+ const ti=tithiIdx(sr),tch=changes(tithiIdx,sr,nr,60);
+ const mn=Math.floor(moonSid(sr)/(360/27)),nch=changes(d=>Math.floor(moonSid(d)/(360/27)),sr,nr,60);
+ const mr=Math.floor(moonSid(sr)/30),rch=changes(d=>Math.floor(moonSid(d)/30),sr,nr,60);
+ const ss=sunSid(sr),sn=Math.floor(ss/(360/27)),sra=Math.floor(ss/30),sank=changes(d=>Math.floor(sunSid(d)/30),d0,d1,240);
+ const ms=masaAt(sr),sk=shaka(sr,ms.idx);
+ const ritu=RITU[Math.floor(((sra+1)%12)/2)];
+ const uttar=[9,10,11,0,1,2].includes(sra);
+ const vaar=VAAR[istD(d0).getUTCDay()];
+ const lagnaSr=lagnaSid(lstDeg(sr));
+ return {d0,sunrise,sunset,mrise:mrise&&mrise<d1?mrise:null,mset:mset&&mset<d1?mset:null,ti,tch,mn,nch,mr,rch,sn,sra,sank,ms,sk,ritu,uttar,vaar,lagnaSr,nr};
+}
+function seq(start,ch,nameFn){let s=`<b>${nameFn(start)}</b>`;ch.forEach(c=>{s+=` until ${fmtT(c.t)}${istD(c.t).getUTCDate()!==istD(ch[0].t).getUTCDate()||false?"":""}, then <b>${nameFn(c.to)}</b>`});return s}
+function panchangCard(p,label){
+ const tn=i=>B(tithiName(i)),nn=i=>B(NAKS[i]),rn=i=>B(RASHI[i]);
+ const paksha=p.ti<15?["शुक्ल पक्ष","Shukla paksha (waxing)"]:["कृष्ण पक्ष","Krishna paksha (waning)"];
+ const nowIn=Date.now()>=p.d0.getTime()&&Date.now()<p.d0.getTime()+86400000;
+ const lagNow=nowIn?lagnaSid(lstDeg(new Date())):null;
+ const solst=(()=>{try{return A.SearchSunLongitude(p.uttar?90:270,p.d0,370).date}catch(e){return null}})();
+ const ayanSw=(()=>{try{return A.SearchSunLongitude(norm((p.uttar?90:270)+ayan(p.d0.getTime())),p.d0,370).date}catch(e){return null}})();
+ const ayana=p.uttar?["उत्तरायण","Uttarayana"]:["दक्षिणायन","Dakshinayana"];
+ let sank="";if(p.sank.length){const c=p.sank[0];sank=`<dt>संक्रांती · Sankranti</dt><dd><b>${B(RASHI[c.to])} संक्रांती</b> at ${fmtT(c.t)}: the Sun enters ${RASHI[c.to][1]}</dd>`}
+ return `<div class="pc"><h3>${label}<span>${fmtD(p.d0)} ${istD(p.d0).getUTCFullYear()}</span></h3><dl>
+ <dt>वार · Vaar</dt><dd><b>${B(p.vaar)}</b></dd>
+ <dt>तिथी · Tithi</dt><dd>${seq(p.ti,p.tch,tn)}<br><small>${B(paksha)}</small></dd>
+ <dt>चंद्र नक्षत्र · Moon's nakshatra</dt><dd>${seq(p.mn,p.nch,nn)}</dd>
+ <dt>चंद्र रास · Moon's rashi</dt><dd>${seq(p.mr,p.rch,rn)}</dd>
+ <dt>सूर्य नक्षत्र · Sun's nakshatra</dt><dd><b>${nn(p.sn)}</b></dd>
+ <dt>सूर्य रास · Sun's rashi</dt><dd><b>${rn(p.sra)}</b></dd>
+ ${sank}
+ <dt>लग्न · Lagna</dt><dd>at sunrise <b>${rn(Math.floor(p.lagnaSr/30))}</b>${lagNow!=null?`; now <b>${rn(Math.floor(lagNow/30))}</b>`:""}<br><small>The rashi rising in the east; see each map for its own.</small></dd>
+ <dt>मास · Month</dt><dd><b>${p.ms.adhik?"अधिक ":""}${B(MASA[p.ms.idx])}</b> <small>(amanta${p.ms.adhik?", adhik masa":""}; ends at amavasya, ${fmtD(p.ms.next)})</small></dd>
+ <dt>संवत्सर · Year</dt><dd><b>शके ${p.sk.s}, ${p.sk.name} नाम संवत्सर</b> <small>(Shaka ${p.sk.s})</small></dd>
+ <dt>ऋतू · Ritu</dt><dd><b>${B(p.ritu)}</b></dd>
+ <dt>अयन · Ayana</dt><dd><b>${B(ayana)}</b><br><small>By the panchang until ${p.uttar?"Karka":"Makar"} Sankranti, ${ayanSw?fmtD(ayanSw):""}; the Sun's actual turn is at the ${p.uttar?"summer":"winter"} solstice, ${solst?fmtDT(solst):""}.</small></dd>
+ <dt>सूर्योदय · Sunrise</dt><dd>${fmtT(p.sunrise)} <span class="muted">· सूर्यास्त · Sunset</span> ${fmtT(p.sunset)}</dd>
+ <dt>चंद्रोदय · Moonrise</dt><dd>${p.mrise?fmtT(p.mrise):"none this day"} <span class="muted">· चंद्रास्त · Moonset</span> ${p.mset?fmtT(p.mset):"none this day"}</dd>
+ </dl></div>`;
+}
+
+/* ---------- slots ---------- */
+const KINDS={dusk:["एक तास सूर्यास्तानंतर","An hour after sunset","Catch the stars and planets setting in the west first."],eve:["तीन तास सूर्यास्तानंतर","Three hours after sunset","Fully dark: the best time for most evening targets."],mid:["मध्यरात्र","Midnight","The middle of the night, for weekends and holidays."],dawn:["सूर्योदयापूर्वी दोन तास","Two hours before sunrise","Newly risen stars, before morning twilight hides them."]};
+function slotsFrom(T){
+ const out=[],d0=dayStart(T);
+ for(let k=-1;k<=2;k++){const day=addM(d0,k*1440),noon=addM(day,720),ss=rs(A.Body.Sun,-1,noon),sr=rs(A.Body.Sun,+1,ss||noon);if(!ss||!sr)continue;
+  out.push({kind:"dusk",t:addM(ss,60)},{kind:"eve",t:addM(ss,180)},{kind:"mid",t:addM(day,1440)},{kind:"dawn",t:addM(sr,-120)})}
+ return out.filter(s=>s.t>=addM(T,-1)&&s.t<=addM(T,30*60)).sort((a,b)=>a.t-b.t).slice(0,4).map(s=>({...s,t0:s.t,z:1,vx:300,vy:300}));
+}
+
+/* ---------- map drawing ---------- */
+const S=600,C=300,R=272,BASE=624;
+const proj=(alt,az)=>{const r=R*(90-alt)/90;return [C-r*Math.sin(az*D2R),C-r*Math.cos(az*D2R)]};
+const f1=v=>v.toFixed(1);
+function moonPath(x,y,r,k,ang){const rx=r*Math.abs(1-2*k),sw=k>0.5?1:0;return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><circle r="${r}" fill="#2A2F45"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#F4F1DC"/></g>`}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function vb(s){const w=BASE/s.z;return `${f1(s.vx-w/2)} ${f1(s.vy-w/2)} ${f1(w)} ${f1(w)}`}
+
+function computeSky(t){
+ const lst=lstDeg(t);
+ const rash=RASHI.map((r,i)=>{const [ra,de]=sid2eq(15+30*i),[al,az]=altaz(ra,de,lst);return {i,al,az}});
+ const lag=lagnaSid(lst),lagI=lag==null?-1:Math.floor(lag/30);
+ const naks=NAKS.map((n,i)=>{const st=NAKSTAR[n[0]];if(!st)return {i,al:-90,az:0};const [al,az]=altaz(st.ra,st.dec,lst);return {i,al,az,st}});
+ return {lst,rash,lag,lagI,naks};
+}
+function drawMap(slot){
+ const t=slot.t,kind=slot.kind,k=1/slot.z,sk=Math.pow(k,0.55),sky=computeSky(t),lst=sky.lst,pts=[];
+ let g=`<defs><clipPath id="cl-${slot.id}"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>`;
+ g+=`<circle cx="${C}" cy="${C}" r="${R}" fill="#0B1233" stroke="#3A4580" stroke-width="${1.5*k}"/>`;
+ [30,60].forEach(a=>g+=`<circle cx="${C}" cy="${C}" r="${R*(90-a)/90}" fill="none" stroke="#1E2A5C" stroke-width="${k}" stroke-dasharray="${2*k} ${5*k}"/>`);
+ let body=`<g clip-path="url(#cl-${slot.id})">`;
+ // ecliptic
+ let d="",pen=false;for(let s=0;s<=360;s+=2){const [ra,de]=sid2eq(s),[al,az]=altaz(ra,de,lst);if(al>-3){const [x,y]=proj(al,az);d+=(pen?"L":"M")+f1(x)+" "+f1(y);pen=true}else pen=false}
+ body+=`<path d="${d}" fill="none" stroke="#C9A15A" stroke-width="${1.4*k}" stroke-dasharray="${5*k} ${5*k}" opacity=".8"/>`;
+ const LB=[];
+ if(OPT.rashi){for(let i=0;i<12;i++){const s0=30*i,[ra,de]=sid2eq(s0),[al,az]=altaz(ra,de,lst);if(al>0){const [x,y]=proj(al,az),[ra2,de2]=sid2eq(s0+1),[al2,az2]=altaz(ra2,de2,lst),[x2,y2]=proj(al2,az2);const dx=x2-x,dy=y2-y,l=Math.hypot(dx,dy)||1,nx=-dy/l*9*k,ny=dx/l*9*k;body+=`<line x1="${f1(x-nx)}" y1="${f1(y-ny)}" x2="${f1(x+nx)}" y2="${f1(y+ny)}" stroke="#E2B86B" stroke-width="${1.6*k}"/>`}
+  const [rm,dm]=sid2eq(15+30*i),[am,zm]=altaz(rm,dm,lst);if(am>4){const [x,y]=proj(am,zm);LB.push({x,y:y,t:L(RASHI[i]),col:"#E2B86B",fs:13,fw:700,pri:2.5,c:1,dy:-14})}}}
+ if(OPT.lines){let ld="";for(const [r1,d1,r2,d2] of SKY.lines){const a=altaz(r1,d1,lst),b=altaz(r2,d2,lst);if(a[0]<-1&&b[0]<-1)continue;const p=proj(a[0],a[1]),q=proj(b[0],b[1]);ld+=`M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`}body+=`<path d="${ld}" stroke="#4A5A9C" stroke-width="${k}" fill="none" opacity=".85"/>`}
+ for(const [ra,de,mag,bv] of SKY.stars){const [al,az]=altaz(ra,de,lst);if(al<-0.5)continue;const [x,y]=proj(al,az);body+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${(Math.max(0.7,3.7-0.66*mag)*sk).toFixed(2)}" fill="${bvCol(bv)}"/>`}
+ for(const [ab,mr,en,ra,de] of SKY.cons){const [al,az]=altaz(ra,de,lst);if(al<8)continue;const [x,y]=proj(al,az);LB.push({x,y,t:OPT.lang==="mr"?mr:en,col:"#6F7FC0",fs:12,fw:400,it:1,pri:4,c:1})}
+ body+="</g>";g+=body;
+ const setting=[],rising=[],high=[];
+ for(const o of NAMED){const [al,az]=altaz(o.ra,o.dec,lst);if(al<0)continue;const [x,y]=proj(al,az);
+  if(o.kind==="dso"){g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${5*k}" fill="none" stroke="#8FB4FF" stroke-width="${1.3*k}"/>`;if(al>5&&(o.mag<=4.6||slot.z>=2))LB.push({x,y,t:nm(o),col:"#8FB4FF",fs:10.5,fw:400,pri:3,r:6})}
+  else{LB.push({x,y,t:nm(o),col:o.nak?"#FFD166":"#FFE9B0",fs:o.nak?12.5:11.5,fw:o.nak?700:600,pri:o.nak?1:2,r:3});if(o.nak)g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${2.4*sk}" fill="#FFD166"/>`}
+  pts.push([x,y,`${both(o)} · ${dirOf(az)}, ${Math.round(al)}° up`]);
+  const big=o.kind==="dso"?o.mag<=5:(o.nak||o.mag<=1.6);
+  if(big){if(al<20&&az>180)setting.push({o,al,az,x,y});else if(al<20&&az<180)rising.push({o,al,az,x,y});if(al>55)high.push({o,al,az})}}
+ const pl=[];
+ for(const [P,mr,col] of PL){const h=bodyHor(A.Body[P],t);if(h.alt<0)continue;const mag=A.Illumination(A.Body[P],t).mag;const [x,y]=proj(h.alt,h.az);const r=Math.max(2.5,5.2-0.6*mag)*sk;const faint=P==="Uranus"||P==="Neptune";
+  g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+3*k)}" fill="${col}" opacity=".18"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${col}" stroke="#070B1E" stroke-width="${.8*k}"/>`;
+  LB.push({x,y,t:OPT.lang==="mr"?mr:P,col,fs:faint?11:13.5,fw:700,pri:faint?2:0,r:r/k+2});
+  const ps=plSid(P,t);
+  pts.push([x,y,`${mr} · ${P} · in ${RASHI[Math.floor(ps/30)][1]}, ${NAKS[Math.floor(ps/(360/27))][1]} · mag ${mag.toFixed(1)} · ${dirOf(h.az)}, ${Math.round(h.alt)}° up${faint?" · telescope":""}`]);
+  if(!faint){const o={mr,en:P};pl.push({o,al:h.alt,az:h.az,ps});if(h.alt<20&&h.az>180)setting.push({o,al:h.alt,az:h.az,x,y});else if(h.alt<20&&h.az<180)rising.push({o,al:h.alt,az:h.az,x,y})}}
+ const mh=bodyHor(A.Body.Moon,t),sh=bodyHor(A.Body.Sun,t),mk=A.Illumination(A.Body.Moon,t).phase_fraction;
+ if(mh.alt>-0.5){const [x,y]=proj(mh.alt,mh.az),[sx,sy]=proj(sh.alt,sh.az);
+  g+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${18*sk}" fill="#F4F1DC" opacity=".12"/>`+moonPath(x,y,9*sk,mk,Math.atan2(sy-y,sx-x)*R2D);LB.push({x,y,t:OPT.lang==="mr"?"चंद्र":"Moon",col:"#F4F1DC",fs:13.5,fw:700,pri:0,r:11*sk/k});
+  pts.push([x,y,`चंद्र · Moon, ${Math.round(mk*100)}% lit · ${dirOf(mh.az)}, ${Math.round(mh.alt)}° up`]);pl.unshift({o:{mr:"चंद्र",en:"Moon"},al:mh.alt,az:mh.az,moon:Math.round(mk*100)})}
+ {const [x,y]=proj(0,sh.az);g+=`<text x="${f1(x)}" y="${f1(y+4*k)}" text-anchor="middle" fill="#FFB347" font-size="${12*k}">☉</text>`}
+ if(kind==="dusk"||kind==="eve")for(const s of setting)g+=`<circle cx="${f1(s.x)}" cy="${f1(s.y)}" r="${9*k}" fill="none" stroke="#FF7B7B" stroke-width="${2*k}"/>`;
+ if(kind==="dawn"||kind==="mid")for(const s of rising)g+=`<circle cx="${f1(s.x)}" cy="${f1(s.y)}" r="${9*k}" fill="none" stroke="#6BD49A" stroke-width="${2*k}"/>`;
+ // labels: greedy placement by priority (sizes in screen units, scaled by k)
+ {const boxes=[];const hit=b=>boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
+  for(const l of LB)if(l.pri<=2)boxes.push([l.x-(l.r||2)*k,l.y-(l.r||2)*k,l.x+(l.r||2)*k,l.y+(l.r||2)*k]);
+  LB.sort((a,b)=>a.pri-b.pri);
+  for(const l of LB){const n=[...l.t].filter(ch=>!/[ऀ-ःऺ-ॏ॑-ॗॢॣ]/.test(ch)).length;const w=n*l.fs*0.58*k,h=l.fs*k,dd=((l.r||3)+3)*k,y0=l.y+(l.dy||0)*k;
+   const cands=l.c?[[l.x-w/2,y0-h/2]]:[[l.x+dd,l.y-dd-h+3*k],[l.x+dd,l.y+dd-2*k],[l.x-dd-w,l.y-dd-h+3*k],[l.x-dd-w,l.y+dd-2*k],[l.x+dd,l.y-h/2]];
+   let pl2=null;for(const [bx,by] of cands){const b=[bx,by,bx+w,by+h];if(!hit(b)){pl2=b;break}}
+   if(!pl2&&l.pri<=1)pl2=[cands[0][0],cands[0][1],cands[0][0]+w,cands[0][1]+h];
+   if(!pl2)continue;boxes.push(pl2);
+   g+=`<text x="${f1(pl2[0])}" y="${f1(pl2[1]+h-2*k)}" fill="${l.col}" font-size="${(l.fs*k).toFixed(2)}" font-weight="${l.fw}"${l.it?' font-style="italic"':""}>${esc(l.t)}</text>`}}
+ const RIM=[[0,"N","उत्तर"],[45,"NE",""],[90,"E","पूर्व"],[135,"SE",""],[180,"S","दक्षिण"],[225,"SW",""],[270,"W","पश्चिम"],[315,"NW",""]];
+ for(const [az,en,mr] of RIM){const r=R+15,x=C-r*Math.sin(az*D2R),y=C-r*Math.cos(az*D2R)+4;g+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" fill="${mr?"#EEF0FA":"#7F8AB4"}" font-size="${mr?15:11}" font-weight="${mr?700:400}">${mr?(OPT.lang==="mr"?mr:en):en}</text>`}
+ const ch=slot.el.querySelector(".chart");
+ ch.querySelector(".svgbox").innerHTML=`<svg viewBox="${vb(slot)}" role="img" aria-label="All-sky map of Pune at ${fmtDT(t)}">${g}</svg>`;
+ ch.classList.toggle("zoomed",slot.z>1.01);
+ ch.querySelector(".zl").textContent=slot.z>1.01?`${slot.z.toFixed(1)}×`:"Drag or use + to zoom";
+ slot.pts=pts;
+ // info under the map
+ const li=a=>a.length?a.map(s=>`<li>${both(s.o)}${s.moon!=null?` (${s.moon}% lit)`:""} · ${dirOf(s.az)}, ${Math.round(s.al)}° up</li>`).join(""):"<li class=\"muted\">None</li>";
+ setting.sort((a,b)=>a.al-b.al);rising.sort((a,b)=>a.al-b.al);
+ const ti=tithiIdx(t),ms=moonSid(t);
+ const rashis=sky.rash.filter(r=>r.al>3).sort((a,b)=>a.i-b.i);
+ const rTag=r=>r.i===sky.lagI?`<span class="tag l">लग्न</span>`:r.al<20&&r.az>180?`<span class="tag s">setting</span>`:r.al<20?`<span class="tag r">rising</span>`:"";
+ const nakv=sky.naks.filter(n=>n.al>3);
+ const nTag=n=>n.al<20&&n.az>180?`<span class="tag s">setting</span>`:n.al<20?`<span class="tag r">rising</span>`:"";
+ const plRash=pl.filter(p=>p.ps!=null).map(p=>`${p.o.mr} in ${RASHI[Math.floor(p.ps/30)][0]}`).join(", ");
+ slot.el.querySelector(".info").innerHTML=`
+ <div><h4>या वेळी · At this time</h4><p>Tithi: <b>${B(tithiName(ti))}</b><br>Moon in <b>${B(NAKS[Math.floor(ms/(360/27))])}</b>, <b>${B(RASHI[Math.floor(ms/30)])}</b> (${Math.round(mk*100)}% lit${mh.alt<0?", below the horizon":""})<br>Lagna (rising in the east): <b>${sky.lagI>=0?B(RASHI[sky.lagI]):"—"}</b>${plRash?`<br><span class="muted">${plRash}</span>`:""}</p></div>
+ <div><h4>राशी आकाशात · Rashis above the horizon (${rashis.length})</h4><ul>${rashis.map(r=>`<li>${B(RASHI[r.i])}${rTag(r)} <span class="muted">${dirOf(r.az)}, ${Math.round(r.al)}°</span></li>`).join("")}</ul></div>
+ <div><h4>नक्षत्रे दिसणारी · Nakshatra stars you can see (${nakv.length})</h4><ul>${nakv.map(n=>`<li>${B(NAKS[n.i])}${nTag(n)} <span class="muted">${n.st?short(n.st.en):""} · ${dirOf(n.az)}, ${Math.round(n.al)}°</span></li>`).join("")||"<li class='muted'>None</li>"}</ul></div>
+ <div><h4>ग्रह व चंद्र · Planets and Moon up</h4><ul>${li(pl)}</ul>
+ ${kind==="dusk"||kind==="eve"?`<h4 class="set" style="margin-top:8px">Setting soon: look at these first</h4><ul>${li(setting)}</ul>`:`<h4 class="rise" style="margin-top:8px">Just risen in the east</h4><ul>${li(rising)}</ul>`}
+ ${kind==="eve"||kind==="mid"?`<h4 style="margin-top:8px">High overhead: steadiest views</h4><ul>${li(high.sort((a,b)=>b.al-a.al).slice(0,6))}</ul>`:""}</div>`;
+ slot.el.querySelector("h3").innerHTML=`${L(KINDS[kind])}${OPT.lang==="mr"?"":""}<span>${fmtDT(t)}${slot.t.getTime()!==slot.t0.getTime()?" (shifted)":""}</span>`;
+}
+
+/* ---------- zoom, pan, tooltip ---------- */
+function hook(slot){
+ const ch=slot.el.querySelector(".chart"),tip=ch.querySelector(".tip");let raf=0;
+ const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>drawMap(slot))};
+ const setVB=()=>{const s=ch.querySelector("svg");if(s)s.setAttribute("viewBox",vb(slot))};
+ const clamp=()=>{const w=BASE/slot.z/2;slot.vx=Math.max(w-12,Math.min(S+12-w,slot.vx));slot.vy=Math.max(w-12,Math.min(S+12-w,slot.vy));if(slot.z<=1.001){slot.vx=300;slot.vy=300}};
+ const toSvg=(cx,cy)=>{const b=ch.getBoundingClientRect(),w=BASE/slot.z;return [slot.vx-w/2+(cx-b.left)/b.width*w,slot.vy-w/2+(cy-b.top)/b.height*w]};
+ const zoomAt=(f,cx,cy)=>{const nz=Math.max(1,Math.min(8,slot.z*f));if(nz===slot.z)return;let p=[slot.vx,slot.vy];if(cx!=null)p=toSvg(cx,cy);slot.vx=p[0]-(p[0]-slot.vx)*slot.z/nz;slot.vy=p[1]-(p[1]-slot.vy)*slot.z/nz;slot.z=nz;clamp();redraw()};
+ slot.el.querySelector(".zc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.z==="in")zoomAt(1.5);else if(b.dataset.z==="out")zoomAt(1/1.5);else{slot.z=1;clamp();redraw()}});
+ ch.addEventListener("wheel",e=>{if(!e.ctrlKey&&slot.z<=1.001&&e.deltaY>0)return;e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+ const ptrs=new Map();let start=null,pinch=null,moved=false;
+ const showTip=(cx,cy)=>{if(!slot.pts)return;const [mx,my]=toSvg(cx,cy),r=16*BASE/slot.z/ch.getBoundingClientRect().width;let best=null,bd=r;for(const p of slot.pts){const d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=p}}if(best){const b=ch.getBoundingClientRect(),w=BASE/slot.z;tip.textContent=best[2];tip.style.left=((best[0]-(slot.vx-w/2))/w*b.width)+"px";tip.style.top=((best[1]-(slot.vy-w/2))/w*b.height)+"px";tip.style.display="block"}else tip.style.display="none"};
+ ch.addEventListener("pointerdown",e=>{if(e.target.closest(".zc"))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;if(ptrs.size===1)start={x:e.clientX,y:e.clientY,vx:slot.vx,vy:slot.vy};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:slot.z}}if(slot.z>1.001||ptrs.size===2){try{ch.setPointerCapture(e.pointerId)}catch(err){}}});
+ ch.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId)){if(e.pointerType==="mouse")showTip(e.clientX,e.clientY);return}ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const target=Math.max(1,Math.min(8,pinch.z*d/pinch.d));zoomAt(target/slot.z,(a[0]+b[0])/2,(a[1]+b[1])/2);moved=true;return}
+  if(start&&slot.z>1.001){const bb=ch.getBoundingClientRect(),w=BASE/slot.z;const dx=(e.clientX-start.x)/bb.width*w,dy=(e.clientY-start.y)/bb.height*w;if(Math.abs(e.clientX-start.x)+Math.abs(e.clientY-start.y)>4){moved=true;ch.classList.add("drag");tip.style.display="none"}slot.vx=start.vx-dx;slot.vy=start.vy-dy;clamp();setVB()}});
+ const up=e=>{ptrs.delete(e.pointerId);ch.classList.remove("drag");if(ptrs.size<2)pinch=null;if(!moved&&start&&ptrs.size===0)showTip(e.clientX,e.clientY);if(ptrs.size===0)start=null};
+ ch.addEventListener("pointerup",up);ch.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);pinch=null;start=null;ch.classList.remove("drag")});
+ ch.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!ptrs.size)tip.style.display="none"});
+ ch.addEventListener("dblclick",e=>{zoomAt(2,e.clientX,e.clientY)});
+ slot.el.querySelector(".tnudge").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;if(m==="reset")slot.t=slot.t0;else slot.t=addM(slot.t,+m);drawMap(slot)});
+}
+
+/* ---------- page ---------- */
+let START=new Date(),LIVE=true,SLOTS=[];
+function setStartInput(){const t=istD(START);$("#start").value=`${t.getUTCFullYear()}-${String(t.getUTCMonth()+1).padStart(2,"0")}-${String(t.getUTCDate()).padStart(2,"0")}T${String(t.getUTCHours()).padStart(2,"0")}:${String(t.getUTCMinutes()).padStart(2,"0")}`}
+function build(){
+ setStartInput();
+ $("#now").setAttribute("aria-pressed",LIVE);
+ SLOTS=slotsFrom(START);
+ $("#mapsub").textContent=`Four maps from ${fmtDT(START)} to ${fmtDT(addM(START,1800))} (IST)`;
+ $("#maplist").innerHTML=SLOTS.map((s,i)=>`<div class="mc" id="slot${i}"><h3></h3><p class="why">${KINDS[s.kind][2]}</p><div class="tnudge" role="group" aria-label="Shift this map's time"><button data-m="-60">−1 h</button><button data-m="-15">−15 min</button><button data-m="15">+15 min</button><button data-m="60">+1 h</button><button data-m="reset">Reset time</button></div><div class="chart"><div class="svgbox"></div><div class="zl"></div><div class="zc"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset zoom">⟲</button></div><div class="tip"></div></div><div class="info"></div></div>`).join("");
+ $("#jump").innerHTML=SLOTS.map((s,i)=>`<a href="#slot${i}">${L(KINDS[s.kind])}<small>${fmtDT(s.t)}</small></a>`).join("")+`<a href="#panchang">पंचांग<small>Panchang</small></a>`;
+ SLOTS.forEach((s,i)=>{s.id="m"+i;s.el=$("#slot"+i);hook(s);drawMap(s)});
+ // panchang cards for each civil day the window touches
+ const d0=dayStart(START),d1=dayStart(addM(START,1800));const days=[d0];if(d1.getTime()!==d0.getTime())days.push(d1);
+ $("#pgrid").innerHTML=days.map((d,i)=>panchangCard(panchang(d),i===0?(LIVE?"आज · Today":fmtD(d)):(LIVE?"उद्या · Tomorrow":fmtD(d)))).join("");
+ dayHighlights();monthHighlights();tips();
+}
+function redrawAll(){SLOTS.forEach(drawMap);$("#jump").querySelectorAll("a").forEach((a,i)=>{if(SLOTS[i])a.innerHTML=`${L(KINDS[SLOTS[i].kind])}<small>${fmtDT(SLOTS[i].t)}</small>`})}
+
+/* ---------- highlights ---------- */
+const QN=[["अमावास्या","New Moon"],["शुक्ल अष्टमी","First quarter"],["पौर्णिमा","Full Moon"],["कृष्ण अष्टमी","Last quarter"]];
+function moonQuarters(from,days){const out=[];let q=A.SearchMoonQuarter(from);while(q.time.date<addM(from,days*1440)){out.push(q);q=A.NextMoonQuarter(q)}return out}
+function meteorPeak(m,from){const lam=(m.lam+0.013969*(istD(from).getUTCFullYear()-2000))%360;try{return A.SearchSunLongitude(lam,addM(from,-10*1440),380).date}catch(e){return null}}
+function activeOn(m,d){const t=istD(d),md=(t.getUTCMonth()+1)*100+t.getUTCDate(),s=m.act[0][0]*100+m.act[0][1],e=m.act[1][0]*100+m.act[1][1];return s<=e?(md>=s&&md<=e):(md>=s||md<=e)}
+function dayHighlights(){
+ const from=START,to=addM(START,1800),cards=[];
+ // panchang events in the window
+ const ev=[];
+ changes(tithiIdx,from,to,60).forEach(c=>ev.push([c.t,`Tithi <b>${B(tithiName(c.to))}</b> begins`]));
+ changes(d=>Math.floor(moonSid(d)/(360/27)),from,to,60).forEach(c=>ev.push([c.t,`Moon enters nakshatra <b>${B(NAKS[c.to])}</b>`]));
+ changes(d=>Math.floor(sunSid(d)/30),from,to,180).forEach(c=>ev.push([c.t,`<b>${B(RASHI[c.to])} संक्रांती</b>: the Sun enters ${RASHI[c.to][1]}`]));
+ changes(d=>Math.floor(moonSid(d)/30),from,to,60).forEach(c=>ev.push([c.t,`Moon enters <b>${B(RASHI[c.to])}</b>`]));
+ moonQuarters(from,1.25).forEach(q=>ev.push([q.time.date,`<b>${B(QN[q.quarter])}</b>`]));
+ ev.sort((a,b)=>a[0]-b[0]);
+ cards.push(["Panchang events",ev.length?ev.map(([t,s])=>`<li>${s}<br><span class="when">${fmtDT(t)}</span></li>`).join(""):"<li>No major changes in these 30 hours.</li>"]);
+ // tonight's darkness
+ const night0=SLOTS.find(s=>s.kind==="dusk")||SLOTS[0];
+ const noon=addM(dayStart(addM(night0.t,-180)),720),ss=rs(A.Body.Sun,-1,noon),dusk=sunAlt(-1,ss||noon,-18),dawn=sunAlt(+1,ss||noon,-18);
+ let free=0,first=null;if(dusk&&dawn)for(let t=dusk.getTime();t<dawn.getTime();t+=600000){if(bodyHor(A.Body.Moon,new Date(t)).alt<-0.5){free+=10;if(!first)first=new Date(t)}}
+ cards.push(["Tonight's darkness",`<li>Dark (astronomical twilight over) from <b>${fmtT(dusk)}</b> to <b>${fmtT(dawn)}</b></li><li>Moon-free dark sky: <b>${dur(free)}</b>${first&&free>0?` from ${fmtT(first)}`:""}. Best for faint clusters, nebulae and galaxies.</li>`]);
+ // moon near
+ const near={};
+ SLOTS.forEach(s=>{const t=s.t,mh=bodyHor(A.Body.Moon,t);if(mh.alt<5)return;
+  const tg=PL.slice(0,5).map(([P,mr])=>{const h=bodyHor(A.Body[P],t);return {key:P,o:{mr,en:P},ra:h.ra,dec:h.dec}}).concat(NAMED.filter(o=>o.kind==="star"&&(o.nak||o.mag<=1.6)||o.kind==="dso"&&o.nak).map(o=>({key:o.en,o,ra:o.ra,dec:o.dec})));
+  for(const x of tg){const d=sep(mh.ra,mh.dec,x.ra,x.dec);if(d<8&&(!near[x.key]||d<near[x.key].d))near[x.key]={d,t,o:x.o,az:mh.az}}});
+ const nl=Object.values(near).sort((a,b)=>a.t-b.t);
+ cards.push(["The Moon is near",nl.length?nl.map(x=>`<li><b>${both(x.o)}</b>: ${x.d.toFixed(1)}° away<br><span class="when">${fmtDT(x.t)}, ${dirOf(x.az)}</span></li>`).join(""):"<li>No bright star or planet close to the Moon at these times.</li>"]);
+ // planets
+ const ev2=[],mo=[];const td=SLOTS.find(s=>s.kind==="dusk"),tw=SLOTS.find(s=>s.kind==="dawn");
+ PL.slice(0,5).forEach(([P,mr])=>{const b=A.Body[P];if(td&&bodyHor(b,td.t).alt>8)ev2.push(`${mr} · ${P}`);if(tw&&bodyHor(b,tw.t).alt>8)mo.push(`${mr} · ${P}`)});
+ cards.push(["Planets to find",`<li><b>After sunset:</b> ${ev2.join(", ")||"none"}</li><li><b>Before dawn:</b> ${mo.join(", ")||"none"}</li>`]);
+ // meteors
+ const ml=[];for(const m of METEORS){const pk=meteorPeak(m,from);const act=activeOn(m,from);const soon=pk&&pk>addM(from,-2*1440)&&pk<addM(from,10*1440);if(act||soon)ml.push(`<li><b>${m.mr} · ${m.en}</b>${pk?`: peak ${pk<from?"was":"is"} ${fmtDT(pk)}`:""}${act?" · active now":""}</li>`)}
+ cards.push(["Meteor showers",(ml.join("")||"<li>No major shower active.</li>")+`<li class="when">Radiants and best hours on the <a href="meteor-showers.html">meteor showers</a> page.</li>`]);
+ $("#dayhl").innerHTML=cards.map(([h,b])=>`<div class="card"><h3>${h}</h3><ul>${b}</ul></div>`).join("");
+}
+function monthHighlights(){
+ const from=START,cards=[];
+ // panchang dates next 30 days
+ const pd=[];changes(tithiIdx,from,addM(from,30*1440),120).forEach(c=>{if([10,25,14,29].includes(c.to))pd.push([c.t,B(tithiName(c.to))])});
+ changes(d=>Math.floor(sunSid(d)/30),from,addM(from,30*1440),360).forEach(c=>pd.push([c.t,`${B(RASHI[c.to])} संक्रांती${c.to===9?" (Makar Sankranti)":""}`]));
+ pd.sort((a,b)=>a[0]-b[0]);
+ cards.push(["Panchang dates, next 30 days",pd.map(([t,s])=>`<li><b>${s}</b><br><span class="when">begins ${fmtDT(t)}</span></li>`).join("")+`<li class="when">Ekadashi, Purnima, Amavasya and Sankranti. The day a festival is kept depends on the tithi at sunrise; check a printed panchang.</li>`]);
+ cards.push(["Moon phases, next 30 days",moonQuarters(from,30).map(x=>`<li><b>${B(QN[x.quarter])}</b> <span class="when">${fmtDT(x.time.date)}</span></li>`).join("")]);
+ const ev=[];
+ for(const P of ["Mars","Jupiter","Saturn","Uranus","Neptune"]){try{const t=A.SearchRelativeLongitude(A.Body[P],0,from).date;if(t<addM(from,120*1440))ev.push([t,`<b>${PL.find(p=>p[0]===P)[1]} · ${P} at opposition</b>: closest and brightest, up all night`])}catch(e){}}
+ for(const P of ["Mercury","Venus"]){try{const e=A.SearchMaxElongation(A.Body[P],from);if(e.time.date<addM(from,120*1440))ev.push([e.time.date,`<b>${PL.find(p=>p[0]===P)[1]} · ${P} at greatest ${e.visibility} elongation</b> (${Math.round(e.elongation)}° from the Sun): best ${e.visibility==="morning"?"before dawn in the east":"after sunset in the west"}`])}catch(e){}}
+ for(const m of METEORS){const pk=meteorPeak(m,from);if(pk&&pk>addM(from,2*1440)&&pk<addM(from,120*1440))ev.push([pk,`<b>${m.mr} · ${m.en} meteor shower peak</b>, up to ${m.zhr} an hour at best`])}
+ try{const s=A.SearchSunLongitude(270,from,370).date;if(s<addM(from,120*1440))ev.push([s,"<b>Winter solstice</b>: the Sun is furthest south; days start getting longer"])}catch(e){}
+ ev.sort((a,b)=>a[0]-b[0]);
+ cards.push(["Coming up in the next four months",ev.map(([t,s])=>`<li>${s}<br><span class="when">${fmtD(t)} ${istD(t).getUTCFullYear()}</span></li>`).join("")]);
+ const ec=[];
+ try{let e=A.SearchLunarEclipse(from);for(let i=0;i<8;i++){if(bodyHor(A.Body.Moon,e.peak.date).alt>0){ec.push(`<li><b>${e.kind[0].toUpperCase()+e.kind.slice(1)} lunar eclipse</b> seen from Pune<br><span class="when">${fmtD(e.peak.date)} ${istD(e.peak.date).getUTCFullYear()}, middle at ${fmtT(e.peak.date)}</span></li>`);break}e=A.NextLunarEclipse(e.peak)}}catch(err){}
+ try{let e=A.SearchLocalSolarEclipse(from,OBS);for(let i=0;i<10;i++){if(e.peak.altitude>0){ec.push(`<li><b>${e.kind[0].toUpperCase()+e.kind.slice(1)} solar eclipse</b> seen from Pune<br><span class="when">${fmtD(e.peak.time.date)} ${istD(e.peak.time.date).getUTCFullYear()}, greatest at ${fmtT(e.peak.time.date)}. Never look at the Sun without a certified solar filter.</span></li>`);break}e=A.NextLocalSolarEclipse(e.peak.time,OBS)}}catch(err){}
+ cards.push(["Next eclipses seen from Pune",(ec.join("")||"<li>None found in the next few years.</li>")+`<li class="when">More on the <a href="moon-eclipses.html">Moon and eclipses</a> page.</li>`]);
+ $("#monthhl").innerHTML=cards.map(([h,b])=>`<div class="card"><h3>${h}</h3><ul>${b}</ul></div>`).join("");
+}
+function tips(){
+ const wk=Math.floor((Date.now()+IST-Date.UTC(2026,11,15))/(7*86400000))+1;
+ $("#tips").innerHTML=`${wk>=1&&wk<=13?`<li><b>Learning plan:</b> this is week ${wk} of Swayam's quest. <a href="astro-syllabus.html#wk${wk}">See this week's tasks</a>.</li>`:""}
+ <li><b>Let your eyes adapt:</b> 20 minutes away from screens and lights; read maps with a red torch.</li>
+ <li><b>Start with the "setting soon" list</b> after sunset: anything low in the west will be gone within an hour or two.</li>
+ <li><b>Find the lagna yourself:</b> the rashi tagged लग्न is the one touching the eastern horizon. Watch it change across the four maps.</li>
+ <li><b>Low objects look blurry:</b> use the telescope on things more than 30° up (outside the first dotted circle is lower than 60°, inside the inner circle is above 60°).</li>
+ <li><b>Check the clouds</b> first, for example on <a href="https://clearoutside.com/forecast/18.52/73.86">Clear Outside for Pune</a>. ISS passes over Pune are on the <a href="moon-eclipses.html">Moon and eclipses</a> page.</li>
+ <li><b>Sun safety:</b> never point binoculars or a telescope near the Sun, even at sunset.</li>`;
+}
+
+/* ---------- controls ---------- */
+const syncBtns=()=>{document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===OPT.lang));document.querySelectorAll("[data-opt]").forEach(b=>{const on=!!OPT[b.dataset.opt];b.setAttribute("aria-pressed",on);b.textContent=on?"On":"Off"})};
+document.addEventListener("click",e=>{const l=e.target.closest("[data-lang]");if(l){OPT.lang=l.dataset.lang;saveOpts();syncBtns();redrawAll();return}const o=e.target.closest("[data-opt]");if(o){OPT[o.dataset.opt]=!OPT[o.dataset.opt];saveOpts();syncBtns();redrawAll()}});
+$("#start").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const [dt,tm]=v.split("T"),[y,m,d]=dt.split("-").map(Number),[hh,mm]=(tm||"0:0").split(":").map(Number);START=new Date(Date.UTC(y,m-1,d,hh,mm)-IST);LIVE=false;build()});
+$("#now").addEventListener("click",()=>{START=new Date();LIVE=true;build()});
+syncBtns();build();
+})();
+</script>
+</body>
+</html>
