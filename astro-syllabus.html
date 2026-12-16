@@ -77,6 +77,15 @@ ul.plain li{margin:0 0 6px}
 .wk .m .dn b{color:var(--ink)}
 .wk.cur{box-shadow:0 0 0 2px var(--accent) inset}
 .wk.cur .d{background:var(--accent);color:var(--bg)}
+.pts{margin:4px 0 12px;font-size:15px}.pts .pt-bar{position:relative;height:14px;border-radius:999px;background:var(--chip);margin:6px 0 4px}
+.pts .pt-bar i{display:block;height:100%;border-radius:999px;background:var(--accent);width:0;transition:width .3s}
+.pts .pt-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:90%}
+.pts .pt-bar u::after{content:"90%";position:absolute;top:-17px;left:-12px;font-size:11px;text-decoration:none;color:var(--muted)}
+.pts b{font-variant-numeric:tabular-nums}.pts .ok{color:#2E8B57;font-weight:600}
+.wk .wpts{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;margin:6px 0 0 14px}.wk .wpts select{font:inherit;padding:1px 4px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+td.pt{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.pe:empty::before{content:"–"}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+.target{border-left:4px solid var(--accent);padding:6px 12px;background:var(--panel);border-radius:8px;margin:8px 0 12px}
 .wk label.wdone{display:inline-flex;gap:6px;align-items:center;font-size:14.5px;margin-top:6px;cursor:pointer}
 .wk.ok{opacity:.72}
 /* checklists */
@@ -130,6 +139,9 @@ tr:last-child td{border-bottom:0}
  body.print-obj #objectives{display:block!important}
  body.print-obj #objectives .tbl{break-inside:auto}
  body.print-obj tr{break-inside:avoid}
+ .pe:empty::before{content:"______"}
+ tfoot{display:table-row-group}
+ .wpts{display:none!important}
 }
 </style>
 </head>
@@ -144,6 +156,7 @@ tr:last-child td{border-bottom:0}
  <div class="card now" id="nowcard"></div>
  <div class="card">
   <p class="total" id="total">0%</p>
+  <div class="pts" id="pts"></div>
   <div class="bars" id="bars"></div>
   <div class="tools"><button class="b" id="print">Print the plan</button><button class="b" id="printobj">Print objectives</button><button class="b" id="export">Save progress to a file</button><button class="b" id="import">Load progress</button><button class="b" id="reset">Clear all ticks</button><input type="file" id="file" accept="application/json" hidden></div>
  </div>
@@ -162,16 +175,18 @@ tr:last-child td{border-bottom:0}
  <li><b>Plan each session</b> with <a href="sky-today.html">Sky today</a>: four large maps for the next 30 hours over Pune, with the rashis, nakshatras and lagna, and the day's panchang.</li>
  <li><b>Cloudy night?</b> Do that week's indoor tasks with <a href="https://stellarium.org/">Stellarium</a> or the <a href="nakshatra-map.html">sky map</a> on this site.</li>
  <li><b>School nights end at 9:30 pm.</b> Late-night and early-morning sessions are for weekends and holidays.</li>
+ <li><b>Points:</b> every weekly objective carries points, 1,000 in all (600 for Levels 1–4 and the final test, 400 for Level 5). At the Sunday review Dad gives full points when the "Done when" check is met, or fewer if it is only partly done. <b>Target: at least 90%, that is 900 points.</b></li>
  <li><b>Fast track:</b> indoor tasks can be done faster, but sky tasks need real nights, so the shortest honest path is about 5 weeks.</li>
 </ul>
 
 <section id="objectives">
 <h2 class="sec">उद्दिष्टे<span>Objectives at a glance · to print and pin up</span></h2>
 <p class="sub">One line per level and per week. A week's objective is met when its "Done when" check is shown to Dad. Use <b>Print objectives</b> above to print just this section.</p>
+<p class="target"><b>Points:</b> each objective is worth the points shown, 1,000 in all. Dad fills in the points earned at each Sunday review: full points when the "Done when" check is met, fewer if it is only partly done. <b>Swayam's target: at least 90% (900 of 1,000 points).</b> <span id="ptnow"></span></p>
 <h3>Level objectives</h3>
-<div class="tbl"><table><thead><tr><th>Level</th><th>Weeks</th><th>Objective</th></tr></thead><tbody id="lvobj"></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Level</th><th>Weeks</th><th>Objective</th><th>Points</th></tr></thead><tbody id="lvobj"></tbody><tfoot><tr><td colspan="3">Total · target at least 900 (90%)</td><td class="pt">1,000</td></tr></tfoot></table></div>
 <h3>Weekly objectives</h3>
-<div class="tbl"><table><thead><tr><th>Week</th><th>Dates</th><th>Level</th><th>Objective</th><th>Met</th></tr></thead><tbody id="wkobj"></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Week</th><th>Dates</th><th>Level</th><th>Objective</th><th>Met</th><th>Points</th></tr></thead><tbody id="wkobj"></tbody><tfoot><tr><td colspan="5">Total earned · target at least 900 of 1,000 (90%)</td><td class="pt"><span class="pe" id="pttot"></span> / 1,000</td></tr></tfoot></table></div>
 </section>
 
 <h2 class="sec" id="logbook">नोंदवही<span>Logbook: what to write down</span></h2>
@@ -401,6 +416,10 @@ const WK=[
 [25,"1–7 Jun","L5",["Fit the coated mirror, collimate and star-test","First light: Moon, a planet and a cluster"],"Level 5 Dad test passed"]
 ];
 const WOBJ=["Know Saptarishi with both names, find Dhruva, and spot 3 evening nakshatras", "Say the 12 rashis in order, find the evening ones, and explain Moon phases", "Know the winter constellations, bright stars, and latitude and longitude on a globe; pass Level 1", "Name every telescope part and work out magnification", "Understand RA and Dec and set up the equatorial mount", "Find objects by their coordinates and keep them in view; pass Level 2", "Explore the Moon's features and star-hop to the first deep-sky targets", "See the pre-dawn nakshatras and rashis, and Venus's phase", "Follow Jupiter's moons and observe Mars; pass Level 3", "Understand the size of the solar system and what a light-year is", "Explain how stars live and how telescopes work; learn about Indian astronomers", "Give a sky tour and choose a telescope with reasons; pass Level 4", "Pass the final telescope test", "Show that light travels in straight lines, with a pinhole camera", "Understand reflection and how a curved mirror brings light to a focus", "Understand refraction, colours, and how a lens makes an image", "Explain refractors and reflectors, focal ratio, magnification and aperture; build a paper-tube telescope", "Plan the 6-inch build and set up the workspace", "Rough-grind the mirror to its depth", "Fine-grind until no pits remain", "Polish the mirror until it is fully clear", "Test and shape the mirror into a parabola; send it for coating", "Build the tube, mirror cell and spider", "Build the Dobsonian base", "Assemble, collimate, star-test and see first light; pass Level 5"];
+const PTS={1:35,2:35,3:60,4:35,5:35,6:60,7:35,8:35,9:60,10:35,11:35,12:60,13:80,14:30,15:30,16:30,17:30,18:30,19:30,20:30,21:30,22:30,23:30,24:30,25:70};
+const PT_TOTAL=Object.values(PTS).reduce((a,b)=>a+b,0),PT_TARGET=Math.ceil(PT_TOTAL*0.9);
+const lvPts=lv=>WK.filter(w=>w[2]===lv).reduce((a,w)=>a+PTS[w[0]],0);
+const ptGot=n=>S["pt"+n]==null?null:+S["pt"+n];
 const WSTART=Date.UTC(2026,11,15); // 15 Dec 2026
 
 const SAPTA=[["Kratu","क्रतु","Dubhe","α",11.062,61.75,1.8],["Pulaha","पुलह","Merak","β",11.031,56.38,2.4],["Pulastya","पुलस्त्य","Phecda","γ",11.897,53.69,2.4],["Atri","अत्रि","Megrez","δ",12.257,57.03,3.3],["Angiras","अंगिरस","Alioth","ε",12.900,55.96,1.8],["Vasishtha","वसिष्ठ","Mizar","ζ",13.399,54.93,2.2],["Marichi","मरीचि","Alkaid","η",13.792,49.31,1.9]];
@@ -525,9 +544,9 @@ ${l.groups.map(g=>`<div class="grp"><h3>${g.t}<small>week ${g.w}</small></h3>${g
 $("#levelsDetail").innerHTML=LV.filter(l=>l.n<5).map(lvHTML).join("");
 $("#level5Detail").innerHTML=LV.filter(l=>l.n===5).map(lvHTML).join("");
 
-$("#lvobj").innerHTML=LV.map(l=>`<tr><td><b>Level ${l.n}</b> · ${l.en}</td><td style="white-space:nowrap">${l.weeks.replace("Weeks ","")}</td><td>${l.obj}</td></tr>`).join("").replace(/(<tr><td><b>Level 5)/,`<tr><td><b>Final test</b></td><td>13</td><td>Pass all six parts; the new telescope follows</td></tr>$1`);
-$("#wkobj").innerHTML=WK.map(([n,d,lv],i)=>`<tr><td style="white-space:nowrap">${n!==13?n:"13"}</td><td style="white-space:nowrap">${d}</td><td>${lv==="F"?"Final":lv.slice(1)}</td><td>${WOBJ[i]}</td><td style="text-align:center">${S["wk"+n]?"✓":"☐"}</td></tr>`).join("");
-$("#weeklist").innerHTML=WK.map(([n,d,lv,tasks,done])=>`<div class="wk" id="wk${n}" style="--c:${lvColor(lv)}"><div class="d"><b>${n!==13?"Week "+n:"Test"}</b>${d}<br><small>${lv==="F"?"Final":"Level "+lv.slice(1)}</small></div><div class="m"><ul>${tasks.map(t=>`<li>${t}</li>`).join("")}</ul><div class="dn"><b>Done when:</b> ${done}</div><label class="wdone"><input type="checkbox" data-id="wk${n}"${S["wk"+n]?" checked":""}> Week done (Sunday review)</label></div></div>`).join("");
+$("#lvobj").innerHTML=LV.map(l=>`<tr><td><b>Level ${l.n}</b> · ${l.en}</td><td style="white-space:nowrap">${l.weeks.replace("Weeks ","")}</td><td>${l.obj}</td><td class="pt">${lvPts(l.id)}</td></tr>`).join("").replace(/(<tr><td><b>Level 5)/,`<tr><td><b>Final test</b></td><td>13</td><td>Pass all six parts; the new telescope follows</td><td class="pt">${lvPts("F")}</td></tr>$1`);
+$("#wkobj").innerHTML=WK.map(([n,d,lv],i)=>`<tr><td style="white-space:nowrap">${n!==13?n:"13"}</td><td style="white-space:nowrap">${d}</td><td>${lv==="F"?"Final":lv.slice(1)}</td><td>${WOBJ[i]}</td><td style="text-align:center">${S["wk"+n]?"✓":"☐"}</td><td class="pt"><span class="pe">${ptGot(n)??""}</span> / ${PTS[n]}</td></tr>`).join("");
+$("#weeklist").innerHTML=WK.map(([n,d,lv,tasks,done])=>`<div class="wk" id="wk${n}" style="--c:${lvColor(lv)}"><div class="d"><b>${n!==13?"Week "+n:"Test"}</b>${d}<br><small>${lv==="F"?"Final":"Level "+lv.slice(1)}</small></div><div class="m"><ul>${tasks.map(t=>`<li>${t}</li>`).join("")}</ul><div class="dn"><b>Done when:</b> ${done}</div><label class="wdone"><input type="checkbox" data-id="wk${n}"${S["wk"+n]?" checked":""}> Week done (Sunday review)</label><label class="wpts">Points <select data-pt="${n}"><option value="">–</option>${Array.from({length:PTS[n]/5+1},(_,k)=>k*5).map(v=>`<option${ptGot(n)===v?" selected":""}>${v}</option>`).join("")}</select> / ${PTS[n]}</label></div></div>`).join("");
 
 $("#logrows").innerHTML=LOG.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="white-space:nowrap">${r[2]}</td></tr>`).join("");
 $("#finalrows").innerHTML=FINAL.map(([id,p,w,m])=>`<tr><td><b>${p}</b></td><td>${w}</td><td>${m}</td><td><input type="checkbox" aria-label="${p} passed" data-id="${id}"${S[id]?" checked":""}></td></tr>`).join("");
@@ -557,12 +576,19 @@ function prog(){
  $("#bars").innerHTML=rows.join("");
  $("#total").innerHTML=`${Math.round(dn/tot*100)}% <span class="muted" style="font-weight:400">done · ${dn} of ${tot} items · ${wd} of ${WK.length} weeks reviewed</span>`;
  document.querySelectorAll(".wk").forEach(e=>e.classList.toggle("ok",!!S[e.id]));
- document.querySelectorAll("#wkobj tr").forEach((r,i)=>{const c=r.lastElementChild;if(c&&WK[i])c.textContent=S["wk"+WK[i][0]]?"✓":"☐"});
+ document.querySelectorAll("#wkobj tr").forEach((r,i)=>{if(!WK[i])return;const n=WK[i][0],c=r.children[4],pe=r.querySelector(".pe");if(c)c.textContent=S["wk"+n]?"✓":"☐";if(pe)pe.textContent=ptGot(n)??"";});
+ document.querySelectorAll("select[data-pt]").forEach(sel=>{const v=ptGot(+sel.dataset.pt);sel.value=v==null?"":String(v);});
+ const got=WK.reduce((a,w)=>a+(ptGot(w[0])||0),0),pre=WK.filter(w=>w[0]<=13).reduce((a,w)=>a+(ptGot(w[0])||0),0),preMax=WK.filter(w=>w[0]<=13).reduce((a,w)=>a+PTS[w[0]],0);
+ const doneMax=WK.filter(w=>ptGot(w[0])!=null).reduce((a,w)=>a+PTS[w[0]],0),pace=doneMax?Math.round(got/doneMax*100):null;
+ $("#pts").innerHTML=`<div>Points: <b>${got.toLocaleString("en-IN")}</b> of ${PT_TOTAL.toLocaleString("en-IN")} · target <b>${PT_TARGET}</b> (90%)${got>=PT_TARGET?' <span class="ok">✓ target reached</span>':""}</div><div class="pt-bar"><i style="width:${Math.min(100,got/PT_TOTAL*100)}%"></i><u></u></div><div class="muted">${pace==null?"Points are filled in at each Sunday review.":`So far ${pace}% of the points available in the weeks marked (${got} of ${doneMax}); ${pace>=90?"on track for 90%":"below the 90% pace"}.`} Levels 1–4 and final test: ${pre} of ${preMax}.</div>`;
+ const pn=$("#ptnow");if(pn)pn.textContent=got?`Earned so far: ${got} points.`:"";
+ const pt=$("#pttot");if(pt)pt.textContent=got?String(got):"";
 }
 
 document.addEventListener("change",e=>{
- const id=e.target.dataset.id;if(id){S[id]=e.target.checked;if(!S[id])delete S[id];save();prog();}
+ const id=e.target.dataset.id;if(id){S[id]=e.target.checked;if(!S[id])delete S[id];const wn=/^wk(\d+)$/.exec(id);if(wn&&S[id]&&S["pt"+wn[1]]==null)S["pt"+wn[1]]=PTS[wn[1]];save();prog();}
  const dt=e.target.dataset.date;if(dt){if(e.target.value)S["d_"+dt]=e.target.value;else delete S["d_"+dt];save();}
+ const pn=e.target.dataset.pt;if(pn){if(e.target.value==="")delete S["pt"+pn];else S["pt"+pn]=+e.target.value;save();prog();}
 });
 $("#print").onclick=()=>window.print();
 $("#printobj").onclick=()=>{document.body.classList.add("print-obj");window.print()};
