@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मराठी महिने · The 12 Hindu Months and Their Nakshatras</title>
+<meta name="description" content="The twelve Marathi (Hindu lunisolar) months, why each is named after a nakshatra, their seasons and festivals, and an interactive wheel showing where the Moon travels through the nakshatras and rashis in each coming month, calculated for Pune.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--set:#D64545;--rise:#2E9B5F;--gold:#9A6A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 8px;scroll-margin-top:12px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+a{color:var(--link)}
+.muted{color:var(--muted)}
+button{font:inherit}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.ctl .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ctl input{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.pill{font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.pill:hover{border-color:var(--accent)}
+.mbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.mbar button{font-size:14px;line-height:1.25;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px;cursor:pointer;text-align:left}
+.mbar button small{display:block;color:var(--muted);font-size:12px}
+.mbar button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.mbar button[aria-pressed="true"] small{color:var(--bg);opacity:.85}
+.mbar button.adh{border-style:dashed}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}}
+.wfig{margin:0}.wfig svg{width:100%;height:auto;display:block;border-radius:16px}
+.wfig figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.minfo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.minfo h3{margin:0;font-size:1.5rem;line-height:1.2}.minfo h3 span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+.minfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}.minfo dt{color:var(--muted)}.minfo dd{margin:0}
+.minfo ul{margin:6px 0 0;padding-left:18px;font-size:15px}.minfo h4{margin:12px 0 0;font-size:1rem}
+.tagA{display:inline-block;font-size:12px;font-weight:700;background:var(--accent);color:var(--bg);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:3px}
+ul.plain{max-width:78ch;padding-left:20px}ul.plain li{margin:0 0 8px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.mc:hover,.mc:focus-visible{border-color:var(--accent)}
+.mc h3{margin:0;font-size:1.25rem;line-height:1.2}.mc h3 small{font-size:.62em;font-weight:400;color:var(--muted);margin-left:6px}
+.mc .k{font-size:13.5px;color:var(--accent);margin:4px 0 6px}
+.mc ul{margin:0;padding-left:18px;font-size:14.5px}.mc li{margin:0 0 3px}
+.mc p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.notes{font-size:14px;color:var(--muted);max-width:80ch;margin-top:26px}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="months.html" aria-current="page">मराठी महिने · Hindu months</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>मराठी महिने आणि नक्षत्रे<small>The 12 Hindu months, why they carry nakshatra names, and where the Moon is in each</small></h1>
+<p class="lead">The Marathi calendar is lunisolar. Each month (मास) runs from one new moon (अमावास्या) to the next, about 29½ days, as is the custom in Maharashtra (amanta). Each month is named after the nakshatra near which the Moon is full in that month: Chaitra after Chitra, Vaishakh after Vishakha, and so on round the sky. Pick a month below to see where the Moon travels through the nakshatras and rashis during it.</p>
+
+<h2 class="sec" id="moonwheel">महिन्यातील चंद्र<span>Where the Moon goes in a month</span></h2>
+<p class="sub">The coming months, in order. Tap one to draw the Moon's daily position round the wheel of rashis (outer ring) and nakshatras (inner ring).</p>
+<div class="mbar" id="mbar" role="group" aria-label="Choose a month"></div>
+<div class="wgrid">
+<figure class="wfig"><svg id="wheel" viewBox="0 0 700 700" role="img" aria-label="Wheel of the 12 rashis and 27 nakshatras with the Moon's daily positions during the chosen month"></svg>
+<figcaption>The wheel is the sidereal zodiac used in Marathi panchangs (Lahiri), seen from above the north pole of the ecliptic, with Mesha at the top. The Moon is drawn at about 6 am IST each day of the month, with its tithi number (shukla in white, krishna in grey). Gold marks the nakshatra that names the month; the dashed line shows the Sun, Earth and full Moon in a line at purnima.</figcaption></figure>
+<div class="minfo" id="minfo" aria-live="polite"></div>
+</div>
+
+<h2 class="sec" id="why">नावे कशी पडली<span>How the months get their names</span></h2>
+<ul class="plain">
+<li><b>Full moon in the namesake nakshatra.</b> At purnima the Moon is opposite the Sun. As the Sun moves one rashi a month, the full moon moves on by about 30° too, and lands roughly in the nakshatra the month is named after. With 27 nakshatras and 12 months, only 12 nakshatras give their names; some months have a pair (the two Ashadhas, Bhadrapadas and Phalgunis).</li>
+<li><b>Often a neighbour.</b> The full moon can fall in the nakshatra next to the namesake, because the Moon covers a whole nakshatra in about a day. The wheel shows where it actually falls.</li>
+<li><b>Which month is which:</b> a month is named by the rashi the Sun is in at the new moon that starts it. If the Sun is in Meena at that new moon, the month is Chaitra; in Mesha, Vaishakh; and so on.</li>
+<li><b>Adhik maas.</b> Twelve lunar months are about 354 days, 11 short of the solar year. Every 2–3 years the Sun stays in one rashi for a whole lunar month; that month is repeated as an extra month, adhik (अधिक) maas, which keeps festivals in their seasons. The month buttons above mark one if it falls in the coming year.</li>
+<li><b>Six ritus:</b> two months make each season (ऋतु): Vasant, Grishma, Varsha, Sharad, Hemant and Shishir.</li>
+</ul>
+
+<h2 class="sec" id="months">बारा महिने<span>The twelve months and their significance</span></h2>
+<p class="sub">The English month range is approximate; it shifts by up to three weeks from year to year. Tap a card to show that month on the wheel.</p>
+<div class="mcards" id="mcards"></div>
+
+<p class="notes">Moon and Sun positions are calculated with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT licence), converted to the sidereal zodiac with the Lahiri ayanamsha, as on the <a href="sky-today.html">Sky today</a> page. Festival dates follow the amanta months used in Maharashtra; in north India (purnimanta) the dark half of each month carries the next month's name. See also the <a href="nakshatra-map.html">sky map</a> for the nakshatra stars themselves.</p>
+</div>
+<script src="lib/astronomy.min.js"></script>
+<script>
+(function(){
+const A=Astronomy,IST=19800000,D2R=Math.PI/180,AY0=23.853,$=s=>document.querySelector(s);
+const RASHI=[["मेष","Mesha"],["वृषभ","Vrishabha"],["मिथुन","Mithuna"],["कर्क","Karka"],["सिंह","Simha"],["कन्या","Kanya"],["तूळ","Tula"],["वृश्चिक","Vrishchika"],["धनु","Dhanu"],["मकर","Makara"],["कुंभ","Kumbha"],["मीन","Meena"]];
+const NAKS=[["अश्विनी","Ashwini"],["भरणी","Bharani"],["कृत्तिका","Krittika"],["रोहिणी","Rohini"],["मृग","Mrigashira"],["आर्द्रा","Ardra"],["पुनर्वसू","Punarvasu"],["पुष्य","Pushya"],["आश्लेषा","Ashlesha"],["मघा","Magha"],["पूर्वा फाल्गुनी","Purva Phalguni"],["उत्तरा फाल्गुनी","Uttara Phalguni"],["हस्त","Hasta"],["चित्रा","Chitra"],["स्वाती","Swati"],["विशाखा","Vishakha"],["अनुराधा","Anuradha"],["ज्येष्ठा","Jyeshtha"],["मूळ","Mula"],["पूर्वाषाढा","Purva Ashadha"],["उत्तराषाढा","Uttara Ashadha"],["श्रवण","Shravana"],["धनिष्ठा","Dhanishta"],["शततारका","Shatabhisha"],["पूर्वा भाद्रपदा","Purva Bhadrapada"],["उत्तरा भाद्रपदा","Uttara Bhadrapada"],["रेवती","Revati"]];
+const NSHORT=["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृग","आर्द्रा","पुनर्वसू","पुष्य","आश्लेषा","मघा","पू. फाल्गुनी","उ. फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूळ","पूर्वाषाढा","उत्तराषाढा","श्रवण","धनिष्ठा","शततारका","पू. भाद्रपदा","उ. भाद्रपदा","रेवती"];
+const RITU=[["वसंत","Vasant, spring"],["ग्रीष्म","Grishma, summer"],["वर्षा","Varsha, monsoon"],["शरद","Sharad, autumn"],["हेमंत","Hemant, early winter"],["शिशिर","Shishir, late winter"]];
+// month: Marathi, English, namesake nakshatra indices, star of the namesake, usual English months, festivals, a note
+const M=[
+["चैत्र","Chaitra",[13],"Chitra: Spica, in Kanya","March–April",["गुढीपाडवा · Gudhi Padwa (shukla 1): Marathi new year; the Shaka year begins","रामनवमी · Ram Navami (shukla 9)","हनुमान जयंती · Hanuman Jayanti (purnima)"],"The year opens in spring; the full moon sits by Spica, one of the brightest stars on the ecliptic."],
+["वैशाख","Vaishakh",[15],"Vishakha: the two brightest stars of Tula (Libra)","April–May",["अक्षय्य तृतीया · Akshaya Tritiya (shukla 3)","नृसिंह जयंती · Narasimha Jayanti (shukla 14)","बुद्ध पौर्णिमा · Buddha Purnima (purnima)"],"The hottest stretch begins; Scorpius and the Milky Way's core rise in the late evening."],
+["ज्येष्ठ","Jyeshtha",[17],"Jyeshtha: Antares, the red heart of Vrishchika","May–June",["वटपौर्णिमा · Vat Purnima (purnima): Savitri's vow at the banyan tree","Around 7–8 June the Sun enters Mrig nakshatra: मृग नक्षत्र लागणे, the traditional start of the rains in Maharashtra"],"The full moon sits next to Antares, the 'eldest' (ज्येष्ठा) star, in the south at midnight."],
+["आषाढ","Ashadh",[19,20],"Purva and Uttara Ashadha: the Teapot of Dhanu (Sagittarius)","June–July",["आषाढी एकादशी · Ashadhi Ekadashi (shukla 11): the Pandharpur wari ends; chaturmas begins","गुरुपौर्णिमा · Guru Purnima (purnima), also Vyasa Purnima","दीप अमावस्या · Deep Amavasya (amavasya): lamps cleaned and lit"],"Monsoon clouds usually hide the full moon, which rides low in the south among the Milky Way's richest star fields."],
+["श्रावण","Shravan",[21],"Shravana: Altair, between two fainter stars","July–August",["नागपंचमी · Nag Panchami (shukla 5)","नारळी पौर्णिमा · Narali Purnima and रक्षाबंधन · Raksha Bandhan (purnima)","गोकुळाष्टमी · Gokulashtami (krishna 8) and दहीहंडी · Dahi Handi","श्रावणी सोमवार · Shravan Mondays; मंगळागौर · Mangalagaur; पोळा · Pola (amavasya)"],"The holiest month of the monsoon; fishermen offer a coconut to the sea at the full moon as the rough season ends."],
+["भाद्रपद","Bhadrapad",[24,25],"Purva and Uttara Bhadrapada: the Great Square of Pegasus","August–September",["हरतालिका · Hartalika (shukla 3)","गणेश चतुर्थी · Ganesh Chaturthi (shukla 4) to अनंत चतुर्दशी · Anant Chaturdashi (shukla 14); गौरी आगमन","पितृपक्ष · Pitru Paksha (the dark half), ending at सर्वपित्री अमावस्या"],"Ganeshotsav, Pune's biggest festival; the full moon is near the Great Square, rising in the east as the sky clears."],
+["आश्विन","Ashwin",[0],"Ashwini: the two stars of Mesha's head","September–October",["नवरात्र · Navratri (shukla 1–9) and घटस्थापना","दसरा · Dasara, Vijayadashami (shukla 10)","कोजागरी पौर्णिमा · Kojagiri Purnima (purnima): milk cooled in moonlight","वसुबारस, धनत्रयोदशी, नरक चतुर्दशी and लक्ष्मीपूजन (amavasya): Diwali begins"],"Clear post-monsoon skies return; the full moon of Kojagiri is often the brightest-looking of the year."],
+["कार्तिक","Kartik",[2],"Krittika: the Pleiades","October–November",["बलिप्रतिपदा · Diwali Padwa (shukla 1) and भाऊबीज · Bhaubeej (shukla 2)","कार्तिकी एकादशी · Kartiki Ekadashi (shukla 11): Pandharpur; chaturmas ends","तुळशी विवाह · Tulsi Vivah (from shukla 12)","त्रिपुरी पौर्णिमा · Tripuri Purnima (purnima): lamps on temples"],"The full moon passes the Pleiades; the six (or seven) Krittikas are Kartikeya's foster mothers."],
+["मार्गशीर्ष","Margashirsha",[4],"Mrigashira: the head of Orion","November–December",["चंपाषष्ठी · Champa Shashthi (shukla 6): Khandoba of Jejuri","गीता जयंती · Gita Jayanti (shukla 11)","दत्त जयंती · Datta Jayanti (purnima)","मार्गशीर्ष गुरुवार · Margashirsha Thursdays: Mahalakshmi vrat"],"In the Gita (10.35) Krishna says 'of months I am Margashirsha'; the full moon sits above Orion, high at midnight."],
+["पौष","Paush",[7],"Pushya: the faint stars of Karka (Cancer), round the Beehive","December–January",["मकर संक्रांत · Makar Sankranti (about 14 January): the Sun enters Makara; तिळगूळ घ्या, गोड गोड बोला","शाकंभरी पौर्णिमा · Shakambhari Purnima (purnima)"],"The coldest month; Sankranti is a solar date, so it falls in Paush most years but can slip into Magh."],
+["माघ","Magh",[9],"Magha: Regulus, at the foot of the Sickle of Leo","January–February",["गणेश जयंती · Ganesh Jayanti (shukla 4)","वसंत पंचमी · Vasant Panchami (shukla 5)","रथसप्तमी · Ratha Saptami (shukla 7): the Sun's birthday","महाशिवरात्री · Maha Shivaratri (krishna 14)"],"The full moon sits by Regulus, the 'king' star right on the ecliptic; the Moon can even hide it."],
+["फाल्गुन","Phalgun",[10,11],"Purva and Uttara Phalguni: the lion's hindquarters in Simha","February–March",["होळी · Holi, शिमगा · Shimga (purnima): Holika dahan","धुळवड · Dhulivandan (krishna 1)","रंगपंचमी · Rang Panchami (krishna 5)","The year ends at Phalgun amavasya"],"The last month; its full moon, by Leo's tail, lights the Holi bonfires."]];
+const RITU_OF=i=>Math.floor(i/2);
+// ---- astronomy ----
+const ayan=ms=>AY0+(ms/86400000+2440587.5-2451545)/365.25*0.013969;
+const norm=x=>((x%360)+360)%360;
+const sunSid=d=>norm(A.Ecliptic(A.GeoVector(A.Body.Sun,d,true)).elon-ayan(d.getTime()));
+const moonSid=d=>norm(A.EclipticGeoMoon(d).lon-ayan(d.getTime()));
+const phase=d=>A.MoonPhase(d);
+const nm=(ph,from,days)=>A.SearchMoonPhase(ph,from,days).date;
+const addM=(d,m)=>new Date(d.getTime()+m*60000);
+const istD=d=>new Date(d.getTime()+IST);
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fD=(d,y)=>{const t=istD(d);return `${DN[t.getUTCDay()]} ${t.getUTCDate()} ${MN[t.getUTCMonth()]}${y?" "+t.getUTCFullYear():""}`};
+const fT=d=>{const t=istD(d);let h=t.getUTCHours(),m=t.getUTCMinutes();const ap=h<12?"am":"pm";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`};
+// the current lunar month and the next 12
+function months(){
+ const now=new Date();let t=nm(0,addM(now,-34*1440),36);
+ while(true){const n=nm(0,addM(t,1440),35);if(n>now)break;t=n}
+ const out=[];for(let k=0;k<13;k++){const s=t,e=nm(0,addM(s,1440),35),r0=Math.floor(sunSid(s)/30),r1=Math.floor(sunSid(e)/30);
+  out.push({s,e,i:(r0+1)%12,adhik:r0===r1,p:nm(180,s,32),cur:k===0});t=e}
+ return out;
+}
+const LIST=months();
+// ---- wheel ----
+const C=350,R1=338,R2=292,R3=222,RM=192,RT=166,RS=118;
+const pos=(lam,r)=>[C-r*Math.sin(lam*D2R),C-r*Math.cos(lam*D2R)];
+const f=v=>v.toFixed(1);
+function seg(a0,a1,r0,r1){const p=(a,r)=>pos(a,r),[x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0),lg=(a1-a0)>180?1:0;
+ return `M${f(x0)} ${f(y0)}A${r1} ${r1} 0 ${lg} 0 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${r0} ${r0} 0 ${lg} 1 ${f(x3)} ${f(y3)}Z`}
+function moonIcon(x,y,r,k,ang){const rx=r*Math.abs(1-2*k),sw=k>0.5?1:0;return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"><circle r="${r}" fill="#2A2F45" stroke="#5A6390" stroke-width=".8"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#F4F1DC"/></g>`}
+const T=(x,y,t,o={})=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${o.a||"middle"}" font-size="${o.s||12}" font-weight="${o.w||400}" fill="${o.c||"#D5DCF5"}"${o.r!=null?` transform="rotate(${f(o.r)} ${f(x)} ${f(y)})"`:""}${o.paint?' paint-order="stroke" stroke="#0B1233" stroke-width="3"':""}>${t}</text>`;
+function draw(m){
+ const MI=M[m.i],pk=Math.floor(moonSid(m.p)/(360/27));
+ let g=`<circle cx="${C}" cy="${C}" r="${R1+8}" fill="#0B1233"/>`;
+ for(let i=0;i<12;i++){g+=`<path d="${seg(i*30,i*30+30,R2,R1)}" fill="${i%2?"#141C45":"#18214F"}" stroke="#2E3A78" stroke-width="1"/>`;
+  const [x,y]=pos(i*30+15,(R1+R2)/2);g+=T(x,y+5,RASHI[i][0],{s:15,w:700,c:"#E2B86B"})}
+ for(let i=0;i<27;i++){const a0=i*360/27,a1=a0+360/27,name=MI[2].includes(i),act=i===pk;
+  g+=`<path d="${seg(a0,a1,R3,R2)}" fill="${name?"rgba(255,209,102,.32)":i%2?"#10173B":"#131B44"}" stroke="${act?"#FFFFFF":"#2A356E"}" stroke-width="${act?2.4:1}"/>`;
+  const am=(a0+a1)/2,[x,y]=pos(am,(R2+R3)/2);let rot=-am+90;// radial text
+  rot=norm(rot);if(rot>90&&rot<270)rot-=180;
+  g+=T(x,y+4,NSHORT[i],{s:11.5,w:name?700:500,c:name?"#FFE29A":"#B9C3E6",r:rot})}
+ // rashi boundaries continue into the nakshatra ring
+ for(let i=0;i<12;i++){const [x0,y0]=pos(i*30,R3),[x1,y1]=pos(i*30,R1);g+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="#6A5A3A" stroke-width="1.2"/>`}
+ g+=`<circle cx="${C}" cy="${C}" r="${RM}" fill="none" stroke="#25306A" stroke-width="1" stroke-dasharray="3 5"/>`;
+ // Sun's path during the month
+ {const s0=sunSid(m.s),s1=sunSid(m.e);let d="";const n=20,span=norm(s1-s0);for(let k=0;k<=n;k++){const [x,y]=pos(s0+span*k/n,RS);d+=(k?"L":"M")+f(x)+" "+f(y)}
+  g+=`<path d="${d}" fill="none" stroke="#FFB347" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  const [x,y]=pos(s1,RS);g+=T(x,y-12,"सूर्य",{s:12,w:600,c:"#FFB347",paint:1})}
+ // Earth
+ g+=`<circle cx="${C}" cy="${C}" r="15" fill="#3E7BD6"/><circle cx="${C}" cy="${C}" r="15" fill="none" stroke="#9CC3FF" stroke-width="1"/>`+T(C,C+32,"पृथ्वी",{s:11.5,c:"#9CC3FF"});
+ // Sun–Earth–Moon at purnima
+ {const ls=sunSid(m.p),lm=moonSid(m.p),[sx,sy]=pos(ls,RS),[mx,my]=pos(lm,RM-4);g+=`<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(mx)}" y2="${f(my)}" stroke="#FFE29A" stroke-width="1.4" stroke-dasharray="6 5" opacity=".8"/><circle cx="${f(sx)}" cy="${f(sy)}" r="11" fill="#FFB347"/>`}
+ // daily Moon positions at 6 am IST
+ const t0=istD(m.s),first=new Date(Date.UTC(t0.getUTCFullYear(),t0.getUTCMonth(),t0.getUTCDate(),6)-IST),days=[];
+ for(let d=first;d<m.e;d=addM(d,1440))if(d>m.s)days.push(d);
+ const rAt=t=>RM+12-(t-first)/864e5*0.8; // a gentle spiral, so the month's last days don't sit on its first
+ days.forEach(d=>{const lm=moonSid(d),ph=phase(d),k=(1-Math.cos(ph*D2R))/2,ti=Math.floor(ph/12),r=rAt(d),[x,y]=pos(lm,r),[tx,ty]=pos(lm,r-23);
+  g+=moonIcon(x,y,8.5,k,-lm+(ph<180?90:-90))+T(tx,ty+4,String(ti%15+1),{s:11,w:600,c:ti<15?"#FFFFFF":"#8F9AC6"})});
+ {const lm=moonSid(m.p),[x,y]=pos(lm,rAt(m.p));g+=`<circle cx="${f(x)}" cy="${f(y)}" r="16" fill="#F4F1DC" opacity=".22"/><circle cx="${f(x)}" cy="${f(y)}" r="11.5" fill="#FFF8E0" stroke="#FFE29A" stroke-width="2"/>`;
+  const [lx,ly]=pos(lm,rAt(m.p)-58);g+=T(lx,ly,"पौर्णिमा",{s:13,w:700,c:"#FFE29A",paint:1})+T(lx,ly+15,fD(m.p),{s:11,c:"#FFE29A",paint:1})}
+ $("#wheel").innerHTML=g;
+ // info
+ const sk=[],r0=Math.floor(sunSid(m.s)/30);
+ for(let d=m.s;d<m.e;d=addM(d,360)){const r=Math.floor(sunSid(d)/30);if(r!==(sk.length?sk[sk.length-1].r:r0)){let lo=addM(d,-360),hi=d;while(hi-lo>60000){const mid=new Date((lo.getTime()+hi.getTime())/2);if(Math.floor(sunSid(mid)/30)===r)hi=mid;else lo=mid}sk.push({r,t:hi})}}
+ const ns=MI[2].map(i=>NAKS[i][0]).join(" / "),same=MI[2].includes(pk);
+ $("#minfo").innerHTML=`<h3>${m.adhik?"अधिक ":""}${MI[0]}${m.adhik?'<span class="tagA">ADHIK</span>':""}<span>${m.adhik?"Adhik (extra) ":""}${MI[1]} · ${RITU[RITU_OF(m.i)][0]} ritu, ${RITU[RITU_OF(m.i)][1]}</span></h3>
+ <dl><dt>Starts</dt><dd>after the new moon of ${fD(m.s,1)}, ${fT(m.s)}</dd><dt>Purnima</dt><dd>${fD(m.p,1)}, ${fT(m.p)} IST</dd><dt>Ends</dt><dd>at the new moon of ${fD(m.e,1)}, ${fT(m.e)}</dd>
+ <dt>Named after</dt><dd>${ns} (${MI[3]})</dd><dt>Full moon in</dt><dd><b>${NAKS[pk][0]} · ${NAKS[pk][1]}</b>, ${RASHI[Math.floor(moonSid(m.p)/30)][0]} rashi${same?" ✓ the namesake":" (next to the namesake this time)"}</dd>
+ <dt>Sun</dt><dd>in ${RASHI[r0][0]}${sk.map(s=>`, enters ${RASHI[s.r][0]} on ${fD(s.t)} (${s.r===9?"मकर संक्रांत":"संक्रांती"})`).join("")}${m.adhik?" · no sankranti in this month, so it is adhik":""}</dd></dl>
+ <h4>Festivals and days</h4><ul>${MI[5].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ document.querySelectorAll("#mbar button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===LIST.indexOf(m)));
+}
+$("#mbar").innerHTML=LIST.map((m,k)=>`<button data-k="${k}"${m.adhik?' class="adh"':""}>${m.adhik?"अधिक ":""}${M[m.i][0]}${m.cur?" · now":""}<small>${fD(m.s).slice(4)} – ${fD(m.e).slice(4)}${k===12||istD(m.s).getUTCFullYear()!==istD(LIST[0].s).getUTCFullYear()?" "+istD(m.e).getUTCFullYear():""}</small></button>`).join("");
+$("#mbar").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)draw(LIST[+b.dataset.k])});
+$("#mcards").innerHTML=M.map((x,i)=>`<article class="mc" tabindex="0" data-i="${i}"><h3>${x[0]}<small>${x[1]} · ${x[4]}</small></h3><div class="k">Full moon near ${x[3]} · ${RITU[RITU_OF(i)][0]} ritu</div><ul>${x[5].map(s=>`<li>${s}</li>`).join("")}</ul><p>${x[6]}</p></article>`).join("");
+const pick=i=>{const m=LIST.find(z=>z.i===i&&!z.adhik)||LIST.find(z=>z.i===i);if(m){draw(m);$("#moonwheel").scrollIntoView({behavior:"smooth",block:"start"})}};
+$("#mcards").addEventListener("click",e=>{const c=e.target.closest(".mc");if(c)pick(+c.dataset.i)});
+$("#mcards").addEventListener("keydown",e=>{const c=e.target.closest(".mc");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+c.dataset.i)}});
+draw(LIST[0]);
+})();
+</script>
+
+</body>
+</html>
