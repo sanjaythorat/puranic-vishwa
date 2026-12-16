@@ -34,6 +34,10 @@ button{font:inherit}
 .pill{font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .pill[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
 .pill:hover{border-color:var(--accent)}
+.sel{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;margin:4px 0 16px}
+.dirs div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.dirs b{font-size:1.05rem}.dirs span{color:var(--muted)}.dirs .ar{float:right;color:var(--accent);font-size:1.1rem}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .jump a{font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;line-height:1.3}
 .jump a small{display:block;color:var(--muted);font-size:12.5px}
@@ -97,6 +101,7 @@ ul.tips li{margin:0 0 6px}
  <span class="g">Names: <button class="pill" data-lang="mr">मराठी</button><button class="pill" data-lang="en">English</button></span>
  <span class="g">Lines: <button class="pill" data-opt="lines">On</button></span>
  <span class="g">Rashis: <button class="pill" data-opt="rashi">On</button></span>
+ <span class="g"><label for="face">Facing (at the bottom):</label> <select id="face" class="sel"><option value="0">उत्तर · North</option><option value="45">ईशान्य · North-east</option><option value="90">पूर्व · East</option><option value="135">आग्नेय · South-east</option><option value="180">दक्षिण · South</option><option value="225">नैऋत्य · South-west</option><option value="270">पश्चिम · West</option><option value="315">वायव्य · North-west</option></select></span>
 </div>
 <div class="jump" id="jump"></div>
 
@@ -105,8 +110,9 @@ ul.tips li{margin:0 0 6px}
 <p class="pnote">How these are worked out: tithi, nakshatra and rashi use the sidereal (Lahiri) zodiac, as most Marathi panchangs do, and the day's vaar, tithi and nakshatra are the ones at sunrise. The months are amanta: each begins after amavasya, as in Maharashtra. The <b>lagna</b> is the rashi rising on the eastern horizon; it changes about every two hours, so each map shows its own. The Sun's rashi is a different thing: it changes once a month, at sankranti. Times are calculated, so they can differ by a minute or two from a printed panchang.</p>
 
 <h2 class="sec" id="maps">चार नकाशे<span id="mapsub">Four maps for the next 30 hours</span></h2>
-<p class="sub">How to read a map: the point overhead is in the middle and the horizon is at the edge. Face south and hold the map above your head with S (दक्षिण) at the bottom: east is on your left and west on your right. The dashed gold line is the ecliptic, the path of the Sun, Moon and planets, divided into the 12 rashis. Tap or hover over a dot for its name and how high it is.</p>
+<p class="sub">How to read a map: the point overhead is in the middle and the horizon is at the edge. Face south and hold the map above your head with S (दक्षिण) at the bottom: east is on your left and west on your right. To look another way, choose it under <b>Facing</b> above: the maps turn so that direction is at the bottom, ready to hold up as you face it. The four in-between directions have their own names, after the guardian (दिक्पाल, dikpala) of each: ईशान्य for Ishana, आग्नेय for Agni, नैऋत्य for Nirriti and वायव्य for Vayu. The dashed gold line is the ecliptic, the path of the Sun, Moon and planets, divided into the 12 rashis. Tap or hover over a dot for its name and how high it is.</p>
 <div class="key"><span><i style="background:#FFD166"></i>Nakshatra star</span><span><i style="background:#FFE9B0"></i>Bright star</span><span><i style="background:transparent;border:2px solid #FF7B7B"></i>Setting soon</span><span><i style="background:transparent;border:2px solid #6BD49A"></i>Just risen</span><span><i style="background:transparent;border:1.5px solid #8FB4FF"></i>Cluster, nebula or galaxy</span></div>
+<div class="dirs" id="dirs" aria-label="The eight directions"></div>
 <div id="maplist"></div>
 
 <h2 class="sec" id="highlights">या ३० तासांत<span>In these 30 hours</span></h2>
@@ -129,7 +135,7 @@ ul.tips li{margin:0 0 6px}
 (function(){
 const A=Astronomy,LAT=18.52,LON=73.86,OBS=new A.Observer(LAT,LON,560),IST=19800000,D2R=Math.PI/180,R2D=180/Math.PI,AY0=23.853;
 const $=s=>document.querySelector(s);
-let OPT={lang:"mr",lines:true,rashi:true};
+let OPT={lang:"mr",lines:true,rashi:true,face:180};
 try{Object.assign(OPT,JSON.parse(localStorage.getItem("skytoday.opts")||"{}"))}catch(e){}
 const saveOpts=()=>{try{localStorage.setItem("skytoday.opts",JSON.stringify(OPT))}catch(e){}};
 
@@ -188,6 +194,7 @@ const ECL=23.4393*D2R;
 const ecl2eq=l=>{const r=l*D2R;return [norm(Math.atan2(Math.sin(r)*Math.cos(ECL),Math.cos(r))*R2D),Math.asin(Math.sin(r)*Math.sin(ECL))*R2D]}; // J2000 frame
 const sid2eq=s=>ecl2eq(s+AY0);
 function lagnaSid(lst){let prev=null,best=null;for(let s=0;s<=360;s+=1){const [ra,de]=sid2eq(s),[al,az]=altaz(ra,de,lst);if(prev&&prev.al<0&&al>=0&&az<180){const f=-prev.al/(al-prev.al);best=norm(prev.s+f);break}if(prev&&prev.al>=0&&al<0&&az<180){}prev={s,al}}if(best==null){for(let s=0;s<360;s+=1){const [ra,de]=sid2eq(s),[al,az]=altaz(ra,de,lst),[ra2,de2]=sid2eq(s+1),[al2]=altaz(ra2,de2,lst);if(az<180&&((al<0&&al2>=0)||(al>=0&&al2<0))){best=s+0.5;break}}}return best}
+const DIRS8=[[0,"उत्तर","North","N","Kubera"],[45,"ईशान्य","North-east","NE","Ishana (Shiva)"],[90,"पूर्व","East","E","Indra"],[135,"आग्नेय","South-east","SE","Agni"],[180,"दक्षिण","South","S","Yama"],[225,"नैऋत्य","South-west","SW","Nirriti"],[270,"पश्चिम","West","W","Varuna"],[315,"वायव्य","North-west","NW","Vayu"]];
 const DIR16=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const dirOf=az=>DIR16[Math.round(az/22.5)%16];
 function sep(r1,d1,r2,d2){const c=Math.sin(d1*D2R)*Math.sin(d2*D2R)+Math.cos(d1*D2R)*Math.cos(d2*D2R)*Math.cos((r1-r2)*D2R);return Math.acos(Math.max(-1,Math.min(1,c)))*R2D}
@@ -259,8 +266,8 @@ function slotsFrom(T){
 }
 
 /* ---------- map drawing ---------- */
-const S=600,C=300,R=272,BASE=624;
-const proj=(alt,az)=>{const r=R*(90-alt)/90;return [C-r*Math.sin(az*D2R),C-r*Math.cos(az*D2R)]};
+const S=600,C=300,R=272,BASE=668;
+const proj=(alt,az)=>{const r=R*(90-alt)/90,a=(az-OPT.face+180)*D2R;return [C-r*Math.sin(a),C-r*Math.cos(a)]};
 const f1=v=>v.toFixed(1);
 function moonPath(x,y,r,k,ang){const rx=r*Math.abs(1-2*k),sw=k>0.5?1:0;return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><circle r="${r}" fill="#2A2F45"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${sw} 0 ${-r}Z" fill="#F4F1DC"/></g>`}
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -320,8 +327,8 @@ function drawMap(slot){
    if(!pl2&&l.pri<=1)pl2=[cands[0][0],cands[0][1],cands[0][0]+w,cands[0][1]+h];
    if(!pl2)continue;boxes.push(pl2);
    g+=`<text x="${f1(pl2[0])}" y="${f1(pl2[1]+h-2*k)}" fill="${l.col}" font-size="${(l.fs*k).toFixed(2)}" font-weight="${l.fw}" fill-opacity=".9"${l.it?' font-style="italic"':""}>${esc(l.t)}</text>`}}
- const RIM=[[0,"N","उत्तर"],[45,"NE",""],[90,"E","पूर्व"],[135,"SE",""],[180,"S","दक्षिण"],[225,"SW",""],[270,"W","पश्चिम"],[315,"NW",""]];
- for(const [az,en,mr] of RIM){const r=R+15,x=C-r*Math.sin(az*D2R),y=C-r*Math.cos(az*D2R)+4;g+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" fill="${mr?"#EEF0FA":"#7F8AB4"}" font-size="${mr?15:11}" font-weight="${mr?700:400}">${mr?(OPT.lang==="mr"?mr:en):en}</text>`}
+ for(const [az,mr,en,ab] of DIRS8){const main=az%90===0,r=R+(main?22:24),a=(az-OPT.face+180)*D2R,x=C-r*Math.sin(a),y=C-r*Math.cos(a),bot=Math.abs(((az-OPT.face+540)%360)-180)<1;
+  g+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" fill="${main?"#EEF0FA":"#C9CFEA"}" font-size="${main?14:12}" font-weight="${main||bot?700:500}">${mr}</text><text x="${f1(x)}" y="${f1(y+12)}" text-anchor="middle" fill="#8F9AC6" font-size="10">${en}</text>`}
  const ch=slot.el.querySelector(".chart");
  ch.querySelector(".svgbox").innerHTML=`<svg viewBox="${vb(slot)}" role="img" aria-label="All-sky map of Pune at ${fmtDT(t)}">${g}</svg>`;
  ch.classList.toggle("zoomed",slot.z>1.01);
@@ -457,6 +464,9 @@ function tips(){
 }
 
 /* ---------- controls ---------- */
+$("#dirs").innerHTML=DIRS8.map(([az,mr,en,ab,dev])=>`<div><span class="ar">${ab}</span><b>${mr}</b> · ${en}<br><span>Guardian: ${dev}</span></div>`).join("");
+$("#face").value=String(OPT.face);
+$("#face").addEventListener("change",e=>{OPT.face=+e.target.value;saveOpts();redrawAll()});
 const syncBtns=()=>{document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===OPT.lang));document.querySelectorAll("[data-opt]").forEach(b=>{const on=!!OPT[b.dataset.opt];b.setAttribute("aria-pressed",on);b.textContent=on?"On":"Off"})};
 document.addEventListener("click",e=>{const l=e.target.closest("[data-lang]");if(l){OPT.lang=l.dataset.lang;saveOpts();syncBtns();redrawAll();return}const o=e.target.closest("[data-opt]");if(o){OPT[o.dataset.opt]=!OPT[o.dataset.opt];saveOpts();syncBtns();redrawAll()}});
 $("#start").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const [dt,tm]=v.split("T"),[y,m,d]=dt.split("-").map(Number),[hh,mm]=(tm||"0:0").split(":").map(Number);START=new Date(Date.UTC(y,m-1,d,hh,mm)-IST);LIVE=false;build()});
