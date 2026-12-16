@@ -86,6 +86,12 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rs,:root:not([data-theme="light"]) .info h2.rs{color:#FF9F43}:root:not([data-theme="light"]) .nk,:root:not([data-theme="light"]) .info h2.nk,:root:not([data-theme="light"]) .nkt{color:#4FD8E8}}
 :root[data-theme="dark"] .rs,:root[data-theme="dark"] .info h2.rs{color:#FF9F43}:root[data-theme="dark"] .nk,:root[data-theme="dark"] .info h2.nk,:root[data-theme="dark"] .nkt{color:#4FD8E8}
 .info h2 span{color:var(--muted)!important}
+.ctl-b{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.ctl-b .btn{border:1px solid var(--line);border-radius:999px}.ctl-b .btn[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:600}
+.bear-f{margin:0;overflow-x:auto}.bear-f svg{min-width:640px}.bear-f svg{width:100%;height:auto;display:block;border-radius:14px}.bear-cap{font-size:14px;color:var(--muted);margin-top:6px}
+.ast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.ac{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ac h3{margin:0 0 8px;font-size:1.15rem}.ac h3 span{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
+.ac svg{width:100%;height:auto;display:block;border-radius:10px}.ac p{margin:8px 0 0;font-size:14.5px}.ac .when{color:var(--accent)}.ac .muted{color:var(--muted)}
 </style>
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
@@ -145,6 +151,16 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="17" cy="7" r="2" fill="#7CF0D0"/><path d="M21 7H24M10 7H13M17 3V0.5M17 11V13.5M20 4L22 2M14 10L12 12M20 10L22 12M14 4L12 2" stroke="#7CF0D0" stroke-width="1.3"/></svg>Meteor shower radiants; the Quadrantids, Lyrids and Draconids are far from the zodiac and appear only here</div>
 </div>
 <div class="info" id="p-info" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap a highlighted star or group on the two maps to see its story and how to find it from Pune.</p></div>
+
+<h2 class="sec" id="bear">सप्तर्षी आणि महा-अस्वल<span>Saptarishi inside the Great Bear</span></h2>
+<p class="sub">The seven Saptarishi stars are only part of a much larger constellation, Ursa Major, the Great Bear. The bowl is the bear's back and hip, the handle is its long tail, and fainter stars mark its nose and three pairs of paws. Those three pairs, each two stars close together, were the Arabs' "three leaps of the gazelle": hoofprints left as a gazelle sprang away. From Pune the whole bear is above the horizon on late evenings from February to May, low in the north.</p>
+<div class="ctl-b"><button class="btn" id="bear-sk" aria-pressed="true">🐻 Bear sketch</button><button class="btn" id="bear-ln" aria-pressed="true">Constellation lines</button></div>
+<figure class="bear-f"><svg id="bear-svg" viewBox="0 0 1000 660" role="img" aria-label="The stars of Ursa Major with a sketch of a bear drawn over them; the seven Saptarishi stars form its back and tail"></svg>
+<figcaption class="bear-cap">Looking north, with north up and east to the left, as you see it when you face north and look up. Gold: the seven Saptarishi stars. Dashed line: the pointers Pulaha → Kratu lead to Dhruva. Stars brighter than magnitude 4.6. On a phone, swipe the map sideways.</figcaption></figure>
+
+<h2 class="sec" id="asterisms">ओळखीचे तारकाकार<span>Popular asterisms: star patterns that are easy to spot</span></h2>
+<p class="sub">An asterism is a pattern of bright stars that people recognise, but that is not one of the 88 official constellations: it can be part of one (the Saptarishi) or span several (the Summer Triangle). They are the quickest way to find your way around. Each card shows the stars of the pattern, the Indian names where there are any, and when it is best seen from Pune in the evening.</p>
+<div class="ast" id="ast"></div>
 
 <h2 class="sec">१२ राशी · The 12 rashis</h2>
 <p class="sub">Each rashi is 30° and holds nine padas, which is 2¼ nakshatras.</p>
@@ -505,6 +521,115 @@ else document.dispatchEvent(new Event("planets"));
 })();
 </script>
 
+
+<script>
+/* Great Bear sketch and asterism cards */
+(function(){
+const $=s=>document.querySelector(s),D=Math.PI/180,SK=window.SKY;if(!SK||!$("#bear-svg"))return;
+const LAT=18.52,MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const col=bv=>bv<0?"#BFD3FF":bv<0.4?"#F4F6FF":bv<0.8?"#FFF4D6":bv<1.3?"#FFD9A0":"#FFB37A";
+function gno(ra0,de0){const a0=ra0*D,d0=de0*D,s0=Math.sin(d0),c0=Math.cos(d0);
+ return (ra,de)=>{const a=ra*D,d=de*D,cd=Math.cos(d),sd=Math.sin(d),ca=Math.cos(a-a0),cc=s0*sd+c0*cd*ca;if(cc<0.2)return null;
+  return [cd*Math.sin(a-a0)/cc,(c0*sd-s0*cd*ca)/cc]}}
+const smooth=(P,closed)=>{const n=P.length,g=i=>P[(i+n)%n];let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+ for(let i=0;i<(closed?n:n-1);i++){const p0=closed?g(i-1):P[Math.max(0,i-1)],p1=g(i),p2=g(i+1),p3=closed?g(i+2):P[Math.min(n-1,i+2)];
+  d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+ return d+(closed?"Z":"")};
+const txt=(x,y,t,o={})=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||"start"}" font-size="${o.s||13}" font-weight="${o.w||400}" fill="${o.c||"#D5DCF5"}"${o.i?' font-style="italic"':""} paint-order="stroke" stroke="#0B1230" stroke-width="3">${t}</text>`;
+
+/* ---------- the Great Bear ---------- */
+const SAP=[["क्रतू","Kratu · Dubhe",165.93,61.75],["पुलह","Pulaha · Merak",165.46,56.38],["पुलस्त्य","Pulastya · Phecda",178.46,53.69],["अत्री","Atri · Megrez",183.86,57.03],["अंगिरा","Angiras · Alioth",193.51,55.96],["वसिष्ठ","Vasishtha · Mizar",200.98,54.93],["मरीची","Marichi · Alkaid",206.89,49.31]];
+const OTHER=[["Muscida (nose)",127.57,60.72,"r"],["Talitha · Alkaphrah",135.4,47.6,"b","front paw"],["Tania Borealis · Australis",154.9,42.2,"b","hind paw"],["Alula Borealis · Australis",169.6,32.3,"b","hind paw"]];
+// outline of the bear, in map pixels for this fixed projection: tail tip first, clockwise
+const BEAR=[[178,262],[204,246],[278,206],[340,216],[412,224],[470,198],[530,176],[600,162],[652,146],[662,112],[676,90],[684,74],[694,62],[708,64],[714,78],[740,84],[772,98],[804,114],[812,128],[804,140],[780,146],[750,152],[722,168],[712,212],[740,250],[776,280],[806,296],[828,306],[832,330],[802,342],[768,326],[730,308],[696,302],[686,334],[680,400],[678,440],[684,464],[626,466],[618,440],[614,396],[596,352],[558,348],[548,430],[538,520],[540,578],[546,608],[482,610],[472,572],[466,500],[454,420],[434,372],[408,336],[392,290],[372,264],[336,250],[278,240],[210,274]];
+let SKETCH=true,LINES=true;
+function drawBear(){
+ const p=gno(167,51),S=733,cx=529.7,cy=331.2,P=(ra,de)=>{const q=p(ra,de);return q?[cx-S*q[0],cy-S*q[1]]:null};
+ const inside=q=>q&&q[0]>-20&&q[0]<1020&&q[1]>-20&&q[1]<680;
+ let o=`<rect width="1000" height="660" rx="14" fill="#0B1230"/>`;
+ // grid: declination circles and RA lines, faint
+ for(let de=30;de<=70;de+=10){let d="";for(let ra=110;ra<=225;ra+=2){const q=P(ra,de);if(q)d+=(d?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
+ for(let ra=120;ra<=210;ra+=15){let d="";for(let de=25;de<=75;de+=2){const q=P(ra,de);if(q)d+=(d?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
+ if(SKETCH){const pts=BEAR;o+=`<path d="${smooth(pts,true)}" fill="rgba(232,176,106,.10)" stroke="#E8B06A" stroke-width="2.2" stroke-linejoin="round" opacity=".9"/>`;
+  const e=[760,108];o+=`<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3.2" fill="#E8B06A"/>`;}
+ if(LINES){let d="";SK.lines.forEach(([r1,d1,r2,d2])=>{const a=P(r1,d1),b=P(r2,d2);if(inside(a)&&inside(b))d+=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`});o+=`<path d="${d}" stroke="#5D78C8" stroke-width="1.2" fill="none" opacity=".6"/>`}
+ // pointer to Dhruva
+ {const a=P(165.46,56.38),b=P(165.93,61.75),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,t=(b[1]-24)/-uy;const ex=b[0]+ux*t,ey=24;
+  o+=`<line x1="${(b[0]+ux*10).toFixed(1)}" y1="${(b[1]+uy*10).toFixed(1)}" x2="${ex.toFixed(1)}" y2="${(ey+8).toFixed(1)}" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="6 6"/><path d="M${ex.toFixed(1)} ${ey}l-6 11h12z" fill="#FFD166"/>`+txt(ex+12,ey+12,"ध्रुवाकडे · to Dhruva (Polaris), 28° away",{c:"#FFD166",s:13})}
+ SK.stars.forEach(([ra,de,m,bv])=>{const q=P(ra,de);if(!inside(q))return;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(1.2,(5.2-m)*1.25).toFixed(2)}" fill="${col(bv)}"/>`});
+ // Saptarishi
+ const sp=SAP.map(s=>P(s[2],s[3]));
+ o+=`<path d="M${[1,2,3,0,1].map(i=>sp[i][0].toFixed(1)+" "+sp[i][1].toFixed(1)).join("L")}M${[3,4,5,6].map(i=>sp[i][0].toFixed(1)+" "+sp[i][1].toFixed(1)).join("L")}" fill="none" stroke="#FFD166" stroke-width="2.4" opacity=".9"/>`;
+ const POS=[[-12,-4,"end"],[0,26,"middle"],[0,28,"middle"],[0,-14,"middle"],[0,26,"middle"],[0,-16,"middle"],[0,26,"middle"]];
+ sp.forEach((q,i)=>{o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5.6" fill="#FFF4D6" stroke="#FFD166" stroke-width="1.6"/>`;const[dx,dy,a]=POS[i];o+=txt(q[0]+dx,q[1]+dy,SAP[i][0],{a,s:15,w:700,c:"#FFD166"})+txt(q[0]+dx,q[1]+dy+(dy<0?-16:15),SAP[i][1],{a,s:11.5,c:"#E9DDB8"})});
+ {const q=P(201.31,54.99);o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.2" fill="#FFF4D6"/>`+txt(q[0]-12,q[1]+22,"अरुंधती · Alcor",{a:"end",s:11.5,c:"#E9DDB8"})}
+ OTHER.forEach(([n,ra,de,pos,what])=>{const q=P(ra,de);o+=txt(q[0]+(pos==="r"?-10:0),q[1]+(pos==="r"?4:24),n,{a:pos==="r"?"end":"middle",s:11.5,c:"#B9C3E6",i:1})+(what?txt(q[0],q[1]+38,what,{a:"middle",s:10.5,c:"#8F9AC6"}):"")});
+ if(SKETCH){const h=[742,60],t=[236,214];o+=txt(h[0],h[1],"head",{a:"middle",s:12,c:"#E8B06A",i:1})+txt(t[0],t[1],"tail",{a:"middle",s:12,c:"#E8B06A",i:1})}
+ o+=txt(24,646,"E ←",{s:12,c:"#7F8BB8"})+txt(976,646,"→ W",{s:12,c:"#7F8BB8",a:"end"});
+ $("#bear-svg").innerHTML=o;
+}
+const tg=(id,fn)=>$(id).addEventListener("click",e=>{const v=fn();e.currentTarget.setAttribute("aria-pressed",v);drawBear()});
+tg("#bear-sk",()=>SKETCH=!SKETCH);tg("#bear-ln",()=>LINES=!LINES);
+drawBear();
+
+/* ---------- asterisms ---------- */
+// stars: [Marathi or "", English, RA, Dec, mag]; lines: index pairs
+const AST=[
+{mr:"उन्हाळी त्रिकोण",en:"Summer Triangle",s:[["अभिजित","Vega",279.23,38.78,0.03],["हंसपुच्छ","Deneb",310.36,45.28,1.25],["श्रवण","Altair",297.70,8.87,0.76]],l:[[0,1],[1,2],[2,0]],
+ ind:"Two of its corners are nakshatra stars: Abhijit (Vega), the old 28th nakshatra, and Shravana (Altair, between two fainter stars, like Vamana's three steps).",
+ find:"Three bright stars high in the west after sunset; the faint Milky Way runs through the middle of the triangle from a dark site."},
+{mr:"हिवाळी त्रिकोण",en:"Winter Triangle",s:[["आर्द्रा","Betelgeuse",88.79,7.41,0.5],["व्याध","Sirius",101.29,-16.72,-1.46],["","Procyon",114.83,5.22,0.34]],l:[[0,1],[1,2],[2,0]],
+ ind:"Ardra (Betelgeuse) is a nakshatra star; Sirius is Vyadha, the hunter (Mrigavyadha) who chases Mriga across the sky.",
+ find:"Start from Orion: its red shoulder, the brightest star in the sky below to the left, and Procyon to the east."},
+{mr:"हिवाळी षट्कोन",en:"Winter Hexagon",s:[["ब्रह्महृदय","Capella",79.17,46.0,0.08],["रोहिणी","Aldebaran",68.98,16.51,0.87],["राजन्य","Rigel",78.63,-8.2,0.13],["व्याध","Sirius",101.29,-16.72,-1.46],["","Procyon",114.83,5.22,0.34],["पुनर्वसू","Pollux",116.33,28.03,1.14],["","Castor",113.65,31.89,1.58],["आर्द्रा","Betelgeuse",88.79,7.41,0.5]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]],
+ ind:"A ring of six of the brightest stars, with Ardra (Betelgeuse) inside. Rohini (Aldebaran) and Punarvasu (Pollux and Castor) are nakshatras.",
+ find:"Orion sits in the middle; go round the ring from Capella high in the north to Sirius low in the south."},
+{mr:"त्रिकांड · मृगाचे तीन तारे",en:"Orion's Belt",s:[["","Mintaka",83.0,-0.3,2.25],["","Alnilam",84.05,-1.2,1.69],["","Alnitak",85.19,-1.94,1.74]],l:[[0,1],[1,2]],ctx:[["आर्द्रा","Betelgeuse",88.79,7.41,0.5],["राजन्य","Rigel",78.63,-8.2,0.13],["","Bellatrix",81.28,6.35,1.64],["","Saiph",86.94,-9.67,2.06]],
+ ind:"In the Vedic story Prajapati, as a deer (Mriga), was shot by an arrow; the three stars are the arrow, Ishu Trikanda, lodged in the deer, and Sirius is the hunter. Pune's Lokmanya Tilak built his 1893 book The Orion on this story.",
+ find:"Three equal stars in a short straight line in the middle of Orion; Mintaka lies almost exactly on the celestial equator, so it rises due east and sets due west."},
+{mr:"भाद्रपदांचा चौकोन",en:"Great Square of Pegasus",s:[["पूर्वा भाद्रपदा","Markab",346.19,15.21,2.48],["","Scheat",345.94,28.08,2.42],["","Alpheratz",2.1,29.09,2.07],["उत्तरा भाद्रपदा","Algenib",3.31,15.18,2.83]],l:[[0,1],[1,2],[2,3],[3,0]],
+ ind:"The two western stars are Purva Bhadrapada and the two eastern ones Uttara Bhadrapada: the front and back legs of a cot (मंचक).",
+ find:"A big, nearly empty square high in the south-west after sunset in December; it is so large that people often look for something smaller."},
+{mr:"किटली (धनू)",en:"Teapot",s:[["","Alnasl",271.45,-30.42,2.98],["पूर्वाषाढा","Kaus Media",275.25,-29.83,2.7],["","Kaus Australis",276.04,-34.38,1.79],["","Kaus Borealis",276.99,-25.42,2.81],["","φ Sgr",281.41,-26.99,3.17],["उत्तराषाढा","Nunki",283.82,-26.3,2.05],["","τ Sgr",286.74,-27.67,3.32],["","Ascella",285.65,-29.88,2.6]],l:[[0,1],[1,2],[2,0],[1,3],[3,4],[4,1],[4,5],[5,6],[6,7],[7,4],[2,7]],
+ ind:"The brightest part of Dhanu (Sagittarius). Purva Ashadha and Uttara Ashadha are its nakshatras.",
+ find:"Low in the south; the Milky Way rises from its spout like steam, and the centre of our galaxy lies just beyond it."},
+{mr:"विळा · मघा",en:"Sickle of Leo",s:[["मघा","Regulus",152.09,11.97,1.36],["","η Leo",151.83,16.76,3.49],["","Algieba",154.99,19.84,2.01],["","Adhafera",154.17,23.42,3.43],["","Rasalas",148.19,26.01,3.88],["","ε Leo",146.46,23.77,2.98]],l:[[0,1],[1,2],[2,3],[3,4],[4,5]],
+ ind:"Regulus is the yogatara of Magha; the nakshatras Purva and Uttara Phalguni are the lion's hindquarters, to the east.",
+ find:"A backward question mark rising in the east late in the evening; Regulus is the dot at its bottom, right on the ecliptic."},
+{mr:"शर्मिष्ठा (W)",en:"Cassiopeia's W",s:[["","Caph",2.29,59.15,2.28],["","Schedar",10.13,56.54,2.24],["","Navi",14.18,60.72,2.47],["","Ruchbah",21.45,60.24,2.68],["","Segin",28.6,63.67,3.35]],l:[[0,1],[1,2],[2,3],[3,4]],
+ ind:"Sharmishtha in Indian star lore. It lies on the other side of Dhruva from Saptarishi, so one of the two is always up in the north.",
+ find:"A W or M shape low in the north on autumn and early winter evenings; from Pune it never climbs far above the horizon."},
+{mr:"हंसाचा क्रूस",en:"Northern Cross",s:[["हंसपुच्छ","Deneb",310.36,45.28,1.25],["","Sadr",305.56,40.26,2.23],["","η Cyg",299.08,35.08,3.89],["","Albireo",292.68,27.96,3.05],["","δ Cyg",296.24,45.13,2.87],["","Gienah",311.55,33.97,2.48]],l:[[0,1],[1,2],[2,3],[4,1],[1,5]],
+ ind:"The body and wings of Hamsa, the swan (Cygnus); Deneb, its tail, is Hamsapuchchha.",
+ find:"Lies along the Milky Way in the west after sunset in November and December; Albireo, at the foot, is a gold and blue double star in a telescope."},
+{mr:"लघु सप्तर्षी",en:"Little Dipper",s:[["ध्रुव","Polaris",37.95,89.26,1.97],["","Yildun",263.05,86.59,4.35],["","ε UMi",251.49,82.04,4.21],["","ζ UMi",236.02,77.79,4.29],["","η UMi",244.38,75.76,4.95],["","Pherkad",230.18,71.83,3.0],["","Kochab",222.68,74.16,2.08]],l:[[0,1],[1,2],[2,3],[3,6],[6,5],[5,4],[4,3]],
+ ind:"Dhruva (Polaris) is the tip of its handle. Kochab and Pherkad, the two brightest in its bowl, are the 'guards of the pole' that circle it.",
+ find:"Low in the north from Pune, close to the horizon; only Polaris, Kochab and Pherkad are easy from the city."}];
+function bestMonth(ra){const d=((ra-100.46-233.14-73.86)/0.98565647%365.2422+365.2422)%365.2422;return MON[new Date(Date.UTC(2000,0,1,12)+d*864e5).getUTCMonth()]}
+function card(a){
+ // centre: mean direction of its stars
+ const all=a.s.concat(a.ctx||[]);let x=0,y=0,z=0;all.forEach(s=>{const r=s[2]*D,d=s[3]*D;x+=Math.cos(d)*Math.cos(r);y+=Math.cos(d)*Math.sin(r);z+=Math.sin(d)});
+ const ra0=(Math.atan2(y,x)/D+360)%360,de0=Math.atan2(z,Math.hypot(x,y))/D,p=gno(ra0,de0);
+ const pp=all.map(s=>p(s[2],s[3]));let mx=0;pp.forEach(q=>mx=Math.max(mx,Math.abs(q[0])/1.25,Math.abs(q[1])));
+ const W=420,H=300,S=Math.min(108/mx,2400),P=(ra,de)=>{const q=p(ra,de);return q?[W/2-S*q[0],H/2-S*q[1]]:null},inside=q=>q&&q[0]>-5&&q[0]<W+5&&q[1]>-5&&q[1]<H+5;
+ let o=`<rect width="${W}" height="${H}" rx="10" fill="#0B1230"/>`;
+ let d="";SK.lines.forEach(([r1,d1,r2,d2])=>{const u=P(r1,d1),v=P(r2,d2);if(inside(u)&&inside(v))d+=`M${u[0].toFixed(1)} ${u[1].toFixed(1)}L${v[0].toFixed(1)} ${v[1].toFixed(1)}`});o+=`<path d="${d}" stroke="#3E4F8E" stroke-width="1" fill="none" opacity=".7"/>`;
+ SK.stars.forEach(([ra,de,m,bv])=>{const q=P(ra,de);if(!inside(q))return;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(0.9,(5-m)*0.95).toFixed(2)}" fill="${col(bv)}" opacity=".75"/>`});
+ const sp=a.s.map(s=>P(s[2],s[3]));
+ o+=`<path d="${a.l.map(([i,j])=>`M${sp[i][0].toFixed(1)} ${sp[i][1].toFixed(1)}L${sp[j][0].toFixed(1)} ${sp[j][1].toFixed(1)}`).join("")}" stroke="#7CF0D0" stroke-width="2" fill="none" opacity=".85"/>`;
+ const used=[];(a.ctx||[]).forEach(s=>{const q=P(s[2],s[3]);o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(2,(4.6-s[4])*1.2).toFixed(2)}" fill="#C9D3F2"/>`;o+=txt(q[0]+8,q[1]+4,s[0]?`${s[0]} · ${s[1]}`:s[1],{s:10.5,c:"#A9B4DA"});used.push([q[0]+8,q[1]-8,q[0]+8+(s[0]?s[0].length*7+s[1].length*6+12:s[1].length*6),q[1]+5])});
+ sp.forEach((q,i)=>{const s=a.s[i];o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(2.4,(4.6-s[4])*1.5).toFixed(2)}" fill="#FFF4D6"/>`;
+  const t=s[0]?`${s[0]} · ${s[1]}`:s[1],w=t.length*6.2,cands=[[10,4,"start"],[-10,4,"end"],[0,-11,"middle"],[0,18,"middle"]];
+  for(const[dx,dy,an] of cands){const x0=an==="start"?q[0]+dx:an==="end"?q[0]+dx-w:q[0]-w/2,b=[x0,q[1]+dy-11,x0+w,q[1]+dy+3];
+   if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2||used.some(u=>!(b[2]<u[0]||b[0]>u[2]||b[3]<u[1]||b[1]>u[3])))continue;used.push(b);
+   o+=txt(q[0]+dx,q[1]+dy,t,{a:an,s:11.5,c:s[0]?"#FFD166":"#E2E7FA",w:s[0]?600:400});break}});
+ const dm=a.s.reduce((t,s)=>t+s[3],0)/a.s.length,alt=Math.round(90-Math.abs(LAT-dm));
+ return `<article class="ac"><h3>${a.mr}<span>${a.en}</span></h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${a.en}">${o}</svg>
+ <p class="when">Best in the evening (about 9 pm) in <b>${bestMonth(ra0)}</b> · up to about ${alt}° above the ${dm>LAT?"northern":"southern"} horizon</p><p>${a.ind}</p><p class="muted">${a.find}</p></article>`;
+}
+$("#ast").innerHTML=AST.map(card).join("");
+})();
+</script>
 
 </body>
 </html>
