@@ -43,7 +43,9 @@ button{font:inherit}
 .charts figure{margin:0}.charts figcaption{font-weight:600;margin-bottom:6px}.charts figcaption small{font-weight:400;color:var(--muted)}
 .charts svg{width:100%;height:auto;display:block;border-radius:14px}
 #kund .g,#wheel .g{cursor:pointer}
-.small{font-size:14.5px;margin-top:8px}
+.small{font-size:14.5px;margin-top:8px}.whyd{margin:4px 0 10px;font-size:15px}.whyd summary{cursor:pointer;color:var(--link)}
+.rot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.rot label{display:flex;gap:6px;align-items:center;color:var(--muted)}.rot input{width:140px}
+.why{max-width:80ch;padding-left:20px;font-size:15px}.why li{margin:0 0 6px}
 .minfo{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-size:15px;min-height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:12px}@media(max-width:760px){.two{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -88,9 +90,17 @@ ol.steps{max-width:80ch;padding-left:22px}ol.steps li{margin:0 0 10px}
 
 <div class="charts">
  <figure><figcaption>जन्मकुंडली · Kundali <small>(North Indian style, as used in Maharashtra)</small></figcaption><svg id="kund" viewBox="-10 -10 420 420" role="img" aria-label="Kundali"></svg></figure>
- <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="The zodiac around Pune's horizon"></svg></figure>
+ <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="The zodiac around Pune's horizon"></svg>
+ <div class="rot" role="group" aria-label="Turn the sky picture"><button class="pill" data-rot="0">East on the left (as in the sky)</button><button class="pill" data-rot="-90">Lagna at the top (like the kundali)</button><label>Turn <input type="range" id="rotr" min="-180" max="180" step="5" value="0"></label></div></figure>
 </div>
 <p class="sub small">Tap a graha in either picture to highlight it in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena). In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
+<details class="whyd"><summary><b>Why the two pictures don't match exactly</b></summary><ul class="why">
+<li><b>The kundali only says which rashi.</b> Each box is a whole rashi (whole-sign houses), drawn the same size whatever the time. The sky picture puts each graha at its exact degree, so two grahas in the same box can be far apart in the sky.</li>
+<li><b>The horizon cuts through house 1 and house 7.</b> The lagna is the exact degree rising in the east, usually somewhere inside a rashi. The part of that rashi before the lagna degree has already risen, so a graha early in house 1 can be just above the horizon, and one late in house 7 can be just below it.</li>
+<li><b>House 10 is not always overhead.</b> The exact overhead point on the zodiac (दशम, the meridian, dashed line) can fall in house 9, 10 or 11, depending on the time and the season.</li>
+<li><b>The sky picture is flattened.</b> It shows the zodiac belt as a circle, with the horizon as a straight line. The Moon can be up to 5° off the belt, so near the horizon the table's real altitude is the one to trust.</li>
+<li><b>The kundali runs anticlockwise from the top.</b> House 1 is the top diamond and the houses go round anticlockwise; in the sky picture house 1 is on the left (east). Use <b>Lagna at the top</b> below the sky picture to turn it the same way as the kundali.</li>
+</ul></details>
 <div class="minfo" id="sel" aria-live="polite"></div>
 
 <div class="two">
@@ -166,8 +176,8 @@ const HOUSE_MEAN=["self, body, temperament","wealth, family, speech","siblings, 
 const HOUSE_SKY=["east: rising now","below the eastern horizon","below the ground, north-east side","below the ground (under your feet)","below the ground, north-west side","below the western horizon","west: setting now","low to high in the west","high in the west","overhead and to the south (the meridian)","high in the east","low to high in the east"];
 const PLACES=[["पुणे · Pune",18.52,73.86],["पिंपरी-चिंचवड · Pimpri-Chinchwad",18.63,73.80],["मुंबई · Mumbai",19.08,72.88],["नाशिक · Nashik",20.0,73.79],["कोल्हापूर · Kolhapur",16.70,74.24],["नागपूर · Nagpur",21.15,79.09],["दिल्ली · Delhi",28.61,77.21],["बेंगळुरू · Bengaluru",12.97,77.59]];
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let T=new Date(),PI_=0,SEL=null;
-{const last=store.get("kundali.last",null);if(last&&last.p!=null&&PLACES[last.p])PI_=last.p;}
+let T=new Date(),PI_=0,SEL=null,ROT=0;
+{const last=store.get("kundali.last",null);if(last&&last.p!=null&&PLACES[last.p])PI_=last.p;if(last&&typeof last.rot==="number")ROT=last.rot;}
 const istD=d=>new Date(d.getTime()+IST),addM=(d,m)=>new Date(d.getTime()+m*60000);
 const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fT=d=>{const t=istD(d);let h=t.getUTCHours(),m=t.getUTCMinutes();const ap=h<12?"am":"pm";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`};
@@ -211,9 +221,9 @@ function drawKund(c){
 }
 // ---- the same moment in the sky ----
 function drawWheel(c){
- const C=220,th=l=>(180+(l-c.ang.asc))*D2R,P=(l,r)=>[C+r*Math.cos(th(l)),C-r*Math.sin(th(l))];
+ const C=220,th=l=>(180+(l-c.ang.asc)+ROT)*D2R,P=(l,r)=>[C+r*Math.cos(th(l)),C-r*Math.sin(th(l))],Q=(a,r)=>[C+r*Math.cos((a+ROT)*D2R),C-r*Math.sin((a+ROT)*D2R)];
  const sun=c.gs[0],day=sun.alt>0,tw=sun.alt>-12;
- let s=`<rect width="440" height="440" rx="14" fill="#070B1E"/><clipPath id="wc"><circle cx="${C}" cy="${C}" r="206"/></clipPath><g clip-path="url(#wc)"><rect x="0" y="0" width="440" height="${C}" fill="${day?"#2E5FA8":tw?"#1D2B66":"#0E1640"}"/><rect x="0" y="${C}" width="440" height="${C}" fill="#1E1810"/></g>`;
+ let s=`<rect width="440" height="440" rx="14" fill="#070B1E"/><clipPath id="wc"><circle cx="${C}" cy="${C}" r="206"/></clipPath><g clip-path="url(#wc)"><rect width="440" height="440" fill="#1E1810"/><path d="M${Q(0,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(90,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(180,300).map(f1).join(" ")}L${f1(C)} ${f1(C)}Z" fill="${day?"#2E5FA8":tw?"#1D2B66":"#0E1640"}"/></g>`;
  // rashi ring and houses
  for(let i=0;i<12;i++){const a0=i*30,a1=a0+30,h=(i-c.lr+12)%12+1;let d="";
   for(let a=a0;a<=a1;a+=3){const [x,y]=P(a,206);d+=(d?"L":"M")+f1(x)+" "+f1(y)}for(let a=a1;a>=a0;a-=3){const [x,y]=P(a,178);d+="L"+f1(x)+" "+f1(y)}
@@ -222,11 +232,13 @@ function drawWheel(c){
   const [hx,hy]=P(a0+15,104);s+=`<text x="${f1(hx)}" y="${f1(hy+4)}" text-anchor="middle" font-size="11" fill="#9FA9D6">${h}</text>`;
   const [bx,by]=P(a0,178),[ix,iy]=P(a0,44);s+=`<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="rgba(160,170,220,.18)"/>`}
  // horizon and meridian
- s+=`<line x1="14" y1="${C}" x2="426" y2="${C}" stroke="#FFB347" stroke-width="2.4"/>`;
+ {const [ex,ey]=Q(180,214),[wx,wy]=Q(0,214);s+=`<line x1="${f1(ex)}" y1="${f1(ey)}" x2="${f1(wx)}" y2="${f1(wy)}" stroke="#FFB347" stroke-width="2.4"/>`}
  {const [mx,my]=P(c.ang.mc,206),[ix,iy]=P(c.ang.mc+180,206);s+=`<line x1="${f1(mx)}" y1="${f1(my)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="#9FA9D6" stroke-width="1.2" stroke-dasharray="5 5"/>`}
- s+=`<text x="${C-128}" y="${C-8}" font-size="12" font-weight="700" fill="#FFB347">← पूर्व · East</text><text x="${C-128}" y="${C+17}" font-size="10.5" fill="#FFB347">the lagna rises here</text><text x="${C+128}" y="${C-8}" text-anchor="end" font-size="12" font-weight="700" fill="#FFB347">पश्चिम · West →</text><text x="${C+128}" y="${C+17}" text-anchor="end" font-size="10.5" fill="#FFB347">grahas set here</text>`;
- {const [x,y]=P(c.ang.mc,150);s+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-size="10.5" fill="#C9D3F2">दशम · overhead</text>`}
- s+=`<text x="${C}" y="${C-40}" text-anchor="middle" font-size="11" fill="#DDE6FF" opacity=".85">${day?"day":tw?"twilight":"night"} sky</text><text x="${C}" y="${C-27}" text-anchor="middle" font-size="11" fill="#DDE6FF" opacity=".85">houses 7–12</text><text x="${C}" y="${C+34}" text-anchor="middle" font-size="11" fill="#C9B08A" opacity=".85">below the horizon</text><text x="${C}" y="${C+47}" text-anchor="middle" font-size="11" fill="#C9B08A" opacity=".85">houses 1–6</text>`;
+ {const nx=Math.cos((90+ROT)*D2R),ny=-Math.sin((90+ROT)*D2R),anc=sx=>Math.abs(sx)>0.45?(sx>0?"start":"end"):"middle";
+  const tx=(bx,by,sgn,t,o)=>{const x=bx+sgn*nx*o.d,y=by+sgn*ny*o.d+4;return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anc(sgn*nx)}" font-size="${o.s}" font-weight="${o.w||400}" fill="${o.c||"#FFB347"}" paint-order="stroke" stroke="#070B1E" stroke-width="3">${t}</text>`};
+  const [ex,ey]=Q(180,116),[wx,wy]=Q(0,116);
+  s+=tx(ex,ey,1,"पूर्व · East",{s:12,w:700,d:12})+tx(ex,ey,-1,"lagna rises",{s:10.5,d:12})+tx(wx,wy,1,"पश्चिम · West",{s:12,w:700,d:12})+tx(wx,wy,-1,"grahas set",{s:10.5,d:12});
+  s+=tx(C,C,1,`${day?"day":tw?"twilight":"night"} sky · houses 7–12`,{s:11,d:46,c:"#DDE6FF"})+tx(C,C,-1,"below the horizon · houses 1–6",{s:11,d:46,c:"#C9B08A"})}
  // grahas, nudged inwards when crowded
  const gs=c.gs.slice().sort((a,b)=>a.l-b.l),used=[];
  gs.forEach(g=>{let r=160;while(used.some(u=>Math.abs(((u.l-g.l+540)%360)-180)<9&&u.r===r))r-=24;used.push({l:g.l,r});
@@ -252,7 +264,7 @@ function render(){
  $("#htab").innerHTML=HOUSE_MEAN.map((m,i)=>{const r=(c.lr+i)%12,gg=c.gs.filter(g=>g.h===i+1).map(g=>g.mr).join(", ");return `<tr><td><b>${i+1}</b></td><td>${RASHI[r][0]} (${r+1})</td><td>${gg||"<span class='muted'>—</span>"}</td><td>${HOUSE_SKY[i]}</td><td class="muted">${m}</td></tr>`}).join("");
  showSel(c);
  const t=istD(T);$("#dt").value=`${t.getUTCFullYear()}-${String(t.getUTCMonth()+1).padStart(2,"0")}-${String(t.getUTCDate()).padStart(2,"0")}T${String(t.getUTCHours()).padStart(2,"0")}:${String(t.getUTCMinutes()).padStart(2,"0")}`;
- store.set("kundali.last",{p:PI_});
+ store.set("kundali.last",{p:PI_,rot:ROT});
  cycles(c);
 }
 function showSel(c){const g=c.gs.find(x=>x.k===SEL);if(!g){$("#sel").innerHTML=`<span class="muted">Tap a graha in the kundali or the sky picture.</span>`;return}
@@ -264,6 +276,9 @@ $("#place").innerHTML=PLACES.map((p,i)=>`<option value="${i}">${p[0]}</option>`)
 $("#place").addEventListener("change",e=>{PI_=+e.target.value;render()});
 $("#dt").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const [dd,tt]=v.split("T"),[y,m,d]=dd.split("-").map(Number),[hh,mm]=(tt||"0:0").split(":").map(Number);T=new Date(Date.UTC(y,m-1,d,hh,mm)-IST);render()});
 $("#now").addEventListener("click",()=>{T=new Date();render()});
+const syncRot=()=>{document.querySelectorAll("[data-rot]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.rot===ROT));$("#rotr").value=String(ROT)};
+document.querySelectorAll("[data-rot]").forEach(b=>b.addEventListener("click",()=>{ROT=+b.dataset.rot;syncRot();render()}));
+$("#rotr").addEventListener("input",e=>{ROT=+e.target.value;syncRot();render()});syncRot();
 document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{T=addM(T,+b.dataset.s);render()}));
 let timer=null;$("#play").addEventListener("click",e=>{if(timer){clearInterval(timer);timer=null;e.target.setAttribute("aria-pressed","false");e.target.textContent="▶ Play a day";return}
  let n=0;e.target.setAttribute("aria-pressed","true");e.target.textContent="⏸ Stop";timer=setInterval(()=>{T=addM(T,10);render();if(++n>=144){clearInterval(timer);timer=null;$("#play").setAttribute("aria-pressed","false");$("#play").textContent="▶ Play a day"}},90)});
