@@ -8,6 +8,7 @@ Interactive pages, all plain static HTML:
 - `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility, and a table of the Marathi star names used on the site with their sources
 - `solar-system.html` (+ `solar-data.js`) – Sun, planets and moons to scale with real photos (hotlinked from Wikimedia Commons; credits on the page)
 - `optics.html` – interactive optics: refraction, lenses, mirrors, telescope designs and calculator
+- `optics-bench.html` – hands-on optics on a school optical bench: what to buy in India, nine experiments with ray diagrams, Galilean/Keplerian/erecting/Newtonian telescopes built on the bench (live ray diagram and calculator), Ramsden and Huygens eyepieces from plain lenses, printable lab notebook
 - `telescopes.html` – history of the telescope: aperture growth chart, key milestones and people, radio/space telescopes, India's observatories
 - `sky-3d.html` (+ `sky-data.js`, `zodiac-data.js`, `lib/`) – 3D celestial sphere, daily and yearly motion, zodiac and the navagraha around the Sun, equatorial vs alt-az mounts
 - `moon-eclipses.html` (+ `moon-eclipses.js`, `land-data.js`, `lib/`) – Moon orbit with Rahu–Ketu, phases, coming eclipses from Pune, Sun–Moon distances and sizes, the ISS on its real orbit (CelesTrak elements) with visible passes over Pune
