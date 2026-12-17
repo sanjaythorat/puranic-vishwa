@@ -93,7 +93,7 @@ ol.steps{max-width:80ch;padding-left:22px}ol.steps li{margin:0 0 10px}
  <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="The zodiac around Pune's horizon"></svg>
  <div class="rot" role="group" aria-label="Turn the sky picture"><button class="pill" data-rot="0">East on the left (as in the sky)</button><button class="pill" data-rot="-90">Lagna at the top (like the kundali)</button><label>Turn <input type="range" id="rotr" min="-180" max="180" step="5" value="0"></label></div></figure>
 </div>
-<p class="sub small">Tap a graha in either picture to highlight it, and its house, in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena). In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
+<p class="sub small">Tap a graha in either picture to highlight it, and its house, in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena); a small व after a graha means vakri and अ means asta. In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
 <details class="whyd"><summary><b>Why the two pictures don't match exactly</b></summary><ul class="why">
 <li><b>The house numbers match.</b> In the sky picture the inner gold ring numbers the houses; each house is one whole rashi, the same as a box in the kundali. Tap a graha and its house lights up in both pictures.</li>
 <li><b>The kundali only says which rashi.</b> Each box is a whole rashi (whole-sign houses), drawn the same size whatever the time. The sky picture puts each graha at its degree within the rashi (nudged off the dividing lines so it is clearly inside its house), so two grahas in the same box can be far apart in the sky.</li>
@@ -209,15 +209,34 @@ const HP=[[[200,0],[300,100],[200,200],[100,100]],[[0,0],[200,0],[100,100]],[[0,
 const HC=[[200,96],[100,36],[36,100],[96,200],[36,300],[100,364],[200,304],[300,364],[364,300],[304,200],[364,100],[300,36]];
 const HN=[[200,176],[100,84],[82,104],[176,204],[82,304],[100,322],[200,236],[300,322],[318,304],[226,204],[318,104],[300,84]];
 const lbl=g=>g.sh+(g.vakri&&g.k!=="Rahu"&&g.k!=="Ketu"?"(व)":"")+(g.asta?"(अ)":"");
+// each house's axis, from its inner point to the middle of its outer edge: labels are placed along it
+const HAX=[[[200,200],[200,0]],[[100,100],[100,0]],[[100,100],[0,100]],[[200,200],[0,200]],[[100,300],[0,300]],[[100,300],[100,400]],[[200,200],[200,400]],[[300,300],[300,400]],[[300,300],[400,300]],[[200,200],[400,200]],[[300,100],[400,100]],[[300,100],[300,0]]];
+const KMC=document.createElement("canvas").getContext("2d");
+const tw=(t,fs)=>{KMC.font=`700 ${fs}px Mukta,"Noto Sans Devanagari",sans-serif`;return KMC.measureText(t).width*1.08+2};
+const marks=g=>(g.vakri&&g.k!=="Rahu"&&g.k!=="Ketu"?"व":"")+(g.asta?"अ":"");
+const lw=(g,fs)=>tw(g.sh,fs)+(marks(g)?tw(marks(g),fs*0.62)+1:0);
+function inPoly(P,x,y){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function edgeDist(P,x,y){let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,ay]=P[j],[bx,by]=P[i],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-ax-t*dx,y-ay-t*dy))}return m}
+const boxOK=(P,b,avoid)=>[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]].every(([x,y])=>inPoly(P,x,y)&&edgeDist(P,x,y)>=2.5)&&!(b[0]<avoid[2]&&b[2]>avoid[0]&&b[1]<avoid[3]&&b[3]>avoid[1]);
+function layoutHouse(h,items){
+ const P=HP[h],[A,B]=HAX[h],avoid=[HN[h][0]-10,HN[h][1]-14,HN[h][0]+10,HN[h][1]+4],n=items.length;
+ for(let fs=16;fs>=9;fs--){for(let per=Math.min(n,3);per>=1;per--){const rows=[];for(let i=0;i<n;i+=per)rows.push(items.slice(i,i+per));
+   const lh=fs*1.18,H=rows.length*lh,gap=fs*0.35;
+   for(const t of [0.5,0.42,0.58,0.34,0.66,0.26,0.74,0.2,0.8]){const cx=A[0]+(B[0]-A[0])*t,cy=A[1]+(B[1]-A[1])*t,out=[];let ok=true;
+    rows.forEach((row,ri)=>{const ws=row.map(g=>lw(g,fs)),W=ws.reduce((a,b)=>a+b,0)+gap*(row.length-1);let x=cx-W/2;const top=cy-H/2+ri*lh;
+     row.forEach((g,gi)=>{const b=[x,top+fs*0.08,x+ws[gi],top+fs*1.12];if(!boxOK(P,b,avoid))ok=false;out.push({g,x,y:top+fs*0.92,fs});x+=ws[gi]+gap})});
+    if(ok)return out}}}
+ // nothing fits (very unusual): smallest size, one per line, centred
+ return items.map((g,i)=>({g,x:HC[h][0]-lw(g,9)/2,y:HC[h][1]+(i-(n-1)/2)*11+3,fs:9}));
+}
 function drawKund(c){
  let s=`<rect x="-10" y="-10" width="420" height="420" rx="14" fill="#FFF8E7"/>`;
  const selH=SEL?c.gs.find(g=>g.k===SEL).h:0;HP.forEach((poly,i)=>{s+=`<polygon points="${poly.map(p=>p.join(",")).join(" ")}" fill="${i+1===selH?"#FFC9C2":i===0?"#FFE9B8":"#FFF8E7"}" stroke="#8A5A1E" stroke-width="2"/>`});
  s+=`<text x="200" y="20" text-anchor="middle" font-size="11" fill="#8A5A1E">लग्न · house 1</text>`;
  for(let h=0;h<12;h++){const r=(c.lr+h)%12;s+=`<text x="${HN[h][0]}" y="${HN[h][1]}" text-anchor="middle" font-size="13" font-weight="700" fill="#B5650E">${r+1}</text>`;
-  const items=c.gs.filter(g=>g.h===h+1),tri=h%3!==0,per=tri?2:3,rows=[];for(let i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
-  const lh=19,y0=HC[h][1]-(rows.length-1)*lh/2+6;
-  rows.forEach((row,ri)=>{const w=row.map(g=>lbl(g).length*9+10),tw=w.reduce((a,b)=>a+b,0);let x=HC[h][0]-tw/2;
-   row.forEach((g,gi)=>{s+=`<g class="g" data-k="${g.k}"><text x="${f1(x+w[gi]/2)}" y="${f1(y0+ri*lh)}" text-anchor="middle" font-size="16" font-weight="700" fill="${SEL===g.k?"#C0392B":"#1B2242"}"${SEL===g.k?' text-decoration="underline"':""}>${lbl(g)}</text></g>`;x+=w[gi]})})}
+  const items=c.gs.filter(g=>g.h===h+1);if(!items.length)continue;
+  layoutHouse(h,items).forEach(({g,x,y,fs})=>{const sel=SEL===g.k,m=marks(g);
+   s+=`<g class="g" data-k="${g.k}"><text x="${f1(x)}" y="${f1(y)}" font-size="${fs}" font-weight="700" fill="${sel?"#C0392B":"#1B2242"}"${sel?' text-decoration="underline"':""}>${g.sh}${m?`<tspan font-size="${(fs*0.62).toFixed(1)}" dx="1" dy="${(-fs*0.35).toFixed(1)}" fill="${sel?"#C0392B":"#8A5A1E"}">${m}</tspan>`:""}</text></g>`})}
  $("#kund").innerHTML=s;
 }
 // ---- the same moment in the sky ----
@@ -239,7 +258,7 @@ function drawWheel(c){
  {const [mx,my]=P(c.ang.mc,206),[ix,iy]=P(c.ang.mc+180,206);s+=`<line x1="${f1(mx)}" y1="${f1(my)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="#9FA9D6" stroke-width="1.2" stroke-dasharray="5 5"/>`}
  {const lab=(a,t1,t2)=>{let [x,y]=Q(a,226),an="middle";if(x<C-150){an="start";x=5}else if(x>C+150){an="end";x=495}y=Math.max(14,Math.min(484,y));return `<text x="${f1(x)}" y="${f1(y-3)}" text-anchor="${an}" font-size="12.5" font-weight="700" fill="#FFB347">${t1}</text><text x="${f1(x)}" y="${f1(y+11)}" text-anchor="${an}" font-size="10" fill="#FFB347">${t2}</text>`};
   s+=lab(180,"पूर्व","East")+lab(0,"पश्चिम","West");
-  const [ax,ay]=Q(90,24),[bx,by]=Q(270,24);s+=`<circle cx="${C}" cy="${C}" r="38" fill="#070B1E" opacity=".55"/><text x="${C}" y="${C+4}" text-anchor="middle" font-size="11" fill="#C9D3F2">you</text><text x="${f1(ax)}" y="${f1(ay+4)}" text-anchor="middle" font-size="9.5" fill="#DDE6FF">${day?"day":tw?"dusk":"sky"}</text><text x="${f1(bx)}" y="${f1(by+4)}" text-anchor="middle" font-size="9.5" fill="#C9B08A">ground</text>`}
+  const [ax,ay]=Q(90,24),[bx,by]=Q(270,24);s+=`<circle cx="${C}" cy="${C}" r="38" fill="#070B1E" opacity=".55"/><text x="${C}" y="${C+4}" text-anchor="middle" font-size="11" fill="#C9D3F2">you</text>`}
  // grahas, nudged inwards when crowded
  const gs=c.gs.slice().sort((a,b)=>a.l-b.l),used=[];
  const place=(l,r)=>{const b=Math.floor(l/30)*30,m=Math.min(13,12/r*R2D);return Math.max(b+m,Math.min(b+30-m,l))}; // keep each graha inside its house slice
@@ -251,7 +270,7 @@ function drawWheel(c){
 // ---- tables and cards ----
 function sunriseBefore(d){const o=obs(),t=istD(d),mid=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-IST);let r=A.SearchRiseSet(A.Body.Sun,o,+1,mid,1);r=r&&r.date;if(!r||r>d){const r2=A.SearchRiseSet(A.Body.Sun,o,+1,addM(mid,-1440),1);r=r2&&r2.date}return r}
 function render(){
- const c=compute(T);drawKund(c);drawWheel(c);
+ const c=compute(T);window.KD=c;drawKund(c);drawWheel(c);
  const sun=c.gs[0],moon=c.gs[1],ph=A.MoonPhase(T),ti=Math.floor(ph/12),sr=sunriseBefore(T),wd=istD(sr).getUTCDay();
  const ss=A.SearchRiseSet(A.Body.Sun,obs(),-1,sr,1),ssd=ss&&ss.date,min=(T-sr)/60000,gh=Math.floor(min/24),pal=Math.floor((min%24)*2.5);
  const nk=Math.floor(moon.l/(360/27)),pada=Math.floor((moon.l%(360/27))/(360/108))+1,yg=Math.floor(norm(sun.l+moon.l)/(360/27));
