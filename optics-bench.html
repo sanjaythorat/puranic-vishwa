@@ -83,6 +83,7 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 <div class="wrap">
 <h1>प्रकाश प्रयोगशाळा<small>Optics on a bench: experiments and telescopes you can build at home</small></h1>
 <p class="lead">An optical bench is a long ruler that holds lenses, mirrors and a screen in a straight line, so you can move them and measure exactly where images form. This page is the hands-on partner of the <a href="optics.html">interactive optics page</a> and of Level 5, Part A of the <a href="astro-syllabus.html">learning plan</a>: what to buy, nine experiments, four telescopes built on the bench, and eyepieces made from plain lenses.</p>
+<div class="card" style="max-width:80ch"><h3>Two numbers for every lens and mirror</h3><p style="margin:0;font-size:15.5px"><b>f, the focal length, in cm</b>: how strongly it bends light. It decides where each part goes on the bench and the magnification. <b>Width, or aperture, in mm</b>: how much light it collects and how fine a detail it can show. On this page “a 50 cm objective” always means f = 50 cm; widths are given in mm. Your 70 mm telescope is labelled the same way: 70 mm wide, f = 700 mm.</p></div>
 <ul class="toc">
 <li><a href="#kit">What to buy</a></li><li><a href="#setup">Setting up</a></li><li><a href="#exp">Nine experiments</a></li><li><a href="#build">Telescopes on the bench</a></li><li><a href="#eyepiece">Home-made eyepieces</a></li><li><a href="#mount">Mounting and pointing</a></li><li><a href="#logsheet">Lab notebook</a></li><li><a href="#safety">Safety</a></li></ul>
 
@@ -102,7 +103,7 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 </tbody></table></div>
 <div class="two" style="margin-top:12px">
 <div class="card"><h3>From home</h3><ul class="plain"><li>LED torch, and a card with an arrow-shaped hole cut in it as the object</li><li>White card as a screen, plus a small 2 × 3 cm card on a stick</li><li>Black chart paper, and black cards with holes of 1 mm (a pinhole), 10, 20 and 30 mm</li><li>Masking tape and a marker to write each lens's focal length on its holder</li><li>Modelling clay, an incense stick (to make light beams visible), a notebook</li><li>For night use: a camera tripod and a short plank, or a few thick books</li></ul></div>
-<div class="card"><h3>Check before ordering</h3><ul class="plain"><li>The bench must be at least 80 cm long: the upright (erecting) telescope needs 75 cm</li><li>The holders must fit each lens's diameter; the listings don't say which holders come with the bench</li><li>Ask for <b>plano-convex</b> eyepiece lenses: they give sharper eyepieces</li><li>Ask the seller for each lens's focal length, then check it yourself with experiment 1</li><li>Ask whether the holders adjust in height and swivel (see <a href="#mount">mounting</a>)</li></ul></div>
+<div class="card"><h3>Check before ordering</h3><ul class="plain"><li>The bench must be at least 80 cm long: the upright (erecting) telescope needs 75 cm</li><li>The holders must fit each lens's diameter; the listings don't say which holders come with the bench</li><li>Ask for <b>plano-convex</b> eyepiece lenses: they give sharper eyepieces</li><li>Ask the seller for each lens's focal length <b>and</b> width; the set's listing gives only focal lengths. Check both yourself with experiment 1</li><li>Ask whether the holders adjust in height and swivel (see <a href="#mount">mounting</a>)</li></ul></div>
 </div>
 
 <h2 class="sec" id="setup">बेंच कसा मांडायचा<span>Setting up the bench</span></h2>
@@ -113,8 +114,8 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 <p class="sub">Do one or two a weekend, about 45 minutes each. Write each result in the <a href="#logsheet">lab notebook</a>. Tags such as <span class="chip">op6</span> are the matching objectives in the learning plan, Level 5.</p>
 
 <div class="card exp" id="e1"><div><div class="fig" id="f-e1" data-alt="Parallel rays focused by a convex lens"></div><p class="figcap">Rays from far away arrive parallel and meet at the focus (नाभी).</p></div>
-<div><h3>1 · Find each lens's focal length <small>नाभीय अंतर</small></h3><div class="chips"><span class="chip">op6</span><span class="chip">20 cm convex lens, objective, eyepieces, screen</span></div>
-<dl><dt>Do</dt><dd>Point the bench at a window with a view of trees or buildings far away. Put the lens near the window end and slide the screen until the view is sharpest. The distance from lens to screen is the focal length. Do it for every convex lens and write the number on its holder.</dd>
+<div><h3>1 · Find each lens's focal length <small>नाभीय अंतर</small></h3><div class="chips"><span class="chip">op6</span><span class="chip">every lens and mirror, screen, ruler</span></div>
+<dl><dt>Do</dt><dd>Point the bench at a window with a view of trees or buildings far away. Put the lens near the window end and slide the screen until the view is sharpest. The distance from lens to screen is the focal length. Then measure the lens's width across the glass with a ruler. Do both for every lens and mirror, and write them on its holder, for example “f = 20 cm, 38 mm”.</dd>
 <dt>See</dt><dd>A tiny, upside-down, full-colour picture of the outside world on the card.</dd>
 <dt>Telescope link</dt><dd>This is exactly what the objective lens does with the Moon: it paints a small image of it at the focus.</dd></dl></div></div>
 
@@ -175,7 +176,7 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 <div class="ctl">
 <label><span id="b-fol">Objective focal length (cm)</span><input type="number" id="b-fo" min="5" max="200" step="0.5"></label>
 <label><span id="b-fel">Eyepiece focal length (cm)</span><input type="number" id="b-fe" min="0.5" max="50" step="0.5"></label>
-<label>Objective width (mm)<input type="number" id="b-D" min="10" max="150" step="1"></label>
+<label><span id="b-Dl">Objective width (mm)</span><input type="number" id="b-D" min="10" max="150" step="1"></label>
 <label>Bench length (cm)<input type="number" id="b-len" min="30" max="300" step="5" value="100"></label>
 </div>
 <p class="readout" id="b-read"></p>
@@ -183,12 +184,24 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 <div class="tbl" style="margin-top:12px"><table>
 <thead><tr><th>Build</th><th>Lenses</th><th>Spacing</th><th>Power</th><th>Try this</th><th>What it shows</th></tr></thead>
 <tbody>
-<tr><td>Galilean</td><td>50 cm objective + the set's 20 cm concave lens</td><td class="num">30 cm</td><td class="num">2.5×</td><td>Read a sign across the road</td><td>The first telescope: upright view, but a narrow field</td></tr>
-<tr><td>Keplerian</td><td>50 cm objective + 5 cm eyepiece</td><td class="num">55 cm</td><td class="num">10×</td><td>A far mobile tower; the Moon's craters at night</td><td>How your 70 mm works: power = objective ÷ eyepiece</td></tr>
-<tr><td>Keplerian, 20×</td><td>50 cm objective + 2.5 cm eyepiece</td><td class="num">52.5 cm</td><td class="num">20×</td><td>Jupiter's four big moons, as Galileo saw them in 1610</td><td>Shorter eyepiece: more power, dimmer view</td></tr>
-<tr><td>Keplerian + erector</td><td>50 cm objective + two 5 cm lenses</td><td class="num">75 cm</td><td class="num">10×</td><td>A tree across the street, the right way up</td><td>Why spotting scopes and erecting eyepieces add a lens</td></tr>
-<tr><td>Newtonian model</td><td>The set's 20 cm concave mirror + small flat mirror + 5 cm eyepiece</td><td class="num">Flat mirror 15 cm from the main mirror</td><td class="num">4×</td><td>A bright lamp or window far away</td><td>The light path of the 6-inch reflector you will build</td></tr>
+<tr><td>Galilean</td><td>Objective f = 50 cm, 45 mm wide + the set's concave lens, f = 20 cm</td><td class="num">30 cm</td><td class="num">2.5×</td><td>Read a sign across the road</td><td>The first telescope: upright view, but a narrow field</td></tr>
+<tr><td>Keplerian</td><td>Objective f = 50 cm, 45 mm + eyepiece f = 5 cm, 20–25 mm</td><td class="num">55 cm</td><td class="num">10×</td><td>A far mobile tower; the Moon's craters at night</td><td>How your 70 mm works: power = objective ÷ eyepiece</td></tr>
+<tr><td>Keplerian, 20×</td><td>Objective f = 50 cm, 45 mm + eyepiece f = 2.5 cm</td><td class="num">52.5 cm</td><td class="num">20×</td><td>Jupiter's four big moons, as Galileo saw them in 1610</td><td>Shorter eyepiece: more power, dimmer view</td></tr>
+<tr><td>Keplerian + erector</td><td>Objective f = 50 cm, 45 mm + two f = 5 cm lenses</td><td class="num">75 cm</td><td class="num">10×</td><td>A tree across the street, the right way up</td><td>Why spotting scopes and erecting eyepieces add a lens</td></tr>
+<tr><td>Newtonian model</td><td>The set's concave mirror, f = 20 cm (measure its width) + flat mirror 2–3 cm + eyepiece f = 5 cm</td><td class="num">Flat mirror 15 cm from the main mirror</td><td class="num">4×</td><td>A bright lamp or window far away</td><td>The light path of the 6-inch reflector you will build</td></tr>
 </tbody></table></div>
+<div class="card" id="aperture" style="margin-top:12px"><h3>Aperture on the bench <small>छिद्र</small></h3>
+<p style="margin:0 0 8px;font-size:15.5px">Magnification comes from the focal lengths; what the telescope can actually show comes from the width of the objective. Compare the bench telescope with his eye, your 70 mm and the 6-inch you will build:</p>
+<div class="tbl"><table>
+<thead><tr><th>Light collector</th><th>Width</th><th>Light collected</th><th>Finest detail</th><th>Highest useful power</th><th>Faintest stars (dark sky)</th></tr></thead>
+<tbody>
+<tr><td>Eye (dark-adapted pupil)</td><td class="num">7 mm</td><td class="num">1×</td><td class="num">about 60″</td><td class="num">—</td><td class="num">magnitude 6</td></tr>
+<tr><td>Bench objective with a card with a 20 mm hole</td><td class="num">20 mm</td><td class="num">8×</td><td class="num">5.8″</td><td class="num">40×</td><td class="num">8.5</td></tr>
+<tr><td>Bench objective</td><td class="num">45 mm</td><td class="num">41×</td><td class="num">2.6″</td><td class="num">90×</td><td class="num">10.3</td></tr>
+<tr><td>Your PowerSeeker 70</td><td class="num">70 mm</td><td class="num">100×</td><td class="num">1.7″</td><td class="num">140×</td><td class="num">11.2</td></tr>
+<tr><td>The 6-inch reflector you will build</td><td class="num">150 mm</td><td class="num">459×</td><td class="num">0.8″</td><td class="num">300×</td><td class="num">12.9</td></tr>
+</tbody></table></div>
+<p class="figcap">Light collected = (width ÷ 7 mm)², because it goes with the area. Finest detail ≈ 116″ ÷ width in mm (Dawes' limit; ″ = arcsecond, 1/3600 of a degree). Highest useful power ≈ 2 × width in mm. Faintest stars ≈ 2 + 5 log₁₀(width in mm). The same formulas are in the <a href="optics.html#calc">telescope calculator</a>. Try it: put the 20 mm hole card on the bench objective and look at the Moon. Same magnification, but dimmer and softer.</p></div>
 <div class="tips" style="margin-top:12px">
 <div class="card"><h3>Lining up</h3><p>Fix the objective first and point the bench at the target. Put your eye behind the eyepiece and slide it slowly until the view is sharp. Keep both lenses centred at the same height.</p></div>
 <div class="card"><h3>Make it clearer</h3><p>Roll black chart paper into a tube between the lenses to keep out side light. A card with a 20–30 mm hole at the objective makes the view dimmer but sharper (experiment 9).</p></div>
@@ -208,7 +221,8 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
 <div class="ctl" style="margin-top:4px"><label>Field lens f₁ (cm)<input type="number" id="p-f1" value="5" min="0.5" step="0.5"></label><label>Eye lens f₂ (cm)<input type="number" id="p-f2" value="5" min="0.5" step="0.5"></label><label>Gap d (cm)<input type="number" id="p-d" value="3.3" min="0" step="0.1"></label></div>
 <p class="readout" id="p-out"></p>
 <p class="figcap">Combined focal length F: 1/F = 1/f₁ + 1/f₂ − d/(f₁·f₂). The objective's focus must fall F × (1 − d/f₂) in front of the field lens; a negative value means behind it.</p></div>
-<div class="card"><h3>Tips</h3><ul class="plain"><li>Ramsden: curved sides face each other. Huygens: both curved sides face the objective.</li><li>In a Ramsden, the image forms just in front of the field lens. A hair stretched there looks sharp against the view: that is how crosshairs in finders work.</li><li>Compare each home-made eyepiece with your 70 mm's 20 mm eyepiece in a holder: with the 50 cm objective it gives 25×. Wrap a strip of card around its barrel so the holder grips it.</li><li>Use ready-made eyepieces for the 6-inch telescope you build; the kits include one.</li></ul></div>
+<div class="card"><h3>Tips</h3><ul class="plain"><li>Ramsden: curved sides face each other. Huygens: both curved sides face the objective.</li><li>In a Ramsden, the image forms just in front of the field lens. A hair stretched there looks sharp against the view: that is how crosshairs in finders work.</li><li>Compare each home-made eyepiece with your 70 mm's 20 mm eyepiece in a holder: with the 50 cm objective it gives 25×. Wrap a strip of card around its barrel so the holder grips it.</li><li><b>Width matters here too.</b> The eye lens's width limits how much of the image you can see at once. A 5 cm lens about 25 mm across gives a comfortable, wide view; a 15 mm one feels like looking through a straw. Any eyepiece lens should be wider than the exit pupil (4.5 mm at 10× with the 45 mm objective), which it almost always is.</li>
+<li>Use ready-made eyepieces for the 6-inch telescope you build; the kits include one.</li></ul></div>
 </div>
 
 <h2 class="sec" id="mount">मांडणी आणि दिशा<span>Mounting and pointing</span></h2>
@@ -310,7 +324,7 @@ mount("f-setup",(W,H)=>{const v=view(W,H,-4,104,-1,1,{pt:10,pb:10});const rail=H
 /* e1 parallel rays to focus */
 mount("f-e1",(W,H)=>{const f=20,els=[{x:0,f}],x0=-14,x1=26,rays=[-2,-1,0,1,2].map(h=>({p:trace(x0,h,0,els,x1)}));const v=view(W,H,x0,x1,-3.2,3.2);
  let g=axis(v,x0,x1)+rays.map(r=>P(mp(v,r.p),RAY,1.8,'class="anim"')).join("")+lens(v,0,2.6,f,"convex lens")+`<rect x="${v.X(f)-2}" y="${v.Y(2.4)}" width="5" height="${v.Y(-2.4)-v.Y(2.4)}" fill="${WHT}" opacity=".85"/>`;
- g+=T(v.X(f),v.Y(2.4)-6,"screen",'text-anchor="middle"',MUT)+T(v.X(x0)+2,v.Y(2.4)-6,"from far away",'',MUT)+dim(v,0,f,H-8,"f = 20 cm");return g;});
+ g+=T(v.X(f),v.Y(2.4)-6,"screen",'text-anchor="middle"',MUT)+T(v.X(x0)+2,v.Y(2.4)-6,"from far away",'',MUT)+dim(v,0,f,H-8,"focal length f = 20 cm");return g;});
 
 /* e2 object at 2f */
 mount("f-e2",(W,H)=>{const f=20,h=1.6,els=[{x:0,f}],x0=-42,x1=46;const us=[0,-h/40,-h/20];const rays=us.map(u=>trace(-40,h,u,els,x1));const v=view(W,H,x0,x1,-2.8,2.8,{pb:30});
@@ -328,7 +342,7 @@ mount("f-e3",(W,H)=>{const f=20,x0=-8,xm=20;const v=view(W,H,x0-1,xm+2,-3,3);let
 /* e4 Barlow */
 mount("f-e4",(W,H)=>{const els=[{x:0,f:50},{x:40,f:-20}],x0=-6,x1=66;const hs=[-1.8,0,1.8];const v=view(W,H,x0,x1,-2.6,2.6);let g=axis(v,x0,x1);
  for(const h of hs){g+=P(mp(v,trace(x0,h,0,[{x:0,f:50}],56)),MUT,1.2,'stroke-dasharray="3 4" opacity=".8"');g+=P(mp(v,trace(x0,h,0,els,x1)),RAY,1.8,'class="anim"');}
- g+=lens(v,0,2.4,50,"objective 50 cm")+lens(v,40,1,-20,"",false)+T(v.X(40),v.Y(1)-8,"concave 20 cm",'text-anchor="middle"',MUT);
+ g+=lens(v,0,2.4,50,"")+T(v.X(0)-10,v.Y(-2.4)+16,"objective f = 50 cm",'',MUT)+lens(v,40,1,-20,"",false)+T(v.X(40),v.Y(1)-8,"concave f = 20 cm",'text-anchor="middle"',MUT);
  g+=tick(v,50,"50")+tick(v,60,"60");return g;});
 
 /* e5 half-covered lens */
@@ -375,9 +389,9 @@ mount("f-e9",(W,H)=>{const x0=-12,x1=27;const v=view(W,H,x0,x1,-3,3);let g=axis(
 /* bench telescopes */
 const B={gal:{fo:50,fe:20,D:45},kep:{fo:50,fe:5,D:45},erect:{fo:50,fe:5,D:45},newt:{fo:20,fe:5,D:50}};let bm="kep";
 function cfg(){const{fo,fe,D}=B[bm];const Ro=D/20,Re=Math.max(0.9,Math.min(2.2,fe*0.22));let els,imgs=[],len;
- if(bm==="gal"){els=[{x:0,f:fo,r:Ro,lab:`objective ${fx(fo)} cm`},{x:fo-fe,f:-fe,r:Math.max(Re,1.6),lab:`concave ${fx(fe)} cm`}];len=fo-fe;}
- else if(bm==="kep"){els=[{x:0,f:fo,r:Ro,lab:`objective ${fx(fo)} cm`},{x:fo+fe,f:fe,r:Re,lab:`eyepiece ${fx(fe)} cm`}];len=fo+fe;imgs=[[fo,"image"]];}
- else{els=[{x:0,f:fo,r:Ro,lab:`objective ${fx(fo)} cm`},{x:fo+2*fe,f:fe,r:Re,lab:`erector ${fx(fe)} cm`},{x:fo+5*fe,f:fe,r:Re,lab:`eyepiece ${fx(fe)} cm`}];len=fo+5*fe;imgs=[[fo,"1st image"],[fo+4*fe,"2nd image"]];}
+ if(bm==="gal"){els=[{x:0,f:fo,r:Ro,lab:`objective f ${fx(fo)} cm, ${fx(D)} mm`},{x:fo-fe,f:-fe,r:Math.max(Re,1.6),lab:`concave f ${fx(fe)} cm`}];len=fo-fe;}
+ else if(bm==="kep"){els=[{x:0,f:fo,r:Ro,lab:`objective f ${fx(fo)} cm, ${fx(D)} mm`},{x:fo+fe,f:fe,r:Re,lab:`eyepiece f ${fx(fe)} cm`}];len=fo+fe;imgs=[[fo,"image"]];}
+ else{els=[{x:0,f:fo,r:Ro,lab:`objective f ${fx(fo)} cm, ${fx(D)} mm`},{x:fo+2*fe,f:fe,r:Re,lab:`erector f ${fx(fe)} cm`},{x:fo+5*fe,f:fe,r:Re,lab:`eyepiece f ${fx(fe)} cm`}];len=fo+5*fe;imgs=[[fo,"1st image"],[fo+4*fe,"2nd image"]];}
  return{fo,fe,D,Ro,Re,els,imgs,len};}
 function drawRefr(W,H){const c=cfg(),{els,len,Ro,Re,fo,fe}=c;const x0=-0.08*len-2,x1=len+Math.max(0.2*len,7);const uOff=bm==="gal"?0.3*Ro/fo:0.45*Re/fo;
  const rays=[];for(const h of[-0.75*Ro,0,0.75*Ro])rays.push({c:RAY2,p:trace(x0,h+uOff*x0,uOff,els,x1)});for(const h of[-0.75*Ro,0,0.75*Ro])rays.push({c:RAY,p:trace(x0,h,0,els,x1)});
@@ -386,7 +400,7 @@ function drawRefr(W,H){const c=cfg(),{els,len,Ro,Re,fo,fe}=c;const x0=-0.08*len-
  let g=axis(v,x0,x1);for(const[x,l]of c.imgs)g+=L(v.X(x),v.Y(ym*0.92),v.X(x),v.Y(-ym*0.92),MUT,1,'stroke-dasharray="2 4"')+T(v.X(x),v.Y(ym*0.92)-6,l,'text-anchor="middle"',MUT);
  g+=rays.map(r=>P(mp(v,r.p),r.c,1.7,'class="anim"')).join("");g+=els.map(e=>lens(v,e.x,e.rd,e.f,e.lab)).join("");
  g+=dim(v,0,len,H-8,`${fx(len)} cm`)+T(v.X(x1)-4,v.Y(0)-8,"eye",'text-anchor="end"',MUT)+T(v.X(x0)+2,22,"from far away",'',MUT);return g;}
-function newtGeom(){const{fo:fm,fe,D}=B.newt;const a=0.25*fm,R=D/20;return{fm,fe,a,R};}
+function newtGeom(){const{fo:fm,fe,D}=B.newt;const a=0.25*fm,R=D/20;return{fm,fe,a,R,D};}
 function newtCore(v,fm,fe,a,R,x0){const k=0.3*R;let g=axis(v,x0,fm)+L(v.X(a-k),v.Y(k),v.X(a+k),v.Y(-k),SIL,3.5);
  for(const y of[-0.85*R,-0.5*R,0.5*R,0.85*R]){const s=(fm+y-a)/(1+y/fm),hx=fm-s,hy=y-s*y/fm;const yE=a+fe,xE=hx+(yE-hy)*y/fm;const tau=xE-a,vv=y/fm-tau/fe,yT=yE+fe*0.85,xT=xE+vv*(yT-yE);
   g+=P(mp(v,[[x0,y],[fm,y]]),RAY,1.7,'class="anim"')+P(mp(v,[[fm,y],[hx,hy],[xE,yE],[xT,yT]]),RAY,1.5,'class="anim"');}
@@ -394,22 +408,24 @@ function newtCore(v,fm,fe,a,R,x0){const k=0.3*R;let g=axis(v,x0,fm)+L(v.X(a-k),v
  g+=`<path d="M${v.X(a-1.1)} ${Ye} Q${X} ${Ye-2*w} ${v.X(a+1.1)} ${Ye} Q${X} ${Ye+2*w} ${v.X(a-1.1)} ${Ye}z" fill="${GL}" stroke="${GLS}" stroke-width="1.4"/>`;
  g+=L(X-4,v.Y(a),X+4,v.Y(a),MUT,1.2);return{g,k,X,Ye};}
 function drawNewt(W,H){const{fm,fe,a,R}=newtGeom();const x0=-0.4*fm,top=a+fe*1.9;const v=view(W,H,x0-1,fm+2,-R-1.2,top,{uniform:true,pt:22,pb:26});const{g:core,k,X,Ye}=newtCore(v,fm,fe,a,R,x0);let g=core;
- g+=T(v.X(fm),v.Y(-R)+16,`concave mirror ${fx(fm)} cm`,'text-anchor="end"',MUT)+T(v.X(a+1.6),Ye+4,`eyepiece ${fx(fe)} cm`,'',MUT)+T(v.X(a-k)-6,v.Y(-k)+16,"flat mirror at 45°",'text-anchor="end"',MUT)+T(X,v.Y(top)+2,"eye ↑",'text-anchor="middle"',MUT)+T(v.X(x0),v.Y(R)-8,"from far away",'',MUT)+T(X-6,v.Y(a)+4,"image",'text-anchor="end"',MUT);return g;}
+ g+=T(v.X(fm),v.Y(-R)+16,`concave mirror f ${fx(fm)} cm, ${fx(B.newt.D)} mm`,'text-anchor="end"',MUT)+T(v.X(a+1.6),Ye+4,`eyepiece f ${fx(fe)} cm`,'',MUT)+T(v.X(a-k)-6,v.Y(-k)+16,"flat mirror at 45°",'text-anchor="end"',MUT)+T(X,v.Y(top)+2,"eye ↑",'text-anchor="middle"',MUT)+T(v.X(x0),v.Y(R)-8,"from far away",'',MUT)+T(X-6,v.Y(a)+4,"image",'text-anchor="end"',MUT);return g;}
 const drawBuild=mount("f-build",(W,H)=>bm==="newt"?drawNewt(W,H):drawRefr(W,H));
 function readBuild(){let s;const len=+$("#b-len").value||100;
- if(bm==="newt"){const{fm,fe,a,R}=newtGeom();const M=fm/fe;s=`Put the concave mirror at one end of the bench. The small flat mirror goes <b>${fx(fm-a)} cm</b> in front of it, tilted at 45°, ${fx(a)} cm before the focus. The image then forms ${fx(a)} cm to the side, so hold the eyepiece in a clamp on a retort stand (see <a href="#mount">mounting</a>), <b>${fx(a+fe)} cm</b> from the bench's centre line. Magnification <b>${fx(M)}×</b> (${fx(fm)} ÷ ${fx(fe)}). The view is dim because the set's mirror is small and the flat mirror blocks its centre, but the image has no hole in it (experiment 5).`;
+ const apt=D=>` Aperture <b>${fx(D)} mm</b>: about ${Math.round((D/7)**2)}× the light your eye collects, detail down to about ${fx(Math.round(116/D*10)/10)}″ (see <a href="#aperture">aperture</a>).`;
+ if(bm==="newt"){const{fm,fe,a,R,D}=newtGeom();const M=fm/fe;s=`Put the concave mirror at one end of the bench. The small flat mirror goes <b>${fx(fm-a)} cm</b> in front of it, tilted at 45°, ${fx(a)} cm before the focus. The image then forms ${fx(a)} cm to the side, so hold the eyepiece in a clamp on a retort stand (see <a href="#mount">mounting</a>), <b>${fx(a+fe)} cm</b> from the bench's centre line. Magnification <b>${fx(M)}×</b> (${fx(fm)} ÷ ${fx(fe)}). The view is dim because the set's mirror is small and the flat mirror blocks its centre, but the image has no hole in it (experiment 5).`+apt(D)+` Measure the set's mirror and enter its width; the 6-inch mirror you will build collects ${Math.round((150/D)**2)}× more light than this one.`;
   if(fe>=fm)s+=` <span class="warnline">The eyepiece should be much shorter than the mirror's focal length.</span>`;}
  else{const c=cfg(),{fo,fe,D,len:L0}=c,M=fo/fe,exit=D/M;
   if(bm==="gal")s=`Put the concave lens <b>${fx(fo-fe)} cm</b> behind the objective (${fx(fo)} − ${fx(fe)}). Magnification <b>${fx(M)}×</b>, the right way up: Galileo's design. You see only a small circle of view, because the light spreads out as it leaves the concave lens.`;
   else if(bm==="kep")s=`Put the eyepiece <b>${fx(fo+fe)} cm</b> behind the objective (${fx(fo)} + ${fx(fe)}). Magnification <b>${fx(M)}×</b> (${fx(fo)} ÷ ${fx(fe)}), upside down: Kepler's design, the same as your 70 mm. Exit pupil ${fx(exit)} mm.`;
   else s=`Objective at 0, erector lens at <b>${fx(fo+2*fe)} cm</b>, eyepiece at <b>${fx(fo+5*fe)} cm</b>. The erector turns the first image over again, so the view is upright at <b>${fx(M)}×</b>; it adds ${fx(4*fe)} cm to the length.`;
+  s+=apt(D);
   if(bm!=="gal"&&exit>7)s+=` <span class="warnline">The exit pupil is wider than your eye's pupil (about 7 mm), so some light is wasted: use a shorter eyepiece.</span>`;
   if(M>2*D)s+=` <span class="warnline">More than about ${fx(2*D)}× (twice the width in mm) only makes the view bigger and blurrier.</span>`;
   if(bm==="gal"&&fe>=fo)s=`<span class="warnline">The concave lens must have a shorter focal length than the objective.</span>`;
   if(L0>len)s+=` <span class="warnline">At ${fx(L0)} cm this is too long for a ${fx(len)} cm bench.</span>`;}
  $("#b-read").innerHTML=s;}
 function sizeBuild(){const w=$("#f-build").clientWidth||800;$("#f-build").style.height=bm==="newt"?Math.round(Math.min(420,Math.max(240,w*0.42)))+"px":"310px";}
-function loadInputs(){$("#b-fo").value=B[bm].fo;$("#b-fe").value=B[bm].fe;$("#b-D").value=B[bm].D;$("#b-fol").textContent=bm==="newt"?"Mirror focal length (cm)":"Objective focal length (cm)";$("#b-fel").textContent=bm==="gal"?"Concave eyepiece focal length (cm)":"Eyepiece focal length (cm)";}
+function loadInputs(){$("#b-fo").value=B[bm].fo;$("#b-fe").value=B[bm].fe;$("#b-D").value=B[bm].D;$("#b-fol").textContent=bm==="newt"?"Mirror focal length (cm)":"Objective focal length (cm)";$("#b-Dl").textContent=bm==="newt"?"Mirror width (mm)":"Objective width (mm)";$("#b-fel").textContent=bm==="gal"?"Concave eyepiece focal length (cm)":"Eyepiece focal length (cm)";}
 for(const[id,k]of[["#b-fo","fo"],["#b-fe","fe"],["#b-D","D"]])$(id).addEventListener("input",e=>{const n=+e.target.value;if(n>0){B[bm][k]=n;drawBuild();readBuild();}});
 $("#b-len").addEventListener("input",readBuild);
 document.querySelectorAll("[data-bm]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-bm]").forEach(x=>x.setAttribute("aria-pressed",x===b));bm=b.dataset.bm;sizeBuild();loadInputs();drawBuild();readBuild();}));
@@ -426,9 +442,9 @@ const drawEp=mount("f-ep",(W,H)=>{const{els,xa,e}=epGeom();const last=els[els.le
  let xi=FO,lab="image";if(em==="huy"){const p=rays[5].p;for(let i=1;i<p.length;i++){const[xa2,ya]=p[i-1],[xb,yb]=p[i];if(xa2>=xa-1e-6&&ya*yb<=0&&xb>xa2){xi=xa2+(xb-xa2)*ya/(ya-yb);break;}}lab="image forms here";}
  g+=L(v.X(xi),v.Y(ym*0.9),v.X(xi),v.Y(-ym*0.9),MUT,1,'stroke-dasharray="2 4"')+T(v.X(xi),v.Y(ym*0.9)-6,lab,'text-anchor="middle"',MUT);
  g+=rays.map(r=>P(mp(v,r.p),r.c,1.7,'class="anim"')).join("");
- const labs=e.l.length===1?[`${fx(e.l[0])} cm`]:[`field lens ${fx(e.l[0])} cm`,`eye lens ${fx(e.l[1])} cm`];
+ const labs=e.l.length===1?[`f ${fx(e.l[0])} cm`]:[`field lens f ${fx(e.l[0])} cm`,`eye lens f ${fx(e.l[1])} cm`];
  lensEls.forEach((l,i)=>{g+=lens(v,l.x,l.rd,l.f,labs[i],i%2===0);});
- g+=T(v.X(xw)+2,20,"← from the 50 cm objective",'',MUT)+T(v.X(x1)-4,v.Y(0)-8,"eye",'text-anchor="end"',MUT);return g;});
+ g+=T(v.X(xw)+2,20,"← from the objective (f = 50 cm)",'',MUT)+T(v.X(x1)-4,v.Y(0)-8,"eye",'text-anchor="end"',MUT);return g;});
 function readEp(){const{F,xa,e}=epGeom();const M=FO/F;let s;
  if(em==="single")s=`One 5 cm lens, <b>${fx(xa)} cm</b> behind the objective. Magnification <b>${fx(M)}×</b>. Simple, but the view is narrow, the edges blur and bright things show coloured fringes.`;
  else if(em==="ram")s=`Two 5 cm lenses, <b>${fx(e.d)} cm</b> apart (⅔ of 5 cm), curved sides facing each other. Together they act like one <b>${fx(F)} cm</b> lens, so the objective gives <b>${fx(M)}×</b>. Field lens at ${fx(xa)} cm from the objective; the image forms ${fx(xa-FO)} cm in front of it, where a crosshair can go.`;
