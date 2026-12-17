@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>कुंडली आणि आकाश · The Kundali as a Map of the Sky</title>
+<meta name="description" content="Learn astronomy through the Indian kundali: draw the chart for any moment and place, see the same moment on the sky with the horizon and the twelve houses, and learn what lagna, rashi, nakshatra, Rahu-Ketu, vakri and asta mean astronomically, why the weekdays come in their order, and the slow cycles of Jupiter and Saturn.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--set:#D64545;--rise:#2E9B5F;--gold:#9A6A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 8px;scroll-margin-top:12px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+a{color:var(--link)}
+.muted{color:var(--muted)}
+button{font:inherit}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.ctl .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ctl input{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.pill{font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.pill:hover{border-color:var(--accent)}
+.honest{max-width:76ch;margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:8px;font-size:15.5px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.jump a{font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.ctl label{color:var(--muted)}.saved{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px;font-size:14.5px}
+.saved .sv{display:inline-flex;align-items:center;gap:2px}.saved .sv button.x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0 4px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.charts figure{margin:0}.charts figcaption{font-weight:600;margin-bottom:6px}.charts figcaption small{font-weight:400;color:var(--muted)}
+.charts svg{width:100%;height:auto;display:block;border-radius:14px}
+#kund .g,#wheel .g{cursor:pointer}
+.small{font-size:14.5px;margin-top:8px}
+.minfo{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0 14px;font-size:15px;min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-bottom:12px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:1.08rem}.card p{margin:0 0 6px;font-size:15px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:15px}.card dt{color:var(--muted)}.card dd{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--chip)}tr:last-child td{border-bottom:none}
+tr.hl td{background:rgba(242,193,78,.16)}
+.retro{background:#070B1E;border-radius:14px;padding:8px}.retro canvas{width:100%;height:auto;display:block}.rc{padding:6px 6px 2px;color:#C9CFEA}.rc .muted{color:#9AA4CC}
+#hepta{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;border-radius:14px}
+ol.steps{max-width:80ch;padding-left:22px}ol.steps li{margin:0 0 10px}
+.blank{display:none}
+.notes{font-size:14px;color:var(--muted);max-width:80ch;margin-top:26px}
+@media print{
+ body.print-blank .sitenav,body.print-blank .wrap>*:not(#blank){display:none!important}
+ body.print-blank #blank{display:grid!important;grid-template-columns:1fr 1fr;gap:10mm}
+ .blank .bk{break-inside:avoid;font:12pt Mukta,sans-serif;color:#000}
+ .blank .bk svg{width:100%;height:auto}
+ .blank .bk p{margin:2mm 0;border-bottom:1px solid #999;height:7mm}
+}
+
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html" aria-current="page">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>कुंडली आणि आकाश<small>The kundali as a map of the sky: the astronomy inside Indian astrology</small></h1>
+<p class="lead">A kundali (जन्मकुंडली) is a diagram of where the Sun, Moon and planets were in the sky at one moment, seen from one place. Every box and every letter in it has an astronomical meaning you can check by going outside. This page draws the kundali for any moment next to a picture of the sky it stands for, explains each part, and suggests a few things for a young astronomer to try.</p>
+<p class="honest"><b>Astronomy, not prediction.</b> The positions in a kundali are real astronomy and can be verified tonight. The predictions that astrology draws from them are a cultural tradition; careful scientific tests have not found that they work. This page uses the kundali to learn the sky, and labels the traditional meanings as traditional.</p>
+
+<nav class="jump" aria-label="On this page"><a href="#tool">Draw a kundali</a><a href="#parts">What each part means</a><a href="#vakri">Vakri</a><a href="#weekdays">Weekday order</a><a href="#cycles">Slow cycles</a><a href="#activities">Activities</a></nav>
+
+<h2 class="sec" id="tool">कुंडली काढा<span>Draw the kundali for any moment</span></h2>
+<div class="ctl">
+ <span class="g"><label for="dt">Date and time (IST)</label> <input type="datetime-local" id="dt"> <button class="pill" id="now">Now</button></span>
+ <span class="g"><label for="place">Place</label> <select id="place" class="sel"></select></span>
+ <span class="g step" role="group" aria-label="Move the time"><button class="pill" data-s="-1440">−1 day</button><button class="pill" data-s="-60">−1 h</button><button class="pill" data-s="60">+1 h</button><button class="pill" data-s="1440">+1 day</button><button class="pill" data-s="10080">+1 week</button><button class="pill" id="play" aria-pressed="false">▶ Play a day</button></span>
+</div>
+<div class="saved"><span class="muted">Saved moments (kept only in this browser):</span> <span id="savedlist"></span> <button class="pill" id="save">+ Save this moment</button></div>
+
+<div class="charts">
+ <figure><figcaption>जन्मकुंडली · Kundali <small>(North Indian style, as used in Maharashtra)</small></figcaption><svg id="kund" viewBox="-10 -10 420 420" role="img" aria-label="Kundali"></svg></figure>
+ <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="The zodiac around Pune's horizon"></svg></figure>
+</div>
+<p class="sub small">Tap a graha in either picture to highlight it in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena). In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
+<div class="minfo" id="sel" aria-live="polite"></div>
+
+<div class="two">
+ <div class="card"><h3>पंचांग या क्षणी · Panchang at this moment</h3><dl id="panch"></dl></div>
+ <div class="card"><h3>लग्न व वेळ · Lagna and time</h3><dl id="lagna"></dl></div>
+</div>
+<div class="tbl"><table><thead><tr><th>Graha</th><th>Rashi</th><th>Nakshatra · pada</th><th>House</th><th>Motion</th><th>In the sky now</th></tr></thead><tbody id="gtab"></tbody></table></div>
+<div class="tbl" style="margin-top:12px"><table><thead><tr><th>House</th><th>Rashi</th><th>Grahas</th><th>Where it is in the sky</th><th>Traditional meaning</th></tr></thead><tbody id="htab"></tbody></table></div>
+
+<h2 class="sec" id="parts">कुंडलीतील खगोलशास्त्र<span>What each part means in astronomy</span></h2>
+<div class="cards">
+<article class="card"><h3>लग्न · Lagna, the rising rashi</h3><p>As the Earth turns, the 12 rashis rise one after another in the east. The rashi on the eastern horizon at that moment is the lagna, and it becomes house 1. A new rashi rises roughly every 2 hours (some take 1½, others 2½, because the zodiac meets the horizon at a slant), so two children born an hour apart in the same hospital can have different lagnas. Press <b>▶ Play a day</b> above and watch the houses turn while the grahas stay in their rashis.</p></article>
+<article class="card"><h3>भाव · The twelve houses</h3><p>The houses are the sky cut into twelve slices, counted from the eastern horizon: house 1 is just rising, house 4 is below the ground, house 7 is setting in the west, house 10 is overhead. Each house holds one whole rashi (whole-sign houses). So the Sun's house tells the time of day: in house 1 just after sunrise, 10 around noon, 7 at sunset and 4 around midnight. It moves "backwards" through 12, 11, 10… during the day.</p></article>
+<article class="card"><h3>राशी व नक्षत्र · Rashi and nakshatra</h3><p>The rashis (30° each) and nakshatras (13°20′ each) divide the belt of sky along which the Sun, Moon and planets travel. Each nakshatra has 4 padas of 3°20′, so 108 padas in all. The Moon's nakshatra at birth is the janma nakshatra; its rashi is the "rashi" in a Marathi horoscope. See the <a href="nakshatra-map.html">sky map</a> for the stars themselves and the <a href="months.html">months page</a> for the Moon's journey through them.</p></article>
+<article class="card"><h3>नवग्रह · The nine grahas</h3><p>"Graha" means "that which grasps", not "planet". Five are planets visible to the eye (Budh, Shukra, Mangal, Guru, Shani), two are the Sun and Moon, and two, Rahu and Ketu, are not objects at all: they are the two points where the Moon's path crosses the Sun's. Uranus and Neptune are too faint to have been known. Earth is missing because the kundali is drawn from Earth.</p></article>
+<article class="card"><h3>राहू-केतू · The lunar nodes</h3><p>The Moon's orbit is tilted by about 5° to the Sun's path. Rahu is where the Moon crosses it going north, Ketu where it goes south, always exactly opposite. An eclipse can happen only when a new or full Moon is near one of them, hence the story of Rahu swallowing the Sun. The nodes slide backwards round the zodiac once in 18.6 years, which is why Rahu and Ketu are always shown moving backwards. See <a href="moon-eclipses.html">Moon and eclipses</a>.</p></article>
+<article class="card"><h3>वक्री · Retrograde</h3><p>A graha marked (व) is vakri: for a few weeks it seems to move backwards against the stars. Nothing turns round; the Earth is overtaking an outer planet, or an inner planet is overtaking us, so the line of sight swings back. See the animation <a href="#vakri">below</a>.</p></article>
+<article class="card"><h3>अस्त · Combust, lost in the Sun's glare</h3><p>A graha close to the Sun in the sky is "asta": it rises and sets with the Sun and can't be seen. When it moves far enough away it reappears at dawn or dusk (udaya). Panchangs avoid weddings while Guru or Shukra is asta; to an astronomer, these are simply the weeks around conjunction.</p></article>
+<article class="card"><h3>सायन-निरयन · Why newspaper signs differ</h3><p>Western "Sun signs" are tropical (सायन): they start from the March equinox. Marathi panchangs use the sidereal zodiac (निरयन), tied to the stars. Because the Earth's axis wobbles (precession), the two have drifted about 24° apart since around 285 CE, so most people's newspaper sign is one rashi ahead of their panchang Sun rashi. See the pole's path on the <a href="nakshatra-map.html#poles">sky map</a>.</p></article>
+<article class="card"><h3>घटी-पळ · Old Indian time</h3><p>A day from sunrise to sunrise has 60 ghatis (घटी) of 24 minutes; each ghati has 60 pals (पळ) of 24 seconds. Old horoscopes give the birth time as ghatis and pals after sunrise (इष्टकाळ); the tool above shows it for any moment.</p></article>
+</div>
+
+<h2 class="sec" id="vakri">वक्री ग्रह कसा दिसतो<span>Why a planet goes backwards: Earth overtaking Mars</span></h2>
+<p class="sub">Left: the Earth (blue, faster, inside) and Mars (red) going round the Sun, with the line of sight from Earth to Mars carried out to the distant stars. Right: Mars's position among the stars day by day. When the Earth catches up and passes Mars, the line of sight swings back for about two months, and Mars draws a backward loop: it is vakri.</p>
+<div class="retro"><canvas id="rcv" width="760" height="380" aria-label="Animation of Earth overtaking Mars"></canvas><div class="rc"><button class="pill" id="rplay" aria-pressed="true">⏸ Pause</button> <span class="muted" id="rlab"></span></div></div>
+
+<h2 class="sec" id="weekdays">वारांचा क्रम<span>Why the weekdays come in this order</span></h2>
+<div class="two">
+<svg id="hepta" viewBox="0 0 360 360" role="img" aria-label="The seven grahas in order of speed, joined by the star that gives the weekday order"></svg>
+<div><p>Around the circle the seven visible grahas are placed in order of how slowly they move against the stars, slowest first: Shani, Guru, Mangal, Ravi, Shukra, Budh, Chandra. In the old hora (होरा) system each hour of the day is ruled by the next graha in this order, and the day is named after the graha of its first hour.</p>
+<p>A day has 24 hours. After 24 steps round a circle of 7 you are 3 places further on (24 = 3×7 + 3). So each day's name is 3 places after the previous one: Ravi → Chandra → Mangal → Budh → Guru → Shukra → Shani, exactly the weekday order. Follow the gold star: रविवार, सोमवार, मंगळवार, बुधवार, गुरुवार, शुक्रवार, शनिवार. The same rule gave the English names, through Latin: Sunday, Monday, Saturday.</p></div>
+</div>
+
+<h2 class="sec" id="cycles">मंद ग्रहांची चक्रे<span>The slow cycles: Guru, Shani and Rahu</span></h2>
+<div class="cards" id="cyc"></div>
+
+<h2 class="sec" id="activities">करून पाहा<span>Activities for a young astronomer</span></h2>
+<ol class="steps">
+<li><b>Same time, every week.</b> Draw the kundali for the same time each week, for example Sunday at 8 pm. Watch the Moon jump about two rashis a week, the Sun move one rashi a month, Mangal creep, and Guru and Shani hardly move at all. Which graha is fastest? Which is slowest? (That's the order on the weekday star.)</li>
+<li><b>Three times in one night.</b> Three or four times a month, draw kundalis at 7 pm, 9 pm and 11 pm on the same night. The grahas stay in the same rashis but the houses turn: what was in house 7 (setting in the west) moves into house 6 (below the horizon).</li>
+<li><b>Predict, then look.</b> From the kundali, list the grahas in houses 7 to 12 (above the horizon). The ones in houses 7, 8 and 9 are in the west, 10 overhead or to the south, 11 and 12 in the east. Then go outside and check. Grahas marked asta won't be visible.</li>
+<li><b>Tell the time from the Sun.</b> Cover the time on someone's kundali and work it out from the Sun's house: house 1 means just after sunrise, 10 noon, 7 sunset, 4 midnight.</li>
+<li><b>Your own birth kundali.</b> Draw it by hand from the table, then check it against the tool. Find your janma nakshatra and its pada, your lagna, and which grahas were above the horizon when you were born. Was it day or night? (Look at the Sun's house.)</li>
+<li><b>Catch a graha going vakri.</b> When the table shows a planet turning vakri, note its position against nearby stars on a few nights a week apart and draw the loop.</li>
+</ol>
+<p><button class="pill" id="printblank">🖨 Print blank kundali sheet</button> <span class="muted">Six empty charts with spaces for date, time, place and the grahas.</span></p>
+<div class="tbl"><table><thead><tr><th>Log</th><th>Columns to rule in the notebook</th></tr></thead><tbody>
+<tr><td><b>Weekly kundali</b></td><td>Date · time · lagna · rashi of each graha (Su Mo Ma Me Ju Ve Sa Ra) · which moved most since last week</td></tr>
+<tr><td><b>One night, three times</b></td><td>Time · lagna · house of the Moon · grahas in houses 7–12 · seen outside? ✓</td></tr>
+<tr><td><b>Predict and check</b></td><td>Graha · house · direction I expect · what I saw · right or wrong</td></tr>
+</tbody></table></div>
+
+<div id="blank" class="blank" aria-hidden="true"></div>
+
+<p class="notes">Positions are calculated in your browser with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT licence) and converted to the sidereal zodiac with the Lahiri ayanamsha, as on <a href="sky-today.html">Sky today</a>. Rahu and Ketu are the mean lunar nodes; houses are whole-sign houses counted from the lagna, as in most Marathi kundalis. Times are taken as IST. Saved moments stay in this browser only and are never sent anywhere. The traditional house meanings are given for cultural understanding, not as predictions.</p>
+</div>
+<script src="lib/astronomy.min.js"></script>
+<script>
+(function(){
+const A=Astronomy,IST=19800000,D2R=Math.PI/180,R2D=180/Math.PI,AY0=23.853,$=s=>document.querySelector(s);
+const f1=v=>v.toFixed(1),norm=x=>((x%360)+360)%360;
+const RASHI=[["मेष","Mesha"],["वृषभ","Vrishabha"],["मिथुन","Mithuna"],["कर्क","Karka"],["सिंह","Simha"],["कन्या","Kanya"],["तूळ","Tula"],["वृश्चिक","Vrishchika"],["धनु","Dhanu"],["मकर","Makara"],["कुंभ","Kumbha"],["मीन","Meena"]];
+const NAKS=[["अश्विनी","Ashwini"],["भरणी","Bharani"],["कृत्तिका","Krittika"],["रोहिणी","Rohini"],["मृग","Mrigashira"],["आर्द्रा","Ardra"],["पुनर्वसू","Punarvasu"],["पुष्य","Pushya"],["आश्लेषा","Ashlesha"],["मघा","Magha"],["पूर्वा फाल्गुनी","Purva Phalguni"],["उत्तरा फाल्गुनी","Uttara Phalguni"],["हस्त","Hasta"],["चित्रा","Chitra"],["स्वाती","Swati"],["विशाखा","Vishakha"],["अनुराधा","Anuradha"],["ज्येष्ठा","Jyeshtha"],["मूळ","Mula"],["पूर्वाषाढा","Purva Ashadha"],["उत्तराषाढा","Uttara Ashadha"],["श्रवण","Shravana"],["धनिष्ठा","Dhanishta"],["शततारका","Shatabhisha"],["पूर्वा भाद्रपदा","Purva Bhadrapada"],["उत्तरा भाद्रपदा","Uttara Bhadrapada"],["रेवती","Revati"]];
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const tithiName=i=>i===14?"पौर्णिमा":i===29?"अमावास्या":(i<15?"शुक्ल ":"कृष्ण ")+TITHI[i%15];
+const YOGA="विष्कंभ प्रीती आयुष्मान सौभाग्य शोभन अतिगंड सुकर्मा धृती शूल गंड वृद्धी ध्रुव व्याघात हर्षण वज्र सिद्धी व्यतीपात वरीयान परिघ शिव सिद्ध साध्य शुभ शुक्ल ब्रह्म इंद्र वैधृती".split(" ");
+const KAR="बव बालव कौलव तैतिल गर वणिज विष्टी".split(" ");
+const karana=k=>k===0?"किंस्तुघ्न":k===57?"शकुनी":k===58?"चतुष्पाद":k===59?"नाग":KAR[(k-1)%7];
+const VAAR=[["रविवार","Sunday"],["सोमवार","Monday"],["मंगळवार","Tuesday"],["बुधवार","Wednesday"],["गुरुवार","Thursday"],["शुक्रवार","Friday"],["शनिवार","Saturday"]];
+// key, short, Marathi, English, colour, combust limit (degrees from the Sun)
+const G=[["Sun","र","रवि","Sun","#FFB347",0],["Moon","चं","चंद्र","Moon","#F4F1DC",12],["Mars","मं","मंगळ","Mars","#FF8A6B",17],["Mercury","बु","बुध","Mercury","#9FD39A",14],["Jupiter","गु","गुरू","Jupiter","#F5D9A8",11],["Venus","शु","शुक्र","Venus","#FFFFFF",10],["Saturn","श","शनी","Saturn","#C9B6FF",15],["Rahu","रा","राहू","Rahu","#8FB4FF",0],["Ketu","के","केतू","Ketu","#8FB4FF",0]];
+const HOUSE_MEAN=["self, body, temperament","wealth, family, speech","siblings, courage, short journeys","mother, home, comfort","children, learning, creativity","health, rivals, service","spouse, partners","longevity, the hidden","fortune, dharma, teachers","work, career, status","gains, friends, wishes","expenses, loss, liberation"];
+const HOUSE_SKY=["east: rising now","below the eastern horizon","below the ground, north-east side","below the ground (under your feet)","below the ground, north-west side","below the western horizon","west: setting now","low to high in the west","high in the west","overhead and to the south (the meridian)","high in the east","low to high in the east"];
+const PLACES=[["पुणे · Pune",18.52,73.86],["पिंपरी-चिंचवड · Pimpri-Chinchwad",18.63,73.80],["मुंबई · Mumbai",19.08,72.88],["नाशिक · Nashik",20.0,73.79],["कोल्हापूर · Kolhapur",16.70,74.24],["नागपूर · Nagpur",21.15,79.09],["दिल्ली · Delhi",28.61,77.21],["बेंगळुरू · Bengaluru",12.97,77.59]];
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let T=new Date(),PI_=0,SEL=null;
+{const last=store.get("kundali.last",null);if(last&&last.p!=null&&PLACES[last.p])PI_=last.p;}
+const istD=d=>new Date(d.getTime()+IST),addM=(d,m)=>new Date(d.getTime()+m*60000);
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fT=d=>{const t=istD(d);let h=t.getUTCHours(),m=t.getUTCMinutes();const ap=h<12?"am":"pm";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`};
+const fD=(d,y=true)=>{const t=istD(d);return `${t.getUTCDate()} ${MN[t.getUTCMonth()]}${y?" "+t.getUTCFullYear():""}`};
+const dms=x=>{const d=Math.floor(x),m=Math.floor((x-d)*60);return `${d}°${String(m).padStart(2,"0")}′`};
+// ---- astronomy ----
+const ayan=ms=>AY0+(ms/86400000+2440587.5-2451545)/365.25*0.013969;
+const tropLon=(k,d)=>k==="Moon"?A.EclipticGeoMoon(d).lon:A.Ecliptic(A.GeoVector(A.Body[k],d,true)).elon;
+const nodeTrop=d=>{const t=(d.getTime()/86400000+2440587.5-2451545)/36525;return norm(125.0445479-1934.1362891*t+0.0020754*t*t)};
+function sid(k,d){const a=ayan(d.getTime());if(k==="Rahu")return norm(nodeTrop(d)-a);if(k==="Ketu")return norm(nodeTrop(d)+180-a);return norm(tropLon(k,d)-a)}
+const obs=()=>new A.Observer(PLACES[PI_][1],PLACES[PI_][2],560);
+function angles(d){const p=PLACES[PI_],ramc=norm(A.SiderealTime(d)*15+p[2])*D2R,e=23.4393*D2R,ph=p[1]*D2R,a=ayan(d.getTime());
+ const asc=norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(e)+Math.tan(ph)*Math.sin(e)))*R2D),mc=norm(Math.atan2(Math.sin(ramc),Math.cos(ramc)*Math.cos(e))*R2D);
+ return {asc:norm(asc-a),mc:norm(mc-a)}}
+const DIR8=["N","NE","E","SE","S","SW","W","NW"],DIR8M=["उत्तर","ईशान्य","पूर्व","आग्नेय","दक्षिण","नैऋत्य","पश्चिम","वायव्य"];
+const dir=az=>{const i=Math.round(az/45)%8;return `${DIR8M[i]} ${DIR8[i]}`};
+function compute(d){
+ const ang=angles(d),lr=Math.floor(ang.asc/30),o=obs();
+ const gs=G.map(([k,sh,mr,en,col,lim])=>{const l=sid(k,d),sp=k==="Rahu"||k==="Ketu"?-0.053:norm(sid(k,addM(d,720))-sid(k,addM(d,-720))+180)-180,r=Math.floor(l/30);
+  let alt=null,az=null,asta=false,el=null;
+  if(k!=="Rahu"&&k!=="Ketu"){const eq=A.Equator(A.Body[k],d,o,true,true),h=A.Horizon(d,o,eq.ra,eq.dec,"normal");alt=h.altitude;az=h.azimuth;
+   if(k!=="Sun"){el=A.AngleFromSun(A.Body[k],d);const L=(k==="Mercury"&&sp<0)?12:(k==="Venus"&&sp<0)?8:lim;asta=el<L}}
+  return {k,sh,mr,en,col,l,r,h:(r-lr+12)%12+1,sp,vakri:sp<0,alt,az,asta,el}});
+ return {d,ang,lr,gs};
+}
+// ---- kundali (North Indian) ----
+const HP=[[[200,0],[300,100],[200,200],[100,100]],[[0,0],[200,0],[100,100]],[[0,0],[100,100],[0,200]],[[0,200],[100,100],[200,200],[100,300]],[[0,200],[100,300],[0,400]],[[0,400],[100,300],[200,400]],[[200,400],[100,300],[200,200],[300,300]],[[200,400],[300,300],[400,400]],[[400,400],[300,300],[400,200]],[[400,200],[300,300],[200,200],[300,100]],[[400,200],[300,100],[400,0]],[[400,0],[300,100],[200,0]]];
+const HC=[[200,96],[100,36],[36,100],[96,200],[36,300],[100,364],[200,304],[300,364],[364,300],[304,200],[364,100],[300,36]];
+const HN=[[200,176],[100,84],[82,104],[176,204],[82,304],[100,322],[200,236],[300,322],[318,304],[226,204],[318,104],[300,84]];
+const lbl=g=>g.sh+(g.vakri&&g.k!=="Rahu"&&g.k!=="Ketu"?"(व)":"")+(g.asta?"(अ)":"");
+function drawKund(c){
+ let s=`<rect x="-10" y="-10" width="420" height="420" rx="14" fill="#FFF8E7"/>`;
+ HP.forEach((poly,i)=>{s+=`<polygon points="${poly.map(p=>p.join(",")).join(" ")}" fill="${i===0?"#FFE9B8":"#FFF8E7"}" stroke="#8A5A1E" stroke-width="2"/>`});
+ s+=`<text x="200" y="20" text-anchor="middle" font-size="11" fill="#8A5A1E">लग्न · house 1</text>`;
+ for(let h=0;h<12;h++){const r=(c.lr+h)%12;s+=`<text x="${HN[h][0]}" y="${HN[h][1]}" text-anchor="middle" font-size="13" font-weight="700" fill="#B5650E">${r+1}</text>`;
+  const items=c.gs.filter(g=>g.h===h+1),tri=h%3!==0,per=tri?2:3,rows=[];for(let i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
+  const lh=19,y0=HC[h][1]-(rows.length-1)*lh/2+6;
+  rows.forEach((row,ri)=>{const w=row.map(g=>lbl(g).length*9+10),tw=w.reduce((a,b)=>a+b,0);let x=HC[h][0]-tw/2;
+   row.forEach((g,gi)=>{s+=`<g class="g" data-k="${g.k}"><text x="${f1(x+w[gi]/2)}" y="${f1(y0+ri*lh)}" text-anchor="middle" font-size="16" font-weight="700" fill="${SEL===g.k?"#C0392B":"#1B2242"}"${SEL===g.k?' text-decoration="underline"':""}>${lbl(g)}</text></g>`;x+=w[gi]})})}
+ $("#kund").innerHTML=s;
+}
+// ---- the same moment in the sky ----
+function drawWheel(c){
+ const C=220,th=l=>(180+(l-c.ang.asc))*D2R,P=(l,r)=>[C+r*Math.cos(th(l)),C-r*Math.sin(th(l))];
+ const sun=c.gs[0],day=sun.alt>0,tw=sun.alt>-12;
+ let s=`<rect width="440" height="440" rx="14" fill="#070B1E"/><clipPath id="wc"><circle cx="${C}" cy="${C}" r="206"/></clipPath><g clip-path="url(#wc)"><rect x="0" y="0" width="440" height="${C}" fill="${day?"#2E5FA8":tw?"#1D2B66":"#0E1640"}"/><rect x="0" y="${C}" width="440" height="${C}" fill="#1E1810"/></g>`;
+ // rashi ring and houses
+ for(let i=0;i<12;i++){const a0=i*30,a1=a0+30,h=(i-c.lr+12)%12+1;let d="";
+  for(let a=a0;a<=a1;a+=3){const [x,y]=P(a,206);d+=(d?"L":"M")+f1(x)+" "+f1(y)}for(let a=a1;a>=a0;a-=3){const [x,y]=P(a,178);d+="L"+f1(x)+" "+f1(y)}
+  s+=`<path d="${d}Z" fill="${i%2?"rgba(226,184,107,.22)":"rgba(226,184,107,.12)"}" stroke="#6A5A3A" stroke-width="1"/>`;
+  const [x,y]=P(a0+15,192);s+=`<text x="${f1(x)}" y="${f1(y+5)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F2D08A">${RASHI[i][0]}</text>`;
+  const [hx,hy]=P(a0+15,104);s+=`<text x="${f1(hx)}" y="${f1(hy+4)}" text-anchor="middle" font-size="11" fill="#9FA9D6">${h}</text>`;
+  const [bx,by]=P(a0,178),[ix,iy]=P(a0,44);s+=`<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="rgba(160,170,220,.18)"/>`}
+ // horizon and meridian
+ s+=`<line x1="14" y1="${C}" x2="426" y2="${C}" stroke="#FFB347" stroke-width="2.4"/>`;
+ {const [mx,my]=P(c.ang.mc,206),[ix,iy]=P(c.ang.mc+180,206);s+=`<line x1="${f1(mx)}" y1="${f1(my)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="#9FA9D6" stroke-width="1.2" stroke-dasharray="5 5"/>`}
+ s+=`<text x="${C-128}" y="${C-8}" font-size="12" font-weight="700" fill="#FFB347">← पूर्व · East</text><text x="${C-128}" y="${C+17}" font-size="10.5" fill="#FFB347">the lagna rises here</text><text x="${C+128}" y="${C-8}" text-anchor="end" font-size="12" font-weight="700" fill="#FFB347">पश्चिम · West →</text><text x="${C+128}" y="${C+17}" text-anchor="end" font-size="10.5" fill="#FFB347">grahas set here</text>`;
+ {const [x,y]=P(c.ang.mc,150);s+=`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-size="10.5" fill="#C9D3F2">दशम · overhead</text>`}
+ s+=`<text x="${C}" y="${C-40}" text-anchor="middle" font-size="11" fill="#DDE6FF" opacity=".85">${day?"day":tw?"twilight":"night"} sky</text><text x="${C}" y="${C-27}" text-anchor="middle" font-size="11" fill="#DDE6FF" opacity=".85">houses 7–12</text><text x="${C}" y="${C+34}" text-anchor="middle" font-size="11" fill="#C9B08A" opacity=".85">below the horizon</text><text x="${C}" y="${C+47}" text-anchor="middle" font-size="11" fill="#C9B08A" opacity=".85">houses 1–6</text>`;
+ // grahas, nudged inwards when crowded
+ const gs=c.gs.slice().sort((a,b)=>a.l-b.l),used=[];
+ gs.forEach(g=>{let r=160;while(used.some(u=>Math.abs(((u.l-g.l+540)%360)-180)<9&&u.r===r))r-=24;used.push({l:g.l,r});
+  const [x,y]=P(g.l,r),sel=SEL===g.k,big=g.k==="Sun"||g.k==="Moon";
+  s+=`<g class="g" data-k="${g.k}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${big?11:9}" fill="${g.k==="Rahu"||g.k==="Ketu"?"#070B1E":g.col}" stroke="${sel?"#FF5A4E":g.col}" stroke-width="${sel?3:1.5}"/><text x="${f1(x)}" y="${f1(y+4.5)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${g.k==="Rahu"||g.k==="Ketu"?g.col:"#1B2242"}">${g.sh}</text></g>`});
+ $("#wheel").innerHTML=s;
+}
+// ---- tables and cards ----
+function sunriseBefore(d){const o=obs(),t=istD(d),mid=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-IST);let r=A.SearchRiseSet(A.Body.Sun,o,+1,mid,1);r=r&&r.date;if(!r||r>d){const r2=A.SearchRiseSet(A.Body.Sun,o,+1,addM(mid,-1440),1);r=r2&&r2.date}return r}
+function render(){
+ const c=compute(T);drawKund(c);drawWheel(c);
+ const sun=c.gs[0],moon=c.gs[1],ph=A.MoonPhase(T),ti=Math.floor(ph/12),sr=sunriseBefore(T),wd=istD(sr).getUTCDay();
+ const ss=A.SearchRiseSet(A.Body.Sun,obs(),-1,sr,1),ssd=ss&&ss.date,min=(T-sr)/60000,gh=Math.floor(min/24),pal=Math.floor((min%24)*2.5);
+ const nk=Math.floor(moon.l/(360/27)),pada=Math.floor((moon.l%(360/27))/(360/108))+1,yg=Math.floor(norm(sun.l+moon.l)/(360/27));
+ $("#panch").innerHTML=`<dt>वार</dt><dd>${VAAR[wd][0]} · ${VAAR[wd][1]} <span class="muted">(the day runs from sunrise)</span></dd><dt>तिथी</dt><dd>${tithiName(ti)} <span class="muted">(Moon ${Math.round(ph)}° ahead of the Sun; a tithi is every 12°)</span></dd><dt>नक्षत्र</dt><dd>${NAKS[nk][0]} · ${NAKS[nk][1]}, pada ${pada} <span class="muted">(where the Moon is)</span></dd><dt>योग</dt><dd>${YOGA[yg]} <span class="muted">(Sun + Moon longitude, in 13°20′ steps)</span></dd><dt>करण</dt><dd>${karana(Math.floor(ph/6))} <span class="muted">(half a tithi)</span></dd><dt>चंद्र रास</dt><dd>${RASHI[moon.r][0]} · ${RASHI[moon.r][1]} <span class="muted">(the Moon's rashi)</span></dd><dt>सूर्य रास</dt><dd>${RASHI[sun.r][0]} · ${RASHI[sun.r][1]}</dd>`;
+ // next lagna change
+ let nx=null;{let a=T;const lr=c.lr;for(let i=0;i<60;i++){const b=addM(a,5);if(Math.floor(angles(b).asc/30)!==lr){let lo=a,hi=b;while(hi-lo>20000){const m=new Date((lo.getTime()+hi.getTime())/2);if(Math.floor(angles(m).asc/30)===lr)lo=m;else hi=m}nx=hi;break}a=b}}
+ const sh=sun.h,tod=sh===1?"just after sunrise":sh===12||sh===11?"morning":sh===10?"around midday":sh===9||sh===8?"afternoon":sh===7?"around sunset":sh===6||sh===5?"evening":sh===4?"around midnight":"before dawn";
+ $("#lagna").innerHTML=`<dt>लग्न</dt><dd><b>${RASHI[c.lr][0]} · ${RASHI[c.lr][1]}</b> ${dms(c.ang.asc%30)} <span class="muted">(${NAKS[Math.floor(c.ang.asc/(360/27))][0]})</span></dd><dt>Next lagna</dt><dd>${nx?`${RASHI[(c.lr+1)%12][0]} rises at ${fT(nx)}`:"—"}</dd><dt>Overhead (दशम)</dt><dd>${RASHI[Math.floor(c.ang.mc/30)][0]} ${dms(c.ang.mc%30)} on the meridian</dd><dt>Sunrise, sunset</dt><dd>${fT(sr)}, ${ssd?fT(ssd):"—"}</dd><dt>इष्टकाळ</dt><dd>${gh} घटी ${pal} पळे after sunrise <span class="muted">(1 ghati = 24 min)</span></dd><dt>Sun in house ${sh}</dt><dd>so it is ${tod}</dd>`;
+ $("#gtab").innerHTML=c.gs.map(g=>{const node=g.k==="Rahu"||g.k==="Ketu",nk=Math.floor(g.l/(360/27)),pd=Math.floor((g.l%(360/27))/(360/108))+1;
+  const sky=node?"<span class='muted'>a point on the sky, not an object</span>":g.asta?`<span class='muted'>asta: ${Math.round(g.el)}° from the Sun, lost in its glare</span>`:g.alt>0?`${Math.round(g.alt)}° up, ${dir(g.az)}`:"<span class='muted'>below the horizon</span>";
+  return `<tr data-k="${g.k}"${SEL===g.k?' class="hl"':""}><td><b>${g.mr}</b> · ${g.en}</td><td>${RASHI[g.r][0]} ${dms(g.l%30)}</td><td>${NAKS[nk][0]} · ${pd}</td><td>${g.h}</td><td>${node?"always backwards":g.vakri?`<b>वक्री</b> ${g.sp.toFixed(2)}°/day`:`मार्गी ${g.sp.toFixed(2)}°/day`}</td><td>${sky}</td></tr>`}).join("");
+ $("#htab").innerHTML=HOUSE_MEAN.map((m,i)=>{const r=(c.lr+i)%12,gg=c.gs.filter(g=>g.h===i+1).map(g=>g.mr).join(", ");return `<tr><td><b>${i+1}</b></td><td>${RASHI[r][0]} (${r+1})</td><td>${gg||"<span class='muted'>—</span>"}</td><td>${HOUSE_SKY[i]}</td><td class="muted">${m}</td></tr>`}).join("");
+ showSel(c);
+ const t=istD(T);$("#dt").value=`${t.getUTCFullYear()}-${String(t.getUTCMonth()+1).padStart(2,"0")}-${String(t.getUTCDate()).padStart(2,"0")}T${String(t.getUTCHours()).padStart(2,"0")}:${String(t.getUTCMinutes()).padStart(2,"0")}`;
+ store.set("kundali.last",{p:PI_});
+ cycles(c);
+}
+function showSel(c){const g=c.gs.find(x=>x.k===SEL);if(!g){$("#sel").innerHTML=`<span class="muted">Tap a graha in the kundali or the sky picture.</span>`;return}
+ const node=g.k==="Rahu"||g.k==="Ketu";
+ $("#sel").innerHTML=`<b>${g.mr} · ${g.en}</b> is in <b>${RASHI[g.r][0]}</b> (rashi ${g.r+1}), so in the kundali it sits in house <b>${g.h}</b>, the box with the number ${g.r+1}. ${node?`${g.k} is a point where the Moon's path crosses the Sun's; ${g.k==="Rahu"?"Ketu":"Rahu"} is always exactly opposite.`:g.asta?`It is only ${Math.round(g.el)}° from the Sun, too close to see (asta).`:g.alt>0?`In the sky it is ${Math.round(g.alt)}° above the horizon towards ${dir(g.az)}.`:`It is below the horizon now (house ${g.h} is ${HOUSE_SKY[g.h-1]}).`}${g.vakri&&!node?" It is vakri: moving backwards against the stars these days.":""}`}
+document.addEventListener("click",e=>{const g=e.target.closest("#kund .g,#wheel .g,#gtab tr[data-k]");if(!g)return;SEL=SEL===g.dataset.k?null:g.dataset.k;render()});
+// ---- controls ----
+$("#place").innerHTML=PLACES.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");$("#place").value=String(PI_);
+$("#place").addEventListener("change",e=>{PI_=+e.target.value;render()});
+$("#dt").addEventListener("change",e=>{const v=e.target.value;if(!v)return;const [dd,tt]=v.split("T"),[y,m,d]=dd.split("-").map(Number),[hh,mm]=(tt||"0:0").split(":").map(Number);T=new Date(Date.UTC(y,m-1,d,hh,mm)-IST);render()});
+$("#now").addEventListener("click",()=>{T=new Date();render()});
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{T=addM(T,+b.dataset.s);render()}));
+let timer=null;$("#play").addEventListener("click",e=>{if(timer){clearInterval(timer);timer=null;e.target.setAttribute("aria-pressed","false");e.target.textContent="▶ Play a day";return}
+ let n=0;e.target.setAttribute("aria-pressed","true");e.target.textContent="⏸ Stop";timer=setInterval(()=>{T=addM(T,10);render();if(++n>=144){clearInterval(timer);timer=null;$("#play").setAttribute("aria-pressed","false");$("#play").textContent="▶ Play a day"}},90)});
+function savedUI(){const L=store.get("kundali.saved",[]);$("#savedlist").innerHTML=L.map((s,i)=>`<span class="sv"><button class="pill" data-load="${i}">${s.n}</button><button class="x" data-del="${i}" aria-label="Remove ${s.n}">×</button></span>`).join("")||'<span class="muted">none yet</span>'}
+$("#save").addEventListener("click",()=>{const n=prompt("Name for this moment (e.g. a birth, or 'Sunday 8 pm'):");if(!n)return;const L=store.get("kundali.saved",[]);L.push({n:n.slice(0,40),t:T.getTime(),p:PI_});store.set("kundali.saved",L);savedUI()});
+$("#savedlist").addEventListener("click",e=>{const l=e.target.closest("[data-load]"),d=e.target.closest("[data-del]");const L=store.get("kundali.saved",[]);
+ if(l){const s=L[+l.dataset.load];T=new Date(s.t);PI_=s.p||0;$("#place").value=String(PI_);render()}
+ if(d){L.splice(+d.dataset.del,1);store.set("kundali.saved",L);savedUI()}});
+savedUI();
+// ---- slow cycles ----
+function scan(k,from,days,step,fn){const out=[];let prev=null,t=from;for(let i=0;i<=days/step;i++){const r=Math.floor(sid(k,t)/30);if(prev!==null&&r!==prev)out.push({t,from:prev,to:r});prev=r;t=addM(t,step*1440)}return out}
+let cycKey="";
+function cycles(c){const key=c.gs[1].r+"|"+istD(T).getUTCFullYear();if(key===cycKey)return;cycKey=key;
+ const now=T,ju=c.gs[4],sa=c.gs[6],ra=c.gs[7],mr=c.gs[1].r;
+ const jch=scan("Jupiter",now,800,3).slice(0,3),sch=scan("Saturn",now,2000,5).slice(0,2),rch=scan("Rahu",now,1200,5).slice(0,1);
+ // Jupiter in Simha around now (−2 to +13 years)
+ const js=scan("Jupiter",addM(now,-730*1440),5500,3),simha=[];js.forEach(x=>{if(x.to===4)simha.push({in:x.t});if(x.from===4&&simha.length)simha[simha.length-1].out=x.t});
+ // sade-sati windows for this chart's Moon rashi: Shani in the rashi before, the same and the one after
+ const ss=scan("Saturn",addM(now,-12*365*1440),45*365,5),win=[];let inW=false,st=null;const inSet=r=>r===(mr+11)%12||r===mr||r===(mr+1)%12;
+ {let r0=Math.floor(sid("Saturn",addM(now,-12*365*1440))/30);inW=inSet(r0);if(inW)st=addM(now,-12*365*1440)}
+ ss.forEach(x=>{const w=inSet(x.to);if(w&&!inW){st=x.t;inW=true}else if(!w&&inW){win.push([st,x.t]);inW=false}});if(inW)win.push([st,null]);
+ for(let i=win.length-1;i>0;i--){if(win[i-1][1]&&win[i][0]-win[i-1][1]<500*864e5){win[i-1][1]=win[i][1];win.splice(i,1)}}
+ const ec=A.SearchLunarEclipse(now),es=A.SearchGlobalSolarEclipse(now),nd=d=>{const s=sid("Sun",d),r=sid("Rahu",d),x=Math.min(Math.abs(((s-r+540)%360)-180),Math.abs(((s-r-180+540)%360)-180));return Math.round(x)};
+ const fy=d=>d?fD(d):"…";
+ $("#cyc").innerHTML=`<article class="card"><h3>गुरू · Jupiter: 12 years round the zodiac</h3><p>Guru takes 11.86 years to go round the Sun, so it moves about one rashi a year. Now in <b>${RASHI[ju.r][0]}</b>${ju.vakri?" (vakri)":""}; ${jch.map(x=>`enters ${RASHI[x.to][0]} on ${fD(x.t)}`).join(", ")}${jch.length?"":"…"}.</p><p>The Kumbh Melas follow this 12-year clock. Nashik–Trimbakeshwar's is called <b>Simhastha</b> because it is held while Guru is in Simha: ${simha.filter(x=>x.in<addM(now,5*365*1440)).length?simha.filter(x=>x.in<addM(now,5*365*1440)).map(x=>`${fD(x.in)} to ${fy(x.out)}`).join(" and "):"not in this window"} by this page's calculation (it steps in and out as it turns vakri). The 2026–27 Simhastha began with flag hoisting at Ramkund on 31 October 2026, with the main amrit snans planned for August–September 2027. Five Guru rounds make the 60-year cycle of samvatsara names.</p></article>
+ <article class="card"><h3>शनी · Saturn: 29½ years, the slowest</h3><p>Shani takes 29.5 years, about 2½ years per rashi, which is why it was named the slow one (शनैश्चर, "the slow mover"). Now in <b>${RASHI[sa.r][0]}</b>${sa.vakri?" (vakri)":""}; ${sch.map(x=>`enters ${RASHI[x.to][0]} on ${fD(x.t)}`).join(", ")}.</p><p><b>Sade-sati</b> (साडेसाती, "seven and a half") is the traditional name for the time Shani spends in the three rashis around one's Moon rashi: 3 × 2½ = 7½ years. For a Moon in ${RASHI[mr][0]}, as in this kundali: ${win.map(w=>`${fy(w[0])} to ${fy(w[1])}`).join("; ")}. Astronomically it is just Shani's slow orbit; the dates shift by months because of its vakri loops.</p></article>
+ <article class="card"><h3>राहू-केतू · The nodes: 18.6 years, backwards</h3><p>Rahu is now in <b>${RASHI[ra.r][0]}</b> and Ketu in <b>${RASHI[(ra.r+6)%12][0]}</b>; ${rch.map(x=>`Rahu moves back into ${RASHI[x.to][0]} around ${fD(x.t)}`).join("")}. They move about 1½ rashis a year, against the order of the rashis.</p><p>Eclipses happen when the Sun is near Rahu or Ketu: next lunar eclipse ${fD(ec.peak.date)} (Sun ${nd(ec.peak.date)}° from a node), next solar eclipse somewhere on Earth ${fD(es.peak.date)} (Sun ${nd(es.peak.date)}° from a node). See <a href="moon-eclipses.html">Moon and eclipses</a> for which are visible from Pune.</p></article>`;
+}
+// ---- vakri animation ----
+(function(){const cv=$("#rcv"),x=cv.getContext("2d");let t=-150,run=true,trail=[];const WE=360/365.25,WM=360/686.98,SYN=779.9;
+ const draw=()=>{x.fillStyle="#070B1E";x.fillRect(0,0,760,380);
+  const S=[190,190],ea=t*WE*D2R,ma=t*WM*D2R,E=[S[0]+90*Math.cos(ea),S[1]-90*Math.sin(ea)],M=[S[0]+137*Math.cos(ma),S[1]-137*Math.sin(ma)];
+  x.strokeStyle="#22305E";x.lineWidth=1;[90,137].forEach(r=>{x.beginPath();x.arc(S[0],S[1],r,0,7);x.stroke()});x.setLineDash([2,4]);x.beginPath();x.arc(S[0],S[1],178,0,7);x.stroke();x.setLineDash([]);
+  const lam=Math.atan2(-(M[1]-E[1]),M[0]-E[0]),far=[E[0]+400*Math.cos(lam),E[1]-400*Math.sin(lam)];
+  x.save();x.beginPath();x.rect(0,0,380,380);x.clip();x.strokeStyle="rgba(255,209,102,.7)";x.beginPath();x.moveTo(E[0],E[1]);x.lineTo(far[0],far[1]);x.stroke();x.restore();
+  x.fillStyle="#FFB347";x.beginPath();x.arc(S[0],S[1],12,0,7);x.fill();x.fillStyle="#3E7BD6";x.beginPath();x.arc(E[0],E[1],7,0,7);x.fill();x.fillStyle="#FF6B4A";x.beginPath();x.arc(M[0],M[1],6,0,7);x.fill();
+  x.fillStyle="#C9CFEA";x.font="13px Mukta,sans-serif";x.fillText("सूर्य",S[0]-12,S[1]+28);x.fillText("पृथ्वी",E[0]+9,E[1]+4);x.fillText("मंगळ",M[0]+9,M[1]+4);
+  // right: Mars among the stars, time running down
+  const ld=((lam*R2D+540)%360)-180,ph=t+150;
+  trail.push([ld,ph]);
+  x.fillStyle="#0B1233";x.fillRect(400,10,350,360);x.fillStyle="#9AA4CC";x.font="12px Mukta,sans-serif";x.fillText("← east · Mars among the stars · west →",470,28);x.fillText("time ↓",404,46);
+  const X=l=>575-l*4.2,Y=p=>44+p/300*316;
+  for(let i=1;i<trail.length;i++){const [l0,p0]=trail[i-1],[l1,p1]=trail[i];if(p1<p0)continue;x.strokeStyle=l1<l0?"#FF6B4A":"#7CF0D0";x.lineWidth=2.5;x.beginPath();x.moveTo(X(l0),Y(p0));x.lineTo(X(l1),Y(p1));x.stroke()}
+  x.fillStyle="#FF6B4A";x.beginPath();x.arc(X(ld),Y(ph),5,0,7);x.fill();
+  const vak=trail.length>1&&trail[trail.length-1][0]<trail[trail.length-2][0];
+  $("#rlab").textContent=vak?"Mars is वक्री: moving west against the stars (red)":"Mars is मार्गी: moving east as usual (green)";};
+ const step=()=>{if(run){t+=1.5;if(t>150){t=-150;trail=[]}draw()}requestAnimationFrame(step)};draw();requestAnimationFrame(step);
+ $("#rplay").addEventListener("click",e=>{run=!run;e.target.textContent=run?"⏸ Pause":"▶ Play";e.target.setAttribute("aria-pressed",run)});})();
+// ---- weekday star ----
+(function(){const CH=[["शनी","Saturn","शनिवार"],["गुरू","Jupiter","गुरुवार"],["मंगळ","Mars","मंगळवार"],["रवि","Sun","रविवार"],["शुक्र","Venus","शुक्रवार"],["बुध","Mercury","बुधवार"],["चंद्र","Moon","सोमवार"]],C=180,R=118;
+ const P=i=>{const a=(-90+i*360/7)*D2R;return [C+R*Math.cos(a),C+R*Math.sin(a)]};
+ let s=`<rect width="360" height="360" rx="14" fill="#070B1E"/><circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2A356E" stroke-width="1.2"/>`;
+ let d="";for(let k=0;k<=7;k++){const i=(3+3*k)%7,[x,y]=P(i);d+=(k?"L":"M")+f1(x)+" "+f1(y)}
+ s+=`<path d="${d}" fill="none" stroke="#FFD166" stroke-width="2" opacity=".9"/>`;
+ CH.forEach((c,i)=>{const [x,y]=P(i),[lx,ly]=[C+(R+34)*Math.cos((-90+i*360/7)*D2R),C+(R+30)*Math.sin((-90+i*360/7)*D2R)],day=(i-3+7)*5%7+1;
+  s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="15" fill="#18214F" stroke="#FFD166"/><text x="${f1(x)}" y="${f1(y+5)}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFD166">${day}</text><text x="${f1(lx)}" y="${f1(ly)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#E2E7FA">${c[0]}</text><text x="${f1(lx)}" y="${f1(ly+13)}" text-anchor="middle" font-size="10" fill="#9AA4CC">${c[2]}</text>`});
+ 
+ $("#hepta").innerHTML=s;})();
+// ---- printable blank sheet ----
+(function(){const one=`<div class="bk"><svg viewBox="-4 -4 408 408">${HP.map(p=>`<polygon points="${p.map(q=>q.join(",")).join(" ")}" fill="none" stroke="#000" stroke-width="2"/>`).join("")}</svg><p>Date, time:</p><p>Place: · Lagna:</p></div>`;$("#blank").innerHTML=one.repeat(6);
+ $("#printblank").addEventListener("click",()=>{document.body.classList.add("print-blank");window.print()});window.addEventListener("afterprint",()=>document.body.classList.remove("print-blank"))})();
+render();
+})();
+</script>
+
+</body>
+</html>
