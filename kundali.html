@@ -90,12 +90,13 @@ ol.steps{max-width:80ch;padding-left:22px}ol.steps li{margin:0 0 10px}
 
 <div class="charts">
  <figure><figcaption>जन्मकुंडली · Kundali <small>(North Indian style, as used in Maharashtra)</small></figcaption><svg id="kund" viewBox="-10 -10 420 420" role="img" aria-label="Kundali"></svg></figure>
- <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="The zodiac around Pune's horizon"></svg>
+ <figure><figcaption>आकाशात · The same moment in the sky <small>(the zodiac belt around the horizon)</small></figcaption><svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="The zodiac around Pune's horizon"></svg>
  <div class="rot" role="group" aria-label="Turn the sky picture"><button class="pill" data-rot="0">East on the left (as in the sky)</button><button class="pill" data-rot="-90">Lagna at the top (like the kundali)</button><label>Turn <input type="range" id="rotr" min="-180" max="180" step="5" value="0"></label></div></figure>
 </div>
-<p class="sub small">Tap a graha in either picture to highlight it in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena). In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
+<p class="sub small">Tap a graha in either picture to highlight it, and its house, in both. In the kundali, house 1 is always the top diamond and the numbers are the rashis (1 = Mesha … 12 = Meena). In the sky picture the line across the middle is the horizon: east (the lagna) on the left, west on the right, overhead at the top. Houses 7 to 12 are roughly above the horizon, 1 to 6 below it.</p>
 <details class="whyd"><summary><b>Why the two pictures don't match exactly</b></summary><ul class="why">
-<li><b>The kundali only says which rashi.</b> Each box is a whole rashi (whole-sign houses), drawn the same size whatever the time. The sky picture puts each graha at its exact degree, so two grahas in the same box can be far apart in the sky.</li>
+<li><b>The house numbers match.</b> In the sky picture the inner gold ring numbers the houses; each house is one whole rashi, the same as a box in the kundali. Tap a graha and its house lights up in both pictures.</li>
+<li><b>The kundali only says which rashi.</b> Each box is a whole rashi (whole-sign houses), drawn the same size whatever the time. The sky picture puts each graha at its degree within the rashi (nudged off the dividing lines so it is clearly inside its house), so two grahas in the same box can be far apart in the sky.</li>
 <li><b>The horizon cuts through house 1 and house 7.</b> The lagna is the exact degree rising in the east, usually somewhere inside a rashi. The part of that rashi before the lagna degree has already risen, so a graha early in house 1 can be just above the horizon, and one late in house 7 can be just below it.</li>
 <li><b>House 10 is not always overhead.</b> The exact overhead point on the zodiac (दशम, the meridian, dashed line) can fall in house 9, 10 or 11, depending on the time and the season.</li>
 <li><b>The sky picture is flattened.</b> It shows the zodiac belt as a circle, with the horizon as a straight line. The Moon can be up to 5° off the belt, so near the horizon the table's real altitude is the one to trust.</li>
@@ -210,7 +211,7 @@ const HN=[[200,176],[100,84],[82,104],[176,204],[82,304],[100,322],[200,236],[30
 const lbl=g=>g.sh+(g.vakri&&g.k!=="Rahu"&&g.k!=="Ketu"?"(व)":"")+(g.asta?"(अ)":"");
 function drawKund(c){
  let s=`<rect x="-10" y="-10" width="420" height="420" rx="14" fill="#FFF8E7"/>`;
- HP.forEach((poly,i)=>{s+=`<polygon points="${poly.map(p=>p.join(",")).join(" ")}" fill="${i===0?"#FFE9B8":"#FFF8E7"}" stroke="#8A5A1E" stroke-width="2"/>`});
+ const selH=SEL?c.gs.find(g=>g.k===SEL).h:0;HP.forEach((poly,i)=>{s+=`<polygon points="${poly.map(p=>p.join(",")).join(" ")}" fill="${i+1===selH?"#FFC9C2":i===0?"#FFE9B8":"#FFF8E7"}" stroke="#8A5A1E" stroke-width="2"/>`});
  s+=`<text x="200" y="20" text-anchor="middle" font-size="11" fill="#8A5A1E">लग्न · house 1</text>`;
  for(let h=0;h<12;h++){const r=(c.lr+h)%12;s+=`<text x="${HN[h][0]}" y="${HN[h][1]}" text-anchor="middle" font-size="13" font-weight="700" fill="#B5650E">${r+1}</text>`;
   const items=c.gs.filter(g=>g.h===h+1),tri=h%3!==0,per=tri?2:3,rows=[];for(let i=0;i<items.length;i+=per)rows.push(items.slice(i,i+per));
@@ -221,28 +222,29 @@ function drawKund(c){
 }
 // ---- the same moment in the sky ----
 function drawWheel(c){
- const C=220,th=l=>(180+(l-c.ang.asc)+ROT)*D2R,P=(l,r)=>[C+r*Math.cos(th(l)),C-r*Math.sin(th(l))],Q=(a,r)=>[C+r*Math.cos((a+ROT)*D2R),C-r*Math.sin((a+ROT)*D2R)];
+ const C=250,th=l=>(180+(l-c.ang.asc)+ROT)*D2R,P=(l,r)=>[C+r*Math.cos(th(l)),C-r*Math.sin(th(l))],Q=(a,r)=>[C+r*Math.cos((a+ROT)*D2R),C-r*Math.sin((a+ROT)*D2R)];
  const sun=c.gs[0],day=sun.alt>0,tw=sun.alt>-12;
- let s=`<rect width="440" height="440" rx="14" fill="#070B1E"/><clipPath id="wc"><circle cx="${C}" cy="${C}" r="206"/></clipPath><g clip-path="url(#wc)"><rect width="440" height="440" fill="#1E1810"/><path d="M${Q(0,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(90,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(180,300).map(f1).join(" ")}L${f1(C)} ${f1(C)}Z" fill="${day?"#2E5FA8":tw?"#1D2B66":"#0E1640"}"/></g>`;
- // rashi ring and houses
- for(let i=0;i<12;i++){const a0=i*30,a1=a0+30,h=(i-c.lr+12)%12+1;let d="";
-  for(let a=a0;a<=a1;a+=3){const [x,y]=P(a,206);d+=(d?"L":"M")+f1(x)+" "+f1(y)}for(let a=a1;a>=a0;a-=3){const [x,y]=P(a,178);d+="L"+f1(x)+" "+f1(y)}
-  s+=`<path d="${d}Z" fill="${i%2?"rgba(226,184,107,.22)":"rgba(226,184,107,.12)"}" stroke="#6A5A3A" stroke-width="1"/>`;
-  const [x,y]=P(a0+15,192);s+=`<text x="${f1(x)}" y="${f1(y+5)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F2D08A">${RASHI[i][0]}</text>`;
-  const [hx,hy]=P(a0+15,104);s+=`<text x="${f1(hx)}" y="${f1(hy+4)}" text-anchor="middle" font-size="11" fill="#9FA9D6">${h}</text>`;
-  const [bx,by]=P(a0,178),[ix,iy]=P(a0,44);s+=`<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="rgba(160,170,220,.18)"/>`}
+ let s=`<rect width="500" height="500" rx="14" fill="#070B1E"/><clipPath id="wc"><circle cx="${C}" cy="${C}" r="206"/></clipPath><g clip-path="url(#wc)"><rect width="500" height="500" fill="#1E1810"/><path d="M${Q(0,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(90,300).map(f1).join(" ")}A300 300 0 0 0 ${Q(180,300).map(f1).join(" ")}L${f1(C)} ${f1(C)}Z" fill="${day?"#2E5FA8":tw?"#1D2B66":"#0E1640"}"/></g>`;
+ // rashi ring (outside) and house ring (inside it); each house is one whole rashi
+ const selH=SEL?c.gs.find(g=>g.k===SEL).h:0,arc=(a0,a1,r0,r1)=>{let d="";for(let a=a0;a<=a1+0.01;a+=2){const [x,y]=P(a,r1);d+=(d?"L":"M")+f1(x)+" "+f1(y)}for(let a=a1;a>=a0-0.01;a-=2){const [x,y]=P(a,r0);d+="L"+f1(x)+" "+f1(y)}return d+"Z"};
+ for(let i=0;i<12;i++){const a0=i*30,a1=a0+30,h=(i-c.lr+12)%12+1;
+  s+=`<path d="${arc(a0,a1,184,206)}" fill="${i%2?"rgba(226,184,107,.24)":"rgba(226,184,107,.13)"}" stroke="#6A5A3A" stroke-width="1"/>`;
+  s+=`<path d="${arc(a0,a1,40,184)}" fill="${h===selH?"rgba(255,90,78,.28)":h%2?"rgba(255,226,154,.07)":"rgba(255,226,154,0)"}"/>`;
+  s+=`<path d="${arc(a0,a1,158,184)}" fill="${h===selH?"rgba(255,90,78,.45)":"rgba(255,226,154,.16)"}" stroke="#6A5A3A" stroke-width="1"/>`;
+  const [x,y]=P(a0+15,195);s+=`<text x="${f1(x)}" y="${f1(y+4.5)}" text-anchor="middle" font-size="12" font-weight="700" fill="#F2D08A">${RASHI[i][0]}</text>`;
+  const [hx,hy]=P(a0+15,171);s+=`<text x="${f1(hx)}" y="${f1(hy+5)}" text-anchor="middle" font-size="14" font-weight="700" fill="#FFE29A">${h}</text>`;
+  const [bx,by]=P(a0,206),[ix,iy]=P(a0,40);s+=`<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="rgba(255,226,154,.45)" stroke-width="1.2"/>`}
  // horizon and meridian
- {const [ex,ey]=Q(180,214),[wx,wy]=Q(0,214);s+=`<line x1="${f1(ex)}" y1="${f1(ey)}" x2="${f1(wx)}" y2="${f1(wy)}" stroke="#FFB347" stroke-width="2.4"/>`}
+ {const [ex,ey]=Q(180,212),[wx,wy]=Q(0,212);s+=`<line x1="${f1(ex)}" y1="${f1(ey)}" x2="${f1(wx)}" y2="${f1(wy)}" stroke="#FFB347" stroke-width="2.4"/>`}
  {const [mx,my]=P(c.ang.mc,206),[ix,iy]=P(c.ang.mc+180,206);s+=`<line x1="${f1(mx)}" y1="${f1(my)}" x2="${f1(ix)}" y2="${f1(iy)}" stroke="#9FA9D6" stroke-width="1.2" stroke-dasharray="5 5"/>`}
- {const nx=Math.cos((90+ROT)*D2R),ny=-Math.sin((90+ROT)*D2R),anc=sx=>Math.abs(sx)>0.45?(sx>0?"start":"end"):"middle";
-  const tx=(bx,by,sgn,t,o)=>{const x=bx+sgn*nx*o.d,y=by+sgn*ny*o.d+4;return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anc(sgn*nx)}" font-size="${o.s}" font-weight="${o.w||400}" fill="${o.c||"#FFB347"}" paint-order="stroke" stroke="#070B1E" stroke-width="3">${t}</text>`};
-  const [ex,ey]=Q(180,116),[wx,wy]=Q(0,116);
-  s+=tx(ex,ey,1,"पूर्व · East",{s:12,w:700,d:12})+tx(ex,ey,-1,"lagna rises",{s:10.5,d:12})+tx(wx,wy,1,"पश्चिम · West",{s:12,w:700,d:12})+tx(wx,wy,-1,"grahas set",{s:10.5,d:12});
-  s+=tx(C,C,1,`${day?"day":tw?"twilight":"night"} sky · houses 7–12`,{s:11,d:46,c:"#DDE6FF"})+tx(C,C,-1,"below the horizon · houses 1–6",{s:11,d:46,c:"#C9B08A"})}
+ {const lab=(a,t1,t2)=>{let [x,y]=Q(a,226),an="middle";if(x<C-150){an="start";x=5}else if(x>C+150){an="end";x=495}y=Math.max(14,Math.min(484,y));return `<text x="${f1(x)}" y="${f1(y-3)}" text-anchor="${an}" font-size="12.5" font-weight="700" fill="#FFB347">${t1}</text><text x="${f1(x)}" y="${f1(y+11)}" text-anchor="${an}" font-size="10" fill="#FFB347">${t2}</text>`};
+  s+=lab(180,"पूर्व","East")+lab(0,"पश्चिम","West");
+  const [ax,ay]=Q(90,24),[bx,by]=Q(270,24);s+=`<circle cx="${C}" cy="${C}" r="38" fill="#070B1E" opacity=".55"/><text x="${C}" y="${C+4}" text-anchor="middle" font-size="11" fill="#C9D3F2">you</text><text x="${f1(ax)}" y="${f1(ay+4)}" text-anchor="middle" font-size="9.5" fill="#DDE6FF">${day?"day":tw?"dusk":"sky"}</text><text x="${f1(bx)}" y="${f1(by+4)}" text-anchor="middle" font-size="9.5" fill="#C9B08A">ground</text>`}
  // grahas, nudged inwards when crowded
  const gs=c.gs.slice().sort((a,b)=>a.l-b.l),used=[];
- gs.forEach(g=>{let r=160;while(used.some(u=>Math.abs(((u.l-g.l+540)%360)-180)<9&&u.r===r))r-=24;used.push({l:g.l,r});
-  const [x,y]=P(g.l,r),sel=SEL===g.k,big=g.k==="Sun"||g.k==="Moon";
+ const place=(l,r)=>{const b=Math.floor(l/30)*30,m=Math.min(13,12/r*R2D);return Math.max(b+m,Math.min(b+30-m,l))}; // keep each graha inside its house slice
+ gs.forEach(g=>{let r=138,a=place(g.l,r);while(used.some(u=>Math.abs(((u.a-a+540)%360)-180)<10&&u.r===r)){r-=24;a=place(g.l,r)}used.push({a,r});
+  const [x,y]=P(a,r),sel=SEL===g.k,big=g.k==="Sun"||g.k==="Moon";
   s+=`<g class="g" data-k="${g.k}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${big?11:9}" fill="${g.k==="Rahu"||g.k==="Ketu"?"#070B1E":g.col}" stroke="${sel?"#FF5A4E":g.col}" stroke-width="${sel?3:1.5}"/><text x="${f1(x)}" y="${f1(y+4.5)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${g.k==="Rahu"||g.k==="Ketu"?g.col:"#1B2242"}">${g.sh}</text></g>`});
  $("#wheel").innerHTML=s;
 }
