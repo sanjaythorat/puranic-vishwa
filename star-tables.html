@@ -83,6 +83,7 @@ footer a{color:var(--sky)}
     <a href="#known">20 largest known stars</a>
     <a href="#dso">20 brightest deep-sky objects</a>
     <a href="#gng">Galaxies, nebulae &amp; globulars</a>
+    <a href="#clusters">Galaxy clusters &amp; superclusters</a>
     <a href="#names">Star names and sources</a>
   </nav>
 </div></div>
@@ -144,6 +145,25 @@ footer a{color:var(--sky)}
   <h3>Globular clusters</h3>
   <div class="scroll"><table id="t7"></table></div>
   <ul class="notes"><li>Next brightest: M55 (6.3), M92 (6.4), M2 (6.5). Omega Centauri is the best globular visible from Pune: it gets 24° above the southern horizon in May evenings.</li></ul>
+</div></section>
+
+<section class="band" id="clusters"><div class="wrap">
+  <h2>आकाशगंगांचे समूह आणि महासमूह · Galaxy groups, clusters and superclusters</h2>
+  <p class="sub">Galaxies live in families. A <b>group</b> has a few dozen galaxies, like our own Local Group. A <b>cluster</b> has hundreds to thousands, held together by gravity and soaked in hot gas and dark matter. A <b>supercluster</b> is a vast sheet or thread of groups and clusters, hundreds of millions of light years across, not held together as one. The tables run from what you can see with your eyes to what only big telescopes photograph. "What it takes" assumes a dark sky away from the city.</p>
+  <h3>Groups and clusters</h3>
+  <div class="scroll"><table id="t8"></table></div>
+  <ul class="notes">
+    <li>Don't confuse the <b>Hercules Cluster of galaxies</b> (Abell 2151, 500 million ly) with the Hercules globular cluster M13 (22,000 ly) in the table above: same constellation, same nickname, 20,000 times farther.</li>
+    <li>The <b>Virgo Cluster</b> is the easiest real cluster for a small telescope. From Pune it is highest in April and May evenings, between Denebola (Uttara Phalguni's star, the lion's tail) and Vindemiatrix in Kanya. Sweep from M84 and M86 along Markarian's Chain: a dozen galaxies in one or two fields of view.</li>
+    <li>Counts of member galaxies depend on how faint a survey goes, so treat them as rough. Distances are the usual published values.</li>
+  </ul>
+  <h3>Superclusters</h3>
+  <div class="scroll"><table id="t9"></table></div>
+  <ul class="notes">
+    <li>You can't see a supercluster as one object: it covers a large part of the sky and its members are far apart. "Observable" here means you can look at some of its member galaxies or clusters yourself.</li>
+    <li><b>Saraswati</b> was found in 2017 by Joydeep Bagchi's team at IUCAA, Pune, with IISER Pune and other Indian institutions, in Sloan Digital Sky Survey data. Its light left 4 billion years ago, so we see it as it was then.</li>
+    <li>Bigger still are walls and filaments, such as the Sloan Great Wall, with nearly empty voids between them: the cosmic web.</li>
+  </ul>
 </div></section>
 
 <section class="band" id="names"><div class="wrap">
@@ -379,6 +399,42 @@ function dsoTable(id,rows,zs){
   document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
 }
 dsoTable("t4",T4,DZ);dsoTable("t5",T5);dsoTable("t6",T6);dsoTable("t7",T7);
+/* galaxy groups, clusters and superclusters: name, Marathi, catalogue, kind, constellation, Marathi constellation, brightest member (mag), galaxies, distance, RA (h), Dec, what it takes, notes, map zoom */
+const T8=[
+["Local Group","स्थानिक समूह","—","Group (ours)","Andromeda, Triangulum and all around us","देवयानी","Andromeda Galaxy M31 (3.4)","80+","We are inside; about 10 million ly across",0.712,41.27,"Naked eye","Milky Way, Andromeda and Triangulum plus dozens of dwarf galaxies. Andromeda is heading our way.",4],
+["Sculptor Group","—","—","Group","Sculptor","—","NGC 253 (7.1)","~13","~11 million",0.793,-25.29,"Binoculars","NGC 253 and NGC 55 are easy from Pune in October–December evenings.",5],
+["M81 Group","—","—","Group","Ursa Major","सप्तर्षी","Bode's Galaxy M81 (6.9)","~34","~12 million",9.926,69.07,"Binoculars","M81 and the Cigar Galaxy M82 in one field; low in the north from Pune.",6],
+["Leo Triplet","—","M65, M66, NGC 3628","Group","Leo","सिंह","M66 (8.9)","3 bright","~35 million",11.32,13.3,"Small telescope","Three spirals in one low-power view, under the lion's hind legs.",6],
+["Virgo Cluster","कन्या समूह","—","Cluster","Virgo, Coma Berenices","कन्या","M49 (8.4), M87 (8.6)","~1,300–2,000","~54 million",12.45,12.7,"Small telescope","The heart of our supercluster. M87 holds the black hole imaged by the Event Horizon Telescope in 2019.",5],
+["Fornax Cluster","—","—","Cluster","Fornax","—","NGC 1316 (8.5)","~60","~62 million",3.633,-35.45,"Small telescope","Includes the barred spiral NGC 1365. About 36° up from Pune in December evenings.",6],
+["Perseus Cluster","—","Abell 426","Cluster","Perseus","ययाति","NGC 1275 (11.9)","~1,000+","~240 million",3.33,41.51,"8-inch telescope","About 2° east of Algol. Chandra found pressure waves in its gas: a note 57 octaves below middle C.",6],
+["Coma Cluster","—","Abell 1656","Cluster","Coma Berenices","—","NGC 4889 (11.4)","~1,000–3,000","~320 million",12.998,27.98,"8-inch telescope","In 1933 Fritz Zwicky found its galaxies move too fast for what we can see: the first hint of dark matter.",6],
+["Hercules Cluster","—","Abell 2151","Cluster","Hercules","शौरी","≈13.5","~200","~500 million",16.08,17.75,"10-inch telescope","Rich in spirals and colliding galaxies, unlike most big clusters.",6],
+["Stephan's Quintet","—","Hickson 92","Compact group","Pegasus","महाश्व","NGC 7320 (12.6)","5 (4 related)","~290 million",22.6,33.96,"10-inch telescope","Four galaxies colliding; NGC 7320 is a much nearer galaxy in front. The James Webb Space Telescope's first images (2022) included it.",7],
+["Norma Cluster","—","Abell 3627","Cluster","Norma","—","≈13","~600+","~220 million",16.25,-60.9,"Hidden behind the Milky Way","At the heart of the Great Attractor, the pull that moves our whole neighbourhood. Barely 10° up from Pune.",5],
+["Bullet Cluster","—","1E 0657-56","Two clusters colliding","Carina","—","—","~100s","~3.7 billion",6.98,-55.95,"Photos only","Hubble and Chandra pictures (2006) showed its dark matter and hot gas separating: strong evidence that dark matter is real.",6],
+["Abell 1689","—","Abell 1689","Cluster","Virgo","कन्या","—","~1,000+","~2.2 billion",13.19,-1.34,"Photos only","One of the strongest gravitational lenses: its mass bends light from galaxies behind it into arcs.",7]];
+const T9=[
+["Laniakea","लानियाकेआ","—","Our home supercluster","All over the sky","—","~100,000 galaxies","~520 million ly across","We are inside",null,null,"Yes: every galaxy in the table above","Named in 2014; Hawaiian for 'immeasurable heaven'. Mapped from how galaxies flow towards the Great Attractor."],
+["Virgo Supercluster","—","Local Supercluster","Part of Laniakea","Virgo and around","कन्या","~100 groups and clusters","~110 million ly across","Centre ~54 million",12.45,12.7,"Yes: the Virgo Cluster and the Local Group","The Local Group sits near its edge."],
+["Perseus–Pisces","—","—","Supercluster chain","Perseus, Andromeda, Pisces","ययाति, मीन","Perseus Cluster and others","~400 million ly long","~250 million",2.3,37,"Partly: the Perseus Cluster (8-inch)","One of the largest and most obvious chains of galaxies in the nearby universe."],
+["Coma Supercluster","—","—","Supercluster","Coma Berenices, Leo","सिंह","Coma Cluster, Leo Cluster (Abell 1367)","~100 million ly across","~300 million",12.4,25,"Partly: the Coma Cluster (8-inch)","Part of the CfA2 Great Wall."],
+["Shapley Supercluster","—","—","Supercluster","Centaurus","नरतुरंग","Many Abell clusters","~650 million",13.4,-31,"Photos only (galaxies fainter than mag 14)","The biggest concentration of galaxies within a billion light years; it also pulls on the Local Group."],
+["Saraswati","सरस्वती","—","Supercluster","Pisces","मीन","43+ clusters","~600 million ly across","~4 billion",23.62,0.27,"Photos only","Discovered in 2017 by astronomers at IUCAA, Pune. Mass about 20 million billion Suns."]];
+function clusterTable(id,rows){
+  const hd=["Object","मराठी नाव","Catalogue","Kind","Constellation","तारका समूह","Brightest member (mag)","Galaxies","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","What it takes","Notes"];
+  const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${r[9]!=null?maplink(null,r[9],r[10],r[13]||6):""}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="nw">${esc(r[6])}</td><td class="num">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="nw">${esc(r[11])}</td><td class="wide">${esc(r[12])}</td></tr>`).join("");
+  document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
+}
+function superTable(id,rows){
+  const hd=["Supercluster","मराठी नाव","Also called","Kind","Constellation","तारका समूह","Members","Size","Distance (ly)","Best evening (Pune)","Observable?","Notes"];
+  const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
+  const b=rows.map((r,i)=>{const [n,mr,cat,ty,con,cm,mem,size,dist,ra,de,obs,note]=r.length===13?r:[r[0],r[1],r[2],r[3],r[4],r[5],r[6],"—",r[7],r[8],r[9],r[10],r[11]];
+   return `<tr><td class="first"><span class="rank">${i+1}</span>${nm(n)}${ra!=null?maplink(null,ra,de,4):""}</td><td class="dv nw">${esc(mr)}</td><td class="nw">${esc(cat)}</td><td class="nw">${esc(ty)}</td><td class="nw">${esc(con)}</td><td class="dv nw">${esc(cm)}</td><td class="nw">${esc(mem)}</td><td class="nw">${esc(size)}</td><td class="num">${esc(dist)}</td><td class="nw">${ra!=null?month(ra):"—"}</td><td class="wide">${esc(obs)}</td><td class="wide">${esc(note)}</td></tr>`}).join("");
+  document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
+}
+clusterTable("t8",T8);superTable("t9",T9);
 
 /* size picture: domes sharing a left edge on a horizon line */
 const F=[["VY Canis Majoris",1420,"Red"],["VV Cephei A",1015,"Red"],["Betelgeuse",764,"Red-orange"],["Antares",680,"Red"],["Rho Cassiopeiae",632,"Yellow"],["Deneb",200,"White"],["Rigel",79,"Blue-white"],["Aldebaran",44,"Orange"],["Arcturus",25,"Orange"]];
