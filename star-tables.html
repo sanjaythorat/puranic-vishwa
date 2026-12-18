@@ -66,6 +66,11 @@ th.first{z-index:2;background:var(--chip)}
 .low{color:var(--low)}
 .notes{color:var(--mute);font-size:13.5px;margin:12px 0 0;padding-left:18px;max-width:100ch}
 .notes li{margin:4px 0}
+.need{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:0 0 12px}
+.need div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.4}
+.need b{display:block;margin-bottom:2px}
+.lvl{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;color:#10162E}
+.lvl.l0{background:#9BE3A6}.lvl.l1{background:#8FE0D6}.lvl.l2{background:#9CC3FF}.lvl.l3{background:#C3A9FF}.lvl.l4{background:#E2B2FF}.lvl.l5{background:#CFCFD8}
 footer{color:var(--mute);font-size:13.5px}
 footer a{color:var(--sky)}
 .names td{white-space:normal;max-width:340px}.names tr.grp td{background:var(--chip)!important;padding-top:12px}.names tr.grp span{color:var(--mute);font-size:13px}
@@ -151,6 +156,7 @@ footer a{color:var(--sky)}
   <h2>आकाशगंगांचे समूह आणि महासमूह · Galaxy groups, clusters and superclusters</h2>
   <p class="sub">Galaxies live in families. A <b>group</b> has a few dozen galaxies, like our own Local Group. A <b>cluster</b> has hundreds to thousands, held together by gravity and soaked in hot gas and dark matter. A <b>supercluster</b> is a vast sheet or thread of groups and clusters, hundreds of millions of light years across, not held together as one. The tables run from what you can see with your eyes to what only big telescopes photograph. "What it takes" assumes a dark sky away from the city.</p>
   <h3>Groups and clusters</h3>
+  <div class="need" id="need8"></div>
   <div class="scroll"><table id="t8"></table></div>
   <ul class="notes">
     <li>Don't confuse the <b>Hercules Cluster of galaxies</b> (Abell 2151, 500 million ly) with the Hercules globular cluster M13 (22,000 ly) in the table above: same constellation, same nickname, 20,000 times farther.</li>
@@ -411,7 +417,7 @@ const T8=[
 ["Coma Cluster","—","Abell 1656","Cluster","Coma Berenices","—","NGC 4889 (11.4)","~1,000–3,000","~320 million",12.998,27.98,"8-inch telescope","In 1933 Fritz Zwicky found its galaxies move too fast for what we can see: the first hint of dark matter.",6],
 ["Hercules Cluster","—","Abell 2151","Cluster","Hercules","शौरी","≈13.5","~200","~500 million",16.08,17.75,"10-inch telescope","Rich in spirals and colliding galaxies, unlike most big clusters.",6],
 ["Stephan's Quintet","—","Hickson 92","Compact group","Pegasus","महाश्व","NGC 7320 (12.6)","5 (4 related)","~290 million",22.6,33.96,"10-inch telescope","Four galaxies colliding; NGC 7320 is a much nearer galaxy in front. The James Webb Space Telescope's first images (2022) included it.",7],
-["Norma Cluster","—","Abell 3627","Cluster","Norma","—","≈13","~600+","~220 million",16.25,-60.9,"Hidden behind the Milky Way","At the heart of the Great Attractor, the pull that moves our whole neighbourhood. Barely 10° up from Pune.",5],
+["Norma Cluster","—","Abell 3627","Cluster","Norma","—","≈13","~600+","~220 million",16.25,-60.9,"Photos only","Hidden behind the dust of the Milky Way. At the heart of the Great Attractor, the pull that moves our whole neighbourhood. Barely 10° up from Pune.",5],
 ["Bullet Cluster","—","1E 0657-56","Two clusters colliding","Carina","—","—","~100s","~3.7 billion",6.98,-55.95,"Photos only","Hubble and Chandra pictures (2006) showed its dark matter and hot gas separating: strong evidence that dark matter is real.",6],
 ["Abell 1689","—","Abell 1689","Cluster","Virgo","कन्या","—","~1,000+","~2.2 billion",13.19,-1.34,"Photos only","One of the strongest gravitational lenses: its mass bends light from galaxies behind it into arcs.",7]];
 const T9=[
@@ -421,20 +427,27 @@ const T9=[
 ["Coma Supercluster","—","—","Supercluster","Coma Berenices, Leo","सिंह","Coma Cluster, Leo Cluster (Abell 1367)","~100 million ly across","~300 million",12.4,25,"Partly: the Coma Cluster (8-inch)","Part of the CfA2 Great Wall."],
 ["Shapley Supercluster","—","—","Supercluster","Centaurus","नरतुरंग","Many Abell clusters","~650 million",13.4,-31,"Photos only (galaxies fainter than mag 14)","The biggest concentration of galaxies within a billion light years; it also pulls on the Local Group."],
 ["Saraswati","सरस्वती","—","Supercluster","Pisces","मीन","43+ clusters","~600 million ly across","~4 billion",23.62,0.27,"Photos only","Discovered in 2017 by astronomers at IUCAA, Pune. Mass about 20 million billion Suns."]];
+const LVL=[["Naked eye","👁️"],["Binoculars","🔭"],["Small telescope","🔭"],["8-inch telescope","🔭"],["10-inch telescope","🔭"],["Photos only","📷"]];
+const lvlOf=t=>{const i=LVL.findIndex(l=>l[0]===t);return i<0?5:i};
+const badge=t=>`<span class="lvl l${lvlOf(t)}">${esc(t)}</span>`;
+function needStrip(id,rows){
+  const g={};rows.forEach(r=>{const k=lvlOf(r[11]);(g[k]=g[k]||[]).push(r[0])});
+  document.getElementById(id).innerHTML=Object.keys(g).sort((a,b)=>a-b).map(k=>`<div><b>${badge(k==5?"Photos only or hidden":LVL[k][0])}</b>${g[k].map(esc).join(", ")}</div>`).join("");
+}
 function clusterTable(id,rows){
-  const hd=["Object","मराठी नाव","Catalogue","Kind","Constellation","तारका समूह","Brightest member (mag)","Galaxies","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","What it takes","Notes"];
+  const hd=["Object","What it takes","मराठी नाव","Catalogue","Kind","Constellation","तारका समूह","Brightest member (mag)","Galaxies","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","Notes"];
   const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
-  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${r[9]!=null?maplink(null,r[9],r[10],r[13]||6):""}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="nw">${esc(r[6])}</td><td class="num">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="nw">${esc(r[11])}</td><td class="wide">${esc(r[12])}</td></tr>`).join("");
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${r[9]!=null?maplink(null,r[9],r[10],r[13]||6):""}</td><td>${badge(r[11])}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="nw">${esc(r[6])}</td><td class="num">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="wide">${esc(r[12])}</td></tr>`).join("");
   document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
 }
 function superTable(id,rows){
-  const hd=["Supercluster","मराठी नाव","Also called","Kind","Constellation","तारका समूह","Members","Size","Distance (ly)","Best evening (Pune)","Observable?","Notes"];
+  const hd=["Supercluster","Observable?","मराठी नाव","Also called","Kind","Constellation","तारका समूह","Members","Size","Distance (ly)","Best evening (Pune)","Notes"];
   const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
   const b=rows.map((r,i)=>{const [n,mr,cat,ty,con,cm,mem,size,dist,ra,de,obs,note]=r.length===13?r:[r[0],r[1],r[2],r[3],r[4],r[5],r[6],"—",r[7],r[8],r[9],r[10],r[11]];
-   return `<tr><td class="first"><span class="rank">${i+1}</span>${nm(n)}${ra!=null?maplink(null,ra,de,4):""}</td><td class="dv nw">${esc(mr)}</td><td class="nw">${esc(cat)}</td><td class="nw">${esc(ty)}</td><td class="nw">${esc(con)}</td><td class="dv nw">${esc(cm)}</td><td class="nw">${esc(mem)}</td><td class="nw">${esc(size)}</td><td class="num">${esc(dist)}</td><td class="nw">${ra!=null?month(ra):"—"}</td><td class="wide">${esc(obs)}</td><td class="wide">${esc(note)}</td></tr>`}).join("");
+   return `<tr><td class="first"><span class="rank">${i+1}</span>${nm(n)}${ra!=null?maplink(null,ra,de,4):""}</td><td class="wide">${esc(obs)}</td><td class="dv nw">${esc(mr)}</td><td class="nw">${esc(cat)}</td><td class="nw">${esc(ty)}</td><td class="nw">${esc(con)}</td><td class="dv nw">${esc(cm)}</td><td class="nw">${esc(mem)}</td><td class="nw">${esc(size)}</td><td class="num">${esc(dist)}</td><td class="nw">${ra!=null?month(ra):"—"}</td><td class="wide">${esc(note)}</td></tr>`}).join("");
   document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
 }
-clusterTable("t8",T8);superTable("t9",T9);
+needStrip("need8",T8);clusterTable("t8",T8);superTable("t9",T9);
 
 /* size picture: domes sharing a left edge on a horizon line */
 const F=[["VY Canis Majoris",1420,"Red"],["VV Cephei A",1015,"Red"],["Betelgeuse",764,"Red-orange"],["Antares",680,"Red"],["Rho Cassiopeiae",632,"Yellow"],["Deneb",200,"White"],["Rigel",79,"Blue-white"],["Aldebaran",44,"Orange"],["Arcturus",25,"Orange"]];
