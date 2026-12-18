@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>खगोल वहीचे नमुने · Astronomy Notebook Templates</title>
+<meta name="description" content="Page templates for a young astronomer's notebook, to copy by hand: sky by eye, Moon diary, coordinates, telescope practice and views, sketches, star-hops, Jupiter's moons, meteors, science notes, sky tour, kundali logs, optics experiments, build log, Sunday review with points and the final test.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--set:#D64545;--rise:#2E9B5F;--gold:#9A6A00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--set:#FF7B7B;--rise:#6BD49A;--gold:#F2C14E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:72ch;margin:12px 0 0}
+h2.sec{font-size:1.5rem;line-height:1.2;margin:40px 0 8px;scroll-margin-top:12px}
+h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
+.sub{margin:0 0 12px;max-width:74ch}
+a{color:var(--link)}
+.muted{color:var(--muted)}
+button{font:inherit}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.ctl .g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ctl input{font:inherit;font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.pill{font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.pill:hover{border-color:var(--accent)}
+.back{display:inline-block;margin:10px 0 0;font-size:15px}
+.howto{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0}
+.howto p{margin:0 0 6px;font-size:15.5px}.howto p:last-child{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px;margin:8px 0 6px}
+.idx a{font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;line-height:1.3}
+.idx a small{display:block;color:var(--muted);font-size:12.5px}
+.tpl{background:#fff;color:#1B2242;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0;scroll-margin-top:12px}
+.tpl h2{margin:0;font-size:1.35rem;line-height:1.25}.tpl .pur{margin:4px 0 12px;font-size:14.5px;color:#444}.tpl .pur b{color:#B5650E}
+.tpl .hl{font-size:12.5px;color:#777;margin:0 0 3px}
+.tpl table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px}
+.tpl th,.tpl td{border:1px solid #999;padding:5px 6px;vertical-align:top;text-align:left;word-wrap:break-word}
+.tpl th{background:#EFE6CF;font-size:12.5px}.tpl td{height:30px}.tpl tr.ex td{color:#777;font-style:italic;font-size:12.5px;height:auto}.tpl tr.ex td:first-child::before{content:"e.g. ";font-style:normal;font-weight:700;font-size:11px}
+.tpl table.head td{height:26px}.tpl table.head th{background:#F7F2E4;font-weight:400;color:#555}
+.tpl .gap{height:12px}.tpl ul{margin:10px 0 0;padding-left:20px;font-size:13.5px;color:#333}
+.tpl .pic{display:block;margin:10px auto;max-width:100%}
+.tpl table.blk{margin-bottom:14px}.tpl table.blk th{width:24%;background:#F7F2E4}
+.tpl .pr{float:right;font-size:13px}
+.tpl.tall td{height:46px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tpl{border-color:#2C3566}}
+@media print{
+ .sitenav,.no-print,.tools,.idx,.back{display:none!important}
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .tpl{border:none;border-radius:0;padding:0;margin:0;break-before:page}
+ .tpl table{break-inside:auto}.tpl tr{break-inside:avoid}
+ body.one .tpl:not(.pick){display:none}
+ body.one .tpl.pick{break-before:auto}
+ body.one .howto,body.one h1,body.one .lead{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<a class="back no-print" href="astro-syllabus.html#logbook">← Back to the learning plan</a>
+<h1>खगोल वहीचे नमुने<small>Swayam's astronomy notebook: page templates to copy by hand</small></h1>
+<p class="lead">One page for each kind of note in the <a href="astro-syllabus.html">learning plan</a>. Copy a template into the notebook the first time you need it, ruling the columns in pencil, and keep using that page until it is full.</p>
+<div class="howto">
+<p><b>Every entry</b> starts with the same header line: date · time · place · sky (clear, hazy or cloudy) · Moon phase.</p>
+<p><b>The grey row</b> on each template is only an example; don't copy it.</p>
+<p><b>For the final test</b> each filled row counts as one entry: 40 entries and 10 sketches are needed.</p>
+<p><b>Number the notebook pages</b> so a Telescope view row can point to its sketch, e.g. "p. 14".</p>
+</div>
+<div class="tools no-print"><button class="pill" id="printall">🖨 Print all templates</button><span class="muted" style="font-size:14px;align-self:center">Each template prints on its own A4 page; or use "Print this" on one template.</span></div>
+<div class="idx" id="idx"></div>
+<div id="tpls"></div>
+<p class="notes muted" style="font-size:14px">The same templates are in the Word file Dad keeps for printing. The columns follow the logbook table in the <a href="astro-syllabus.html#logbook">learning plan</a>, with the kundali activities from the <a href="kundali.html">kundali page</a> added.</p>
+</div><script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const T=[
+{mr:"डोळ्यांनी आकाश",en:"Sky by eye",w:"1–3, 8",p:"Stars, constellations, nakshatras and rashis found without a telescope.",cols:[["Object",20],["Direction (N, E, S, W)",14],["Height (low, halfway, overhead)",15],["Colour and brightness",17],["How I found it",22],["Dad ✓",8]],ex:["Betelgeuse (आर्द्रा)","East","Halfway","Orange-red, very bright","Up and left of Orion's belt","✓"],n:11,tips:["One object per row. Write the Marathi name too if it has one.","Height: hold your fist at arm's length; one fist is about 10°."]},
+{mr:"चंद्र दैनंदिनी",en:"Moon diary",w:"1–4",p:"The Moon's shape, tithi and nakshatra, night after night.",cols:[["Date and time",15],["Phase drawing",17],["Tithi",15],["Nakshatra the Moon is in",19],["How far it moved since last time",20],["Notes",14]],ex:["Day 1, 7 pm","(draw the lit part)","Shukla Ashtami","(from the sky map)","—","Half lit, high in the south"],n:9,rowH:900,tips:["Draw the lit part exactly as you see it; shade the dark part lightly.","The Moon moves about one nakshatra a day, eastwards against the stars."]},
+{mr:"गोल आणि निर्देशांक",en:"Globe and coordinates",w:"3, 5–6",p:"Places on the globe and objects in the sky, by their address.",cols:[["Place or object",22],["Latitude or Dec",16],["Longitude or RA",16],["Where it is tonight",28],["Found it?",12]],ex:["Pune","18.5° N","73.9° E","(on the globe)","✓"],n:11,tips:["On Earth: latitude and longitude. In the sky: Dec (like latitude) and RA (like longitude, in hours).","Example in the sky: Sirius, Dec −16.7°, RA 6 h 45 m."]},
+{mr:"दुर्बीण सराव",en:"Telescope practice",w:"4–6",p:"Learning the 70 mm telescope: finder, focus and mount.",cols:[["Task (finder, focus, mount)",24],["Eyepiece (mm)",12],["Magnification",13],["What went wrong",25],["What I'll try next",26]],ex:["Align the finder on a far tower","20 mm","35×","Finder pointed too low","Tighten the screws one at a time"],n:11,tips:["Magnification = telescope focal length (700 mm) ÷ eyepiece focal length.","Align the finder in daylight on something far away, never near the Sun."]},
+{mr:"दुर्बीण मांडणी वेळ",en:"Setup timing",w:"5–6, final test",p:"How fast you can go from the box to the first object in focus.",cols:[["Start time",16],["First object in focus (time)",22],["Minutes taken",14],["What slowed me down",48]],ex:["8:00 pm","Moon, 8:18 pm","18","Forgot the eyepiece box inside"],n:12,tips:["Final test target: under 15 minutes, alone."]},
+{mr:"दुर्बिणीतून दिसलेले",en:"Telescope view",w:"7–9",p:"Planets, the Moon and deep-sky objects through the telescope.",cols:[["Object",15],["Rashi or constellation",14],["Eyepiece",10],["Magnif.",9],["Air (1 shaky – 5 steady)",12],["What I saw",28],["Sketch page",12]],ex:["Saturn","Meena","20 mm","35×","3","Rings clear, one moon beside","p. 14"],n:10,tips:["Look for at least five minutes: more detail appears as your eye settles.","Faint objects: look slightly to one side of them (averted vision)."]},
+{sketch:true,mr:"रेखाटन पान",en:"Sketch page",w:"7–9 and any time",p:"Draw the eyepiece view in a circle about 8 cm across. Pencil only, and only what you see."},
+{mr:"तारा ते तारा",en:"Star-hop",w:"3, 7–9",p:"Finding a target by hopping from a bright star along fainter ones.",cols:[["Target",18],["Starting star",17],["Stars on the way",33],["Time taken",14],["Found it?",11]],ex:["Andromeda Galaxy","Alpheratz","Mirach → μ And → ν And","6 min","✓"],n:11,tips:["Plan the hop on the sky map or in Stellarium first, then follow it outside.","Use the finder or binoculars for the hops, the eyepiece only at the end."]},
+{jupiter:true,mr:"गुरूचे चंद्र",en:"Jupiter's moons",w:"9",p:"Jupiter's four big moons, on five nights. Draw Jupiter in the middle and the moons as dots in a line.",cols:[["Date and time",17],["Drawing (moons as dots on the line)",40],["Names, left to right",28],["Hidden moon",15]],ex:["Night 1, 8 pm","•  •   ◯      •","Io, Europa, Jupiter, Ganymede","Callisto"],n:6,rowH:900,tips:["In the telescope left and right may be swapped; just draw what you see.","Names in order from Jupiter: Io, Europa, Ganymede, Callisto. A missing moon is in front of or behind Jupiter."]},
+{mr:"उल्का निरीक्षण",en:"Meteor watch",w:"2–3",p:"Counting meteors in 15-minute slots.",cols:[["Time slot",18],["Count",10],["Brightest meteor (direction, colour)",34],["Which shower",18],["Notes",20]],ex:["9:00–9:15 pm","4","North-east, white, long trail","Geminid","Clear, cold"],n:11,tips:["Lie back on a mat or reclining chair and look a little away from the radiant.","Tick marks in groups of five make counting easy in the dark."]},
+{blocks:true,mr:"विज्ञान टिपा व भाषण",en:"Science notes and talks",w:"1–3, 10–11",p:"One question per block: answer it in three lines, draw it, then write Dad's question back.",fields:[["Question",500],["My answer in 3 lines",1100],["Drawing",1800],["Dad's question back",500]],ex:"Why does the Moon show phases?",n:2},
+{mr:"आकाश सफर योजना",en:"Sky tour plan",w:"12",p:"The plan for the sky tour you give in the society garden.",cols:[["Object",22],["What I'll say",62],["Minutes",16]],ex:["Orion Nebula","A star nursery about 1,300 light years away","3"],n:12,tips:["Start with something everyone can see, like the Moon or a bright planet.","Keep the whole tour under 20 minutes; leave time for questions."]},
+{kundali:true,mr:"साप्ताहिक कुंडली",en:"Weekly kundali",w:"Any time",p:"The kundali for the same time each week. Copy the empty chart, write the rashi numbers and the grahas, then fill the row with rashi numbers (1 Mesha, 2 Vrishabha … 12 Meena).",cols:[["Date, time",14],["Lagna",10],["र",7],["चं",7],["मं",7],["बु",7],["गु",7],["शु",7],["श",7],["रा",7],["के",7],["Moved most",13]],ex:["Thu 17 Dec, 9 pm","4","9","12","5","8","5","7","12","10","4","Moon"],n:7,tips:["Write the rashi number each graha is in. Check against the kundali page on the website.","Fastest: the Moon (about 2 rashis a week). Slowest: Shani."]},
+{mr:"एका रात्री तीनदा",en:"One night, three times",w:"Any time",p:"The kundali at 7, 9 and 11 pm on one night: the grahas stay put, the houses turn.",cols:[["Time",12],["Lagna",14],["House of the Moon",14],["Grahas in houses 7–12 (above the horizon)",40],["Seen outside? ✓",20]],ex:["9 pm","Karka","9","Rahu, Moon, Saturn","Moon ✓, Saturn ✓"],n:11,tips:["Rahu and Ketu are points, not objects: you can't see them.","A graha marked asta (अ) is too close to the Sun to see."]},
+{mr:"अंदाज करा, मग पाहा",en:"Predict, then look",w:"Any time",p:"From the kundali, guess where each graha is; then go outside and check.",cols:[["Graha",14],["House",9],["Where I expect it",27],["What I saw",30],["Right or wrong",20]],ex:["Saturn (श)","9","High in the south-west","Steady yellowish dot in the SW","Right ✓"],n:11,tips:["Houses 7, 8, 9: west. 10: overhead or south. 11, 12: east. 1–6: below the horizon."]},
+{blocks:true,mr:"प्रकाश प्रयोग",en:"Optics experiment (Level 5)",w:"14–17",p:"One experiment per block.",fields:[["What I did",600],["What I saw",700],["Drawing of the light rays",1900],["What it shows",600]],ex:"Pinhole camera: the image is upside down",n:2},
+{mr:"दुर्बीण बांधणी नोंद",en:"Build log (Level 5)",w:"18–25",p:"Every session of building the 6-inch telescope with Dad.",cols:[["Date",11],["Step",19],["Hours",8],["What went well",19],["Problem and fix",23],["Test readings",20]],ex:["Sat","Rough grinding, 80 grit","2","Even strokes","Grit dried out: keep it wet","Depth 0.6 mm"],n:11,tips:["Never skip a grit: each finer grit removes the pits of the last one.","Write every measurement down, even if it looks wrong."]}];
+const WK=[[1,"15–21 Dec",35],[2,"22–28 Dec",35],[3,"29 Dec–4 Jan",60],[4,"5–11 Jan",35],[5,"12–18 Jan",35],[6,"19–25 Jan",60],[7,"26 Jan–1 Feb",35],[8,"2–8 Feb",35],[9,"9–15 Feb",60],[10,"16–22 Feb",35],[11,"23 Feb–1 Mar",35],[12,"2–8 Mar",60],[13,"9–15 Mar",80],[14,"16–22 Mar",30],[15,"23–29 Mar",30],[16,"30 Mar–5 Apr",30],[17,"6–12 Apr",30],[18,"13–19 Apr",30],[19,"20–26 Apr",30],[20,"27 Apr–3 May",30],[21,"4–10 May",30],[22,"11–17 May",30],[23,"18–24 May",30],[24,"25–31 May",30],[25,"1–7 Jun",70]];
+const FIN=[["Sky quiz","Name stars, nakshatras, rashis, Saptarishi stars, constellations and planets Dad points to; rough RA and Dec of 3","25 of 30"],["Setup","Box to first object in focus, alone","Under 15 minutes"],["Hunt","Find objects Dad picks from the Level 3 list","5 in 30 minutes"],["Logbook","Dated entries and sketches","40 entries, 10 sketches"],["Explain","Explain 3 of the Level 4 science ideas in his own words","Dad understands all 3"],["Care","Packs away, dust caps on, no lens touched, Sun rule kept all along","Every time"]];
+
+const SVG_KUND=`<svg class="pic" viewBox="-6 -6 412 412" width="220" height="220" aria-label="Empty kundali to copy"><rect x="-6" y="-6" width="412" height="412" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3"><rect x="0" y="0" width="400" height="400"/><path d="M0 0L400 400M400 0L0 400M200 0L400 200L200 400L0 200Z"/></g><g font-family="Arial" font-size="18" fill="#999" text-anchor="middle"><text x="200" y="110">1</text><text x="100" y="45">2</text><text x="45" y="105">3</text><text x="100" y="205">4</text><text x="45" y="305">5</text><text x="100" y="370">6</text><text x="200" y="305">7</text><text x="300" y="370">8</text><text x="355" y="305">9</text><text x="300" y="205">10</text><text x="355" y="105">11</text><text x="300" y="45">12</text></g></svg>`;
+const SVG_CIRC=`<svg class="pic" viewBox="0 0 420 420" style="width:8cm;height:8cm" aria-label="8 cm circle for a sketch"><circle cx="210" cy="210" r="200" fill="none" stroke="#000" stroke-width="3"/><text x="210" y="34" font-family="Arial" font-size="22" fill="#555" text-anchor="middle">N</text><line x1="210" y1="42" x2="210" y2="62" stroke="#555" stroke-width="2"/></svg>`;
+const SVG_JUP=`<svg class="pic" viewBox="0 0 800 120" width="460" height="69" aria-label="Line with Jupiter in the middle"><line x1="20" y1="60" x2="780" y2="60" stroke="#aaa" stroke-width="2" stroke-dasharray="8 8"/><circle cx="400" cy="60" r="22" fill="none" stroke="#000" stroke-width="3"/><text x="370" y="110" font-family="Arial" font-size="18" fill="#555">Jupiter</text></svg>`;
+
+const HEAD=["Date","Time","Place","Sky: clear / hazy / cloudy","Moon phase"],HW=[18,14,22,26,20];
+const colg=ws=>{const t=ws.reduce((a,b)=>a+b,0);return "<colgroup>"+ws.map(w=>`<col style="width:${(w/t*100).toFixed(1)}%">`).join("")+"</colgroup>"};
+const headLine=()=>`<p class="hl">Start every entry with this line:</p><table class="head">${colg(HW)}<tr>${HEAD.map(h=>`<th>${h}</th>`).join("")}</tr><tr>${HEAD.map(()=>"<td></td>").join("")}</tr></table><div class="gap"></div>`;
+const wk=w=>/^\d/.test(w)?`Weeks ${w}`:w;
+const tips=t=>t&&t.length?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const ALL=T.map((t,i)=>({...t,id:"t"+(i+1),n2:i+1}));
+ALL.push({id:"review",mr:"साप्ताहिक आढावा",en:"Sunday review and points",w:"1–25",p:'Fill in with Dad at each Sunday review: full points when the week\'s "Done when" check is met, fewer if it is only partly done. Total 1,000; target at least 900 (90%).',review:true,n2:T.length+1});
+ALL.push({id:"final",mr:"अंतिम परीक्षा",en:"Final telescope test",w:"13",p:"Pass all six parts. Any part can be retried after a week. The new telescope comes after this.",final:true,n2:T.length+2});
+function body(t){
+ if(t.sketch)return [0,1].map(()=>SVG_CIRC+`<table class="head">${colg([50,50])}<tr><td>Object:</td><td>Date and time:</td></tr><tr><td>Eyepiece and magnification:</td><td>Air (1 shaky – 5 steady):</td></tr></table><div class="gap"></div>`).join("")+tips(["Mark north (N): nudge the telescope slightly towards Dhruva (Polaris); new stars come into the view at the north edge.","Draw bright stars as bigger dots; shade fuzzy objects lightly with the side of the pencil."]);
+ if(t.blocks)return headLine()+[0,1].map(k=>`<table class="blk">${t.fields.map(([f,h],j)=>`<tr><th>${f}</th><td style="height:${Math.round(h/20)}px" class="${k===0&&j===0?"exc":""}">${k===0&&j===0?`<span style="color:#777;font-style:italic"><b style="font-style:normal;font-size:11px">e.g. </b>${esc(t.ex)}</span>`:""}</td></tr>`).join("")}</table>`).join("");
+ if(t.review)return `<table>${colg([8,17,14,15,30,16])}<tr>${["Week","Dates","Met? ✓","Points","Dad's note","Signature"].map(h=>`<th>${h}</th>`).join("")}</tr>${WK.map(([n,d,p])=>`<tr><td>${n}</td><td>${d}</td><td></td><td>____ / ${p}</td><td></td><td></td></tr>`).join("")}<tr><td colspan="2"><b>Total</b></td><td></td><td><b>____ / 1,000</b></td><td><b>Target: 900 or more</b></td><td></td></tr></table>`;
+ if(t.final)return `<table>${colg([13,43,17,10,17])}<tr>${["Part","What Swayam does","Pass mark","Passed ✓","Date and Dad's note"].map(h=>`<th>${h}</th>`).join("")}</tr>${FIN.map(([a,w,m])=>`<tr><td style="height:56px"><b>${a}</b></td><td>${esc(w)}</td><td>${esc(m)}</td><td></td><td></td></tr>`).join("")}</table>`+tips(["Sun rule: never point a telescope, binoculars or your eyes at the Sun. Breaking it restarts the level."]);
+ const ws=t.cols.map(c=>c[1]);
+ return headLine()+(t.kundali?SVG_KUND:"")+(t.jupiter?SVG_JUP:"")+`<table>${colg(ws)}<tr>${t.cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr><tr class="ex">${t.ex.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>${Array.from({length:t.n},()=>`<tr>${ws.map(()=>"<td></td>").join("")}</tr>`).join("")}</table>`+tips(t.tips);
+}
+$("#idx").innerHTML=ALL.map(t=>`<a href="#${t.id}">${t.n2}. ${t.mr} · ${t.en}<small>${wk(t.w)}</small></a>`).join("");
+$("#tpls").innerHTML=ALL.map(t=>`<section class="tpl${t.rowH?" tall":""}" id="${t.id}"><button class="pill pr no-print" data-p="${t.id}">🖨 Print this</button><h2>${t.n2}. ${t.mr} · ${t.en}</h2><p class="pur"><b>${wk(t.w)}</b> · ${esc(t.p)}</p>${body(t)}</section>`).join("");
+$("#printall").onclick=()=>window.print();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;document.querySelectorAll(".tpl").forEach(s=>s.classList.toggle("pick",s.id===b.dataset.p));document.body.classList.add("one");window.print()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("one"));
+})();
+</script>
+</body>
+</html>
