@@ -70,7 +70,9 @@ th.first{z-index:2;background:var(--chip)}
 .need div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.4}
 .need b{display:block;margin-bottom:2px}
 .lvl{display:inline-block;white-space:nowrap;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;color:#10162E}
-.lvl.l0{background:#9BE3A6}.lvl.l1{background:#8FE0D6}.lvl.l2{background:#9CC3FF}.lvl.l3{background:#C3A9FF}.lvl.l4{background:#E2B2FF}.lvl.l5{background:#CFCFD8}
+.legend-need{font-size:13.5px;line-height:2;margin:12px 0 0;max-width:110ch;color:var(--mute)}.legend-need b{color:var(--ink)}.lvl small{font-weight:400;opacity:.8}.need-x{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.lvl.l6{background:#F0C3E8}.lvl.l7{background:#F2B8A0}.lvl.l8{background:#E3D5C8;color:#6A4A2E}
+.lvl.l9{background:#FF9B8F}.lvl.l0{background:#9BE3A6}.lvl.l1{background:#8FE0D6}.lvl.l2{background:#9CC3FF}.lvl.l3{background:#C3A9FF}.lvl.l4{background:#E2B2FF}.lvl.l5{background:#CFCFD8}
 footer{color:var(--mute);font-size:13.5px}
 footer a{color:var(--sky)}
 .names td{white-space:normal;max-width:340px}.names tr.grp td{background:var(--chip)!important;padding-top:12px}.names tr.grp span{color:var(--mute);font-size:13px}
@@ -91,6 +93,9 @@ footer a{color:var(--sky)}
     <a href="#clusters">Galaxy clusters &amp; superclusters</a>
     <a href="#names">Star names and sources</a>
   </nav>
+  <div class="legend-need"><b>What it takes</b>, in every table, is the smallest equipment that shows the object from a dark site away from city lights:
+   <span class="lvl l0">Naked eye</span> <span class="lvl l1">Binoculars</span> (10×50) <span class="lvl l2">Small telescope</span> (70–100 mm, like a 70 mm refractor) <span class="lvl l3">8-inch telescope</span> (200 mm) <span class="lvl l4">10-inch telescope</span> (250 mm) <span class="lvl l6">Large telescope</span> (300 mm and up) <span class="lvl l5">Photos only</span> <span class="lvl l7">Infrared only</span> <span class="lvl l8">Not from Pune</span>.
+   Faint galaxies and nebulae need about one step more from inside Pune. It is worked out from the magnitude, so treat it as a guide.</div>
 </div></div>
 
 <div class="band hero"><div class="wrap">
@@ -253,6 +258,22 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function month(ra){if(ra==null)return"—";const d=new Date(Date.UTC(2026,8,21));d.setUTCDate(d.getUTCDate()+Math.round(((ra-21+24)%24)*15.22));return MON[d.getUTCMonth()]}
 function alt(dec){if(dec==null)return"—";const a=90-Math.abs(LAT-dec);if(a<=0)return'<span class="low">Never rises</span>';const t=Math.round(a)+"°";return a<10?`<span class="low">${t} (very low)</span>`:a<20?`${t} (low, S)`:t}
+const LVLS=["Naked eye","Binoculars","Small telescope","8-inch telescope","10-inch telescope","Photos only","Large telescope","Infrared only","Not from Pune"];
+const RANK=[0,1,2,3,4,6]; // order of the magnitude steps
+const nums=t=>(String(t).replace(/−/g,"-").match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+function stepStar(m){return m<=5.5?0:m<=9?1:m<=11.5?2:m<=13.5?3:m<=14.5?4:6}
+function stepDso(m){return m<=4.5?0:m<=7.5?1:m<=9.5?2:m<=11?3:m<=12.5?4:6}
+const NEED_OVR={"Veil Nebula":[2,"with an OIII filter"],"North America Nebula":[1,"very dark sky"],"Carina Nebula":[0,"low in the south"]};
+function need(name,mag,dec,kind){
+  if(name==="The Sun")return`<span class="lvl l9">Never look at it</span><span class="need-x">eclipse glasses or a solar filter only</span>`;
+  const a=dec==null?null:90-Math.abs(LAT-dec);
+  if(a!=null&&a<3)return`<span class="lvl l8">Not from Pune</span>`;
+  if(/dust/i.test(mag))return`<span class="lvl l7">Infrared only</span>`;
+  if(NEED_OVR[name]){const [k,t]=NEED_OVR[name];return`<span class="lvl l${k}">${LVLS[k]}</span><span class="need-x">${t}</span>`}
+  const n=nums(mag);if(!n.length)return`<span class="lvl l5" title="Brightness not well measured">Not well measured</span>`;
+  const f=kind==="dso"?stepDso:stepStar,ty=/^\s*-?[\d.]+\s*[–-]/.test(String(mag).replace(/−/g,"-"))?Math.min(...n):n[0],k=f(ty),kf=f(Math.max(...n));
+  return`<span class="lvl l${k}">${LVLS[k]}</span>${kf!==k?`<span class="need-x">at its faintest: ${LVLS[kf].toLowerCase()}</span>`:""}`;
+}
 function bar(v,label){if(!v)return esc(label);const w=Math.max(3,Math.log10(v)/Math.log10(1600)*90);return`<span class="bar"><i style="width:${w}px"></i>${esc(label)}</span>`}
 const SITE={"Sirius":"star:sirius","Arcturus":"star:arcturus","Rigel":"star:rigel","Procyon":"star:procyon","Betelgeuse":"star:betelgeuse","Capella [A]":"star:capella","Altair":"star:altair","Aldebaran":"star:aldebaran","Spica":"star:spica","Antares":"star:antares","Pollux":"star:pollux","Fomalhaut":"star:fomalhaut","Regulus":"star:regulus","Hyades":"dso:hyades","Orion's Belt Cluster":"star:orions-belt","Pleiades":"dso:pleiades","Coma Star Cluster":"dso:coma-cluster","Andromeda Galaxy":"dso:andromeda","Triangulum Galaxy":"dso:triangulum","Orion Nebula":"dso:orion-nebula","Lagoon Nebula":"dso:lagoon","Eagle Nebula":"dso:omega-eagle","Omega (Swan) Nebula":"dso:omega-eagle","Helix Nebula":"dso:helix","Omega Centauri":"dso:omega-centauri","M15":"dso:m15"};
 function nm(n){const k=SITE[n];return k?`<a class="name in" href="nakshatra-map.html#o-${encodeURIComponent(k)}" title="Open on the sky map">${esc(n)}</a>`:`<span class="name">${esc(n)}</span>`;}
@@ -264,10 +285,10 @@ function maplink(name,ra,de,z){
   return`<a class="map" href="https://www.sky-map.org/?${q}" target="_blank" rel="noopener">map ↗</a>`;
 }
 function dot(c){return`<span class="nw"><span class="dot" style="background:${COL[c]||"#ccc"};color:${COL[c]||"#ccc"}"></span>${esc(c)}</span>`}
-const starHead=["Star","ताऱ्याचे नाव","Constellation","तारका समूह","App. mag","Abs. mag","Distance (ly)","Type","Spectral class","Colour","Surface temp (K)","Diameter × Sun","Mass × Sun","Luminosity × Sun","Best evening (Pune)","Max altitude (Pune)"];
+const starHead=["Star","What it takes","ताऱ्याचे नाव","Constellation","तारका समूह","App. mag","Abs. mag","Distance (ly)","Type","Spectral class","Colour","Surface temp (K)","Diameter × Sun","Mass × Sun","Luminosity × Sun","Best evening (Pune)","Max altitude (Pune)"];
 function starTable(id,rows){
   const h="<thead><tr>"+starHead.map((x,i)=>`<th class="${i==0?"first":""}${/ता|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
-  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${r.n??i+1}</span>${nm(r.s)}${r.ra==null&&r.s==="The Sun"?"":maplink(r.ra==null?r.s.replace(/−/g,"-"):null,r.ra,r.de,8)}</td><td class="dv nw">${esc(r.mr||"—")}</td><td class="nw">${esc(r.c)}</td><td class="dv nw">${esc(r.cm||"—")}</td><td class="num">${esc(r.am)}</td><td class="num">${esc(r.ab||"—")}</td><td class="num">${esc(r.d)}</td><td class="wide">${esc(r.ty)}</td><td class="nw">${esc(r.sp)}</td><td>${dot(r.col)}</td><td class="num">${esc(r.t||"—")}</td><td>${bar(r.dn,r.dia)}</td><td class="num">${esc(r.m||"—")}</td><td class="num">${esc(r.l||"—")}</td><td class="nw">${month(r.ra)}</td><td class="nw">${alt(r.de)}</td></tr>`).join("");
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${r.n??i+1}</span>${nm(r.s)}${r.ra==null&&r.s==="The Sun"?"":maplink(r.ra==null?r.s.replace(/−/g,"-"):null,r.ra,r.de,8)}</td><td>${need(r.s,r.am,r.de,"star")}</td><td class="dv nw">${esc(r.mr||"—")}</td><td class="nw">${esc(r.c)}</td><td class="dv nw">${esc(r.cm||"—")}</td><td class="num">${esc(r.am)}</td><td class="num">${esc(r.ab||"—")}</td><td class="num">${esc(r.d)}</td><td class="wide">${esc(r.ty)}</td><td class="nw">${esc(r.sp)}</td><td>${dot(r.col)}</td><td class="num">${esc(r.t||"—")}</td><td>${bar(r.dn,r.dia)}</td><td class="num">${esc(r.m||"—")}</td><td class="num">${esc(r.l||"—")}</td><td class="nw">${month(r.ra)}</td><td class="nw">${alt(r.de)}</td></tr>`).join("");
   document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
 }
 
@@ -399,9 +420,9 @@ const T7=[
 
 const DZ=[4,7,7,4,6,4,6,4,4,6,6,6,6,7,7,6,4,6,6,4];
 function dsoTable(id,rows,zs){
-  const hd=["Object","मराठी नाव","Catalogue","Type","Constellation","तारका समूह","Mag","Apparent size","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","Notes"];
+  const hd=["Object","What it takes","मराठी नाव","Catalogue","Type","Constellation","तारका समूह","Mag","Apparent size","Distance (ly)","Best evening (Pune)","Max altitude (Pune)","Notes"];
   const h="<thead><tr>"+hd.map((x,i)=>`<th class="${i==0?"first":""}${/मराठी|समूह/.test(x)?" dv":""}">${x}</th>`).join("")+"</tr></thead>";
-  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${maplink(null,r[9],r[10],r[12]||(zs&&zs[i])||6)}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="num">${esc(r[6])}</td><td class="nw">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="wide">${esc(r[11])}</td></tr>`).join("");
+  const b=rows.map((r,i)=>`<tr><td class="first"><span class="rank">${i+1}</span>${nm(r[0])}${maplink(null,r[9],r[10],r[12]||(zs&&zs[i])||6)}</td><td>${need(r[0],r[6],r[10],"dso")}</td><td class="dv nw">${esc(r[1])}</td><td class="nw">${esc(r[2])}</td><td class="nw">${esc(r[3])}</td><td class="nw">${esc(r[4])}</td><td class="dv nw">${esc(r[5])}</td><td class="num">${esc(r[6])}</td><td class="nw">${esc(r[7])}</td><td class="num">${esc(r[8])}</td><td class="nw">${month(r[9])}</td><td class="nw">${alt(r[10])}</td><td class="wide">${esc(r[11])}</td></tr>`).join("");
   document.getElementById(id).innerHTML=h+"<tbody>"+b+"</tbody>";
 }
 dsoTable("t4",T4,DZ);dsoTable("t5",T5);dsoTable("t6",T6);dsoTable("t7",T7);
