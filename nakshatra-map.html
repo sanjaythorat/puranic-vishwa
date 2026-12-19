@@ -92,6 +92,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .ac{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .ac h3{margin:0 0 8px;font-size:1.15rem}.ac h3 span{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}
 .ac svg{width:100%;height:auto;display:block;border-radius:10px}.ac p{margin:8px 0 0;font-size:14.5px}.ac .when{color:var(--accent)}.ac .muted{color:var(--muted)}
+.dso-wrap{margin-top:14px}.dso-h{font-size:1.15rem;margin:22px 0 8px}.dso-h span{display:block;font-size:13.5px;font-weight:400;color:var(--muted)}.dso-t{border-collapse:collapse;width:100%;font-size:14.5px}.dso-t th,.dso-t td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}.dso-t th{color:var(--muted);font-size:13.5px;font-weight:600}.dso-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.dso-ph figure{margin:0;border-radius:10px;overflow:hidden;background:#0B1230;aspect-ratio:1/1;position:relative}.dso-ph img{width:100%;height:100%;object-fit:cover;display:block}.dso-ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 7px;background:rgba(11,18,48,.75);color:#E8ECFF}.dso-note{font-size:13px;color:var(--muted);margin-top:8px;max-width:90ch}
 </style>
 <style>.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}.sitenav .home{font-weight:700;opacity:1;margin-right:auto}.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
 </head>
@@ -153,10 +154,71 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 <div class="info" id="p-info" aria-live="polite"><p style="margin:0;color:var(--muted)">Tap a highlighted star or group on the two maps to see its story and how to find it from Pune.</p></div>
 
 <h2 class="sec" id="bear">सप्तर्षी आणि महा-अस्वल<span>Saptarishi inside the Great Bear</span></h2>
-<p class="sub">The seven Saptarishi stars are only part of a much larger constellation, Ursa Major, the Great Bear. The bowl is the bear's back and hip, the handle is its long tail, and fainter stars mark its nose and three pairs of paws. Those three pairs, each two stars close together, were the Arabs' "three leaps of the gazelle": hoofprints left as a gazelle sprang away. From Pune the whole bear is above the horizon on late evenings from February to May, low in the north.</p>
-<div class="ctl-b"><button class="btn" id="bear-sk" aria-pressed="true">🐻 Bear sketch</button><button class="btn" id="bear-ln" aria-pressed="true">Constellation lines</button></div>
+<p class="sub">The seven Saptarishi stars are only part of a much larger constellation, Ursa Major, the Great Bear. The bowl is the bear's back and hip, the handle is its long tail, and fainter stars mark its nose and three pairs of paws. Those three pairs, each two stars close together, were the Arabs' "three leaps of the gazelle": hoofprints left as a gazelle sprang away. From Pune the whole bear is above the horizon on late evenings from February to May, low in the north. Around it lie some of the brightest galaxies in the northern sky; the table below the map says what each one needs.</p>
+<div class="ctl-b"><button class="btn" id="bear-sk" aria-pressed="true">🐻 Bear sketch</button><button class="btn" id="bear-ln" aria-pressed="true">Constellation lines</button><button class="btn" id="bear-dso" aria-pressed="true">✦ Galaxies and nebulae</button><button class="btn" id="bear-nb" aria-pressed="true">Neighbouring constellations</button></div>
 <figure class="bear-f"><svg id="bear-svg" viewBox="0 0 1000 660" role="img" aria-label="The stars of Ursa Major with a sketch of a bear drawn over them; the seven Saptarishi stars form its back and tail"></svg>
-<figcaption class="bear-cap">Looking north, with north up and east to the left, as you see it when you face north and look up. Gold: the seven Saptarishi stars. Dashed line: the pointers Pulaha → Kratu lead to Dhruva. Stars brighter than magnitude 4.6. On a phone, swipe the map sideways.</figcaption></figure>
+<figcaption class="bear-cap">Looking north, with north up and east to the left, as you see it when you face north and look up. Gold: the seven Saptarishi stars. Dashed line: the pointers Pulaha → Kratu lead to Dhruva. Pink ovals: galaxies; green ring: a planetary nebula; orange dashed arc: follow the curve of the handle to Arcturus. Stars brighter than magnitude 4.6. On a phone, swipe the map sideways.</figcaption></figure>
+<div class="dso-wrap">
+<h3 class="dso-h">सप्तर्षीच्या आसपास काय पाहावे<span>What to look for in and around the Great Bear</span></h3>
+<div class="tbl"><table class="dso-t">
+<thead><tr><th>Object</th><th>Type</th><th>Distance</th><th>Mag.</th><th>What it takes from Pune</th><th>How to find it</th></tr></thead>
+<tbody>
+<tr><td><b>वसिष्ठ–अरुंधती</b> · Mizar and Alcor</td><td>Double star</td><td>83 ly</td><td>2.2, 4.0</td><td>Eyes (a good eyesight test); a small telescope splits Mizar itself into two</td><td>The middle star of the handle</td></tr>
+<tr><td><b>M81</b> · Bode's Galaxy</td><td>Spiral galaxy</td><td>12 million ly</td><td>6.9</td><td>Binoculars or the 70 mm from a dark site: an oval glow</td><td>Draw a line from Phecda (Pulastya) through Dubhe (Kratu) and go as far again</td></tr>
+<tr><td><b>M82</b> · Cigar Galaxy</td><td>Starburst galaxy</td><td>12 million ly</td><td>8.4</td><td>70 mm, dark site: a thin streak in the same view as M81</td><td>Just north of M81</td></tr>
+<tr><td><b>M101</b> · Pinwheel Galaxy</td><td>Face-on spiral</td><td>21 million ly</td><td>7.9</td><td>Large and faint: 150 mm and a dark sky, or a camera</td><td>Makes an equal triangle with Mizar and Alkaid (Marichi)</td></tr>
+<tr><td><b>M51</b> · Whirlpool Galaxy</td><td>Spiral with a small companion</td><td>23 million ly</td><td>8.4</td><td>Two fuzzy cores in 150 mm from a dark site; spiral arms only in photos</td><td>Just below Alkaid (Marichi), across the border in Canes Venatici</td></tr>
+<tr><td><b>M97</b> · Owl Nebula and <b>M108</b></td><td>Dying star's shell; edge-on galaxy</td><td>2,000 ly; 46 million ly</td><td>9.9; 10.0</td><td>150 mm and a dark sky; the Owl's two dark “eyes” need photos</td><td>Both just south-east of Merak (Pulaha)</td></tr>
+<tr><td><b>M106</b>, <b>M63</b> Sunflower, <b>M94</b></td><td>Spiral galaxies</td><td>16–29 million ly</td><td>8.2–8.6</td><td>70–150 mm from a dark site</td><td>In Canes Venatici, between the bear's back and Cor Caroli</td></tr>
+<tr><td><b>M40</b></td><td>Two unrelated stars</td><td>—</td><td>9.6, 10.1</td><td>Small telescope</td><td>Next to Megrez (Atri); Messier listed it by mistake while searching for a nebula</td></tr>
+</tbody></table></div>
+<div class="dso-ph">
+<figure><img loading="lazy" alt="Bode's Galaxy M81, Hubble" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Messier_81_HST.jpg/500px-Messier_81_HST.jpg"><figcaption>M81 · Bode's Galaxy</figcaption></figure>
+<figure><img loading="lazy" alt="Cigar Galaxy M82, Hubble" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/M82_HST_ACS_2006-14-a-large_web.jpg/500px-M82_HST_ACS_2006-14-a-large_web.jpg"><figcaption>M82 · Cigar Galaxy</figcaption></figure>
+<figure><img loading="lazy" alt="Pinwheel Galaxy M101, Hubble" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/M101_hires_STScI-PRC2006-10a.jpg/500px-M101_hires_STScI-PRC2006-10a.jpg"><figcaption>M101 · Pinwheel Galaxy</figcaption></figure>
+<figure><img loading="lazy" alt="Whirlpool Galaxy M51, Hubble" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Messier51_sRGB.jpg/500px-Messier51_sRGB.jpg"><figcaption>M51 · Whirlpool Galaxy</figcaption></figure>
+<figure><img loading="lazy" alt="Owl Nebula M97" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Owl_Nebula%2C_M97%2C_NGC_3587_%28noao0310a%29.jpg/500px-Owl_Nebula%2C_M97%2C_NGC_3587_%28noao0310a%29.jpg"><figcaption>M97 · Owl Nebula</figcaption></figure>
+</div>
+<p class="dso-note">Photos are from large telescopes and long exposures; through an eyepiece these galaxies look like faint grey smudges, and seeing them at all is the thrill. Credits: <a href="https://commons.wikimedia.org/wiki/File:Messier_81_HST.jpg">M81</a> and <a href="https://commons.wikimedia.org/wiki/File:M82_HST_ACS_2006-14-a-large_web.jpg">M82</a>: NASA, ESA and the Hubble Heritage Team, public domain; <a href="https://commons.wikimedia.org/wiki/File:M101_hires_STScI-PRC2006-10a.jpg">M101</a>: ESA and NASA, CC BY 4.0; <a href="https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg">M51</a>: NASA and ESA, public domain; <a href="https://commons.wikimedia.org/wiki/File:Owl_Nebula,_M97,_NGC_3587_(noao0310a).jpg">M97</a>: K. Kwitter, R. Downes, Y.-H. Chu, NOIRLab/NSF/AURA, CC BY 4.0.</p>
+</div>
+
+<h2 class="sec" id="orion">मृग आणि परिसर<span>Orion and its neighbourhood: nebulae, clusters and bright stars</span></h2>
+<p class="sub">Orion is the easiest constellation to recognise: two bright shoulders, two bright knees and three equal stars in a row across the middle. In Indian tradition it is Mriga, the deer: Meissa, the small group at its head, is the yogatara of <b>मृगशीर्ष</b> (Mrigashirsha), and red Betelgeuse is <b>आर्द्रा</b> (Ardra). The belt is the arrow, Ishu Trikanda, and Sirius (Vyadha) the hunter who shot it. The fuzzy middle “star” of the sword hanging below the belt is the Orion Nebula, a cloud where new stars are being born. From Pune Orion stands high in the south on evenings from December to March.</p>
+<div class="ctl-b"><button class="btn" id="ori-ln" aria-pressed="true">Constellation lines</button><button class="btn" id="ori-dso" aria-pressed="true">✦ Nebulae and clusters</button><button class="btn" id="ori-gd" aria-pressed="true">Equator and ecliptic</button><button class="btn" id="ori-nb" aria-pressed="true">Neighbouring constellations</button></div>
+<figure class="bear-f"><svg id="ori-svg" viewBox="0 0 1000 700" role="img" aria-label="Orion with Taurus, Gemini, Canis Major, Canis Minor, Monoceros, Lepus and Eridanus around it, with the main nebulae and star clusters marked"></svg>
+<figcaption class="bear-cap">Looking south, with north up and east to the left, as Orion stands high in the south on a winter evening. Pink: nebulae (glowing gas clouds); dotted yellow circles: star clusters; dashed box: the close-up below. Stars brighter than magnitude 4.6, coloured by temperature. On a phone, swipe the map sideways.</figcaption></figure>
+<h3 class="dso-h">पट्टा आणि तलवार जवळून<span>The belt and sword up close (the dashed box, about 5° across)</span></h3>
+<figure class="bear-f"><svg id="oriz-svg" viewBox="0 0 1000 620" role="img" aria-label="Close-up of Orion's belt and sword with the Orion Nebula, Running Man, Horsehead and Flame nebulae"></svg>
+<figcaption class="bear-cap">Nebula colours are as cameras record them. To the eye, even in a telescope, the Orion Nebula looks grey-green and the Horsehead and Flame are not visible from a city: they are targets for photographs. Same orientation as the map above.</figcaption></figure>
+<div class="dso-wrap">
+<div class="tbl"><table class="dso-t">
+<thead><tr><th>Object</th><th>Type</th><th>Distance</th><th>Mag.</th><th>What it takes from Pune</th><th>How to find it</th></tr></thead>
+<tbody>
+<tr><td><b>आर्द्रा</b> · Betelgeuse</td><td>Red supergiant</td><td>~550 ly</td><td>0.5 (varies)</td><td>Eyes: notice its orange colour</td><td>Orion's left shoulder as you face south</td></tr>
+<tr><td><b>राजन्य</b> · Rigel</td><td>Blue supergiant</td><td>~860 ly</td><td>0.1</td><td>Eyes</td><td>Orion's right knee, opposite Betelgeuse</td></tr>
+<tr><td><b>M42</b> and M43 · Orion Nebula</td><td>Star-forming nebula</td><td>1,350 ly</td><td>4.0</td><td>Eyes from a dark site; binoculars and the 70 mm show the glow and the four Trapezium stars at its heart</td><td>The middle of the sword, below the belt</td></tr>
+<tr><td>NGC 1977 · Running Man</td><td>Reflection nebula</td><td>1,350 ly</td><td>~7</td><td>Faint glow in a telescope; the figure shows in photos</td><td>Just north of M42</td></tr>
+<tr><td>Horsehead (Barnard 33)</td><td>Dark nebula against a glowing strip (IC 434)</td><td>1,375 ly</td><td>faint</td><td>Photographs, or large telescopes with a special filter</td><td>Just south of Alnitak, the eastern belt star</td></tr>
+<tr><td>NGC 2024 · Flame Nebula</td><td>Emission nebula</td><td>1,350 ly</td><td>~10</td><td>150 mm, dark sky, with Alnitak kept out of view; easy in photos</td><td>Touching Alnitak on its east side</td></tr>
+<tr><td>M78</td><td>Reflection nebula</td><td>1,350 ly</td><td>8.3</td><td>70–150 mm: a small comet-like glow</td><td>North-east of Alnitak</td></tr>
+<tr><td><b>मृगशीर्ष</b> · Meissa and Collinder 69</td><td>Star and open cluster</td><td>~1,100 ly</td><td>3.4</td><td>Binoculars: a pretty little group</td><td>Orion's head, between the shoulders and above them</td></tr>
+<tr><td><b>कृत्तिका</b> · Pleiades (M45)</td><td>Young open cluster</td><td>444 ly</td><td>1.6</td><td>Eyes (6–7 stars); binoculars are best</td><td>Follow the belt up and right past Aldebaran</td></tr>
+<tr><td><b>रोहिणी</b> · Aldebaran and the Hyades</td><td>Red giant in front of an open cluster</td><td>65 ly; 153 ly</td><td>0.9</td><td>Eyes; binoculars for the V of the Hyades</td><td>Follow the belt up and right</td></tr>
+<tr><td>M1 · Crab Nebula</td><td>Remains of a star seen to explode in 1054</td><td>6,500 ly</td><td>8.4</td><td>150 mm, dark sky: a faint oval</td><td>Near ζ Tauri, the tip of the bull's southern horn</td></tr>
+<tr><td>Rosette Nebula and NGC 2244</td><td>Nebula around a young cluster</td><td>5,200 ly</td><td>~5 (cluster)</td><td>The cluster in binoculars; the nebula in photos</td><td>East of Betelgeuse, in Monoceros</td></tr>
+<tr><td>M41</td><td>Open cluster</td><td>2,300 ly</td><td>4.5</td><td>Binoculars</td><td>4° below Sirius</td></tr>
+<tr><td><b>व्याध</b> · Sirius</td><td>Brightest star of the night sky</td><td>8.6 ly</td><td>−1.5</td><td>Eyes; it twinkles in colours when low</td><td>Follow the belt down and left</td></tr>
+</tbody></table></div>
+<div class="dso-ph">
+<figure><img loading="lazy" alt="Orion Nebula, Hubble mosaic" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Orion_Nebula_-_Hubble_2006_mosaic.jpg/500px-Orion_Nebula_-_Hubble_2006_mosaic.jpg"><figcaption>M42 · Orion Nebula</figcaption></figure>
+<figure><img loading="lazy" alt="Horsehead Nebula, ESO" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/A_reproduction_of_a_composite_colour_image_of_the_Horsehead_Nebula_and_its_immediate_surroundings_-_Eso0202a.jpg/500px-A_reproduction_of_a_composite_colour_image_of_the_Horsehead_Nebula_and_its_immediate_surroundings_-_Eso0202a.jpg"><figcaption>Horsehead Nebula</figcaption></figure>
+<figure><img loading="lazy" alt="Flame Nebula NGC 2024, ESO" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flame_Nebula_NGC_2024.jpg/500px-Flame_Nebula_NGC_2024.jpg"><figcaption>Flame Nebula</figcaption></figure>
+<figure><img loading="lazy" alt="Pleiades star cluster" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Pleiades_large.jpg/500px-Pleiades_large.jpg"><figcaption>कृत्तिका · Pleiades</figcaption></figure>
+<figure><img loading="lazy" alt="Rosette Nebula" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Redrosedust_wright_f2000.jpg/500px-Redrosedust_wright_f2000.jpg"><figcaption>Rosette Nebula</figcaption></figure>
+<figure><img loading="lazy" alt="Crab Nebula, Hubble" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/500px-Crab_Nebula.jpg"><figcaption>M1 · Crab Nebula</figcaption></figure>
+</div>
+<p class="dso-note">Credits: <a href="https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic.jpg">Orion Nebula</a>: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, public domain; <a href="https://commons.wikimedia.org/wiki/File:A_reproduction_of_a_composite_colour_image_of_the_Horsehead_Nebula_and_its_immediate_surroundings_-_Eso0202a.jpg">Horsehead</a>: ESO, CC BY 4.0; <a href="https://commons.wikimedia.org/wiki/File:Flame_Nebula_NGC_2024.jpg">Flame</a>: ESO/IDA/Danish 1.5 m/R. Gendler, J.-E. Ovaldsen, C. Thöne and C. Feron, CC BY 4.0; <a href="https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg">Pleiades</a>: NASA, ESA, AURA/Caltech, Palomar Observatory, public domain; <a href="https://commons.wikimedia.org/wiki/File:Redrosedust_wright_f2000.jpg">Rosette</a>: Nick Wright, IPHAS survey data, public domain; <a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg">Crab</a>: NASA, ESA, J. Hester and A. Loll, public domain. Distances are rounded; several are still uncertain by 10–20%.</p>
+</div>
 
 <h2 class="sec" id="asterisms">ओळखीचे तारकाकार<span>Popular asterisms: star patterns that are easy to spot</span></h2>
 <p class="sub">An asterism is a pattern of bright stars that people recognise, but that is not one of the 88 official constellations: it can be part of one (the Saptarishi) or span several (the Summer Triangle). They are the quickest way to find your way around. Each card shows the stars of the pattern, the Indian names where there are any, and when it is best seen from Pune in the evening.</p>
@@ -542,7 +604,7 @@ const SAP=[["क्रतू","Kratu · Dubhe",165.93,61.75],["पुलह","Pu
 const OTHER=[["Muscida (nose)",127.57,60.72,"r"],["Talitha · Alkaphrah",135.4,47.6,"b","front paw"],["Tania Borealis · Australis",154.9,42.2,"b","hind paw"],["Alula Borealis · Australis",169.6,32.3,"b","hind paw"]];
 // outline of the bear, in map pixels for this fixed projection: tail tip first, clockwise
 const BEAR=[[178,262],[204,246],[278,206],[340,216],[412,224],[470,198],[530,176],[600,162],[652,146],[662,112],[676,90],[684,74],[694,62],[708,64],[714,78],[740,84],[772,98],[804,114],[812,128],[804,140],[780,146],[750,152],[722,168],[712,212],[740,250],[776,280],[806,296],[828,306],[832,330],[802,342],[768,326],[730,308],[696,302],[686,334],[680,400],[678,440],[684,464],[626,466],[618,440],[614,396],[596,352],[558,348],[548,430],[538,520],[540,578],[546,608],[482,610],[472,572],[466,500],[454,420],[434,372],[408,336],[392,290],[372,264],[336,250],[278,240],[210,274]];
-let SKETCH=true,LINES=true;
+let SKETCH=true,LINES=true,DSO=true,NB=true;
 function drawBear(){
  const p=gno(167,51),S=733,cx=529.7,cy=331.2,P=(ra,de)=>{const q=p(ra,de);return q?[cx-S*q[0],cy-S*q[1]]:null};
  const inside=q=>q&&q[0]>-20&&q[0]<1020&&q[1]>-20&&q[1]<680;
@@ -557,10 +619,32 @@ function drawBear(){
  {const a=P(165.46,56.38),b=P(165.93,61.75),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,t=(b[1]-24)/-uy;const ex=b[0]+ux*t,ey=24;
   o+=`<line x1="${(b[0]+ux*10).toFixed(1)}" y1="${(b[1]+uy*10).toFixed(1)}" x2="${ex.toFixed(1)}" y2="${(ey+8).toFixed(1)}" stroke="#FFD166" stroke-width="1.6" stroke-dasharray="6 6"/><path d="M${ex.toFixed(1)} ${ey}l-6 11h12z" fill="#FFD166"/>`+txt(ex+12,ey+12,"ध्रुवाकडे · to Dhruva (Polaris), 28° away",{c:"#FFD166",s:13})}
  SK.stars.forEach(([ra,de,m,bv])=>{const q=P(ra,de);if(!inside(q))return;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(1.2,(5.2-m)*1.25).toFixed(2)}" fill="${col(bv)}"/>`});
+ // deep-sky objects and neighbours (added)
+ const gal=(q,rx,ry,ang)=>`<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="${rx}" ry="${ry}" transform="rotate(${ang} ${q[0].toFixed(1)} ${q[1].toFixed(1)})" fill="#FF9ECF" fill-opacity=".55" stroke="#FFB8DC" stroke-width="1.2"/>`;
+ const pn=q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4.5" fill="none" stroke="#7CF0D0" stroke-width="1.6"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.2" fill="#7CF0D0"/>`;
+ if(NB){
+  [["↑ लघु ऋक्ष · Ursa Minor",330,24],["Draco · dragon",140,110],["Camelopardalis · giraffe",975,40,"end"],["Lynx",950,250,"end"],["Leo Minor · little lion",800,560],["↓ सिंह · Leo",600,652],["Canes Venatici · hunting dogs",300,500],["Coma Berenices",235,615]].forEach(([t,x,y,a])=>{o+=txt(x,y,t,{a:a||"middle",s:13,c:"#8FA2E0",i:1})});
+  const th=P(211.097,64.376);o+=`<circle cx="${th[0].toFixed(1)}" cy="${th[1].toFixed(1)}" r="2.6" fill="#F4F6FF"/>`+txt(th[0]+9,th[1]+4,"Thuban: pole star 4,800 years ago",{s:11.5,c:"#B9C3E6"});
+  const cc=P(194.007,38.318);o+=txt(cc[0]+10,cc[1]+4,"Cor Caroli",{s:11.5,c:"#B9C3E6"});
+  // arc to Arcturus
+  const al=P(206.89,49.31),ar=P(213.915,19.182),c1=[al[0]-120,al[1]+60];
+  o+=`<path d="M${(al[0]-6).toFixed(1)} ${(al[1]+4).toFixed(1)}Q${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${ar[0].toFixed(1)} ${ar[1].toFixed(1)}" fill="none" stroke="#FFB37A" stroke-width="1.6" stroke-dasharray="6 6"/>`;
+  o+=txt(14,480,"↙ स्वाती · Arcturus",{s:13,c:"#FFB37A",w:600})+txt(14,496,"follow the arc of the handle",{s:11,c:"#D9B79A"});
+ }
+ if(DSO){
+  const m81=P(148.888,69.065),m82=P(148.968,69.68);o+=gal(m81,8,4,-30)+gal(m82,8,1.8,60)+txt(m81[0]-12,m81[1]+10,"M81 · Bode's Galaxy",{a:"end",s:11.5,c:"#FFB8DC"})+txt(m82[0],m82[1]-14,"M82 · Cigar Galaxy",{a:"middle",s:11.5,c:"#FFB8DC"});
+  const m101=P(210.802,54.349);o+=gal(m101,7,6,0)+txt(m101[0],m101[1]-14,"M101 · Pinwheel Galaxy",{a:"middle",s:11.5,c:"#FFB8DC"});
+  const m51=P(202.47,47.195);o+=gal(m51,6,4.5,20)+txt(m51[0]+11,m51[1]+5,"M51 · Whirlpool",{s:11.5,c:"#FFB8DC"});
+  const m97=P(168.699,55.019),m108=P(167.879,55.674);o+=pn(m97)+gal(m108,7,1.8,-10)+txt(m97[0]-2,m97[1]+22,"M97 · Owl Nebula",{s:11.5,c:"#7CF0D0"})+txt(m108[0]-12,m108[1]-4,"M108",{a:"end",s:11.5,c:"#FFB8DC"});
+  const m109=P(179.4,53.375);o+=gal(m109,5,3,40)+txt(m109[0]-10,m109[1]-6,"M109",{a:"end",s:11.5,c:"#FFB8DC"});
+  const m106=P(184.74,47.304);o+=gal(m106,7,3,-20)+txt(m106[0]+11,m106[1]+4,"M106",{s:11.5,c:"#FFB8DC"});
+  const m63=P(198.955,42.029);o+=gal(m63,6,3.5,30)+txt(m63[0]+11,m63[1]+4,"M63 · Sunflower",{s:11.5,c:"#FFB8DC"});
+  const m94=P(192.721,41.12);o+=gal(m94,5,4,0)+txt(m94[0]+10,m94[1]+4,"M94",{s:11.5,c:"#FFB8DC"});
+ }
  // Saptarishi
  const sp=SAP.map(s=>P(s[2],s[3]));
  o+=`<path d="M${[1,2,3,0,1].map(i=>sp[i][0].toFixed(1)+" "+sp[i][1].toFixed(1)).join("L")}M${[3,4,5,6].map(i=>sp[i][0].toFixed(1)+" "+sp[i][1].toFixed(1)).join("L")}" fill="none" stroke="#FFD166" stroke-width="2.4" opacity=".9"/>`;
- const POS=[[-12,-4,"end"],[0,26,"middle"],[0,28,"middle"],[0,-14,"middle"],[0,26,"middle"],[0,-16,"middle"],[0,26,"middle"]];
+ const POS=[[-12,-4,"end"],[12,4,"start"],[0,28,"middle"],[0,-14,"middle"],[0,26,"middle"],[0,-16,"middle"],[-12,6,"end"]];
  sp.forEach((q,i)=>{o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5.6" fill="#FFF4D6" stroke="#FFD166" stroke-width="1.6"/>`;const[dx,dy,a]=POS[i];o+=txt(q[0]+dx,q[1]+dy,SAP[i][0],{a,s:15,w:700,c:"#FFD166"})+txt(q[0]+dx,q[1]+dy+(dy<0?-16:15),SAP[i][1],{a,s:11.5,c:"#E9DDB8"})});
  {const q=P(201.31,54.99);o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.2" fill="#FFF4D6"/>`+txt(q[0]-12,q[1]+22,"अरुंधती · Alcor",{a:"end",s:11.5,c:"#E9DDB8"})}
  OTHER.forEach(([n,ra,de,pos,what])=>{const q=P(ra,de);o+=txt(q[0]+(pos==="r"?-10:0),q[1]+(pos==="r"?4:24),n,{a:pos==="r"?"end":"middle",s:11.5,c:"#B9C3E6",i:1})+(what?txt(q[0],q[1]+38,what,{a:"middle",s:10.5,c:"#8F9AC6"}):"")});
@@ -569,8 +653,92 @@ function drawBear(){
  $("#bear-svg").innerHTML=o;
 }
 const tg=(id,fn)=>$(id).addEventListener("click",e=>{const v=fn();e.currentTarget.setAttribute("aria-pressed",v);drawBear()});
-tg("#bear-sk",()=>SKETCH=!SKETCH);tg("#bear-ln",()=>LINES=!LINES);
+tg("#bear-sk",()=>SKETCH=!SKETCH);tg("#bear-ln",()=>LINES=!LINES);tg("#bear-dso",()=>DSO=!DSO);tg("#bear-nb",()=>NB=!NB);
 drawBear();
+
+/* ---------- Orion and its neighbourhood (added) ---------- */
+let OLN=true,ODSO=true,OGD=true,ONB=true;
+const neb=(id,c1,c2)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c1}" stop-opacity=".95"/><stop offset=".45" stop-color="${c2}" stop-opacity=".55"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient>`;
+const ecl=lam=>{const e=23.4393*D,l=lam*D;return[(Math.atan2(Math.sin(l)*Math.cos(e),Math.cos(l))/D+360)%360,Math.asin(Math.sin(e)*Math.sin(l))/D]};
+const clus=(q,r)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r}" fill="none" stroke="#FFD166" stroke-width="1.3" stroke-dasharray="2 3"/>`;
+function drawOrion(){
+ const p=gno(86,2),S=700,W=1000,H=700,P=(ra,de)=>{const q=p(ra,de);return q?[W/2-S*q[0],H/2-S*q[1]]:null},inside=q=>q&&q[0]>-20&&q[0]<W+20&&q[1]>-20&&q[1]<H+20;
+ let o=`<defs>${neb("on1","#FFD3E8","#FF5C9A")}${neb("on2","#BFE0FF","#5C9AFF")}</defs><rect width="${W}" height="${H}" rx="14" fill="#0B1230"/>`;
+ for(let de=-30;de<=40;de+=10){let d="";for(let ra=40;ra<=130;ra+=2){const q=P(ra,de);if(q)d+=(d?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
+ for(let ra=45;ra<=125;ra+=15){let d="";for(let de=-35;de<=45;de+=2){const q=P(ra,de);if(q)d+=(d?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
+ if(OGD){let d="";for(let ra=40;ra<=130;ra+=2){const q=P(ra,0);d+=(d?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${d}" fill="none" stroke="#8BE28B" stroke-width="1.3" stroke-dasharray="3 6" opacity=".8"/>`;
+  let e="";for(let l=40;l<=130;l+=2){const[r,dd]=ecl(l),q=P(r,dd);if(q)e+=(e?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}o+=`<path d="${e}" fill="none" stroke="#FFD166" stroke-width="1.4" stroke-dasharray="8 5" opacity=".75"/>`;
+  const q1=P(58,0);o+=txt(990,q1[1]-6,"खगोलीय विषुववृत्त · celestial equator",{a:"end",s:12,c:"#8BE28B"});
+  const[er,ed]=ecl(116),q2=P(er,ed);o+=txt(q2[0]+4,q2[1]-8,"क्रांतिवृत्त · ecliptic: path of the Sun, Moon and planets",{s:12,c:"#FFD166"});}
+ if(OLN){let d="";SK.lines.forEach(([r1,d1,r2,d2])=>{const a=P(r1,d1),b=P(r2,d2);if(inside(a)&&inside(b))d+=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`});o+=`<path d="${d}" stroke="#5D78C8" stroke-width="1.2" fill="none" opacity=".6"/>`}
+ if(ODSO){
+  // Barnard's Loop (approximate)
+  const bl=[[88.6,4.2],[89.5,2],[89.9,-1],[89.6,-4],[88.6,-8],[86.8,-11],[84.6,-12.6]].map(([r,d])=>P(r,d));o+=`<path d="${smooth(bl,false)}" fill="none" stroke="#FF5C9A" stroke-width="5" opacity=".28"/>`;
+  {const q=bl[2];o+=txt(q[0]-10,q[1]-2,"Barnard's Loop (photos only)",{a:"end",s:11,c:"#FF9DC4",i:1})}
+  const zr=[[82.0,-0.1],[87.2,-0.1],[87.2,-6.1],[82.0,-6.1]].map(([r,d])=>P(r,d));o+=`<path d="M${zr.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L")}Z" fill="none" stroke="#E8ECFF" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>`;
+  const m42=P(83.822,-5.391);o+=`<ellipse cx="${m42[0].toFixed(1)}" cy="${m42[1].toFixed(1)}" rx="11" ry="9" fill="url(#on1)"/>`;
+  const m78=P(86.65,0.05);o+=`<circle cx="${m78[0].toFixed(1)}" cy="${m78[1].toFixed(1)}" r="5" fill="url(#on2)"/>`+txt(m78[0]-8,m78[1]-6,"M78",{a:"end",s:11.5,c:"#BFE0FF"});
+  const ros=P(97.98,4.94);o+=`<circle cx="${ros[0].toFixed(1)}" cy="${ros[1].toFixed(1)}" r="12" fill="url(#on1)" opacity=".8"/>`+clus(ros,6)+txt(ros[0]+15,ros[1]+4,"Rosette Nebula",{s:11.5,c:"#FF9DC4"});
+  const cone=P(100.24,9.9);o+=`<circle cx="${cone[0].toFixed(1)}" cy="${cone[1].toFixed(1)}" r="7" fill="url(#on1)" opacity=".7"/>`+clus(cone,5)+txt(cone[0],cone[1]-12,"NGC 2264 · Cone, Christmas Tree",{a:"middle",s:11.5,c:"#FF9DC4"});
+  const wh=P(76.5,-7.2);o+=`<ellipse cx="${wh[0].toFixed(1)}" cy="${wh[1].toFixed(1)}" rx="5" ry="12" transform="rotate(-25 ${wh[0].toFixed(1)} ${wh[1].toFixed(1)})" fill="url(#on2)" opacity=".7"/>`+txt(wh[0]+10,wh[1]-10,"Witch Head (photos)",{s:11,c:"#BFE0FF",i:1});
+  const m1=P(83.633,22.015);o+=`<ellipse cx="${m1[0].toFixed(1)}" cy="${m1[1].toFixed(1)}" rx="5" ry="3.5" fill="url(#on1)"/>`+txt(m1[0]+9,m1[1]+4,"M1 · Crab Nebula",{s:11.5,c:"#FF9DC4"});
+  const ple=P(56.75,24.12);o+=clus(ple,17)+txt(ple[0],ple[1]+31,"कृत्तिका · Pleiades (M45)",{a:"middle",s:12.5,c:"#FFD166",w:600});
+  const hy=P(66.75,15.87);o+=clus(hy,26)+txt(hy[0]+30,hy[1]+26,"Hyades",{s:11.5,c:"#FFD166"});
+  const m35=P(92.25,24.33);o+=clus(m35,6)+txt(m35[0]+10,m35[1]+4,"M35",{s:11.5,c:"#FFD166"});
+  const m41=P(101.5,-20.73);o+=clus(m41,7)+txt(m41[0]+11,m41[1]+4,"M41",{s:11.5,c:"#FFD166"});
+  const m50=P(105.7,-8.33);o+=clus(m50,5)+txt(m50[0]+9,m50[1]+4,"M50",{s:11.5,c:"#FFD166"});
+  const cr=P(83.784,9.934);o+=clus(cr,14);
+ }
+ SK.stars.forEach(([ra,de,m,bv])=>{const q=P(ra,de);if(!inside(q))return;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(1.2,(5.2-m)*1.25).toFixed(2)}" fill="${col(bv)}"/>`});
+ if(ODSO){const m42=P(83.822,-5.391);o+=txt(m42[0]-14,m42[1]+5,"M42 · Orion Nebula",{a:"end",s:12.5,c:"#FF9DC4",w:600})}
+ // star names
+ const NM=[["आर्द्रा","Betelgeuse",88.793,7.407,-12,4,"end"],["","Bellatrix",81.283,6.35,12,4,"start"],["मृगशीर्ष","Meissa",83.784,9.934,0,-20,"middle"],["राजन्य","Rigel",78.635,-8.202,12,6,"start"],["","Saiph",86.939,-9.67,-12,6,"end"],["","Mintaka",83.0,-0.3,12,0,"start"],["","Alnilam",84.053,-1.2,12,6,"start"],["","Alnitak",85.19,-1.94,-12,8,"end"],
+  ["रोहिणी","Aldebaran",68.98,16.509,-14,6,"end"],["व्याध","Sirius",101.287,-16.716,-14,5,"end"],["","Procyon",114.826,5.225,0,20,"middle"],["","Mirzam",95.675,-17.956,10,12,"start"],["","Alhena",99.428,16.399,10,4,"start"],["","Gomeisa",111.788,8.289,0,-10,"middle"],["","Arneb",83.183,-17.822,10,4,"start"],["","ζ Tau",84.411,21.143,-10,-4,"end"]];
+ NM.forEach(([mr,en,ra,de,dx,dy,a])=>{const q=P(ra,de);if(!inside(q))return;const big=mr!=="";o+=txt(q[0]+dx,q[1]+dy,mr?`${mr} · ${en}`:en,{a,s:big?13.5:11.5,w:big?700:400,c:big?"#FFD166":"#D5DCF5"})});
+ {const a=P(85.19,-1.94),b=P(83.0,-0.3);o+=txt((a[0]+b[0])/2+40,(a[1]+b[1])/2-26,"त्रिकांड · Orion's Belt",{a:"middle",s:12,c:"#7CF0D0",w:600})}
+ if(ONB){[["मृग · Orion",660,330,"start"],["वृषभ · Taurus",760,105],["मिथुन · Gemini",215,95],["बृहल्लुब्धक · Canis Major",200,655],["Canis Minor",120,240],["Monoceros · unicorn",210,420],["Lepus · hare",470,652],["Eridanus · river",780,580],["↑ सारथी · Auriga",470,20],["↖ Castor, Pollux",24,30,"start"]].forEach(([t,x,y,a])=>{o+=txt(x,y,t,{a:a||"middle",s:13,c:"#8FA2E0",i:1})})}
+ o+=txt(24,686,"E ←",{s:12,c:"#7F8BB8"})+txt(976,686,"→ W",{s:12,c:"#7F8BB8",a:"end"});
+ $("#ori-svg").innerHTML=o;
+}
+function drawOrionZoom(){
+ const p=gno(84.55,-3.1),S=6000,W=1000,H=620,P=(ra,de)=>{const q=p(ra,de);return[W/2-S*q[0],H/2-S*q[1]]},Q=q=>q[0].toFixed(1)+" "+q[1].toFixed(1),deg=S*D;
+ let o=`<defs>${neb("z1","#FFE9F2","#FF4F8B")}${neb("z2","#D6ECFF","#4F8BFF")}${neb("z3","#FFE3B0","#FF7A2F")}<linearGradient id="zic" x1="0" x2="1"><stop offset="0" stop-color="#FF4F6B" stop-opacity="0"/><stop offset=".35" stop-color="#FF4F6B" stop-opacity=".55"/><stop offset="1" stop-color="#FF4F6B" stop-opacity=".15"/></linearGradient></defs><rect width="${W}" height="${H}" rx="14" fill="#0B1230"/>`;
+ // IC 434 glow, the dark cloud to its east, and the Horsehead (simplified)
+ o=o.replace("</defs>",`<filter id="zb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter><filter id="zb2"><feGaussianBlur stdDeviation="2"/></filter></defs>`);
+ const i1=P(85.22,-2.0),i2=P(85.3,-3.5),j2=P(85.02,-3.5),j1=P(84.98,-2.0);o+=`<path d="M${Q(i1)}L${Q(i2)}L${Q(j2)}L${Q(j1)}Z" fill="#E8456A" opacity=".75" filter="url(#zb)"/>`;
+ const c1=P(85.75,-2.0),c2=P(85.75,-3.6),c3=P(85.3,-3.6),c4=P(85.24,-2.0);o+=`<path d="M${Q(c1)}L${Q(c2)}L${Q(c3)}L${Q(c4)}Z" fill="#03050F" opacity=".85" filter="url(#zb)"/>`;
+ const hh=P(85.262,-2.46);o+=`<g transform="translate(${Q(hh).replace(" ",",")}) scale(-1.7,1.7)" filter="url(#zb2)"><path d="M14 28 L12 8 C12 2 8 -4 2 -8 C-2 -10 -6 -14 -10 -14 C-14 -13 -17 -10 -18 -6 C-19 -3 -16 -1 -12 0 C-8 1 -6 4 -6 8 L-6 28 Z" fill="#05081A"/></g>`;
+ const fl=P(85.42,-1.9);o+=`<circle cx="${fl[0].toFixed(1)}" cy="${fl[1].toFixed(1)}" r="20" fill="url(#z3)"/><path d="M${fl[0]-6} ${fl[1]-16} q4 14 -2 30 M${fl[0]+4} ${fl[1]-12} q-3 10 3 22" stroke="#2A160C" stroke-width="3" fill="none" opacity=".8"/>`;
+ const n23=P(85.37,-2.25);o+=`<circle cx="${n23[0].toFixed(1)}" cy="${n23[1].toFixed(1)}" r="8" fill="url(#z2)"/>`;
+ const rm=P(83.85,-4.85);o+=`<ellipse cx="${rm[0].toFixed(1)}" cy="${rm[1].toFixed(1)}" rx="26" ry="20" fill="url(#z2)" opacity=".85"/>`;
+ const m42=P(83.822,-5.391);o+=`<ellipse cx="${m42[0].toFixed(1)}" cy="${m42[1].toFixed(1)}" rx="52" ry="44" fill="url(#z1)"/>`;
+ const m43=P(83.879,-5.267);o+=`<circle cx="${m43[0].toFixed(1)}" cy="${m43[1].toFixed(1)}" r="10" fill="url(#z1)"/>`;
+ const n81=P(83.787,-4.43);o+=clus(n81,16);
+ // stars, including fainter ones for this view
+ const ZS=[[83.0,-0.3,2.25,-0.2],[84.053,-1.2,1.69,-0.2],[85.19,-1.94,1.74,-0.2],[84.686,-2.6,3.8,-0.3],[83.858,-5.91,2.77,-0.2],[83.846,-4.838,4.6,-0.1],[83.845,-5.416,5.0,-0.1],[83.818,-5.39,5.1,0],[83.705,-4.43,5.7,0],[85.21,-2.6,5,0],[84.411,-0.7,6,0]];
+ const seen=new Set();SK.stars.forEach(([ra,de,m,bv])=>{const q=p(ra,de);if(!q)return;const x=W/2-S*q[0],y=H/2-S*q[1];if(x<0||x>W||y<0||y>H)return;seen.add(ra.toFixed(1));o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(1.6,(5.2-m)*2.6).toFixed(2)}" fill="${col(bv)}"/>`});
+ ZS.forEach(([ra,de,m,bv])=>{if(m<4.6&&seen.has(ra.toFixed(1)))return;const q=P(ra,de);o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(1.6,(5.2-m)*2.6).toFixed(2)}" fill="${col(bv)}"/>`});
+ const tz=P(83.818,-5.39);o+=`<circle cx="${tz[0].toFixed(1)}" cy="${tz[1].toFixed(1)}" r="6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>`;
+ // labels with leader lines
+ const lab=(q,x,y,t1,t2,c,a="start")=>{let s=`<line x1="${q[0].toFixed(1)}" y1="${q[1].toFixed(1)}" x2="${x}" y2="${y-4}" stroke="${c}" stroke-width="1" opacity=".6"/>`+txt(x+(a==="start"?4:-4),y,t1,{a,s:13,w:700,c});if(t2)t2.split("|").forEach((l,i)=>{s+=txt(x+(a==="start"?4:-4),y+16+i*15,l,{a,s:11.5,c:"#C9D3F2"})});return s};
+ o+=lab(P(83.0,-0.3),720,30,"Mintaka","western belt star, almost on the equator","#E2E7FA");
+ o+=lab(P(84.053,-1.2),720,110,"Alnilam","the middle belt star, a blue supergiant","#E2E7FA");
+ o+=lab(P(85.19,-1.94),250,60,"Alnitak","the eastern belt star; the Flame touches it","#E2E7FA","end");
+ o+=lab(fl,250,140,"Flame Nebula · NGC 2024","glowing gas crossed by dark dust lanes","#FFB86B","end");
+ o+=lab(hh,250,230,"Horsehead · Barnard 33","dark dust cloud in front of the|glowing red strip IC 434","#FF8FA8","end");
+ o+=lab(n23,250,330,"NGC 2023","a small blue reflection nebula","#9CC8FF","end");
+ o+=lab(P(84.686,-2.6),250,400,"σ Orionis","a multiple star that lights up IC 434","#E2E7FA","end");
+ o+=lab(n81,720,390,"NGC 1981","a loose star cluster at the top of the sword","#FFD166");
+ o+=lab(rm,720,450,"Running Man · NGC 1977","blue reflection nebula","#9CC8FF");
+ o+=lab(m42,720,515,"M42 · Orion Nebula","1,350 light years away; the Trapezium,|four young stars in the white circle, light it","#FF9DC4");
+ o+=lab(P(83.858,-5.91),720,592,"Hatysa · ι Orionis","the bright star at the tip of the sword","#E2E7FA");
+ // scale bar
+ o+=`<line x1="40" y1="${H-24}" x2="${(40+deg).toFixed(1)}" y2="${H-24}" stroke="#C9D3F2" stroke-width="2"/><line x1="40" y1="${H-30}" x2="40" y2="${H-18}" stroke="#C9D3F2"/><line x1="${(40+deg).toFixed(1)}" y1="${H-30}" x2="${(40+deg).toFixed(1)}" y2="${H-18}" stroke="#C9D3F2"/>`+txt(40,H-32,"1° = two full Moons side by side",{s:11.5,c:"#C9D3F2"});
+ $("#oriz-svg").innerHTML=o;
+}
+const tgo=(id,fn)=>$(id).addEventListener("click",e=>{const v=fn();e.currentTarget.setAttribute("aria-pressed",v);drawOrion()});
+tgo("#ori-ln",()=>OLN=!OLN);tgo("#ori-dso",()=>ODSO=!ODSO);tgo("#ori-gd",()=>OGD=!OGD);tgo("#ori-nb",()=>ONB=!ONB);
+drawOrion();drawOrionZoom();
 
 /* ---------- asterisms ---------- */
 // stars: [Marathi or "", English, RA, Dec, mag]; lines: index pairs
