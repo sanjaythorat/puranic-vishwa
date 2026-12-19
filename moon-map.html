@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>चंद्राचा नकाशा · Map of the Moon</title>
+<meta name="description" content="An interactive map of the Moon's near side for children: seas, craters, mountains and landing sites including Chandrayaan's Shiv Shakti, Tiranga and Jawahar points; change the phase by tithi and see which part is lit tonight from Pune, with libration and rise and set times. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌔</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html" aria-current="page">चंद्राचा नकाशा · Moon map</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>चंद्राचा नकाशा <small>The Moon up close: a map to study, with the phase and the view for any night from Pune</small></h1>
+<p class="lead">This is a map of the side of the Moon that always faces us: the dark lava plains called seas, the big craters and mountain ranges, and the places where spacecraft and astronauts landed, including India's three Chandrayaan points. Move the slider to change the phase and see how sunlight creeps across the map from amavasya to purnima and back. The <b>Today</b> button shows exactly which part is lit tonight, how the Moon is tipped (libration), and when it rises and sets in Pune.</p>
+<ul class="toc"><li><a href="#map">Map</a></li><li><a href="#list">What to look for</a></li><li><a href="#oneface">Why we see one face</a></li><li><a href="#india">शशांक and Chandrayaan</a></li><li><a href="#photos">Photographs</a></li></ul>
+
+<h2 class="sec" id="map">नकाशा आणि कला <span>The map, its phase and today's view</span></h2>
+<div class="mm">
+ <div class="mm-map">
+  <div class="ctl">
+   <button class="btn" id="now">🌙 Today, now</button>
+   <label>Date <input type="date" id="d-date"></label><label>Time (IST) <input type="time" id="d-time"></label>
+  </div>
+  <div class="ctl phase">
+   <label for="ph" class="ph-l">Phase (tithi)</label><input type="range" id="ph" min="0" max="359" step="1" value="90" aria-describedby="ph-out"><output id="ph-out"></output>
+   <div class="qp"><button class="btn sm" data-ph="0">अमावास्या</button><button class="btn sm" data-ph="45">Crescent</button><button class="btn sm" data-ph="90">शुक्ल अष्टमी · first quarter</button><button class="btn sm" data-ph="180">पौर्णिमा</button><button class="btn sm" data-ph="270">कृष्ण अष्टमी · last quarter</button></div>
+  </div>
+  <div class="fig moonfig"><svg id="moon" viewBox="0 0 800 800" role="img" aria-label="Map of the near side of the Moon with seas, craters, mountains and landing sites, shaded for the chosen phase"></svg>
+   <div class="zoom"><button class="btn sm" id="z-in" aria-label="Zoom in">＋</button><button class="btn sm" id="z-out" aria-label="Zoom out">－</button><button class="btn sm" id="z-0" aria-label="Show the whole Moon">Fit</button></div></div>
+  <div class="ctl" id="views"><span class="ctl-l">View as:</span><button class="btn sm" data-v="eye" aria-pressed="true">North up · eyes and binoculars</button><button class="btn sm" data-v="scope" aria-pressed="false">Upside down · telescope</button><button class="btn sm" data-v="diag" aria-pressed="false">Mirrored · telescope with diagonal</button><button class="btn sm" data-v="sky" aria-pressed="false">Tilted as in Pune's sky</button></div>
+  <div class="ctl" id="layers"><span class="ctl-l">Show:</span><button class="btn sm" data-l="maria" aria-pressed="true">Seas</button><button class="btn sm" data-l="craters" aria-pressed="true">Craters</button><button class="btn sm" data-l="mountains" aria-pressed="true">Mountains</button><button class="btn sm" data-l="sites" aria-pressed="true">Landing sites</button><button class="btn sm" data-l="term" aria-pressed="true">Sunrise/sunset line</button><button class="btn sm" data-l="grid" aria-pressed="false">Latitude and longitude</button><button class="btn sm" data-l="night" aria-pressed="true">Map on the night side</button></div>
+  <p class="figcap">Drag to move and scroll or pinch to zoom; more names appear as you zoom in. The dashed orange line is the <b>terminator</b>, where the Sun is rising (waxing Moon) or setting (waning Moon) on the Moon. The night side is shaded but kept faintly visible so you can still study it; turn off “Map on the night side” for the real look. Orange diamonds are India's landing points; blue ones are other countries'. In the north-up view the Moon looks the way books and photos show it: Mare Crisium on the right. The E and W on the little compass are directions on the Moon's own map; in our sky the Mare Crisium side actually faces west, towards the setting Sun.</p>
+ </div>
+ <aside class="mm-side">
+  <div class="card" id="info"></div>
+  <div class="card"><h3>टिपण्यासारखे आज <small>Good to look at on this night</small></h3><div id="tonight"></div></div>
+  <div class="card" id="card"></div>
+ </aside>
+</div>
+
+<h2 class="sec" id="list">काय पहावे <span>What to look for, and on which tithi</span></h2>
+<p class="sub">A crater looks flat under a high Sun. It stands out best a day or two after sunrise reaches it, when its walls throw long shadows, and again just before sunset in the waning half. Each row gives the tithi when that happens. A waxing Moon is in the evening sky; a waning Moon is up before dawn. Tap a name to find it on the map.</p>
+<div class="tbl" id="olist"></div>
+<div class="grid tips">
+ <div class="card"><h3>Week 1: the seas with your eyes</h3><p>On the evenings from Shukla Chaturthi to Purnima, draw the dark patches you see. By Purnima you should be able to name Crisium, Tranquillitatis, Serenitatis, Imbrium and Procellarum.</p></div>
+ <div class="card"><h3>Week 2: the moving shadow line</h3><p>With binoculars on a tripod, watch the terminator for five evenings in a row. Each night it moves about 12° of lunar longitude, roughly 370 km, and new craters are born out of the dark.</p></div>
+ <div class="card"><h3>Purnima: rays</h3><p>At full moon, look for the bright streaks of Tycho near the bottom. They are splashes of fresh rock thrown out by the impact; they hide again when shadows return.</p></div>
+</div>
+
+<h2 class="sec" id="oneface">एकच बाजू का? <span>Why we always see the same face, and the 59% we can see</span></h2>
+<div class="grid">
+ <div class="card"><h3>Locked to the Earth</h3><p>The Moon turns once on its axis in the same time it takes to go round the Earth, about 27.3 days. Earth's gravity slowed its spin long ago until the two matched, so one face always points at us. The far side is not dark: it gets sunlight at our amavasya.</p></div>
+ <div class="card"><h3>Libration: the slow nod</h3><p>The Moon's orbit is an oval, so it moves faster when it is close and slower when it is far, while its spin stays steady. It therefore seems to rock left and right by up to about 8°. Its axis is also tilted to its orbit, so it nods up and down by about 7°. Over the months we see about <b>59%</b> of its surface, not 50%. The Today view shows this tilt for the chosen date.</p></div>
+ <div class="card"><h3>Why the tithi matches the shape</h3><p>A tithi is the time the Moon takes to move 12° ahead of the Sun. At 90° (Shukla Ashtami) we see half the lit side: first quarter. At 180° the whole face is lit: Purnima. The <a href="moon-eclipses.html">Moon and eclipses</a> page shows the orbit itself, and <a href="months.html">Hindu months</a> explains how the tithis make the calendar.</p></div>
+</div>
+<figure class="libfig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Lunar_libration_with_phase_Oct_2007.gif/500px-Lunar_libration_with_phase_Oct_2007.gif" alt="Animation of one month of the Moon's phases and libration, showing it rocking and nodding"><figcaption>One month of phases and libration, October 2007: watch Mare Crisium on the right edge swing in and out.</figcaption></figure>
+
+<h2 class="sec" id="india">शशांक आणि चांद्रयान <span>The hare in the Moon, and India on the Moon</span></h2>
+<div class="grid">
+ <div class="card"><h3>शशांक · “marked with a hare”</h3><p>Sanskrit names of the Moon like <b>शशांक</b>, <b>शशी</b> and <b>शशधर</b> mean “the one that carries a hare”: in India the dark seas are seen as a hare (ससा), not a man's face. The Jataka story tells how the hare offered itself as food and was drawn on the Moon to be remembered. Look at a Purnima moon: Fecunditatis and Nectaris make the long ears on the right, Tranquillitatis the head. Another name, <b>मृगांक</b>, sees a deer in the same marks.</p></div>
+ <div class="card"><h3>Chandrayaan-1 · 2008</h3><p>India's first Moon mission. Its Moon Impact Probe was dropped near the south pole on 14 November, Nehru's birthday; the spot is called <b>Jawahar Point</b>. The mission helped discover water on the Moon.</p></div>
+ <div class="card"><h3>Chandrayaan-2 · 2019</h3><p>The orbiter went on mapping the Moon for years and later photographed Chandrayaan-3 on the ground. The Vikram lander came down hard; the spot was named <b>Tiranga Point</b> in 2023.</p></div>
+ <div class="card"><h3>Chandrayaan-3 · 2023</h3><p>On 23 August 2023 at 6:03 pm IST, Vikram landed softly at about 69° south, the first landing near the Moon's south pole. The site is <b>Statio Shiv Shakti</b> (Shiv Shakti Point). It lies close to the bottom edge of the disc, so it is best placed when libration tips the south pole towards us.</p></div>
+</div>
+
+<h2 class="sec" id="photos">छायाचित्रे <span>Photographs to compare with the map</span></h2>
+<div class="grid photos">
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/500px-FullMoon2010.jpg" alt="Full Moon, north up"></div><figcaption>Full Moon, north up, as in the map's first view. Find Tycho's rays at the bottom.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/First_quarter_moon.jpg/500px-First_quarter_moon.jpg" alt="First quarter Moon with craters along the terminator"></div><figcaption>First quarter: craters along the terminator look deep because of their long shadows.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/The_crescent_Moon_and_earthshine.jpg/500px-The_crescent_Moon_and_earthshine.jpg" alt="Thin crescent Moon with earthshine on the dark part"></div><figcaption>Earthshine: sunlight bounced off the Earth faintly lights the Moon's night side.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/LRO_Tycho_Central_Peak_0.25.jpg/500px-LRO_Tycho_Central_Peak_0.25.jpg" alt="Tycho crater's central peak seen at a low angle by Lunar Reconnaissance Orbiter"></div><figcaption>Inside Tycho: its central peak rises about 2 km above the floor.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Image_of_Chandrayaan-3_Lander_captured_by_OHRC_camera_aboard_Chandrayaan-2_Orbiter.webp/500px-Image_of_Chandrayaan-3_Lander_captured_by_OHRC_camera_aboard_Chandrayaan-2_Orbiter.webp.png" alt="Chandrayaan-3 Vikram lander at Shiv Shakti Point photographed from orbit by Chandrayaan-2"></div><figcaption>Vikram at Shiv Shakti Point, photographed from orbit by Chandrayaan-2.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chandrayaan-3_%E2%80%93_Image_of_Vikram_lander_on_lunar_surface_taken_by_Pragyan_rover_at_0735_IST%2C_30_August_2023_%28taken_using_rover_navigation_camera_or_Navcam%29.webp/500px-thumbnail.webp" alt="Vikram lander on the Moon photographed by the Pragyan rover"></div><figcaption>Vikram seen by the Pragyan rover on 30 August 2023.</figcaption></figure>
+ <figure class="card"><div class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Apollo11-LRO-March2012.jpg/500px-Apollo11-LRO-March2012.jpg" alt="Apollo 11 landing site seen from orbit with the lander and footpaths"></div><figcaption>Apollo 11's landing site from orbit: the lander's base and the astronauts' footpaths.</figcaption></figure>
+</div>
+<ul class="credits">
+ <li><a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">Full Moon</a>: Gregory H. Revera, CC BY-SA 3.0</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:First_quarter_moon.jpg">First quarter</a>: Astrobond, CC BY-SA 4.0</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:The_crescent_Moon_and_earthshine.jpg">Earthshine</a>: ESO/B. Tafreshi (twanight.org), CC BY 4.0</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:LRO_Tycho_Central_Peak_0.25.jpg">Tycho</a>: NASA/GSFC/Arizona State University, public domain</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:Image_of_Chandrayaan-3_Lander_captured_by_OHRC_camera_aboard_Chandrayaan-2_Orbiter.webp">Vikram from orbit</a> and <a href="https://commons.wikimedia.org/wiki/File:Chandrayaan-3_%E2%80%93_Image_of_Vikram_lander_on_lunar_surface_taken_by_Pragyan_rover_at_0735_IST,_30_August_2023_(taken_using_rover_navigation_camera_or_Navcam).webp">Vikram from Pragyan</a>: ISRO, Government Open Data License – India</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:Apollo11-LRO-March2012.jpg">Apollo 11 site</a>: NASA/GSFC/Arizona State University, public domain</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:Lunar_libration_with_phase_Oct_2007.gif">Libration animation</a>: Tomruen (NASA data), public domain</li>
+</ul>
+<p class="notes">The map is drawn from the Moon's official feature coordinates (IAU), with the seas simplified to soft outlines; it is a guide for finding things, not a photograph. Phase, libration, position angle and rise and set times are computed in your browser with Astronomy Engine (Don Cross, MIT licence) for Pune (18.52° N, 73.86° E). Lunar east and west follow the modern rule: Mare Crisium is on the east side.</p>
+</main>
+
+<script src="lib/astronomy.min.js"></script>
+<script>
+{
+/* ---------- Moon features: selenographic latitude (+N), longitude (+E, towards Mare Crisium), diameter in km ---------- */
+/* Seas: label position, then circles [lat, lon, radius in degrees] whose union gives the rough outline */
+const MARIA=[
+ ["procellarum","Oceanus Procellarum","वादळांचा महासागर","Ocean of Storms",18,-57,[[12,-48,10],[22,-55,10],[32,-58,8],[2,-50,9],[-8,-44,6],[-12,-49,5],[42,-62,7],[50,-56,5],[30,-45,6],[15,-62,8],[5,-62,6],[-3,-58,5],[24,-46,5],[36,-36,7],[26,-36,6],[5,-39,6],[15,-35,5],[-8,-32,5],[-15,-31,4],[-2,-40,5]],1,"The biggest dark plain, about 2,500 km across. Apollo 12 landed in it."],
+ ["imbrium","Mare Imbrium","पावसांचा सागर","Sea of Showers",34,-17,[[33,-17,15.5],[39,-24,8],[26,-10,7],[28,-26,7],[40,-12,7],[37,-5,6]],1,"A huge round basin, 1,150 km wide, blasted by an impact 3.9 billion years ago and later flooded by lava. The Apennine, Carpathian and Alps mountains are its rim."],
+ ["serenitatis","Mare Serenitatis","प्रसन्नतेचा सागर","Sea of Serenity",28,17.5,[[28,17.5,9.5],[25,14,6]],1,"A round sea, 670 km wide. Apollo 17 landed on its eastern shore."],
+ ["tranquillitatis","Mare Tranquillitatis","शांतीचा सागर","Sea of Tranquillity",8.5,31,[[8,30,9],[13,23,5.5],[3,35,6],[11,37,5],[-2,28,4],[5,21,4],[20,22,4],[-3,42,4],[-6,27,3]],1,"Where Apollo 11 landed in 1969: the first human footsteps on the Moon."],
+ ["crisium","Mare Crisium","संकटांचा सागर","Sea of Crises",17,59,[[17,59,7.5],[17,63,5.5]],1,"A dark oval near the eastern edge, easy to see with the eye. It looks stretched north–south only because we see it at a slant."],
+ ["fecunditatis","Mare Fecunditatis","सुपीकतेचा सागर","Sea of Fertility",-7,52,[[-7,52,7.5],[-14,50,5],[-2,56,5],[-4,47,5]],1,"Long sea in the east; the craters Messier and Messier A sit in it."],
+ ["nectaris","Mare Nectaris","अमृताचा सागर","Sea of Nectar",-15,35,[[-15,35,5.5]],2,"A small round sea with the great craters Theophilus, Cyrillus and Catharina on its western shore."],
+ ["nubium","Mare Nubium","ढगांचा सागर","Sea of Clouds",-21,-16,[[-20,-15,9],[-25,-20,6],[-15,-11,5],[-18,-22,5]],1,"Holds Rupes Recta, the Straight Wall, best seen around Shukla Ashtami–Navami."],
+ ["humorum","Mare Humorum","ओलाव्याचा सागर","Sea of Moisture",-24.5,-38.5,[[-24.5,-38.5,6.2]],2,"A neat round sea in the south-west with the crater Gassendi on its northern shore."],
+ ["frigoris","Mare Frigoris","थंडीचा सागर","Sea of Cold",57,0,[[56,-38,3.5],[56,-28,4],[56,-18,4],[56,-6,4],[57,6,4],[57,17,4],[58,27,3.5],[58,37,3.5],[53,-48,3.5]],2,"A long thin sea stretched across the north, above Plato."],
+ ["vaporum","Mare Vaporum","वाफेचा सागर","Sea of Vapours",13.3,3.6,[[13.3,3.6,4]],3,"Small sea just south of the Apennine mountains."],
+ ["cognitum","Mare Cognitum","ज्ञात सागर","Sea that has become Known",-10,-23,[[-10,-23,5.5]],3,"Named after the first close-up photos from Ranger 7 in 1964; Apollo 14 landed nearby."],
+ ["insularum","Mare Insularum","बेटांचा सागर","Sea of Islands",7,-30,[[7,-30,7],[12,-20,4],[3,-24,5]],3,"Around the bright crater Kepler."],
+ ["iridum","Sinus Iridum","इंद्रधनुष्याचा उपसागर","Bay of Rainbows",44.5,-31.5,[[44.5,-31.5,5]],2,"A half-circle bay on Imbrium's edge. Near Shukla Ekadashi its mountain rim catches sunlight while the bay is still dark: the 'jewelled handle'."],
+ ["medii","Sinus Medii","मधला उपसागर","Central Bay",2.4,1,[[2.4,1,4.5]],3,"The middle of the Moon's face: 0° latitude, 0° longitude."],
+ ["aestuum","Sinus Aestuum","खळखळत्या पाण्याचा उपसागर","Seething Bay",11,-8.5,[[11,-8.5,4]],3,""],
+ ["somniorum","Lacus Somniorum","स्वप्नांचे तळे","Lake of Dreams",37,29,[[37,29,5],[45,27,2.7]],3,""],
+ ["epidemiarum","Palus Epidemiarum","रोगराईची दलदल","Marsh of Epidemics",-32,-28,[[-32,-28,3.5]],3,""],
+ ["roris","Sinus Roris","दवाचा उपसागर","Bay of Dew",54,-56,[[54,-56,5],[51,-45,4]],3,""],
+ ["undarum","Mare Undarum","लाटांचा सागर","Sea of Waves",7,68.5,[[7,68.5,3.5],[1,65,2.5]],3,""],
+ ["smythii","Mare Smythii","स्मिथ सागर","Smyth's Sea",1.5,87,[[1.5,87,5.5]],3,"On the eastern edge: visible only when libration tips it towards us."],
+ ["marginis","Mare Marginis","किनाऱ्याचा सागर","Sea of the Edge",13,86,[[13,86,5]],3,"Right on the eastern edge."],
+ ["australe","Mare Australe","दक्षिणी सागर","Southern Sea",-40,90,[[-40,93,8],[-48,85,5]],3,"On the south-eastern edge."],
+ ["humboldtianum","Mare Humboldtianum","हम्बोल्ट सागर","Humboldt's Sea",57,81,[[57,81,4]],3,"On the north-eastern edge."],
+ ["orientale","Mare Orientale","पूर्व सागर","Eastern Sea",-19,-93,[[-19,-93,5]],3,"A giant bull's-eye basin just beyond the western edge; libration sometimes shows its rim. Named 'eastern' before astronomers swapped east and west on Moon maps."]
+];
+/* craters: [id, name, lat, lon, diameter km, priority, kind, note]  kind: b = bright/rays, d = dark floor */
+const CRATERS=[
+ ["tycho","Tycho",-43.31,-11.36,85,1,"b","A young crater, about 108 million years old. Its bright rays stretch 1,500 km and are best near Purnima."],
+ ["copernicus","Copernicus",9.62,-20.08,96,1,"b","‘Monarch of the Moon’: terraced walls and central peaks. Rays near full moon."],
+ ["kepler","Kepler",8.12,-38.01,31,2,"b","Small, bright, with a splash of rays."],
+ ["aristarchus","Aristarchus",23.73,-47.49,40,1,"b","The brightest spot on the Moon; you can even find it in earthshine."],
+ ["plato","Plato",51.62,-9.38,101,1,"d","A dark, lava-filled floor like a black oval on Imbrium's northern shore."],
+ ["clavius","Clavius",-58.62,-14.73,231,1,"","One of the largest craters on the near side, with a curved chain of smaller craters inside."],
+ ["grimaldi","Grimaldi",-5.2,-68.6,173,2,"d","The darkest patch on the western edge."],
+ ["ptolemaeus","Ptolemaeus",-9.16,-1.84,153,1,"","A flat walled plain near the centre; with Alphonsus and Arzachel it makes a chain of three."],
+ ["alphonsus","Alphonsus",-13.39,-3.18,108,2,"","Ranger 9 crashed here in 1965 after sending close-up pictures."],
+ ["arzachel","Arzachel",-18.26,-1.93,97,2,"",""],
+ ["theophilus","Theophilus",-11.45,26.28,99,1,"","Deep crater with tall central peaks; with Cyrillus and Catharina a striking trio around Shukla Panchami–Shashthi."],
+ ["cyrillus","Cyrillus",-13.2,24.0,98,3,"",""],
+ ["catharina","Catharina",-18.1,23.4,99,3,"",""],
+ ["posidonius","Posidonius",31.88,29.99,95,2,"",""],
+ ["langrenus","Langrenus",-8.86,61.04,132,2,"","Big crater near the eastern edge, striking at Shukla Tritiya–Chaturthi."],
+ ["petavius","Petavius",-25.3,60.4,184,2,"","Has a long crack (rille) running across its floor."],
+ ["archimedes","Archimedes",29.72,-3.99,81,2,"","Flat lava floor in Imbrium; with Aristillus and Autolycus a trio near the Apennines."],
+ ["eratosthenes","Eratosthenes",14.47,-11.32,58,2,"","Gives its name to the ‘Eratosthenian’ age of lunar history."],
+ ["gassendi","Gassendi",-17.55,-39.96,111,2,"",""],
+ ["schickard","Schickard",-44.4,-54.6,206,3,"",""],
+ ["endymion","Endymion",53.6,57.0,123,3,"d",""],
+ ["atlas","Atlas",46.7,44.4,87,3,"",""],
+ ["hercules","Hercules",46.7,39.1,69,3,"",""],
+ ["aristoteles","Aristoteles",50.24,17.32,88,2,"",""],
+ ["eudoxus","Eudoxus",44.27,16.23,67,3,"",""],
+ ["proclus","Proclus",16.1,46.8,28,3,"b","Bright crater with lopsided rays: it was made by a low, slanting impact."],
+ ["hipparchus","Hipparchus",-5.11,5.2,138,3,"",""],
+ ["albategnius","Albategnius",-11.24,4.01,136,3,"",""],
+ ["walter","Walter",-33.0,0.7,128,3,"",""],
+ ["purbach","Purbach",-25.5,-2.3,118,3,"",""],
+ ["maginus","Maginus",-50.5,-6.2,194,3,"",""],
+ ["longomontanus","Longomontanus",-49.6,-21.8,145,3,"",""],
+ ["bailly","Bailly",-66.8,-69.4,301,3,"","Very large but battered and close to the edge."],
+ ["pythagoras","Pythagoras",63.7,-63.0,145,3,"",""],
+ ["messier","Messier and Messier A",-1.9,47.6,11,3,"b","Two tiny craters made by one low, skimming impact; two thin rays point west like a comet's tail."],
+ ["menelaus","Menelaus",16.27,15.95,26,3,"b",""],
+ ["manilius","Manilius",14.45,9.06,38,3,"",""],
+ ["bullialdus","Bullialdus",-20.7,-22.2,61,3,"",""],
+ ["pitatus","Pitatus",-29.8,-13.5,101,3,"",""],
+ ["wargentin","Wargentin",-49.6,-60.2,84,3,"","Filled to the brim with lava, like a raised plateau."],
+ ["cleomedes","Cleomedes",27.7,55.5,125,3,"",""],
+ ["fracastorius","Fracastorius",-21.5,33.0,124,3,"","Its northern wall was melted away by the lava of Mare Nectaris."],
+ ["piccolomini","Piccolomini",-29.7,32.2,88,3,"",""],
+ ["maurolycus","Maurolycus",-41.8,14.0,114,3,"",""],
+ ["stofler","Stöfler",-41.1,6.0,126,3,"",""],
+ ["janssen","Janssen",-45.4,40.3,199,3,"",""],
+ ["riccioli","Riccioli",-3.0,-74.6,139,3,"d",""],
+ ["hevelius","Hevelius",2.2,-67.6,115,3,"",""],
+ ["manzinus","Manzinus",-67.7,26.8,98,3,"","Chandrayaan-3 landed between Manzinus C and Simpelius N."],
+ ["simpelius","Simpelius",-73.0,15.2,70,3,"",""],
+ ["shackleton","Shackleton",-89.67,129.78,21,3,"","Right at the south pole; its floor never sees the Sun. Chandrayaan-1's probe hit its rim."]
+];
+/* mountains and valleys: [id, name, points [lat,lon]..., priority, note] */
+const RANGES=[
+ ["apenninus","Montes Apenninus",[[14,-10],[16.5,-7.5],[19,-4.5],[21.5,-1.5],[24,1.5],[26.5,4]],1,"The Moon's grandest range, 600 km long, with peaks up to 5 km. Apollo 15 landed at its foot."],
+ ["caucasus","Montes Caucasus",[[32,8.5],[35,9.5],[38.5,10],[42,10]],2,""],
+ ["alpes","Montes Alpes",[[42,-6],[44.5,-3],[46.5,0],[49,3]],2,"Cut by Vallis Alpes, a straight valley 166 km long."],
+ ["carpatus","Montes Carpatus",[[13.5,-32],[14.5,-26],[14.5,-20],[15.5,-15]],3,""],
+ ["jura","Montes Jura",[[39,-37],[43,-38],[47,-34],[48,-28],[46.5,-24]],3,"The curved rim around Sinus Iridum."],
+ ["haemus","Montes Haemus",[[16.5,8],[18.5,11],[20,14]],3,""],
+ ["recta","Rupes Recta (the Straight Wall)",[[-20.6,-7.6],[-23.5,-8.3]],2,"A 110 km long cliff, a fault in the lava. About a day after first quarter it casts a dark shadow line."],
+ ["vallisalpes","Vallis Alpes",[[47.9,1.0],[50.4,6.0]],3,""],
+ ["schroteri","Vallis Schröteri",[[24.5,-48.5],[26.5,-51],[27.5,-53]],3,"A winding valley near Aristarchus, once a lava channel."]
+];
+const PEAKS=[["pico","Mons Pico",45.7,-8.9,3],["piton","Mons Piton",40.6,-1.1,3]];
+/* landing and impact sites: [id, name, lat, lon, year, country, priority, note] */
+const SITES=[
+ ["cy3","Chandrayaan-3 · Statio Shiv Shakti",-69.373,32.319,2023,"in",1,"India's first soft landing (23 Aug 2023), the first anywhere near the south pole. The Pragyan rover drove about 100 m from here."],
+ ["cy2","Chandrayaan-2 · Tiranga Point",-70.881,22.784,2019,"in",2,"Where the Vikram lander of Chandrayaan-2 came down hard in September 2019. ‘No failure is final.’"],
+ ["cy1","Chandrayaan-1 · Jawahar Point",-89.55,-122.93,2008,"in",2,"Chandrayaan-1's Moon Impact Probe hit near Shackleton crater on 14 Nov 2008; the Chandrayaan-1 mission helped discover water on the Moon. The point is at the very south pole, right on the edge of the disc."],
+ ["a11","Apollo 11",0.674,23.473,1969,"us",1,"Neil Armstrong and Buzz Aldrin, 20 July 1969: the first people on the Moon."],
+ ["a12","Apollo 12",-3.012,-23.422,1969,"us",3,""],
+ ["a14","Apollo 14",-3.645,-17.471,1971,"us",3,""],
+ ["a15","Apollo 15",26.132,3.634,1971,"us",2,"First lunar rover drive, at the foot of the Apennines beside Hadley Rille."],
+ ["a16","Apollo 16",-8.973,15.5,1972,"us",3,""],
+ ["a17","Apollo 17",20.191,30.772,1972,"us",2,"The last people on the Moon so far (December 1972)."],
+ ["l2","Luna 2",29.1,0.0,1959,"su",3,"The first spacecraft to reach the Moon (it crashed, as planned)."],
+ ["l9","Luna 9",7.08,-64.37,1966,"su",3,"The first soft landing and first photos from the surface."],
+ ["ce3","Chang'e 3",44.12,-19.51,2013,"cn",3,""],
+ ["ce5","Chang'e 5",43.06,-51.92,2020,"cn",3,"Brought 1.7 kg of rock back to Earth."],
+ ["slim","SLIM",-13.32,25.25,2024,"jp",3,"Japan's precision lander, which landed upside down but still worked."]
+];
+
+/* ---------- maths and state ---------- */
+const D=Math.PI/180,$=s=>document.querySelector(s),AE=window.Astronomy;
+const LAT=18.52,LON=73.86,OBS=AE?new AE.Observer(LAT,LON,560):null;
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const TITHI_EN=["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi"];
+const tithiOf=E=>{const i=Math.floor(((E%360)+360)%360/12);return i===14?["पौर्णिमा","Purnima",i]:i===29?["अमावास्या","Amavasya",i]:[(i<15?"शुक्ल ":"कृष्ण ")+TITHI[i%15],(i<15?"Shukla ":"Krishna ")+TITHI_EN[i%15],i]};
+const phaseName=E=>{E=((E%360)+360)%360;return E<7?"New moon":E<83?"Waxing crescent":E<97?"First quarter":E<173?"Waxing gibbous":E<187?"Full moon":E<263?"Waning gibbous":E<277?"Last quarter":E<353?"Waning crescent":"New moon"};
+const SYN=29.530589;
+const fmtIST=(d,opt)=>d.toLocaleString("en-IN",Object.assign({timeZone:"Asia/Kolkata"},opt));
+const hm=d=>d?fmtIST(d,{hour:"2-digit",minute:"2-digit",hour12:false}):"–";
+const dayStartIST=d=>{const s=fmtIST(d,{year:"numeric",month:"2-digit",day:"2-digit"}).split("/");return new Date(Date.UTC(+s[2],+s[1]-1,+s[0])-5.5*3600e3)};
+const isoIST=d=>{const t=new Date(d.getTime()+5.5*3600e3).toISOString();return[t.slice(0,10),t.slice(11,16)]};
+const fromIST=(ds,ts)=>new Date(Date.parse(ds+"T"+(ts||"21:00")+":00Z")-5.5*3600e3);
+
+let ST={date:new Date(),view:"eye",night:"faint",lay:{maria:1,craters:1,mountains:1,sites:1,grid:0,term:1},zoom:1,cx:0,cy:0,sel:null};
+let G=null; /* geometry for the current date */
+
+function geometry(date){
+ const t=AE.MakeTime(date),E=AE.MoonPhase(t),L=AE.Libration(t),ill=AE.Illumination(AE.Body.Moon,t);
+ const eq=AE.Equator(AE.Body.Moon,t,OBS,true,true),sun=AE.Equator(AE.Body.Sun,t,OBS,true,true),hz=AE.Horizon(t,OBS,eq.ra,eq.dec,"normal");
+ const ax=AE.RotationAxis(AE.Body.Moon,t);
+ const a=eq.ra*15*D,d=eq.dec*D,as=sun.ra*15*D,ds=sun.dec*D,ap=ax.ra*15*D,dp=ax.dec*D;
+ const P=Math.atan2(Math.cos(dp)*Math.sin(ap-a),Math.sin(dp)*Math.cos(d)-Math.cos(dp)*Math.sin(d)*Math.cos(ap-a)); /* PA of lunar north */
+ const chi=Math.atan2(Math.cos(ds)*Math.sin(as-a),Math.sin(ds)*Math.cos(d)-Math.cos(ds)*Math.sin(d)*Math.cos(as-a)); /* PA of bright limb */
+ const H=(AE.SiderealTime(t)*15+LON)*D-a,q=Math.atan2(Math.sin(H),Math.tan(LAT*D)*Math.cos(d)-Math.sin(d)*Math.cos(H)); /* PA of zenith */
+ const i=ill.phase_angle*D;
+ /* sun direction: sky image (x right = PA 270, y up = north, z to us), then turn so lunar north is up */
+ const bx=-Math.sin(chi),by=Math.cos(chi),sx=Math.sin(i)*bx,sy=Math.sin(i)*by,sz=Math.cos(i);
+ const s=[sx*Math.cos(P)+sy*Math.sin(P),-sx*Math.sin(P)+sy*Math.cos(P),sz];
+ const d0=dayStartIST(date);let rise=null,set=null;try{rise=AE.SearchRiseSet(AE.Body.Moon,OBS,+1,AE.MakeTime(d0),1)}catch(e){}try{set=AE.SearchRiseSet(AE.Body.Moon,OBS,-1,AE.MakeTime(d0),1)}catch(e){}
+ return {date,E,lat0:L.elat,lon0:L.elon,diam:L.diam_deg,dist:L.dist_km,frac:ill.phase_fraction,s,P,q,alt:hz.altitude,az:hz.azimuth,rise:rise&&rise.date,set:set&&set.date};
+}
+/* selenographic -> view frame (x right = lunar east, y up = lunar north, z towards us) */
+function v3(lat,lon){const f=lat*D,l=(lon-G.lon0)*D,f0=G.lat0*D;return[Math.cos(f)*Math.sin(l),Math.sin(f)*Math.cos(f0)-Math.cos(f)*Math.sin(f0)*Math.cos(l),Math.sin(f)*Math.sin(f0)+Math.cos(f)*Math.cos(f0)*Math.cos(l)]}
+const SZ=800,C=400,R=370;
+function rotAng(){return ST.view==="sky"?(G.P-G.q):0}
+/* view-frame x,y (unit disc) -> screen */
+function scr(x,y){let X=x,Y=y;if(ST.view==="scope"){X=-x;Y=-y}else if(ST.view==="diag"){X=-x}else if(ST.view==="sky"){const r=rotAng(),c=Math.cos(r),s=Math.sin(r);X=x*c-y*s;Y=x*s+y*c}return[C+R*X,C-R*Y]}
+const P2=(lat,lon)=>{const v=v3(lat,lon);const p=scr(v[0],v[1]);p.z=v[2];p.v=v;return p};
+const F=n=>n.toFixed(1);
+const sunAlt=v=>Math.asin(Math.max(-1,Math.min(1,v[0]*G.s[0]+v[1]*G.s[1]+v[2]*G.s[2])))/D;
+/* small circle on the sphere -> screen polygon; hidden points pushed to the limb */
+function circ(lat,lon,r,n=40){const f1=lat*D,l1=lon*D,dr=r*D,pts=[];for(let k=0;k<n;k++){const th=k/n*2*Math.PI,f2=Math.asin(Math.sin(f1)*Math.cos(dr)+Math.cos(f1)*Math.sin(dr)*Math.cos(th)),l2=l1+Math.atan2(Math.sin(th)*Math.sin(dr)*Math.cos(f1),Math.cos(dr)-Math.sin(f1)*Math.sin(f2));let v=v3(f2/D,l2/D);if(v[2]<0){const m=Math.hypot(v[0],v[1])||1;v=[v[0]/m,v[1]/m,0]}pts.push(scr(v[0],v[1]))}return pts}
+function dest(lat,lon,brg,dist){const f1=lat*D,l1=lon*D,t=brg*D,d=dist*D,f2=Math.asin(Math.sin(f1)*Math.cos(d)+Math.cos(f1)*Math.sin(d)*Math.cos(t)),l2=l1+Math.atan2(Math.sin(t)*Math.sin(d)*Math.cos(f1),Math.cos(d)-Math.sin(f1)*Math.sin(f2));return[f2/D,l2/D]}
+/* deterministic little craters for texture */
+const TEX=(()=>{let z=1234567;const rnd=()=>(z=(z*1103515245+12345)%2147483648)/2147483648;const a=[];for(let k=0;k<900;k++){const lat=Math.asin(2*rnd()-1)/D,lon=(rnd()*200-100),r=0.2+Math.pow(rnd(),4)*1.6;a.push([lat,lon,r,rnd()])}return a})();
+const inMare=(lat,lon)=>MARIA.some(m=>m[6].some(([a,b,r])=>{const c=Math.sin(a*D)*Math.sin(lat*D)+Math.cos(a*D)*Math.cos(lat*D)*Math.cos((lon-b)*D);return Math.acos(Math.min(1,c))/D<r}));
+TEX.forEach(t=>t.push(inMare(t[0],t[1])));
+const RAYS={tycho:[26,50],copernicus:[22,24],kepler:[14,11],aristarchus:[12,9],proclus:[8,12],messier:[2,18]};
+const RAYDATA={};(()=>{let z=42;const rnd=()=>(z=(z*1103515245+12345)%2147483648)/2147483648;for(const k in RAYS){const[n,L]=RAYS[k];RAYDATA[k]=Array.from({length:n},(_,j)=>[k==="messier"?(j?268:272):k==="proclus"?(rnd()*220+60):j*360/n+rnd()*10,L*(0.35+rnd()*0.65)])}})();
+
+/* ---------- drawing ---------- */
+function nightPath(){const s=G.s,m=Math.hypot(s[0],s[1]);let bx=1,by=0;if(m>1e-6){bx=s[0]/m;by=s[1]/m}const k=s[2],pts=[];
+ for(let j=0;j<=60;j++){const w=1-2*j/60,u=-Math.sqrt(Math.max(0,1-w*w));pts.push([u,w])}
+ for(let j=0;j<=60;j++){const w=-1+2*j/60,u=-k*Math.sqrt(Math.max(0,1-w*w));pts.push([u,w])}
+ const P=pts.map(([u,w])=>scr(u*bx-w*by,u*by+w*bx));return{d:"M"+P.map(p=>F(p[0])+" "+F(p[1])).join("L")+"Z",term:P.slice(61),bx,by,k}}
+function draw(){
+ const svg=$("#moon"),lay=ST.lay,vb=viewBox(),zf=vb[2]/SZ;let o=`<defs><radialGradient id="limb" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feGaussianBlur in="g" stdDeviation="1.3"/></filter><filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="disc"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>`;
+ o+=`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#050816"/><g clip-path="url(#disc)"><circle cx="${C}" cy="${C}" r="${R}" fill="#B9BAC0"/>`;
+ /* seas */
+ let mp="";MARIA.forEach(m=>m[6].forEach(([a,b,r])=>{const p=circ(a,b,r,48);mp+="M"+p.map(q=>F(q[0])+" "+F(q[1])).join("L")+"Z"}));
+ o+=`<path d="${mp}" fill="#72757F" filter="url(#soft)"/>`;
+ /* texture */
+ TEX.forEach(([lat,lon,r,c,mare])=>{const p=P2(lat,lon);if(p.z<0.03)return;const rr=r*D*R,ang=Math.atan2(p[1]-C,p[0]-C)/D;o+=`<ellipse cx="${F(p[0])}" cy="${F(p[1])}" rx="${(rr*Math.max(.08,p.z)).toFixed(2)}" ry="${rr.toFixed(2)}" transform="rotate(${F(ang)} ${F(p[0])} ${F(p[1])})" fill="${c<.5?"#9A9CA4":"#CDCED4"}" opacity="${mare?.25:.4}"/>`});
+ /* rays near full moon */
+ const rv=Math.max(0,(G.frac-0.8)/0.2);if(rv>0.02&&lay.craters){for(const k in RAYDATA){const c=CRATERS.find(x=>x[0]===k);RAYDATA[k].forEach(([brg,len])=>{let d="";for(let j=1;j<=14;j++){const[a,b]=dest(c[2],c[3],brg,len*j/14),p=P2(a,b);if(p.z<0.02)break;d+=(d?"L":"M")+F(p[0])+" "+F(p[1])}if(d)o+=`<path d="M${F(P2(c[2],c[3])[0])} ${F(P2(c[2],c[3])[1])}${d.replace(/^M/,"L")}" stroke="#F4F4F7" stroke-width="${k==="tycho"?2.4:1.6}" stroke-linecap="round" fill="none" opacity="${(rv*(k==="tycho"?.4:.3)).toFixed(2)}"/>`})}}
+ /* named craters with shadows near the terminator */
+ if(lay.craters){let cl="";CRATERS.forEach((c,ix)=>{const p=P2(c[2],c[3]);if(p.z<0.02)return;const rr=c[4]/2/1737*R,ang=Math.atan2(p[1]-C,p[0]-C)/D+90,rx=rr,ry=rr*Math.max(.06,p.z),h=sunAlt(p.v);
+   const base=`cx="${F(p[0])}" cy="${F(p[1])}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" transform="rotate(${F(ang)} ${F(p[0])} ${F(p[1])})"`;
+   const fill=c[6]==="d"?"#55585F":c[6]==="b"?"#E9EAEE":"#A9ABB2";o+=`<ellipse ${base} fill="${fill}" stroke="#7D8089" stroke-width="${Math.max(.6,rr*.12).toFixed(2)}"/>`;
+   if(h>0&&h<28&&rr>1.2){const v=p.v,sd=G.s[0]*v[0]+G.s[1]*v[1]+G.s[2]*v[2],t=[G.s[0]-sd*v[0],G.s[1]-sd*v[1]];const a=scr(v[0]+t[0]*0.01,v[1]+t[1]*0.01),dx=a[0]-p[0],dy=a[1]-p[1],m=Math.hypot(dx,dy)||1,sinI=Math.hypot(G.s[0],G.s[1]),f=(1-h/28)*0.95*Math.min(rx,ry)*1.6*sinI;if(f<0.4)return;
+    cl+=`<clipPath id="cc${ix}"><ellipse ${base}/></clipPath>`;o+=`<ellipse ${base} fill="#1E2027" opacity=".85"/><ellipse cx="${F(p[0]-dx/m*f)}" cy="${F(p[1]-dy/m*f)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" transform="rotate(${F(ang)} ${F(p[0]-dx/m*f)} ${F(p[1]-dy/m*f)})" fill="${fill}" clip-path="url(#cc${ix})"/>`}});
+  o=o.replace("</defs>",cl+"</defs>")}
+ /* mountains */
+ if(lay.mountains){RANGES.forEach(r=>{const pts=r[2].map(([a,b])=>P2(a,b));if(pts.every(p=>p.z<0.02))return;const isV=/Vallis|Rupes/.test(r[1]);
+   if(isV){o+=`<path d="M${pts.map(p=>F(p[0])+" "+F(p[1])).join("L")}" stroke="#3E414A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;return}
+   let tri="";for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/9));for(let k=0;k<n;k++){const t=(k+.5)/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,z=a.z+(b.z-a.z)*t;if(z<0.03)continue;const w=3.6,hh=5.5*(0.75+0.5*((j*7+k*13)%5)/4);tri+=`M${F(x-w)} ${F(y+2)}L${F(x)} ${F(y+2-hh)}L${F(x+w)} ${F(y+2)}Z`}}
+   o+=`<path d="${tri}" fill="#E8E9ED" stroke="#5A5D66" stroke-width=".7" stroke-linejoin="round"/>`});
+  PEAKS.forEach(([id,n,a,b])=>{const p=P2(a,b);if(p.z<0.02)return;o+=`<path d="M${F(p[0])} ${F(p[1]-4)}l3.5 6h-7z" fill="#E4E5EA" stroke="#55585F" stroke-width=".6"/>`})}
+ /* grid */
+ if(lay.grid){for(let la=-75;la<=75;la+=15){let d="";for(let lo=-180;lo<=180;lo+=4){const p=P2(la,lo);if(p.z<0){d+=" ";continue}d+=(d.endsWith(" ")||!d?"M":"L")+F(p[0])+" "+F(p[1])}o+=`<path d="${d.replace(/ +/g,"")}" stroke="${la===0?"#4FD8E8":"#2C6E8A"}" stroke-width="${la===0?1.4:.8}" fill="none" opacity=".75"/>`}
+  for(let lo=-90;lo<=90;lo+=15){let d="";for(let la=-90;la<=90;la+=3){const p=P2(la,lo);if(p.z<0){d+=" ";continue}d+=(d.endsWith(" ")||!d?"M":"L")+F(p[0])+" "+F(p[1])}o+=`<path d="${d.replace(/ +/g,"")}" stroke="${lo===0?"#4FD8E8":"#2C6E8A"}" stroke-width="${lo===0?1.4:.8}" fill="none" opacity=".75"/>`}}
+ /* landing sites */
+ if(lay.sites){SITES.forEach(s=>{const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FF9933":"#4FD8E8",z=s[6]===1||s[5]==="in"?6:4;o+=`<path d="M${F(p[0])} ${F(p[1]-z)}l${z} ${z}l-${z} ${z}l-${z} -${z}z" fill="${c}" stroke="#0B1230" stroke-width="1.4"/>`})}
+ o+=`<circle cx="${C}" cy="${C}" r="${R}" fill="url(#limb)"/>`;
+ /* night side */
+ const nt=nightPath();o+=`<path d="${nt.d}" fill="#04060E" opacity="${ST.night==="dark"?.96:.74}" filter="url(#pen)"/>`;
+ if(lay.term){const t=nt.term.filter((p,j)=>{const w=-1+2*j/60;return Math.abs(w)<0.999});o+=`<path d="M${t.map(p=>F(p[0])+" "+F(p[1])).join("L")}" stroke="#FFC24B" stroke-width="${(1.6*zf).toFixed(2)}" stroke-dasharray="${(7*zf).toFixed(1)} ${(6*zf).toFixed(1)}" fill="none" opacity=".9"/>`}
+ o+="</g>";
+ o+=`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2A3366" stroke-width="2"/>`;
+ o+=labels(zf);
+ /* compass and horizon hint */
+ o+=compass(vb);
+ svg.innerHTML=o;svg.setAttribute("viewBox",vb.map(F).join(" "));svg.parentNode.style.touchAction=ST.zoom>1?"none":"pan-y";
+}
+function compass(vb){const zf=vb[2]/SZ*Math.max(1,Math.min(1.8,600/(($("#moon").clientWidth)||800))),x=vb[0]+44*zf,y=vb[1]+44*zf;let o="";
+ const dirs=[["N",0,1],["S",0,-1],["E",1,0],["W",-1,0]];/* lunar directions (IAU east = towards Crisium) */
+ dirs.forEach(([t,a,b])=>{const p=scr(a*0.1,b*0.1),q=scr(0,0),dx=(p[0]-q[0])/(R*0.1),dy=(p[1]-q[1])/(R*0.1);o+=`<line x1="${F(x+dx*6*zf)}" y1="${F(y+dy*6*zf)}" x2="${F(x+dx*16*zf)}" y2="${F(y+dy*16*zf)}" stroke="${t==="N"?"#FFD166":"#8FA2E0"}" stroke-width="${(t==="N"?2:1.2)*zf}"/><text x="${F(x+dx*26*zf)}" y="${F(y+dy*26*zf+4*zf)}" text-anchor="middle" font-size="${(t==="N"?13:11)*zf}" font-weight="${t==="N"?700:400}" fill="${t==="N"?"#FFD166":"#8FA2E0"}">${t}</text>`});
+ if(ST.view==="sky")o+=`<text x="${F(vb[0]+vb[2]/2)}" y="${F(vb[1]+vb[3]-12*zf)}" text-anchor="middle" font-size="${13*zf}" fill="#8BE28B">↓ towards the horizon${G.alt<0?" (the Moon is below the horizon now)":""}</text>`;
+ return o}
+/* ---------- labels with simple collision avoidance ---------- */
+function labels(zf0){const LS=Math.max(1,Math.min(2,600/(($("#moon").clientWidth)||800))),zf=zf0*LS,out=[],boxes=[],lay=ST.lay,lvl=ST.zoom>=2.6?3:ST.zoom>=1.6?2:1,fs=13*zf;
+ const fits=(b)=>!boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
+ const lit=v=>sunAlt(v)>0;
+ const VB=viewBox(),put=(x,y,t,o,force)=>{const s=(o.s||13)*zf,w=t.length*s*0.53,a=o.a||"start";let L0=a==="start"?x:a==="end"?x-w:x-w/2;const sh=L0<VB[0]+4*zf?VB[0]+4*zf-L0:L0+w>VB[0]+VB[2]-4*zf?VB[0]+VB[2]-4*zf-(L0+w):0;x+=sh;const L=L0+sh,b=[L-2*zf,y-s*0.85,L+w+2*zf,y+s*0.25];if(!force&&!fits(b))return false;boxes.push(b);
+  out.push(`<text x="${F(x)}" y="${F(y)}" text-anchor="${a}" font-size="${F(s)}" font-weight="${o.w||400}" ${o.i?'font-style="italic"':""} fill="${o.c}" opacity="${o.op||1}" paint-order="stroke" stroke="#050816" stroke-width="${F(3*zf)}" stroke-linejoin="round" data-id="${o.id||""}" class="lbl">${t}</text>`);return true};
+ const hits=[];
+ if(lay.maria)MARIA.forEach(m=>{if(m[7]>lvl&&ST.sel!==m[0])return;const p=P2(m[4],m[5]);if(p.z<0.12)return;const l=lit(p.v);put(p[0],p[1],m[1].replace("Mare ","Mare ").replace("Oceanus ","Oceanus "),{a:"middle",s:m[7]===1?14:12.5,i:1,c:"#E8D9B0",op:l?1:.55,id:m[0],w:m[7]===1?600:400});hits.push([m[0],p[0],p[1],14*zf])});
+ if(lay.sites)SITES.slice().sort((a,b)=>a[6]-b[6]).forEach(s=>{if(s[6]>lvl&&ST.sel!==s[0])return;const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FFB15C":"#7DE3F0";const lbl=s[1].split(" · ");const dx=(p[0]>C?-10:10)*zf;put(p[0]+dx,p[1]+4*zf,lbl.length>1?lbl[1]:lbl[0],{a:p[0]>C?"end":"start",c,w:600,id:s[0],s:12.5},s[0]==="cy3"||ST.sel===s[0]);hits.push([s[0],p[0],p[1],10*zf])});
+ if(lay.craters)CRATERS.slice().sort((a,b)=>a[5]-b[5]||b[4]-a[4]).forEach(c=>{if(c[5]>lvl&&ST.sel!==c[0])return;const p=P2(c[2],c[3]);if(p.z<0.1)return;const rr=c[4]/2/1737*R*Math.max(.3,p.z);const l=lit(p.v);put(p[0]+rr+4*zf,p[1]+4*zf,c[1],{c:"#F2F3F8",op:l?1:.6,id:c[0],s:12},ST.sel===c[0]);hits.push([c[0],p[0],p[1],Math.max(rr,8*zf)])});
+ if(lay.mountains)RANGES.forEach(r=>{if(r[3]>lvl&&ST.sel!==r[0])return;const m=r[2][Math.floor(r[2].length/2)],p=P2(m[0],m[1]);if(p.z<0.1)return;put(p[0]+8*zf,p[1]-6*zf,r[1].replace(" (the Straight Wall)",""),{c:"#C9F0D8",i:1,id:r[0],s:11.5},ST.sel===r[0]);r[2].forEach(([a,b])=>{const q=P2(a,b);hits.push([r[0],q[0],q[1],9*zf])})});
+ if(ST.sel){const f=findF(ST.sel);if(f){const p=P2(f.lat,f.lon);if(p.z>-0.05)out.push(`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${F(Math.max(14*zf,(f.d||0)/2/1737*R+6*zf))}" fill="none" stroke="#FFD166" stroke-width="${F(2.2*zf)}"/>`)}}
+ HITS=hits;return out.join("")}
+let HITS=[];
+function findF(id){let m=MARIA.find(x=>x[0]===id);if(m)return{t:"sea",id,name:m[1],mr:m[2],en:m[3],lat:m[4],lon:m[5],note:m[8],d:0,pri:m[7]};
+ m=CRATERS.find(x=>x[0]===id);if(m)return{t:"crater",id,name:m[1],lat:m[2],lon:m[3],d:m[4],note:m[7],pri:m[5]};
+ m=RANGES.find(x=>x[0]===id);if(m){const k=m[2][Math.floor(m[2].length/2)];return{t:/Vallis/.test(m[1])?"valley":/Rupes/.test(m[1])?"cliff":"mountains",id,name:m[1],lat:k[0],lon:k[1],note:m[4],d:0,pri:m[3]}}
+ m=SITES.find(x=>x[0]===id);if(m)return{t:"site",id,name:m[1],lat:m[2],lon:m[3],year:m[4],cc:m[5],note:m[7],d:0,pri:m[6]};return null}
+/* best phases for a feature: sunrise when E = 90 - lon, sunset when E = 270 - lon (mean geometry) */
+function bestE(lon){const n=x=>((x%360)+360)%360;return{rise:n(90-lon),am:n(90-lon+12),pm:n(270-lon-12),set:n(270-lon)}}
+const tLbl=E=>{const t=tithiOf(E);return`<b>${t[0]}</b> (${t[1]}, about ${(E/360*SYN).toFixed(0)} days old)`};
+
+/* ---------- zoom and pan ---------- */
+function viewBox(){const w=SZ/ST.zoom;let x=C+ST.cx-w/2,y=C+ST.cy-w/2;return[x,y,w,w]}
+function clampPan(){const lim=R*(1-1/ST.zoom)+40;ST.cx=Math.max(-lim,Math.min(lim,ST.cx));ST.cy=Math.max(-lim,Math.min(lim,ST.cy))}
+function zoomAt(f,px,py){const vb=viewBox(),nz=Math.max(1,Math.min(6,ST.zoom*f));if(px!=null){const wx=vb[0]+px*vb[2],wy=vb[1]+py*vb[3],nw=SZ/nz;ST.cx=wx-(px*nw)-C+nw/2;ST.cy=wy-(py*nw)-C+nw/2}ST.zoom=nz;if(nz===1){ST.cx=0;ST.cy=0}clampPan();draw()}
+(function(){const svg=$("#moon");let drag=null,moved=false;
+ svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+ const pts=new Map();let pinch=null;
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:ST.zoom}}else drag={x:e.clientX,y:e.clientY,cx:ST.cx,cy:ST.cy}});
+ svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect();
+  if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);ST.zoom=Math.max(1,Math.min(6,pinch.z*d/pinch.d));if(ST.zoom===1){ST.cx=0;ST.cy=0}clampPan();moved=true;draw();return}
+  if(drag&&ST.zoom>1){const s=SZ/ST.zoom/r.width;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;ST.cx=drag.cx-dx*s;ST.cy=drag.cy-dy*s;clampPan();draw()}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pts.size===0){if(!moved)pick(e);drag=null}};
+ svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);drag=null;pinch=null});
+ function pick(e){const r=svg.getBoundingClientRect(),vb=viewBox(),x=vb[0]+(e.clientX-r.left)/r.width*vb[2],y=vb[1]+(e.clientY-r.top)/r.height*vb[3];
+  const t=e.target.closest&&e.target.closest("text.lbl");if(t&&t.dataset.id){select(t.dataset.id);return}
+  let best=null,bd=1e9;HITS.forEach(([id,hx,hy,hr])=>{const d=Math.hypot(hx-x,hy-y)-hr;if(d<bd){bd=d;best=id}});if(best&&bd<14*vb[2]/SZ)select(best)}
+})();
+$("#z-in").onclick=()=>zoomAt(1.5,.5,.5);$("#z-out").onclick=()=>zoomAt(1/1.5,.5,.5);$("#z-0").onclick=()=>{ST.zoom=1;ST.cx=0;ST.cy=0;draw()};
+
+/* ---------- panels ---------- */
+function libText(){const a=G.lon0,b=G.lat0,p=[];if(Math.abs(a)>=1)p.push(`${Math.abs(a).toFixed(1)}° more of the <b>${a>0?"eastern edge (Mare Crisium side)":"western edge (Grimaldi and Mare Orientale side)"}</b>`);if(Math.abs(b)>=1)p.push(`${Math.abs(b).toFixed(1)}° more of the <b>${b>0?"north polar region":"south polar region, where Chandrayaan-3 landed"}</b>`);return p.length?"Today the Moon is tipped to show "+p.join(" and ")+".":"Today the Moon faces us almost exactly square on."}
+function panel(){const E=G.E,t=tithiOf(E),d=G.date,dd=fmtIST(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"}),tm=hm(d);
+ const up=G.alt>0;
+ $("#info").innerHTML=`<div class="big">${t[0]} <small>${t[1]}</small></div>
+ <div>${phaseName(E)} · <b>${(G.frac*100).toFixed(0)}%</b> lit · ${(E/360*SYN).toFixed(1)} days after amavasya</div>
+ <dl class="kv"><dt>Shown for</dt><dd>${dd}, ${tm} IST</dd>
+ <dt>From Pune</dt><dd>Moonrise ${hm(G.rise)}, moonset ${hm(G.set)} on this date; ${up?`now ${G.alt.toFixed(0)}° above the horizon`:"below the horizon at this moment"}</dd>
+ <dt>Distance</dt><dd>${Math.round(G.dist).toLocaleString("en-IN")} km · looks ${(G.diam*60).toFixed(1)}′ wide</dd>
+ <dt>Libration</dt><dd>${libText()}</dd></dl>`;
+ $("#ph").value=Math.round(E)%360;$("#ph-out").textContent=`${t[0]} · ${t[1]}`;
+ const[ds,ts]=isoIST(d);if(document.activeElement!==$("#d-date"))$("#d-date").value=ds;if(document.activeElement!==$("#d-time"))$("#d-time").value=ts;
+ tonight();card();}
+function tonight(){const near=[];const add=(id,name,lat,lon,pri)=>{const v=v3(lat,lon);if(v[2]<0.15)return;const h=sunAlt(v);if(h>-1&&h<14)near.push([id,name,h,pri])};
+ CRATERS.forEach(c=>add(c[0],c[1],c[2],c[3],c[5]));RANGES.forEach(r=>{const m=r[2][Math.floor(r[2].length/2)];add(r[0],r[1],m[0],m[1],r[3])});MARIA.forEach(m=>{if(m[7]<=2)add(m[0],m[1],m[4],m[5],m[7]+1)});
+ near.sort((a,b)=>a[3]-b[3]||a[2]-b[2]);const w=G.E<180?"sunrise":"sunset";
+ $("#tonight").innerHTML=near.length&&G.frac>0.03&&G.frac<0.985?`<p>Along the ${w} line, shadows are long and these stand out best in binoculars or a small telescope:</p><div class="chips">${near.slice(0,12).map(n=>`<button class="chip" data-id="${n[0]}">${n[1]}</button>`).join("")}</div>`:G.frac>=0.985?`<p>Near Purnima the Sun is high everywhere, so craters look flat. Look instead for the bright <b>rays</b> of Tycho and Copernicus and the light and dark patches of the seas.</p>`:`<p>Around amavasya the Moon is too close to the Sun to see. Wait two or three days for a thin crescent in the evening west, with <b>earthshine</b> on the dark part.</p>`;
+ $("#tonight").querySelectorAll(".chip").forEach(b=>b.onclick=()=>select(b.dataset.id))}
+function select(id){ST.sel=id;draw();card();if(innerWidth<900)$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function card(){const el=$("#card");if(!ST.sel){el.innerHTML=`<p class="muted">Tap any name or crater on the map to learn about it.</p>`;return}
+ const f=findF(ST.sel);if(!f){el.innerHTML="";return}const v=v3(f.lat,f.lon),h=sunAlt(v),vis=v[2]>0,b=bestE(f.lon);
+ const kind={sea:"Sea (dark lava plain)",crater:"Crater",mountains:"Mountain range",valley:"Valley",cliff:"Cliff",site:"Landing site"}[f.t];
+ const pos=`${Math.abs(f.lat).toFixed(1)}°${f.lat>=0?"N":"S"}, ${Math.abs(f.lon).toFixed(1)}°${f.lon>=0?"E":"W"}`;
+ const state=!vis?"On the far side of the edge right now (libration hides it)":h>0?`In sunlight now; the Sun is ${h.toFixed(0)}° above its horizon there`:"In the lunar night right now";
+ el.innerHTML=`<h3>${f.name}${f.mr?` <small>${f.mr} · ${f.en}</small>`:""}</h3>
+ <p class="muted">${kind}${f.d?` · ${f.d} km across`:""}${f.year?` · ${f.year}`:""} · ${pos}</p>${f.note?`<p>${f.note}</p>`:""}
+ <p><b>${state}.</b></p>
+ <p>The morning Sun rises here around ${tLbl(b.rise)}; shadows are best a day or so later, around ${tLbl(b.am)}. In the waning half, evening shadows return around ${tLbl(b.pm)}.</p>
+ <div class="chips"><button class="chip" data-e="${b.am}">Show the morning view</button><button class="chip" data-e="${b.pm}">Show the evening view</button><button class="chip" data-z="1">Zoom to it</button></div>`;
+ el.querySelectorAll("[data-e]").forEach(x=>x.onclick=()=>setPhase(+x.dataset.e));
+ el.querySelector("[data-z]").onclick=()=>{const p=P2(f.lat,f.lon);ST.zoom=Math.max(ST.zoom,2.4);ST.cx=p[0]-C;ST.cy=p[1]-C;clampPan();draw()};}
+/* ---------- controls ---------- */
+function setDate(d){ST.date=d;G=geometry(d);draw();panel()}
+function setPhase(E){const start=AE.MakeTime(new Date(Date.now()-1.5*86400e3));let r=null;try{r=AE.SearchMoonPhase(E,start,32)}catch(e){}if(r)setDate(r.date)}
+let phT=null;$("#ph").addEventListener("input",e=>{const E=+e.target.value,t=tithiOf(E);$("#ph-out").textContent=`${t[0]} · ${t[1]}`;clearTimeout(phT);phT=setTimeout(()=>setPhase(E),60)});
+document.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>setPhase(+b.dataset.ph));
+$("#now").onclick=()=>setDate(new Date());
+const onDT=()=>{const d=fromIST($("#d-date").value,$("#d-time").value);if(!isNaN(d))setDate(d)};$("#d-date").addEventListener("change",onDT);$("#d-time").addEventListener("change",onDT);
+document.querySelectorAll("#views .btn").forEach(b=>b.onclick=()=>{ST.view=b.dataset.v;document.querySelectorAll("#views .btn").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.querySelectorAll("#layers .btn").forEach(b=>b.onclick=()=>{const k=b.dataset.l;if(k==="night"){ST.night=ST.night==="dark"?"faint":"dark";b.setAttribute("aria-pressed",ST.night==="faint")}else{ST.lay[k]=ST.lay[k]?0:1;b.setAttribute("aria-pressed",!!ST.lay[k])}draw()});
+
+/* ---------- observing list ---------- */
+function list(){const rows=[];const need={1:"Eyes",2:"Binoculars",3:"Small telescope"};
+ MARIA.filter(m=>m[7]<=2).forEach(m=>rows.push([m[1],`${m[2]}<br><span class="muted">${m[3]}</span>`,"Sea",m[7]===1?"Eyes":"Binoculars",bestE(m[5]),m[0]]));
+ CRATERS.filter(c=>c[5]<=2).forEach(c=>rows.push([c[1],"","Crater, "+c[4]+" km",c[4]>=90||c[6]?"Binoculars":"Small telescope",bestE(c[3]),c[0]]));
+ RANGES.filter(r=>r[3]<=2).forEach(r=>{const m=r[2][Math.floor(r[2].length/2)];rows.push([r[1],"",/Rupes/.test(r[1])?"Cliff":"Mountains",/Rupes/.test(r[1])?"Small telescope":"Binoculars",bestE(m[1]),r[0]])});
+ SITES.filter(s=>s[6]<=2).forEach(s=>rows.push([s[1],"","Landing site, "+s[4],"Too small to see; find the area",null,s[0]]));
+ const tt=E=>{const t=tithiOf(E);return`${t[0]}<br><span class="muted">${t[1]}</span>`};
+ $("#olist").innerHTML=`<table><thead><tr><th>Feature</th><th>Meaning</th><th>Type</th><th>What you need</th><th>Best: waxing (evening)</th><th>Best: waning (morning)</th></tr></thead><tbody>${rows.map(r=>`<tr><td><button class="lnk" data-id="${r[5]}">${r[0]}</button></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]?tt(r[4].am):"–"}</td><td>${r[4]?tt(r[4].pm):"–"}</td></tr>`).join("")}</tbody></table>`;
+ $("#olist").querySelectorAll(".lnk").forEach(b=>b.onclick=()=>{select(b.dataset.id);$("#map").scrollIntoView({behavior:"smooth"})})}
+
+let rsT=null;addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(G)draw()},150)});
+/* ---------- start ---------- */
+if(!AE){$("#info").innerHTML="<p>The astronomy library did not load, so today's Moon cannot be worked out.</p>"}else{setDate(new Date());list()}
+
+}
+</script>
+</body>
+</html>
