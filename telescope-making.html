@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>दुर्बीण बनवणे · How Telescopes Are Made</title>
+<meta name="description" content="How Galilean, Keplerian, Newtonian and Dobsonian telescopes, equatorial and alt-az mounts, motor drives, push-to and GoTo systems are made: principles, mirror grinding, 3D printers, laser cutters, CNC routers, lathes and mills, with build options and Indian cost estimates. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html" aria-current="page">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>दुर्बीण बनवणे<small>How telescopes are made: designs, mounts, motors, GoTo, the machines and what it all costs</small></h1>
+<p class="lead">Every telescope is three things: <b>optics</b> that collect light and form an image, a <b>mount</b> that holds them steady and lets them turn, and, if you want, a <b>drive</b> that turns the mount for you. This page explains how each part works, how amateurs make it, which machines and skills are involved, and roughly what each route costs in India. It builds on the <a href="optics.html">optics</a> and <a href="optics-bench.html">optics bench</a> pages.</p>
+<ul class="toc">
+<li><a href="#parts">Three parts</a></li><li><a href="#types">Telescope designs</a></li><li><a href="#mounts">Mounts</a></li><li><a href="#drives">Motors, push-to, GoTo</a></li><li><a href="#gearcalc">Drive calculator</a></li><li><a href="#mirror">Making a mirror</a></li><li><a href="#machines">Machines</a></li><li><a href="#costs">Build options and costs</a></li><li><a href="#skills">Skills</a></li><li><a href="#pune">Where in Pune</a></li><li><a href="#credits">Picture credits</a></li></ul>
+
+<h2 class="sec" id="parts">दुर्बिणीचे तीन भाग<span>Optics, mount and drive</span></h2>
+<div class="fig"><svg viewBox="0 0 900 300" role="img" aria-label="A telescope split into optics, mount and drive">
+<rect width="900" height="300" fill="#0A1030"/>
+<g font-family="Mukta,sans-serif" font-size="15" fill="#E8ECFF">
+<g transform="rotate(-15 200 128)"><rect x="40" y="100" width="320" height="56" rx="8" fill="#1E2A5E" stroke="#9ECFFF"/><path d="M350 102 q10 26 0 52" stroke="#D9DEEA" stroke-width="5" fill="none"/><rect x="70" y="92" width="16" height="10" fill="#56608F"/></g>
+<text x="40" y="36" fill="#FFD166" font-size="17" font-weight="700">1 · Optics</text>
+<text x="40" y="56" fill="#AEB8DD">mirror or lens, tube, focuser, eyepiece</text>
+<rect x="140" y="175" width="150" height="80" rx="6" fill="#3A2E25" stroke="#C49A6C"/>
+<circle cx="215" cy="168" r="14" fill="#56608F"/>
+<rect x="120" y="255" width="190" height="14" rx="4" fill="#5A4636"/>
+<text x="390" y="200" fill="#4FD8E8" font-size="17" font-weight="700">2 · Mount</text>
+<text x="390" y="220" fill="#AEB8DD">holds the tube still, lets it turn on two axes</text>
+<rect x="640" y="150" width="56" height="56" rx="6" fill="#56608F" stroke="#D9DEEA"/><circle cx="668" cy="178" r="10" fill="#0A1030" stroke="#D9DEEA"/>
+<circle cx="770" cy="178" r="32" fill="none" stroke="#D9DEEA" stroke-width="3" stroke-dasharray="4 3"/>
+<line x1="678" y1="178" x2="738" y2="178" stroke="#FFD166" stroke-width="3"/>
+<rect x="640" y="230" width="100" height="40" rx="6" fill="#1E5E3A" stroke="#6BD48A"/><text x="652" y="255" font-size="13">controller</text>
+<text x="600" y="110" fill="#FF8BE2" font-size="17" font-weight="700">3 · Drive (optional)</text>
+<text x="600" y="130" fill="#AEB8DD">motors, gears, electronics, software</text>
+</g></svg></div>
+<p class="figcap">You can make, buy or mix each part. A common route: buy the mirror and eyepiece, build the tube and mount, then add electronics later.</p>
+
+<h2 class="sec" id="types">दुर्बिणींचे प्रकार<span>Telescope designs and how each is made</span></h2>
+<p class="sub">Colour bar on each card: <span class="good">green</span> = a good home project, <span style="color:#E0A31A;font-weight:600">amber</span> = possible with care or help, <span class="bad">red</span> = buy the optics. Prices are December 2026 listings; GST is added where the seller shows it separately.</p>
+<div class="grid">
+<div class="card lvl1"><figure class="ph"><img loading="lazy" alt="Replica of Galileo's telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Galileo_telescope_replica.jpg/500px-Galileo_telescope_replica.jpg"><figcaption>Replica of Galileo's telescope · Michael Dunn</figcaption></figure>
+<h3>Galilean refractor <small>गॅलिलिओची दुर्बीण</small></h3>
+<p>A long-focus convex lens in front, a concave lens at the eye. Upright view, narrow field, 2–30×.</p>
+<dl class="kv"><dt>Made by</dt><dd>Two bought lenses in cardboard or PVC tubes</dd><dt>Tools</dt><dd>Hacksaw, glue, ruler</dd><dt>Cost</dt><dd>A few hundred ₹; IUCAA runs a 1-day workshop</dd></dl>
+<div class="chips"><span class="chip"><a href="optics-bench.html#build">Build it on the bench</a></span></div></div>
+
+<div class="card lvl2"><div class="fig" style="aspect-ratio:4/3;margin-bottom:8px"><svg viewBox="0 0 400 300" role="img" aria-label="Keplerian refractor ray diagram"><rect width="400" height="300" fill="#0A1030"/><line x1="10" y1="150" x2="390" y2="150" stroke="#56608F" stroke-dasharray="5 5"/><rect x="40" y="110" width="290" height="80" fill="none" stroke="#3A4680"/><path d="M60 95 Q72 150 60 205 Q48 150 60 95z" fill="rgba(140,200,255,.22)" stroke="#9ECFFF"/><path d="M60 92 Q66 150 60 208" stroke="#FFB0F0" fill="none" stroke-width="2"/><path d="M318 128 Q326 150 318 172 Q310 150 318 128z" fill="rgba(140,200,255,.22)" stroke="#9ECFFF"/><g stroke="#FFD166" stroke-width="2" fill="none"><path d="M10 110H60L290 150L318 165L390 165"/><path d="M10 190H60L290 150L318 135L390 135"/><path d="M10 150H390"/></g><g font-family="Mukta,sans-serif" font-size="14" fill="#AEB8DD"><text x="30" y="230">achromatic objective</text><text x="290" y="230">eyepiece</text><text x="150" y="80">objective's focal length + eyepiece's</text></g></svg></div>
+<h3>Keplerian refractor <small>भिंगाची दुर्बीण</small></h3>
+<p>Two convex lens systems; the design of your 70 mm. Good refractors use a two-glass <b>achromatic</b> objective to cancel colour fringes.</p>
+<dl class="kv"><dt>Made by</dt><dd>A bought achromat in a home-made tube with a bought focuser</dd><dt>Hard part</dt><dd>Grinding lenses needs two curved surfaces each, in special glass: leave to factories</dd><dt>Cost</dt><dd>Build: depends on the lens; buying a small refractor is often cheaper</dd></dl></div>
+
+<div class="card lvl1"><figure class="ph"><img loading="lazy" alt="Replica of Newton's reflecting telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/NewtonsTelescopeReplica.jpg/500px-NewtonsTelescopeReplica.jpg"><figcaption>Replica of Newton's 1672 reflector · Andrew Dunn</figcaption></figure>
+<h3>Newtonian reflector <small>न्यूटनची दुर्बीण</small></h3>
+<p>A concave primary mirror and a small flat mirror at 45° that sends light out of the side. Only <b>one</b> curved surface, no colour fringes: the classic home-made telescope.</p>
+<dl class="kv"><dt>Made by</dt><dd>Hand-ground or bought mirror, PVC or cardboard tube, wooden or 3D-printed cell and spider</dd><dt>Cost</dt><dd>6″ optical kit (Tejraj): ₹7,500 + GST ≈ ₹8,850. GSO 6″ parabolic mirror alone: ₹13,000 (Space Arcade)</dd></dl></div>
+
+<div class="card lvl1"><figure class="ph tall"><img loading="lazy" alt="Home-made 150 mm Newtonian telescope on an alt-azimuth mount" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/150mm_Texereau_telescope_n1.jpg/500px-150mm_Texereau_telescope_n1.jpg"><figcaption>Home-made 150 mm Newtonian, Texereau design · Gil-Estel</figcaption></figure>
+<h3>A home-made 6-inch <small>घरी बनवलेली</small></h3>
+<p>Built from Jean Texereau's classic book <i>How to Make a Telescope</i>: the same size as the one you plan to build. About half the work is the mirror; the rest is tube, cell and mount.</p>
+<dl class="kv"><dt>Time</dt><dd>Weekends over 2–4 months, mirror included</dd><dt>Guide</dt><dd>P. N. Shankar's free <i>How to Build a Telescope</i> (IUCAA)</dd></dl></div>
+
+<div class="card lvl1"><figure class="ph tall"><img loading="lazy" alt="Wooden rocker-box Dobsonian telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Dobsonian_rocker_wood.jpg/500px-Dobsonian_rocker_wood.jpg"><figcaption>Wooden rocker-box Dobsonian at Stellafane · Halfblue</figcaption></figure>
+<h3>Dobsonian <small>डॉब्सोनियन</small></h3>
+<p>A Newtonian on a simple plywood box that turns left–right on a base and up–down on two side bearings. John Dobson designed it in the 1960s so anyone could build big, cheap telescopes.</p>
+<dl class="kv"><dt>Made by</dt><dd>18 mm plywood, Teflon pads on laminate, screws and glue</dd><dt>Tools</dt><dd>Jigsaw or circular saw, drill; or CNC-routed parts</dd><dt>Cost</dt><dd>Ready-made GSO 6″ f/8 Dobsonian: ₹22,800 + GST ≈ ₹26,900. Home-built: see <a href="#costs">costs</a></dd></dl></div>
+
+<div class="card lvl2"><figure class="ph tall"><img loading="lazy" alt="Truss-tube Dobsonian telescope" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Dobson_truss.jpg/500px-Dobson_truss.jpg"><figcaption>Truss-tube Dobsonian · ECeDee</figcaption></figure>
+<h3>Truss Dobsonian <small>मोठ्या आरशासाठी</small></h3>
+<p>For mirrors of 10 inches and more, the solid tube is replaced by aluminium poles so the telescope comes apart to fit in a car.</p>
+<dl class="kv"><dt>Extra skills</dt><dd>Accurate drilling, aluminium work, balancing</dd><dt>When</dt><dd>A second or third telescope</dd></dl></div>
+
+<div class="card lvl3"><figure class="ph tall"><img loading="lazy" alt="GoTo Schmidt-Cassegrain telescope on a fork mount" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Goto-teleskop.jpg/500px-Goto-teleskop.jpg"><figcaption>8″ Schmidt-Cassegrain on a GoTo mount · Kapege.de</figcaption></figure>
+<h3>Schmidt-Cassegrain and Maksutov <small>कॅटाडायॉप्ट्रिक</small></h3>
+<p>A mirror plus a thin corrector lens fold a long focal length into a short tube. The corrector plate and the curved secondary need factory equipment, so buy these.</p>
+<dl class="kv"><dt>Good for</dt><dd>Planets, compact GoTo setups</dd><dt>DIY part</dt><dd>Only the mount, dew shield and accessories</dd></dl></div>
+</div>
+
+<h2 class="sec" id="mounts">आधार (माउंट)<span>Mounts: how the telescope turns</span></h2>
+<div class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="Alt-azimuth and equatorial mounts compared">
+<rect width="900" height="330" fill="#0A1030"/>
+<g font-family="Mukta,sans-serif" font-size="15" fill="#E8ECFF">
+<text x="40" y="30" font-size="17" font-weight="700" fill="#4FD8E8">Alt-azimuth (Dobsonian, fork, photo tripod)</text>
+<line x1="40" y1="290" x2="400" y2="290" stroke="#56608F"/>
+<line x1="200" y1="290" x2="200" y2="70" stroke="#FFD166" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="228" y="100" fill="#FFD166" text-anchor="end">azimuth axis: straight up</text>
+<rect x="120" y="140" width="190" height="40" rx="6" fill="#1E2A5E" stroke="#9ECFFF" transform="rotate(-30 200 180)"/>
+<line x1="150" y1="180" x2="260" y2="180" stroke="#FF8BE2" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="230" y="205" fill="#FF8BE2">altitude axis: level</text>
+<text x="40" y="54" fill="#AEB8DD" font-size="14">Simple and steady. A star moves on both axes at</text>
+<text x="40" y="72" fill="#AEB8DD" font-size="14">changing speeds, and the view slowly rotates.</text>
+<text x="490" y="30" font-size="17" font-weight="700" fill="#4FD8E8">Equatorial (German equatorial, EQ platform)</text>
+<line x1="480" y1="290" x2="870" y2="290" stroke="#56608F"/>
+<line x1="560" y1="290" x2="838" y2="197" stroke="#FFD166" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="846" cy="194" r="5" fill="#FFF3B0"/><text x="890" y="178" fill="#FFF3B0" text-anchor="end">ध्रुव तारा · Pole Star</text>
+<path d="M620 290 A60 60 0 0 0 616 271" fill="none" stroke="#AEB8DD"/><text x="628" y="284" font-size="13" fill="#AEB8DD">18.5°, Pune's latitude</text>
+<text x="490" y="318" fill="#FFD166">dashed: polar (RA) axis ∥ Earth's axis</text>
+<rect x="640" y="90" width="190" height="40" rx="6" fill="#1E2A5E" stroke="#9ECFFF" transform="rotate(-20 735 110)"/>
+<line x1="700" y1="160" x2="760" y2="75" stroke="#FF8BE2" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="692" y="168" fill="#FF8BE2" text-anchor="end">Dec axis</text>
+<circle cx="672" cy="190" r="12" fill="#56608F"/><text x="655" y="215" fill="#AEB8DD" font-size="13" text-anchor="end">counterweight</text>
+<text x="490" y="54" fill="#AEB8DD" font-size="14">Once polar aligned, ONE axis at one steady speed</text><text x="490" y="72" fill="#AEB8DD" font-size="14">follows every star.</text>
+</g></svg></div>
+<div class="two" style="margin-top:12px">
+<div class="card"><figure class="ph"><img loading="lazy" alt="German equatorial mount carrying a refractor" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/AP_german_equatorial_mount_with_scope.JPG/500px-AP_german_equatorial_mount_with_scope.JPG"><figcaption>Commercial German equatorial mount · Gn842</figcaption></figure>
+<h3>German equatorial mount (GEM)</h3>
+<p>Two axes at right angles, the first tilted to point at the celestial pole, with a counterweight to balance the tube. Precision comes from a large <b>worm wheel</b> on each axis.</p>
+<dl class="kv"><dt>DIY?</dt><dd>Hard: axes need turned shafts, bearings and a good worm gear. Most people buy the mount and motorise or upgrade it.</dd><dt>Buy</dt><dd>Sky-Watcher EQ-AL55i Pro GoTo: ₹88,500 + GST ≈ ₹1.04 lakh (Tejraj)</dd></dl></div>
+<div class="card"><figure class="ph"><img loading="lazy" alt="Home-made German equatorial mount of plywood with stepper motors" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Homemade_German_equatorial_mount.jpg/500px-Homemade_German_equatorial_mount.jpg"><figcaption>Home-made plywood GEM with Arduino-driven steppers · myyorgda</figcaption></figure>
+<h3>It can be done at home</h3>
+<p>This one is plywood, Teflon and PVC pipe, with two stepper motors from an old scanner, an Arduino, and a webcam for guiding. Wood works for visual use; photography needs stiffer, more accurate parts.</p></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="card lvl1"><h3>Dobsonian base <small>easiest mount</small></h3><p>A ground board and a rocker box of 18 mm plywood. Teflon pads slide on laminate for smooth, stiction-free motion. Big circular side bearings make the up–down motion smooth.</p></div>
+<div class="card lvl2"><h3>Equatorial platform <small>Poncet platform</small></h3><p>A low plywood table under a Dobsonian that tilts slowly about a line pointing at the pole, so the whole telescope tracks for about an hour, then is reset. One published design uses 18 mm plywood, 608 skateboard bearings and a 57-tooth worm wheel driven by a motor.</p></div>
+<div class="card lvl2"><h3>Pipe-fitting or tripod alt-az <small>small scopes</small></h3><p>Galvanised water-pipe fittings, a ball head or a 3D-printed fork make light alt-az mounts for small refractors and binoculars.</p></div>
+</div>
+
+<h2 class="sec" id="drives">मोटर, पुश-टू आणि गो-टू<span>Motor drives, push-to and GoTo</span></h2>
+<p class="sub">Each step adds one idea. You can stop at any step that is useful.</p>
+<div class="fig"><svg viewBox="0 0 900 230" role="img" aria-label="Signal chain from phone app to telescope axis">
+<rect width="900" height="230" fill="#0A1030"/>
+<g font-family="Mukta,sans-serif" font-size="14" fill="#E8ECFF">
+<g stroke="#9ECFFF" fill="#1E2A5E"><rect x="15" y="60" width="120" height="70" rx="10"/><rect x="165" y="60" width="130" height="70" rx="10"/><rect x="325" y="60" width="110" height="70" rx="10"/><rect x="465" y="60" width="110" height="70" rx="10"/><rect x="605" y="60" width="120" height="70" rx="10"/><rect x="755" y="60" width="125" height="70" rx="10"/></g>
+<g font-weight="700" text-anchor="middle"><text x="75" y="88">Phone app</text><text x="230" y="88">Controller</text><text x="380" y="88">Driver</text><text x="520" y="88">Stepper</text><text x="665" y="88">Gears</text><text x="817" y="88">Axis</text></g>
+<g fill="#AEB8DD" font-size="12.5" text-anchor="middle"><text x="75" y="108">SkySafari,</text><text x="75" y="123">Stellarium</text><text x="230" y="108">ESP32 / Teensy</text><text x="230" y="123">OnStepX firmware</text><text x="380" y="108">TMC2209</text><text x="380" y="123">microsteps</text><text x="520" y="108">NEMA 17,</text><text x="520" y="123">200 steps/turn</text><text x="665" y="108">belt + worm</text><text x="665" y="123">1:400 or more</text><text x="817" y="108">RA / Dec or</text><text x="817" y="123">Alt / Az</text></g>
+<g stroke="#FFD166" stroke-width="2.5" fill="#FFD166"><line x1="135" y1="95" x2="160" y2="95"/><line x1="295" y1="95" x2="320" y2="95"/><line x1="435" y1="95" x2="460" y2="95"/><line x1="575" y1="95" x2="600" y2="95"/><line x1="725" y1="95" x2="750" y2="95"/></g>
+<text x="138" y="50" fill="#FFD166" font-size="12.5">LX200 commands over Wi-Fi/Bluetooth</text>
+<path d="M817 135 V175 H230 V135" fill="none" stroke="#6BD48A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="330" y="195" fill="#6BD48A">push-to: encoders on the axes report the position back; no motors needed</text>
+</g></svg></div>
+<div class="tbl" style="margin-top:12px"><table>
+<thead><tr><th>Level</th><th>What it does</th><th>Principle</th><th>DIY parts</th><th>DIY cost (estimate)</th><th>Buy instead</th></tr></thead>
+<tbody>
+<tr><td><b>Manual</b></td><td>You push or turn knobs</td><td>Star-hopping with charts</td><td>—</td><td class="num">₹0</td><td>—</td></tr>
+<tr><td><b>RA tracking</b></td><td>One motor turns the polar axis at sky speed</td><td>Sidereal rate: 360° in 23 h 56 min ≈ 15″ per second</td><td>Arduino, NEMA 17 (₹560–870), TMC2209 driver (≈ ₹640), 3D-printed gear, 12 V supply</td><td class="num">₹2,000–3,000</td><td>Celestron motor drive for AstroMaster/PowerSeeker (CG-2/CG-3): US $49.95</td></tr>
+<tr><td><b>Equatorial platform</b></td><td>Tracks a Dobsonian for about an hour</td><td>A tilting table whose pivot line points at the pole</td><td>18 mm plywood, 608 bearings, worm gear, stepper, Arduino</td><td class="num">₹4,000–8,000</td><td>Made to order abroad</td></tr>
+<tr><td><b>Push-to</b></td><td>Phone shows where the telescope points; you push it to the target</td><td>Optical encoders count axis rotation; alignment on two stars links them to the sky</td><td>ESP32, two encoders, 3D-printed brackets; open-source DobsonianDSC firmware; SkySafari Plus/Pro (paid)</td><td class="num">₹5,000–10,000</td><td>Commercial push-to kits</td></tr>
+<tr><td><b>GoTo</b></td><td>Pick a target; the mount slews to it and tracks</td><td>Time + place → sidereal time → hour angle → axis angles; a pointing model corrects errors</td><td>OnStepX firmware on a FYSETC E4 board (ESP32 + four TMC2209s, ≈ US $29), two NEMA 17s, belts, pulleys, 12 V supply</td><td class="num">₹8,000–15,000 + a sturdy mount</td><td>Star Adventurer GTi: ₹60,000 + GST; EQ-AL55i Pro: ₹88,500 + GST; HEQ5 GoTo ≈ ₹2.16 lakh (Tanotis)</td></tr>
+<tr><td><b>Imaging extras</b></td><td>Autoguiding, plate solving</td><td>A guide camera measures drift and sends corrections</td><td>Guide camera, small computer (ASCOM/INDI, N.I.N.A., KStars)</td><td class="num">varies</td><td>See <a href="astrophotography.html">astrophotography</a></td></tr>
+</tbody></table></div>
+
+<h3 class="sub" id="gearcalc">Drive gearing calculator</h3>
+<p class="sub">The central design problem of every motor drive: gear the motor down enough for fine, smooth tracking, but not so much that slewing becomes slow. Change the numbers to see the trade-off.</p>
+<div class="card calc">
+<div class="in">
+<label for="g-st">Motor full steps per turn</label><input type="number" id="g-st" value="200" min="1">
+<label for="g-ms">Microsteps per step (driver)</label><input type="number" id="g-ms" value="16" min="1">
+<label for="g-w">Worm wheel teeth (1-start worm)</label><input type="number" id="g-w" value="144" min="1">
+<label for="g-b">Belt or gear reduction before the worm</label><input type="number" id="g-b" value="3" min="0.1" step="0.1">
+<label for="g-r">Fastest step rate the controller can send (steps/s)</label><input type="number" id="g-r" value="20000" min="100" step="100">
+</div>
+<div><dl class="res" id="g-out"></dl><p class="verdict" id="g-v"></p></div>
+</div>
+
+<h2 class="sec" id="mirror">आरसा घडवणे<span>Making a telescope mirror by hand</span></h2>
+<p class="sub">A mirror is ground from a flat glass disc by rubbing it over a second disc (the tool) with wet abrasive in between. Stroke by stroke, the mirror becomes hollow and the tool domed. Then it is polished, tested and coated. About half the work of a home-made Newtonian goes into the mirror.</p>
+<div class="two">
+<figure class="ph"><img loading="lazy" alt="Home-made 150 mm telescope mirror during grinding" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Home_made_telescope_mirror%2C_grinding_phase%2C_diameter%3D150mm.jpg/500px-Home_made_telescope_mirror%2C_grinding_phase%2C_diameter%3D150mm.jpg"><figcaption>A 150 mm mirror during grinding · Ante Perković</figcaption></figure>
+<figure class="ph"><img loading="lazy" alt="Three mirror-grinding tools" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Telescope-making-3tools.jpg/500px-Telescope-making-3tools.jpg"><figcaption>Grinding tools · David Davis</figcaption></figure>
+</div>
+<div class="fig" style="margin-top:12px"><svg viewBox="0 0 900 200" role="img" aria-label="Six stages of making a mirror">
+<rect width="900" height="200" fill="#0A1030"/>
+<g font-family="Mukta,sans-serif" font-size="13.5" fill="#E8ECFF" text-anchor="middle">
+<g fill="#1E2A5E" stroke="#9ECFFF"><rect x="10" y="20" width="135" height="160" rx="10"/><rect x="157" y="20" width="135" height="160" rx="10"/><rect x="304" y="20" width="135" height="160" rx="10"/><rect x="451" y="20" width="135" height="160" rx="10"/><rect x="598" y="20" width="135" height="160" rx="10"/><rect x="745" y="20" width="145" height="160" rx="10"/></g>
+<g font-weight="700" fill="#FFD166"><text x="77" y="45">1 Rough grind</text><text x="224" y="45">2 Fine grind</text><text x="371" y="45">3 Polish</text><text x="518" y="45">4 Test</text><text x="665" y="45">5 Parabolise</text><text x="817" y="45">6 Coat</text></g>
+<path d="M40 95 Q77 120 114 95" fill="none" stroke="#D9DEEA" stroke-width="5"/><path d="M187 95 Q224 112 261 95" fill="none" stroke="#D9DEEA" stroke-width="5"/><path d="M334 95 Q371 112 408 95" fill="none" stroke="#BFE6FF" stroke-width="5"/>
+<circle cx="490" cy="100" r="5" fill="#FFD166"/><line x1="495" y1="100" x2="555" y2="96" stroke="#FFD166"/><path d="M555 78 Q566 100 555 122" fill="none" stroke="#D9DEEA" stroke-width="4"/>
+<path d="M628 95 Q665 120 702 95" fill="none" stroke="#BFE6FF" stroke-width="5"/><path d="M628 92 Q665 112 702 92" fill="none" stroke="#FF8BE2" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M775 95 Q817 112 859 95" fill="none" stroke="#E8ECFF" stroke-width="6"/>
+<g fill="#AEB8DD" font-size="12.5"><text x="77" y="140">#80 carborundum</text><text x="77" y="156">dig the curve</text><text x="224" y="140">#120 → #1200</text><text x="224" y="156">smooth, no pits</text><text x="371" y="140">pitch lap +</text><text x="371" y="156">cerium oxide</text><text x="518" y="140">Foucault knife-</text><text x="518" y="156">edge test</text><text x="665" y="140">sphere → parabola</text><text x="665" y="156">(not for slow f/9+)</text><text x="817" y="140">vacuum aluminising</text><text x="817" y="156">sent to a coater</text></g>
+</g></svg></div>
+<div class="two" style="margin-top:12px">
+<div class="card"><h3>How the Foucault test works</h3>
+<div class="fig" style="margin-top:6px"><svg viewBox="0 0 500 200" role="img" aria-label="Foucault knife-edge test"><rect width="500" height="200" fill="#0A1030"/><path d="M450 30 Q480 100 450 170" fill="none" stroke="#D9DEEA" stroke-width="5"/><circle cx="60" cy="92" r="6" fill="#FFD166"/><g stroke="#FFD166" stroke-width="1.6" fill="none" opacity=".85"><path d="M60 92 L452 40"/><path d="M60 92 L452 160"/><path d="M452 40 L62 108"/><path d="M452 160 L62 108"/></g><rect x="56" y="104" width="22" height="5" fill="#AEB8DD"/><g font-family="Mukta,sans-serif" font-size="13" fill="#AEB8DD"><text x="20" y="80">LED</text><text x="20" y="130">razor blade</text><text x="440" y="20" text-anchor="end">mirror</text><text x="130" y="190">both at the mirror's centre of curvature (2 × f)</text></g></svg></div>
+<p>Light from an LED reflects off the mirror back to a point, where a razor blade slides across it. Looking past the blade, a perfect sphere darkens evenly; any high or low zone shows as light and shadow, magnified hundreds of times. With a simple screen of zones, the readings tell you how close the surface is to a parabola. All it needs is an LED, a blade and a wooden slide with a scale.</p></div>
+<div class="card"><h3>Mirror calculator</h3>
+<div class="calc" style="grid-template-columns:1fr">
+<div class="in"><label for="m-d">Mirror diameter (mm)</label><input type="number" id="m-d" value="150" min="20"><label for="m-f">Focal length (mm)</label><input type="number" id="m-f" value="1219" min="50"></div>
+<div><dl class="res" id="m-out"></dl><p class="verdict" id="m-v"></p></div></div>
+<p class="figcap">Sagitta = depth of the curve at the centre ≈ D² ÷ (16 f). A sphere is good enough when its error, D ÷ (2048 N³) at best focus, is under ¼ of a wavelength of green light (550 nm).</p></div>
+</div>
+<div class="tbl" style="margin-top:12px"><table>
+<thead><tr><th>Stage</th><th>Materials</th><th>Time for a 6″ (rough)</th><th>Who does what</th></tr></thead>
+<tbody>
+<tr><td>Rough grind</td><td>Two glass discs, #80 carborundum, a sturdy post or barrel</td><td>6–10 hours</td><td>Dad grinds; Swayam counts strokes and measures depth</td></tr>
+<tr><td>Fine grind</td><td>Grits #120, 220, 320, 500, 800, 1200 kept strictly apart</td><td>8–12 hours</td><td>Swayam checks for pits with a magnifier</td></tr>
+<tr><td>Polish</td><td>Optical pitch, cerium oxide</td><td>6–15 hours</td><td>Adult heats pitch; both take turns</td></tr>
+<tr><td>Test and parabolise</td><td>LED, razor blade, wooden tester, zone screen</td><td>3–10 hours</td><td>Swayam records readings in the build log</td></tr>
+<tr><td>Coat</td><td>Vacuum aluminium + protective layer</td><td>A few weeks away</td><td>Send to a coating service; IUCAA can advise</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="machines">यंत्रे आणि तंत्रज्ञान<span>Machines and technologies</span></h2>
+<p class="sub">Two families of machine. <b>Additive</b> machines build a part up layer by layer. <b>Subtractive</b> machines cut away everything that isn't the part. Both are usually <b>CNC</b> (computer numerical control): the same chain of CAD drawing → toolpath → G-code → stepper or servo motors as a GoTo mount.</p>
+<div class="fig"><svg viewBox="0 0 900 210" role="img" aria-label="Additive versus subtractive manufacturing">
+<rect width="900" height="210" fill="#0A1030"/>
+<g font-family="Mukta,sans-serif" font-size="14" fill="#E8ECFF">
+<text x="40" y="30" font-weight="700" fill="#6BD48A" font-size="16">Additive: 3D printing</text>
+<g fill="#6BD48A" opacity=".85"><rect x="80" y="160" width="200" height="12"/><rect x="90" y="147" width="180" height="12"/><rect x="100" y="134" width="160" height="12"/><rect x="115" y="121" width="130" height="12" opacity=".6"/></g>
+<rect x="60" y="174" width="240" height="8" fill="#56608F"/>
+<path d="M170 60 h40 v30 l-14 18 h-12 l-14 -18z" fill="#D9DEEA"/><line x1="190" y1="108" x2="190" y2="120" stroke="#FFD166" stroke-width="3"/>
+<text x="300" y="140" fill="#AEB8DD">hot nozzle lays 0.1–0.3 mm layers</text>
+<text x="300" y="160" fill="#AEB8DD">little waste · complex shapes</text>
+<text x="520" y="30" font-weight="700" fill="#FF8BE2" font-size="16">Subtractive: laser, router, mill, lathe</text>
+<rect x="560" y="120" width="220" height="50" fill="#6C5A48"/><path d="M610 120 v-0 h30 v25 h40 v-25 h30 v50 h-100z" fill="#0A1030"/>
+<rect x="650" y="85" width="16" height="25" fill="#D9DEEA"/><path d="M650 110 h16 l-8 10z" fill="#D9DEEA"/>
+<rect x="560" y="174" width="240" height="8" fill="#56608F"/>
+<text x="520" y="55" fill="#AEB8DD">cutter removes material</text>
+<text x="520" y="74" fill="#AEB8DD">strong · precise · wood and metal</text>
+</g></svg></div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><figure class="ph tall"><img loading="lazy" alt="Prusa i3 3D printer printing vases" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Prusa_i3_-_RepRap_3D_printer_printing.jpg/500px-Prusa_i3_-_RepRap_3D_printer_printing.jpg"><figcaption>An FDM 3D printer at work · John Abella</figcaption></figure>
+<h3>3D printer (FDM) <small>त्रिमितीय मुद्रक</small></h3>
+<p>A hot nozzle melts plastic filament and draws each layer; the part grows upward. A slicer program turns the 3D model into layers and G-code.</p>
+<dl class="kv"><dt>Accuracy</dt><dd>0.1–0.3 mm</dd><dt>Materials</dt><dd>PETG for telescope parts (PLA softens in the sun); PETG ≈ ₹1,250/kg</dd><dt>Telescope parts</dt><dd>Spider, mirror-cell parts, focuser, encoder and motor brackets, small gears</dd><dt>Own one</dt><dd>Bambu Lab A1 mini ≈ ₹20,000</dd><dt>Or order</dt><dd>Print services from about ₹6 per gram</dd></dl></div>
+
+<div class="card"><figure class="ph"><img loading="lazy" alt="Laser cutter cutting snowflakes from fibreboard" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Laser_cutting_snowflakes.jpg/500px-Laser_cutting_snowflakes.jpg"><figcaption>CO₂ laser cutting 2.5 mm fibreboard · Andy Dingley</figcaption></figure>
+<h3>Laser cutter <small>लेझर कटर</small></h3>
+<p>A focused beam burns through sheet material along a 2D drawing (DXF or SVG). Fast and precise; leaves a charred edge.</p>
+<dl class="kv"><dt>Accuracy</dt><dd>About 0.1 mm</dd><dt>Materials</dt><dd>Plywood, MDF, acrylic up to about 6–10 mm (CO₂). Never PVC: it gives off chlorine</dd><dt>Telescope parts</dt><dd>Plates, encoder discs, templates, thin Dobsonian parts</dd><dt>Own one</dt><dd>Diode engravers ₹8,000–15,000; 10–20 W models ₹20,000–45,000 (cut thin wood only)</dd><dt>Or use</dt><dd>Venture Center, Pashan: ₹900 an hour</dd></dl></div>
+
+<div class="card"><figure class="ph"><img loading="lazy" alt="CNC router in a workshop" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/CNC_router_in_workshop.jpg/500px-CNC_router_in_workshop.jpg"><figcaption>A CNC router · Matthew Venn</figcaption></figure>
+<h3>CNC router <small>सीएनसी राउटर</small></h3>
+<p>A fast-spinning cutting bit moved over a sheet by three motors, following a toolpath. The right machine for thick plywood.</p>
+<dl class="kv"><dt>Accuracy</dt><dd>0.1–0.5 mm</dd><dt>Materials</dt><dd>Plywood, MDF, plastics, soft aluminium (slowly)</dd><dt>Telescope parts</dt><dd>Dobsonian rocker box, ground board, side bearings, platform parts</dd><dt>Own one</dt><dd>Desktop 3018: ₹10,000–18,000 (too small for 18 mm ply panels); workshop routers ₹4–5 lakh</dd><dt>Or use</dt><dd>Furniture and sign shops with routers, from your DXF</dd></dl></div>
+
+<div class="card"><figure class="ph"><img loading="lazy" alt="Small metal-turning lathe" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Typical_model_engineer%27s_lathe.jpg/500px-Typical_model_engineer%27s_lathe.jpg"><figcaption>A model engineer's lathe · Stringybark</figcaption></figure>
+<h3>Lathe <small>लेथ</small></h3>
+<p>The work spins and a fixed cutting tool shapes it: anything round. The oldest machine tool; essential for equatorial mounts.</p>
+<dl class="kv"><dt>Accuracy</dt><dd>0.01–0.05 mm</dd><dt>Materials</dt><dd>Steel, aluminium, brass, Delrin</dd><dt>Telescope parts</dt><dd>Axle shafts, bushings, adapters, focuser tubes, counterweights</dd><dt>Own one</dt><dd>7×14 mini lathe ≈ ₹65,000; Indian bench lathes ₹65,000–87,000</dd><dt>Or use</dt><dd>Turning job shops, from a dimensioned drawing</dd></dl></div>
+
+<div class="card"><figure class="ph tall"><img loading="lazy" alt="Three-axis vertical milling machine" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Sharp_3_Axis_Vertical_Mill_Full_View.jpg/500px-Sharp_3_Axis_Vertical_Mill_Full_View.jpg"><figcaption>A vertical milling machine · BUEngineer</figcaption></figure>
+<h3>Milling machine <small>मिलिंग यंत्र</small></h3>
+<p>A spinning end mill cuts flat faces, slots, pockets and precise holes in a block clamped to a moving table.</p>
+<dl class="kv"><dt>Accuracy</dt><dd>0.01–0.05 mm</dd><dt>Materials</dt><dd>Aluminium, steel, brass, plastics</dd><dt>Telescope parts</dt><dd>Dovetail plates, mount housings, motor plates</dd><dt>Own one</dt><dd>Rarely worth it for one project</dd><dt>Or use</dt><dd>Job shops or online CNC services; one-off parts from about ₹1,500</dd></dl></div>
+
+<div class="card"><figure class="ph"><img loading="lazy" alt="Arduino-compatible board with a CNC shield and a NEMA 17 stepper motor" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Arduino_UNO_compatible_board%2C_CNC_shield_stepper_motor_controller%2C_and_a_NEMA_17_stepper_motor.jpg/500px-Arduino_UNO_compatible_board%2C_CNC_shield_stepper_motor_controller%2C_and_a_NEMA_17_stepper_motor.jpg"><figcaption>Arduino, stepper driver shield and NEMA 17 motor · DotEagle</figcaption></figure>
+<h3>Electronics bench <small>इलेक्ट्रॉनिक्स</small></h3>
+<p>The same parts drive 3D printers, CNC machines and telescope mounts: a microcontroller, stepper drivers and motors.</p>
+<dl class="kv"><dt>Tools</dt><dd>Temperature-controlled soldering iron, multimeter, wire strippers, a fused 12 V supply</dd><dt>Skills</dt><dd>Ohm's law, soldering, setting driver current, polarity and fuse safety</dd><dt>Telescope parts</dt><dd>Tracking drive, push-to box, GoTo controller, dew heaters, focuser motor</dd></dl></div>
+</div>
+<div class="tbl" style="margin-top:12px"><table>
+<thead><tr><th>Technology</th><th>Input file</th><th>Learn with</th></tr></thead>
+<tbody>
+<tr><td>CAD (drawing parts)</td><td>—</td><td>Tinkercad (Swayam), FreeCAD, Onshape or Fusion</td></tr>
+<tr><td>3D printing</td><td>STL or 3MF → slicer → G-code</td><td>Bambu Studio, PrusaSlicer, Cura</td></tr>
+<tr><td>Laser cutting, CNC routing</td><td>DXF or SVG outlines</td><td>Inkscape, LightBurn, the shop's software</td></tr>
+<tr><td>Machining</td><td>STEP model plus a dimensioned drawing</td><td>The machinist's CAM software</td></tr>
+<tr><td>Firmware</td><td>C/C++ for Arduino or ESP32</td><td>Arduino IDE, PlatformIO; OnStepX has a web configurator</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="costs">पर्याय आणि खर्च<span>Build options and cost estimates</span></h2>
+<p class="sub">Prices include GST where the seller listed it separately. Ranges marked “estimate” are my rough totals of typical parts, not quotes; check before buying.</p>
+<div class="tbl"><table>
+<thead><tr><th>Option</th><th>What you end up with</th><th>Effort</th><th>Approx. cost</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Bench telescopes</td><td>Galilean, Keplerian and Newtonian models on an optical bench</td><td>A few weekends</td><td class="num">₹2,500–3,000</td><td><a href="optics-bench.html">Optics bench</a></td></tr>
+<tr><td>IUCAA 1-day Galilean workshop</td><td>A 2-inch refractor</td><td>1 day</td><td class="num">ask IUCAA</td><td>Group or individual</td></tr>
+<tr><td>6″ Dobsonian from a mirror kit</td><td>Mirror, diagonal, focuser and eyepiece bought; tube, cell, spider and base built</td><td>4–8 weekends</td><td class="num">≈ ₹8,850 kit + ₹4,000–7,000 materials (estimate)</td><td>Kit mirror is f/6; ask if it is parabolic</td></tr>
+<tr><td>6″ Dobsonian, mirror ground yourself</td><td>Everything home-made except the coating</td><td>2–4 months of weekends</td><td class="num">materials + coating: ask IUCAA (a US kit is ≈ $115)</td><td>Best learning; IUCAA's lab helps</td></tr>
+<tr><td>IUCAA 2-day 5″ Newtonian workshop</td><td>An assembled 5-inch reflector</td><td>2 days</td><td class="num">ask IUCAA</td><td>Fastest guided route</td></tr>
+<tr><td>Buy a 6″ Dobsonian</td><td>GSO 6″ f/8, parabolic mirror</td><td>None</td><td class="num">≈ ₹26,900</td><td>₹22,800 + GST</td></tr>
+<tr><td>Add push-to</td><td>Encoders + ESP32 + SkySafari</td><td>2–3 weekends</td><td class="num">₹5,000–10,000 (estimate)</td><td>Open-source DobsonianDSC</td></tr>
+<tr><td>Add an equatorial platform</td><td>About an hour of tracking under the Dobsonian</td><td>3–5 weekends</td><td class="num">₹4,000–8,000 (estimate)</td><td>Built for Pune's 18.5° latitude</td></tr>
+<tr><td>RA tracking for the PowerSeeker</td><td>Hands-free tracking on its CG-2 mount</td><td>1–2 weekends</td><td class="num">₹2,000–3,000 (estimate)</td><td>Or Celestron's drive, US $49.95</td></tr>
+<tr><td>DIY GoTo (OnStepX)</td><td>Full GoTo on an existing mount</td><td>1–2 months</td><td class="num">₹8,000–15,000 + mount (estimate)</td><td>Needs a stiff mount with good worm gears</td></tr>
+<tr><td>Buy a GoTo mount</td><td>Star Adventurer GTi / EQ-AL55i Pro / HEQ5</td><td>None</td><td class="num">≈ ₹70,800 / ₹1.04 lakh / ₹2.16 lakh</td><td>Best for astrophotography</td></tr>
+</tbody></table></div>
+<div class="tbl" style="margin-top:12px"><table>
+<thead><tr><th>Tools to own (optional)</th><th>Approx. cost</th><th>Worth it if…</th></tr></thead>
+<tbody>
+<tr><td>Hand and power tools: jigsaw, drill, clamps, square, sanding</td><td class="num">₹5,000–12,000 (estimate)</td><td>You build any wooden mount</td></tr>
+<tr><td>3D printer (Bambu Lab A1 mini)</td><td class="num">≈ ₹20,000</td><td>You will make many small parts; also great for Swayam's own designs</td></tr>
+<tr><td>Diode laser engraver</td><td class="num">₹8,000–45,000</td><td>Mostly engraving and thin parts</td></tr>
+<tr><td>Desktop CNC router (3018)</td><td class="num">₹10,000–18,000</td><td>Small parts and PCBs; too small for Dobsonian panels</td></tr>
+<tr><td>Mini metal lathe</td><td class="num">₹65,000–87,000</td><td>You plan to build equatorial mounts</td></tr>
+<tr><td>Electronics: iron, multimeter, supply</td><td class="num">₹2,000–5,000 (estimate)</td><td>Any motor or push-to project</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="skills">कौशल्ये<span>Skills to learn, and who does what</span></h2>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>Learn by</th><th>Used for</th><th>Swayam (8)</th><th>Dad</th></tr></thead>
+<tbody>
+<tr><td>Ray optics</td><td><a href="optics-bench.html">Optics bench</a> experiments</td><td>Choosing focal lengths and eyepieces</td><td>Does the experiments</td><td>Explains the maths</td></tr>
+<tr><td>Sky coordinates</td><td><a href="astro-syllabus.html">Learning plan</a>, <a href="sky-3d.html">3D sky</a></td><td>Polar alignment, push-to, GoTo</td><td>RA/Dec, the pole star</td><td>Sidereal time, hour angle, pointing model</td></tr>
+<tr><td>Measuring and drawing</td><td>Ruler, calipers, graph paper, Tinkercad</td><td>Every part</td><td>Draws simple parts</td><td>Tolerances, FreeCAD/Onshape</td></tr>
+<tr><td>Woodworking</td><td>The Dobsonian base</td><td>Mounts, platforms</td><td>Marks, sands, paints, assembles</td><td>Cuts with power tools</td></tr>
+<tr><td>Glass work</td><td>Mirror grinding (IUCAA)</td><td>The primary mirror</td><td>Counts strokes, checks pits, logs tests</td><td>Grinds and polishes</td></tr>
+<tr><td>3D printing</td><td>Printing his own designs</td><td>Brackets, spider, small gears</td><td>Designs and prints with help</td><td>Strength, materials, tolerances</td></tr>
+<tr><td>Electronics</td><td>A tracking drive</td><td>Drives, push-to, GoTo</td><td>Plugs in wires on a breadboard</td><td>Soldering, power, safety</td></tr>
+<tr><td>Programming</td><td>Arduino, then OnStepX configuration</td><td>Drives and controllers</td><td>Scratch-style blocks, simple Arduino code later</td><td>C/C++, timers, LX200 protocol</td></tr>
+<tr><td>Testing and tuning</td><td>Collimation, star tests, drift logs</td><td>Every telescope</td><td>Records results in his notebook</td><td>Analyses and fixes</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="pune">पुण्यात कुठे<span>Where to get help and parts near Pune</span></h2>
+<div class="grid">
+<div class="card"><h3>IUCAA, Ganeshkhind</h3><p>Amateur telescope making: a 1-day Galilean refractor workshop, a 2-day 5-inch Newtonian workshop, and space in their ATM lab to grind your own mirror at your own pace. Also the free book <i>How to Build a Telescope</i>.</p></div>
+<div class="card"><h3>Jyotirvidya Parisanstha</h3><p>India's oldest amateur astronomy club (1944). Members build and use telescopes; good for advice, star parties and testing your build.</p></div>
+<div class="card"><h3>Venture Center Protoshop, Pashan</h3><p>Laser cutter at ₹900 an hour, 3D printers, PCB prototyping, and supervised do-it-yourself sessions for school students.</p></div>
+<div class="card"><h3>Vigyan Ashram Fab Lab, Pabal</h3><p>Laser cutter, Roland milling machine, 3D printer, oscilloscope and soldering equipment, with a strong learning-by-doing programme.</p></div>
+<div class="card"><h3>Online and local fabrication</h3><p>Upload a drawing for laser cutting (Robu.in), 3D printing or CNC machining (Makenica and others). PCMC's industrial areas have laser-cutting and turning job shops.</p></div>
+<div class="card"><h3>Telescope parts</h3><p>Mirror kits, mirrors, cells and focusers from Indian dealers such as Tejraj and the India Astronomy Club; electronics from Robu, Robocraze and similar shops.</p></div>
+</div>
+
+<h2 class="sec" id="credits" style="font-size:1.2rem">Picture credits</h2>
+<p class="sub" style="font-size:14px">All photographs are from Wikimedia Commons, shown at reduced size and linked to their file pages. Diagrams are drawn for this page.</p>
+<ul class="credits">
+<li><a href="https://commons.wikimedia.org/wiki/File:Galileo_telescope_replica.jpg">Galileo telescope replica</a>: Michael Dunn, CC BY 2.5</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:NewtonsTelescopeReplica.jpg">Newton's telescope replica</a>: Andrew Dunn, CC BY-SA 2.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:150mm_Texereau_telescope_n1.jpg">150 mm Texereau telescope</a>: Gil-Estel, CC BY 2.5</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Dobsonian_rocker_wood.jpg">Rocker-box Dobsonian</a>: Halfblue, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Dobson_truss.jpg">Truss Dobsonian</a>: ECeDee, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Goto-teleskop.jpg">GoTo telescope</a>: Kapege.de, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:AP_german_equatorial_mount_with_scope.JPG">German equatorial mount</a>: Gn842, public domain</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Homemade_German_equatorial_mount.jpg">Home-made equatorial mount</a>: myyorgda, CC BY 2.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Home_made_telescope_mirror,_grinding_phase,_diameter%3D150mm.jpg">Mirror during grinding</a>: Ante Perković, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Telescope-making-3tools.jpg">Grinding tools</a>: David Davis (Fernly, English Wikibooks), CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Prusa_i3_-_RepRap_3D_printer_printing.jpg">3D printer</a>: John Abella, CC BY 2.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Laser_cutting_snowflakes.jpg">Laser cutter</a>: Andy Dingley, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:CNC_router_in_workshop.jpg">CNC router</a>: Matthew Venn, CC BY-SA 2.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Typical_model_engineer%27s_lathe.jpg">Lathe</a>: Stringybark, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Sharp_3_Axis_Vertical_Mill_Full_View.jpg">Milling machine</a>: BUEngineer, CC BY-SA 3.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Arduino_UNO_compatible_board,_CNC_shield_stepper_motor_controller,_and_a_NEMA_17_stepper_motor.jpg">Arduino, CNC shield and NEMA 17</a>: DotEagle, CC BY-SA 4.0</li>
+</ul>
+
+<p class="notes">Sources for prices and facts (December 2026): Tejraj (<a href="https://www.tejraj.com/product/6-newtonian-telescope-making-optical-kit">6″ optical kit</a>, <a href="https://tejraj.com/product/gso-6-nightwatch-dobsonian-telescope">GSO 6″ Dobsonian</a>, <a href="https://www.tejraj.com/product/skywatcher-star-adventurer-gti">Star Adventurer GTi</a>, <a href="https://www.tejraj.com/product/skywatcher-eq-al55i-pro">EQ-AL55i Pro</a>); <a href="https://m.indiamart.com/space-arcadeind/telescopic-mirror.html">Space Arcade</a> (GSO 6″ parabolic mirror); <a href="https://www.tanotis.com/products/sky-watcher-heq5-goto-equatorial-mount-with-tripod">Tanotis</a> (HEQ5 GoTo, including duties); <a href="https://celestron.com/products/astromaster-powerseeker-motor-drive">Celestron</a> (motor drive); <a href="https://robocraze.com/products/bambu-lab-a1-mini-3d-printer">Robocraze</a> (A1 mini); Zbotic guides to <a href="https://zbotic.in/laser-engraver-buying-guide-india-diode-vs-co2-lasers/">laser engravers</a> and <a href="https://zbotic.in/?p=596247">CNC routers</a>; <a href="https://www.ubuy.co.in/product/JH2R70HOW-vevor-7-x-14-mini-metal-lathe-wlamp-550w-precision-variable-speed-2250-rpm">Ubuy</a> and <a href="https://m.indiamart.com/impcat/mini-lathe-machine.html">IndiaMART</a> (lathes); <a href="https://m.indiamart.com/robocraftimpex/stepper-motor-controllers.html">IndiaMART</a> (NEMA 17); <a href="https://stgaws.robu.in/product/tmc2209-stepper-motor-driver">Robu</a> (TMC2209); FYSETC E4 board (US $28.80, official store); <a href="https://m.indiamart.com/avinyadesignengineering">IndiaMART</a> (3D printing per gram, CNC per piece); <a href="https://www.venturecenter.co.in/docs/Protoshop-Fact-sheet.pdf">Venture Center Protoshop</a>; <a href="https://scipop.iucaa.in/?p=5233">IUCAA telescope making</a> and <a href="https://scipop.iucaa.in/Literature/hbt1/hbt-welcome.html">How to Build a Telescope</a>; <a href="https://github.com/hjd1964/OnStepX">OnStepX</a>; <a href="https://www.github.com/vlaate/DobsonianDSC">DobsonianDSC</a>; <a href="https://www.skyatnightmagazine.com/advice/build-a-dobsonian-equatorial-platform">BBC Sky at Night</a> (equatorial platform). Mirror-stage times are typical first-mirror figures and vary widely.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fx=(n,d=1)=>{if(!isFinite(n))return"—";const p=10**d;return(Math.round(n*p)/p).toLocaleString("en-IN");};
+document.querySelectorAll(".ph img").forEach(i=>i.addEventListener("error",()=>{i.closest(".ph").style.display="none";}));
+
+/* drive calculator */
+function gear(){const st=+$("#g-st").value,ms=+$("#g-ms").value,w=+$("#g-w").value,b=+$("#g-b").value,r=+$("#g-r").value;
+ if(!(st>0&&ms>0&&w>0&&b>0&&r>0)){$("#g-out").innerHTML="";$("#g-v").textContent="Enter positive numbers.";return;}
+ const red=w*b,per=st*ms*red,asps=1296000/per,sid=1296000/86164.09,trk=sid/asps,rpm=trk/(st*ms)*60,slew=r*asps/3600,t90=90/slew;
+ $("#g-out").innerHTML=`<dt>Total reduction</dt><dd>${fx(red,1)} : 1</dd><dt>Microsteps per turn of the axis</dt><dd>${fx(per,0)}</dd><dt>Each microstep moves the axis</dt><dd>${fx(asps,2)}″ (arcseconds)</dd><dt>Steps per second while tracking</dt><dd>${fx(trk,1)}</dd><dt>Motor speed while tracking</dt><dd>${fx(rpm,3)} rpm</dd><dt>Fastest slew</dt><dd>${fx(slew,2)}° per second</dd><dt>Time to slew 90°</dt><dd>${t90<60?fx(t90,0)+" s":fx(t90/60,1)+" min"}</dd>`;
+ const v=[];
+ v.push(asps<=1.5?`<span class="good">Fine steps</span>: smooth enough for photography.`:asps<=5?`<span class="good">Good for visual use</span>; photography at long focal lengths wants under about 1.5″ per step.`:`<span class="bad">Coarse steps</span>: stars will jump visibly at high power. Add reduction or microsteps.`);
+ v.push(slew>=2?`<span class="good">Quick GoTo</span>.`:slew>=0.5?`GoTo is usable but unhurried.`:`<span class="bad">Very slow slewing</span>: reduce the gearing or raise the step rate.`);
+ $("#g-v").innerHTML=v.join(" ");}
+["#g-st","#g-ms","#g-w","#g-b","#g-r"].forEach(id=>$(id).addEventListener("input",gear));gear();
+
+/* mirror calculator */
+function mirror(){const D=+$("#m-d").value,f=+$("#m-f").value;if(!(D>0&&f>0)){$("#m-out").innerHTML="";$("#m-v").textContent="Enter positive numbers.";return;}
+ const N=f/D,sag=D*D/(16*f),W=D/(2048*N**3)*1e6,lam=550,frac=lam/W,Nmin=Math.cbrt(D/(2048*lam/4*1e-6));
+ $("#m-out").innerHTML=`<dt>Focal ratio</dt><dd>f/${fx(N,1)}</dd><dt>Depth of the curve (sagitta)</dt><dd>${fx(sag,2)} mm</dd><dt>Radius of curvature (test distance)</dt><dd>${fx(2*f,0)} mm</dd><dt>Tube length, roughly</dt><dd>${fx(f/10,0)} cm</dd><dt>Light vs the eye (7 mm pupil)</dt><dd>${fx((D/7)**2,0)}×</dd><dt>Finest detail</dt><dd>${fx(116/D,2)}″</dd><dt>Highest useful power</dt><dd>${fx(2*D,0)}×</dd><dt>Sphere's error at best focus</dt><dd>${fx(W,0)} nm = λ/${fx(frac,1)}</dd>`;
+ $("#m-v").innerHTML=(W<=lam/4?`<span class="good">A sphere is good enough</span> at f/${fx(N,1)}: you can skip parabolising.`:`<span class="bad">Needs parabolising</span>: a sphere at f/${fx(N,1)} would blur high-power views.`)+` For a ${fx(D,0)} mm mirror, a sphere works from about <b>f/${fx(Nmin,1)}</b> and slower.`;}
+["#m-d","#m-f"].forEach(id=>$(id).addEventListener("input",mirror));mirror();
+}
+</script>
+</body>
+</html>
