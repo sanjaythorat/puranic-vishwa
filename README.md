@@ -2,7 +2,7 @@
 
 Interactive pages, all plain static HTML:
 
-- `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date
+- `nakshatra-map.html` – rashis and nakshatras in the real sky, with the navagraha for any date; close-up maps of the Great Bear, Orion and Scorpius–Sagittarius with galaxies, nebulae, clusters and asterisms
 - `sky-today.html` – the sky from Pune for the next 30 hours: four large zoomable all-sky maps (an hour and three hours after sunset, midnight, two hours before sunrise) with time shifting, the rashis, nakshatra stars and lagna above the horizon, stars about to set and newly risen, planets and Moon; the day's Maharashtra panchang (vaar, tithi, nakshatra, rashi, sankranti, amanta month, Shaka samvatsara, ritu, ayana, sun and moon rise and set); 30-hour and monthly highlights; computed live with Astronomy Engine. `sky-week.html` now redirects here
 - `milky-way.html` – the Milky Way across the zodiac, and a zoomable map of our galaxy from above with the Local Group (pictures hotlinked from Wikimedia Commons, credits on the page); `galaxy.html` now redirects here
 - `star-tables.html` – bright stars, giant stars and deep-sky objects, with Pune visibility, and a table of the Marathi star names used on the site with their sources
