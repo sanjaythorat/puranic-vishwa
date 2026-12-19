@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>खगोल दिनदर्शिका · Sky calendar for Pune</title>
+<meta name="description" content="Astronomy calendar for Pune: Moon phases, eclipses, planets, meteor showers, Zero Shadow Days, International Observe the Moon Night (10 Sep 2027), Astronomy Day, and the best Friday and Saturday nights for star parties, Moon evenings and Sun-viewing days. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
+
+.calbar{background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.calbar{position:sticky;top:0;z-index:5}}
+.calbar select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.plan{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.plan .card h3 small,.month h3 small{display:block;font-weight:400;font-size:.75em;color:var(--muted)}
+.dl{list-style:none;padding:0;margin:6px 0 0;font-size:15px}.dl li{margin:4px 0}
+.sm{font-size:14px}
+.dchip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:1px 7px;margin:2px 3px 2px 0;cursor:pointer}
+.dchip.best{font-weight:700;border-color:var(--accent)}
+.card.party{border-top:4px solid #2F55C8}.card.moonev{border-top:4px solid #B9A45A}.card.sunday{border-top:4px solid #F08A24}.card.hi{border-top:4px solid #C2185B}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:16px 0 4px}.legend span{display:flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:18px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.lg.party,.day.party{background:#25407F;color:#fff}.lg.dark,.day.dark{background:#C9D6F5}.lg.moonev{box-shadow:inset 0 -4px 0 #D4BE68}.lg.sunday{box-shadow:inset 0 4px 0 #F08A24}
+.lg.mon{background:repeating-linear-gradient(45deg,#ddd 0 3px,transparent 3px 6px)}
+#cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.month{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.month h3{margin:0 0 8px;font-size:1.2rem}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mgrid.monsoon .day{background-image:repeating-linear-gradient(45deg,rgba(128,128,128,.12) 0 3px,transparent 3px 7px)}
+.wd{font-size:12px;color:var(--muted);text-align:center}
+.day{position:relative;font:inherit;min-height:52px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
+.day:hover{border-color:var(--accent)}
+.day .dn{font-size:13px;font-weight:600;line-height:1.1}
+.day .mph{width:13px;height:13px}
+.day .ic{font-size:11px;line-height:1.1}
+.day .ic b{color:#E0457B}
+.day .qn{font-size:9.5px;color:var(--muted);line-height:1}
+.day.party .qn,.day.party .ic b{color:#FFD166}
+.day.moonev{box-shadow:inset 0 -4px 0 #D4BE68}.day.sunday{box-shadow:inset 0 4px 0 #F08A24}.day.moonev.sunday{box-shadow:inset 0 4px 0 #F08A24,inset 0 -4px 0 #D4BE68}
+.day.today{outline:2px solid #E0457B;outline-offset:1px}
+.pl{font-size:14px;margin:8px 0 0}
+.evl{list-style:none;padding:0;margin:8px 0 0;font-size:14.5px}.evl li{margin:6px 0;line-height:1.4}
+.evl li.st b{color:#C2185B}
+:root[data-theme="dark"] .evl li.st b{color:#FF8FB7}
+.dlink{font:inherit;font-size:13.5px;color:var(--link);background:none;border:0;padding:0;cursor:pointer;font-weight:600}
+dialog{max-width:560px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin-top:0}dialog .mph{width:20px;height:20px;vertical-align:-4px}
+@media (max-width:420px){#cal{grid-template-columns:1fr}.day{min-height:46px}}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html" aria-current="page">खगोल दिनदर्शिका · Sky calendar</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>खगोल दिनदर्शिका <small>Sky calendar for Pune: events, star-party nights and Sun days</small></h1>
+<p class="lead">Every date that matters for looking up from Pune, worked out for the year you choose. It shows Moon phases, eclipses and how much of each is visible from Pune, planets at their best, close pairings of the Moon and planets, meteor showers with how bright the Moon will be, the Sun's special days, and worldwide events like <b>International Observe the Moon Night</b>. Highlighted nights are the best Friday and Saturday nights for a <b>star party</b>, when the sky stays dark in the evening; others are good for a <b>Moon evening</b> or a daytime <b>Sun session</b>.</p>
+<ul class="toc"><li><a href="#plan">Plan the year</a></li><li><a href="#months">Month by month</a></li><li><a href="#howto">Hosting tips</a></li><li><a href="#about">How it is worked out</a></li></ul>
+
+<div class="ctl calbar">
+ <label>Year <select id="year"></select></label>
+ <span class="ctl-l">Show:</span>
+ <button class="btn sm" data-f="star" aria-pressed="false">★ Highlights only</button>
+ <button class="btn sm" data-c="party" aria-pressed="true">🔭 Star-party nights</button>
+ <button class="btn sm" data-c="moonev" aria-pressed="true">🌓 Moon evenings</button>
+ <button class="btn sm" data-c="sunday" aria-pressed="true">☀️ Sun days</button>
+ <button class="btn sm" data-c="eclipse" aria-pressed="true">Eclipses</button>
+ <button class="btn sm" data-c="planet" aria-pressed="true">Planets and pairings</button>
+ <button class="btn sm" data-c="meteor" aria-pressed="true">Meteor showers</button>
+ <button class="btn sm" data-c="day" aria-pressed="true">Special days</button>
+ <button class="btn sm" data-c="moon" aria-pressed="true">Moon phases</button>
+ <button class="btn sm" id="ics">⬇ Add to my calendar (.ics)</button>
+</div>
+<p id="status" class="muted" aria-live="polite">Working out the sky for the year…</p>
+
+<h2 class="sec" id="plan">वर्षाचे नियोजन <span>Plan the year: the dates to book now</span></h2>
+<div class="grid plan">
+ <div class="card party"><h3>🔭 Star-party nights <small>Fri and Sat, dark until after midnight</small></h3><div id="p-party"></div></div>
+ <div class="card moonev"><h3>🌓 Moon evenings <small>for public Moon-watching near first quarter</small></h3><div id="p-moon"></div></div>
+ <div class="card sunday"><h3>☀️ Observe-the-Sun days <small>daytime sessions, with proper filters</small></h3><div id="p-sun"></div></div>
+ <div class="card hi"><h3>★ Don't miss <small>the year's big events</small></h3><div id="p-hi"></div></div>
+</div>
+
+<div class="legend"><span><i class="lg party"></i>Star-party night (Fri/Sat)</span><span><i class="lg dark"></i>Other dark evening</span><span><i class="lg moonev"></i>Moon evening</span><span><i class="lg sunday"></i>Sun day</span><span><i class="lg mon"></i>Monsoon: clouds likely</span><span>★ highlight</span></div>
+<h2 class="sec" id="months">महिनावार <span>Month by month: tap a day for its details</span></h2>
+<div id="cal"></div>
+
+<dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<h2 class="sec" id="howto">आयोजन <span>Hosting a star party, a Moon evening or a Sun session in Pune</span></h2>
+<div class="grid">
+ <div class="card"><h3>Star party</h3><p>Pick a highlighted Friday or Saturday between <b>October and March</b>, when Pune's skies are clearest. Go at least 30–40 km from the city lights (for example towards Bhor, Velhe, Junnar or the Sinhagad back side) and check the weather the day before. Let eyes adapt for 20 minutes, use red torches only, and start with the planets and bright clusters before faint galaxies.</p></div>
+ <div class="card"><h3>Moon evening</h3><p>A Moon around first quarter is the best for crowds: it is up from sunset, and craters along the terminator look dramatic in any small telescope. A school ground or housing-society terrace is enough. Use the <a href="moon-map.html">Moon map</a> to prepare what to show that night.</p></div>
+ <div class="card"><h3>Sun session</h3><p><b>Never</b> look at the Sun through binoculars or a telescope without a proper solar filter over the <i>front</i>; eyepiece filters can crack. A pinhole or a projection onto white card is safe for groups. Zero Shadow Days, equinoxes, solstices and eclipses make great themes; sunspots can be seen on any clear morning.</p></div>
+ <div class="card"><h3>The monsoon</h3><p>From June to September Pune is usually cloudy at night, so those months are shown faded. Plan indoor activities then: planetarium visits, model-making, or the Zero Shadow Day in late July, if the Sun shows through.</p></div>
+</div>
+
+<h2 class="sec" id="about">कसे काढले <span>How it is worked out</span></h2>
+<p class="notes">Everything except the special days is computed in your browser for Pune (18.52° N, 73.86° E) with Astronomy Engine (Don Cross, MIT licence). That includes Moon phases, eclipses and their visibility, oppositions, elongations, close pairings as seen from Pune, the Zero Shadow Days, the sidereal Makar Sankranti (Lahiri-style ayanamsha) and each night's darkness. A <b>star-party night</b> is a Friday or Saturday outside the monsoon with at least 3 hours of truly dark sky (Sun more than 18° below the horizon and the Moon down or very thin) before 12:30 am. A <b>Moon evening</b> is a Friday or Saturday when the Moon is between a thick crescent and a little past first quarter. Meteor peak times come from the IMO 2027 calendar values used on the <a href="meteor-showers.html">meteor showers</a> page; real rates from a town are much lower than the ideal numbers. Special days come from their organisers: International Observe the Moon Night from NASA (10 September 2027), Astronomy Day from the Astronomical League (8 May and 9 October 2027) and International Dark Sky Week from DarkSky International (5–11 April 2027). Organisers sometimes move dates, so check their sites before booking a venue.</p>
+</main>
+
+<script src="lib/astronomy.min.js"></script>
+<script src="meteor-data.js"></script>
+<script>
+/* ---------- sky calendar engine (works in the browser and in Node for testing) ---------- */
+const CAL=(function(){
+const AE=(typeof window!=="undefined"&&window.Astronomy)||require("./lib/astronomy.min.js");
+const D=Math.PI/180,LAT=18.52,LON=73.86,OBS=new AE.Observer(LAT,LON,560),IST=5.5*3600e3;
+const dayKey=d=>new Date(d.getTime()+IST).toISOString().slice(0,10);
+const hm=d=>new Date(d.getTime()+IST).toISOString().slice(11,16);
+const istDate=(y,m,d,h=0,mi=0)=>new Date(Date.UTC(y,m-1,d,h,mi)-IST);
+const T=d=>AE.MakeTime(d);
+const sep=(a,b)=>{const ra1=a.ra*15*D,ra2=b.ra*15*D,d1=a.dec*D,d2=b.dec*D;return Math.acos(Math.min(1,Math.sin(d1)*Math.sin(d2)+Math.cos(d1)*Math.cos(d2)*Math.cos(ra1-ra2)))/D};
+const alt=(body,d)=>{const e=AE.Equator(body,T(d),OBS,true,true);return AE.Horizon(T(d),OBS,e.ra,e.dec,"normal").altitude};
+const BN={Mercury:"बुध · Mercury",Venus:"शुक्र · Venus",Mars:"मंगळ · Mars",Jupiter:"गुरू · Jupiter",Saturn:"शनी · Saturn",Uranus:"युरेनस · Uranus",Neptune:"नेपच्यून · Neptune"};
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const tithiOf=E=>{const i=Math.floor(((E%360)+360)%360/12);return i===14?"पौर्णिमा":i===29?"अमावास्या":(i<15?"शुक्ल ":"कृष्ण ")+TITHI[i%15]};
+
+/* special days. Lunar-timed ones come from their organisers' published lists. */
+const SPECIAL={
+ 2026:[],
+ 2027:[["2027-04-05","idsw","International Dark Sky Week","5–11 April: the week of the April new moon, for switching lights off and looking up (DarkSky International).",7],
+       ["2027-05-08","astroday","Spring Astronomy Day","Telescopes taken out to the public near first quarter (Astronomical League); Astronomy Week is 3–9 May.",1],
+       ["2027-09-10","inomn","International Observe the Moon Night","NASA's yearly worldwide Moon night. The Moon is two days past first quarter, high in the evening sky: craters along the terminator look dramatic even in binoculars. In Pune it falls at the tail of the monsoon, so plan an indoor backup such as the Moon map or a crater-making activity.",1],
+       ["2027-10-09","astroday","Fall Astronomy Day","Second Astronomy Day of the year (Astronomical League); Astronomy Week is 4–10 October.",1]],
+ 2028:[["2028-04-24","idsw","International Dark Sky Week","24–30 April (DarkSky International).",7],
+       ["2028-04-29","astroday","Spring Astronomy Day","Astronomical League.",1],
+       ["2028-09-23","inomn","International Observe the Moon Night","NASA's yearly worldwide Moon night.",1]]};
+const FIXED=[["02-28","sciday","राष्ट्रीय विज्ञान दिन · National Science Day","Marks C. V. Raman's discovery of the Raman effect (1928). A good day for a daytime Sun-viewing session at a school.",1,"sun"],
+ ["04-01","gam","Global Astronomy Month begins","April is Global Astronomy Month (Astronomers Without Borders).",1],
+ ["04-12","yuri","Yuri's Night · Day of Human Space Flight","Yuri Gagarin became the first person in space on 12 April 1961.",1],
+ ["06-30","asteroid","Asteroid Day","UN day marking the 1908 Tunguska impact.",1],
+ ["07-20","moonday","International Moon Day","UN day marking the Apollo 11 landing in 1969.",1],
+ ["08-23","spaceday","राष्ट्रीय अंतराळ दिन · National Space Day (India)","Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.",1],
+ ["10-04","wsw","World Space Week","4–10 October (United Nations), from Sputnik 1 (4 Oct 1957) to the Outer Space Treaty (10 Oct 1967).",7]];
+
+function compute(Y,progress){
+ const ev=[],add=(d,cat,title,detail,o={})=>ev.push(Object.assign({d,day:dayKey(d),cat,title,detail,time:o.allday?null:hm(d)},o));
+ const y0=istDate(Y,1,1),y1=istDate(Y+1,1,1),inY=d=>d>=y0&&d<y1;
+ /* Moon phases, supermoons, blue moons */
+ let t=T(new Date(y0.getTime()-3*86400e3));const fulls=[];
+ for(let k=0;k<60;k++){const q=AE.SearchMoonQuarter(t);t=q.time.AddDays(0.5);const d=q.time.date;if(d>=y1)break;if(!inY(d))continue;
+  const nm=["अमावास्या · New moon","शुक्ल अष्टमी · First quarter","पौर्णिमा · Full moon","कृष्ण अष्टमी · Last quarter"][q.quarter];
+  const dist=AE.GeoVector(AE.Body.Moon,q.time,true),km=Math.hypot(dist.x,dist.y,dist.z)*149597870.7;
+  add(d,"moon",nm,"",{q:q.quarter,km});if(q.quarter===2)fulls.push([d,km]);}
+ fulls.forEach(([d,km])=>{if(km<360000)add(d,"moon","सुपरमून · Supermoon",`The full moon is only ${Math.round(km).toLocaleString("en-IN")} km away, about 7% bigger and 15% brighter than an average full moon.`,{star:1})});
+ if(fulls.length){const mx=fulls.reduce((a,b)=>a[1]>b[1]?a:b);add(mx[0],"moon","Smallest full moon of the year",`${Math.round(mx[1]).toLocaleString("en-IN")} km away. Photograph it and compare with the year's supermoon.`)}
+ for(let i=1;i<fulls.length;i++)if(dayKey(fulls[i][0]).slice(0,7)===dayKey(fulls[i-1][0]).slice(0,7))add(fulls[i][0],"moon","Blue moon","The second full moon in one calendar month. It is not blue!");
+ progress&&progress(.1);
+ /* Sun: seasons, apsides, zero-shadow days, Makar Sankranti */
+ const S=AE.Seasons(Y);const dayLen=d=>{const n=istDate(...dayKey(d).split("-").map(Number),0);const r=AE.SearchRiseSet(AE.Body.Sun,OBS,+1,T(n),1),st=AE.SearchRiseSet(AE.Body.Sun,OBS,-1,T(n),1);const m=Math.round((st.date-r.date)/60e3);return`${Math.floor(m/60)} h ${m%60} min`};[[S.mar_equinox,"वसंत संपात · March equinox","Day and night nearly equal; the Sun rises due east. Mark sunrise on your horizon and compare at the solstices."],[S.jun_solstice,"उत्तर अयनांत · June solstice",`The Sun reaches its farthest north; longest day in Pune (${dayLen(S.jun_solstice.date)} of daylight).`],[S.sep_equinox,"शरद संपात · September equinox","The Sun crosses the equator going south."],[S.dec_solstice,"दक्षिण अयनांत · December solstice",`The Sun's farthest south; shortest day in Pune (${dayLen(S.dec_solstice.date)} of daylight).`]].forEach(([x,n,dd])=>add(x.date,"sun",n,dd,{sunday:1}));
+ let ap=AE.SearchPlanetApsis(AE.Body.Earth,T(new Date(y0.getTime()-20*86400e3)));for(let k=0;k<4;k++){if(inY(ap.time.date))add(ap.time.date,"sun",ap.kind===0?"Earth closest to the Sun (perihelion)":"Earth farthest from the Sun (aphelion)",`${(ap.dist_au*149.6).toFixed(2)} million km. The Sun looks ${ap.kind===0?"about 3% bigger than in July":"its smallest of the year"}: project it through a pinhole and measure.`,{sunday:1});ap=AE.NextPlanetApsis(AE.Body.Earth,ap)}
+ /* zero shadow days: the Sun's declination equals Pune's latitude */
+ {let prev=null;for(let dd=0;dd<366;dd++){const d=new Date(y0.getTime()+dd*86400e3+6.5*3600e3);if(!inY(d))break;const ha=AE.SearchHourAngle(AE.Body.Sun,OBS,0,T(new Date(d.getTime()-12*3600e3)),+1);const nd=ha.time.date,dec=ha.hor.dec-LAT;if(prev&&Math.sign(dec)!==Math.sign(prev[1])){const best=Math.abs(dec)<Math.abs(prev[1])?nd:prev[0];add(best,"sun","शून्य सावली दिन · Zero Shadow Day in Pune",`At ${hm(best)} IST the Sun is straight overhead and upright objects cast no shadow. Stand a pole or bottle in the sun and watch its shadow vanish.`,{star:1,sunday:1})}prev=[nd,dec]}}
+ {const ay=d=>23.853+(d.getTime()/86400e3+2440587.5-2451545)/365.25*0.013969;const g=ay(istDate(Y,1,14));const r=AE.SearchSunLongitude((270+g)%360,T(istDate(Y,1,1)),40);if(r)add(r.date,"sun","मकर संक्रांती · Sun enters sidereal Makara",`The Sun enters the Makara rashi of the nirayana zodiac. Today it is about ${Math.round((r.date-S.dec_solstice.date+365.25*86400e3)%(365.25*86400e3)/86400e3)} days after the solstice because of precession; about 1,700 years ago they fell together.`)}
+ progress&&progress(.2);
+ /* eclipses */
+ let le=AE.SearchLunarEclipse(T(y0));for(let k=0;k<4;k++){const d=le.peak.date;if(!inY(d))break;const a=alt(AE.Body.Moon,d),kind={penumbral:"Penumbral",partial:"Partial",total:"Total"}[le.kind];
+  add(d,"eclipse",`${kind} lunar eclipse${a>0?"":" (not visible from Pune)"}`,`${a>0?`Visible from Pune: the Moon is ${a.toFixed(0)}° up at mid-eclipse (${hm(d)} IST).`:`Not visible from Pune: the Moon is below the horizon at mid-eclipse.`} ${le.kind==="penumbral"?"Only a faint shading of one side, hard to notice.":""}`,{star:a>0&&le.kind!=="penumbral"?1:0,vis:a>0});le=AE.NextLunarEclipse(le.peak)}
+ let ge=AE.SearchGlobalSolarEclipse(T(y0));for(let k=0;k<4;k++){const d=ge.peak.date;if(!inY(d))break;let loc=null;try{const L=AE.SearchLocalSolarEclipse(T(new Date(d.getTime()-2*86400e3)),OBS);if(Math.abs(L.peak.time.date-d)<1.5*86400e3)loc=L}catch(e){}
+  const kind={partial:"Partial",annular:"Annular",total:"Total",hybrid:"Hybrid"}[ge.kind];let txt=`${kind} solar eclipse somewhere on Earth.`,vis=false;
+  if(loc&&loc.peak.altitude>0){vis=true;txt+=` From Pune it is a partial eclipse: about ${Math.round(loc.obscuration*100)}% of the Sun covered at ${hm(loc.peak.time.date)} IST, Sun ${loc.peak.altitude.toFixed(0)}° high${loc.partial_begin?`; begins ${hm(loc.partial_begin.time.date)}, ends ${hm(loc.partial_end.time.date)}`:""}. Use eclipse glasses or a pinhole only.`}else txt+=" Not visible from Pune.";
+  add(d,"eclipse",vis?`Solar eclipse: partial from Pune (${kind.toLowerCase()} elsewhere)`:`${kind} solar eclipse (not visible from Pune)`,txt,{star:vis?1:0,vis,sunday:vis?1:0});ge=AE.NextGlobalSolarEclipse(ge.peak)}
+ progress&&progress(.3);
+ /* planets: oppositions and elongations */
+ ["Mars","Jupiter","Saturn","Uranus","Neptune"].forEach(n=>{let s=T(new Date(y0.getTime()-2*86400e3));for(let k=0;k<3;k++){const r=AE.SearchRelativeLongitude(AE.Body[n],0,s);if(!inY(r.date))break;const big=n!=="Uranus"&&n!=="Neptune";
+   add(r.date,"planet",`${BN[n]} at opposition`,`${n} is opposite the Sun: up all night, closest and brightest for the year. ${big?"A great target for a star party.":n==="Uranus"?"Just visible to the eye from a very dark site; easy in binoculars as a tiny greenish dot.":"Needs a telescope: a tiny blue dot."}`,{star:big?1:0});s=r.AddDays(30)}});
+ ["Mercury","Venus"].forEach(n=>{let s=T(new Date(y0.getTime()-2*86400e3));for(let k=0;k<8;k++){const r=AE.SearchMaxElongation(AE.Body[n],s);if(!inY(r.time.date))break;
+   add(r.time.date,"planet",`${BN[n]}: greatest ${r.visibility} elongation`,`${r.elongation.toFixed(0)}° from the Sun, best seen in the ${r.visibility==="evening"?"west after sunset":"east before sunrise"}.${n==="Mercury"?" One of the few good chances to see Mercury.":""}`,{star:n==="Venus"?1:0});s=r.time.AddDays(20)}});
+ progress&&progress(.4);
+ /* close pairs: planet–planet and Moon–planet/bright star, as seen from Pune */
+ const P5=["Mercury","Venus","Mars","Jupiter","Saturn"],STARS=[["Regulus · मघा",152.093,11.967],["Spica · चित्रा",201.298,-11.161],["Antares · ज्येष्ठा",247.352,-26.432],["Aldebaran · रोहिणी",68.98,16.509],["the Pleiades · कृत्तिका",56.75,24.12]];
+ const sunEl=(b,d)=>AE.AngleFromSun(b,T(d));
+ for(let i=0;i<P5.length;i++)for(let j=i+1;j<P5.length;j++){let prev=[],best=null;for(let dd=-1;dd<=366;dd++){const d=new Date(y0.getTime()+dd*86400e3);const a=AE.Equator(AE.Body[P5[i]],T(d),OBS,true,true),b=AE.Equator(AE.Body[P5[j]],T(d),OBS,true,true),s=sep(a,b);prev.push([d,s]);if(prev.length>3)prev.shift();
+   if(prev.length===3&&prev[1][1]<prev[0][1]&&prev[1][1]<=prev[2][1]&&prev[1][1]<2.2){const d0=prev[1][0];if(inY(d0)){const el=Math.min(sunEl(AE.Body[P5[i]],d0),sunEl(AE.Body[P5[j]],d0));if(el>14)add(d0,"planet",`${BN[P5[i]].split(" · ")[1]} and ${BN[P5[j]].split(" · ")[1]} close together`,`Only ${prev[1][1].toFixed(1)}° apart${prev[1][1]<1?", both in one binocular view":""}. ${el<25?"Low in twilight; ":""}Look ${elongSide(P5[i],d0)}.`,{allday:1,star:prev[1][1]<1?1:0})}}}}
+ function elongSide(n,d){const e=AE.Elongation(AE.Body[n],T(d));return e.visibility==="evening"?"in the west after sunset":"in the east before sunrise"}
+ progress&&progress(.55);
+ {const tg=P5.filter(n=>n!=="Mercury").map(n=>[BN[n],AE.Body[n],null]).concat(STARS.map(s=>[s[0],null,{ra:s[1]/15,dec:s[2]}]));
+  tg.forEach(([name,body,fix])=>{let prev=[];for(let h=-6;h<=366*24;h+=2){const d=new Date(y0.getTime()+h*3600e3),m=AE.Equator(AE.Body.Moon,T(d),OBS,true,true),o=fix||AE.Equator(body,T(d),OBS,true,true),s=sep(m,o);prev.push([d,s]);if(prev.length>3)prev.shift();
+    if(prev.length===3&&prev[1][1]<prev[0][1]&&prev[1][1]<=prev[2][1]&&prev[1][1]<2.5){let bd=prev[1][0],bs=prev[1][1];for(let mm=-120;mm<=120;mm+=10){const dx=new Date(prev[1][0].getTime()+mm*60e3),m2=AE.Equator(AE.Body.Moon,T(dx),OBS,true,true),o2=fix||AE.Equator(body,T(dx),OBS,true,true),s2=sep(m2,o2);if(s2<bs){bs=s2;bd=dx}}
+     if(!inY(bd))continue;const am=alt(AE.Body.Moon,bd),as=alt(AE.Body.Sun,bd),ph=AE.MoonPhase(T(bd));const occ=bs<0.26;const seen=am>5&&as<-6;
+     if(body&&AE.AngleFromSun(body,T(bd))<15)continue;if(!seen){let ok=false;for(const off of [-3,-1.5,1.5,3]){const dx=new Date(bd.getTime()+off*3600e3);if(alt(AE.Body.Moon,dx)>8&&alt(AE.Body.Sun,dx)<-6){ok=true;bd=dx;break}}if(!ok||bs>1.6)continue}
+     add(bd,"planet",`${occ&&seen?"Moon covers ":"Moon close to "}${name}`,`${occ&&seen?"An occultation: from Pune the Moon passes in front of it":`${bs.toFixed(1)}° apart`} around ${hm(bd)} IST, well placed in a dark sky from Pune. Moon: ${tithiOf(ph)}.`,{star:occ&&seen?1:0,occ:occ&&seen})}}})}
+ progress&&progress(.7);
+ /* meteor showers */
+ const MET=(typeof window!=="undefined"&&window.METEORS)||[];MET.forEach(m=>{const lamDate=(m.lam+1.3969*((Y-2000)/100)+360)%360;const r=AE.SearchSunLongitude(lamDate,T(istDate(Y,1,1)),366);if(!r||!inY(r.date))return;const d=r.date,ill=AE.Illumination(AE.Body.Moon,T(d)).phase_fraction;
+  const q=ill<0.25?"Moon out of the way: a good year for it.":ill<0.6?"Some moonlight; watch after the Moon sets or before it rises.":"Bright Moon washes out the fainter meteors this year.";
+  add(d,"meteor",`${m.mr} · ${m.en} peak`,`Up to about ${m.zhr} meteors an hour under ideal dark skies (fewer from a town). ${q} Best after midnight from a dark site.`,{star:m.zhr>=50&&ill<0.6?1:0,moonpct:Math.round(ill*100),mid:m.id})});
+ /* special days */
+ (SPECIAL[Y]||[]).forEach(([ds,id,n,dd,len])=>{if(!n)return;const[yy,mm,dd2]=ds.split("-").map(Number);add(istDate(yy,mm,dd2,20),"day",n,dd,{allday:1,star:1,len:len||1,sid:id})});
+ FIXED.forEach(([md,id,n,dd,len,sun])=>{const[mm,dd2]=md.split("-").map(Number);add(istDate(Y,mm,dd2,12),"day",n,dd,{allday:1,len:len||1,sid:id,sunday:sun?1:0})});
+ progress&&progress(.8);
+ ev.sort((a,b)=>a.d-b.d);return ev}
+
+/* night quality for one evening (IST date), from the end of evening twilight to the start of morning twilight */
+function night(Y,M,Dd){const noon=istDate(Y,M,Dd,12);
+ const dusk=AE.SearchAltitude(AE.Body.Sun,OBS,-1,T(noon),1,-18),dawn=dusk&&AE.SearchAltitude(AE.Body.Sun,OBS,+1,dusk,1,-18);if(!dusk||!dawn)return null;
+ const a=dusk.date,b=dawn.date,ev=[];let t=dusk;for(let k=0;k<4;k++){const r=AE.SearchRiseSet(AE.Body.Moon,OBS,+1,t,1),s=AE.SearchRiseSet(AE.Body.Moon,OBS,-1,t,1);const nx=[r&&[r,1],s&&[s,-1]].filter(Boolean).filter(x=>x[0].date<b).sort((p,q)=>p[0].date-q[0].date)[0];if(!nx)break;ev.push([nx[0].date,nx[1]]);t=nx[0].AddDays(0.01)}
+ let up=alt(AE.Body.Moon,a)>0,last=a,dark=0,darkEve=0;const cut=istDate(Y,M,Dd,24+0.5);const ill=AE.Illumination(AE.Body.Moon,T(new Date((a.getTime()+b.getTime())/2))).phase_fraction;const faint=ill<0.08;
+ const seg=(p,q,isDark)=>{if(!isDark)return;dark+=(q-p);const e=Math.min(q,cut.getTime())-p;if(e>0)darkEve+=e};
+ for(const[d,dir]of ev){seg(last.getTime(),d.getTime(),!up||faint);up=dir>0;last=d}seg(last.getTime(),b.getTime(),!up||faint);
+ const rs=ev.map(([d,dir])=>(dir>0?"Moonrise ":"Moonset ")+hm(d));
+ return{dusk:a,dawn:b,darkH:dark/3600e3,eveH:darkEve/3600e3,ill,moon:rs,E:AE.MoonPhase(T(new Date(a.getTime()+3*3600e3)))}}
+
+/* month-level planet visibility from Pune at 19:30 and 05:30 IST on the 15th */
+function planetsFor(Y,M){const ev=istDate(Y,M,15,19,30),mo=istDate(Y,M,15,5,30),out={eve:[],morn:[]};
+ ["Mercury","Venus","Mars","Jupiter","Saturn"].forEach(n=>{const b=AE.Body[n];const ae=alt(b,ev),am=alt(b,mo);if(ae>8)out.eve.push(BN[n]);if(am>8)out.morn.push(BN[n])});return out}
+return{compute,night,planetsFor,dayKey,hm,istDate,tithiOf,AE}})();
+if(typeof module!=="undefined")module.exports=CAL;
+
+{
+
+/* ---------- calendar page ---------- */
+const $=s=>document.querySelector(s),MON=["January","February","March","April","May","June","July","August","September","October","November","December"],MR=["जानेवारी","फेब्रुवारी","मार्च","एप्रिल","मे","जून","जुलै","ऑगस्ट","सप्टेंबर","ऑक्टोबर","नोव्हेंबर","डिसेंबर"];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const ICON={moon:"",eclipse:"🌒",planet:"🪐",meteor:"☄️",sun:"☀️",day:"⭐"};
+let STATE={year:0,ev:[],nights:{},flt:{star:false,party:1,moonev:1,sunday:1,eclipse:1,planet:1,meteor:1,day:1,moon:1}};
+const now=new Date(),thisY=+CAL.dayKey(now).slice(0,4),thisM=+CAL.dayKey(now).slice(5,7);
+const ys=$("#year");[thisY,thisY+1,thisY+2].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;ys.appendChild(o)});
+ys.value=thisM===12?thisY+1:thisY;
+const pad=n=>String(n).padStart(2,"0"),key=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
+const monsoon=m=>m>=6&&m<=9;
+const moonSVG=(E,r=7)=>{E=((E%360)+360)%360;const k=Math.cos(E*Math.PI/180),wax=E<180;/* lit part */
+ const x=r*k;let d=`M0 ${-r}A${r} ${r} 0 0 ${wax?1:0} 0 ${r}A${Math.abs(x).toFixed(2)} ${r} 0 0 ${(wax?(k>0?0:1):(k>0?1:0))} 0 ${-r}Z`;
+ return `<svg class="mph" viewBox="${-r-1} ${-r-1} ${2*r+2} ${2*r+2}" aria-hidden="true"><circle r="${r}" fill="#2B3156"/><path d="${d}" fill="#F2EBD3"/></svg>`};
+const fmtD=k=>{const[y,m,d]=k.split("-").map(Number);const dt=new Date(Date.UTC(y,m-1,d));return `${WD[dt.getUTCDay()]} ${d} ${MON[m-1].slice(0,3)}`};
+
+async function build(){const Y=+ys.value;STATE.year=Y;$("#status").textContent="Working out the sky for "+Y+"…";await new Promise(r=>setTimeout(r,20));
+ const ev=CAL.compute(Y);STATE.ev=ev;const N={};
+ for(let m=1;m<=12;m++){const dim=new Date(Date.UTC(Y,m,0)).getUTCDate();for(let d=1;d<=dim;d++){const n=CAL.night(Y,m,d);if(!n)continue;const wd=new Date(Date.UTC(Y,m-1,d)).getUTCDay();n.wd=wd;n.m=m;n.d=d;
+   n.weekend=wd===5||wd===6;n.dark=n.eveH>=3;n.party=n.weekend&&n.dark&&!monsoon(m);const E=n.E;n.moonev=n.weekend&&E>=50&&E<=120;N[key(Y,m,d)]=n}
+  if(m%3===0){$("#status").textContent=`Working out the nights… ${MON[m-1]}`;await new Promise(r=>setTimeout(r,0))}}
+ STATE.nights=N;
+ /* Messier marathon: the Saturday nearest the March new moon */
+ const nm=ev.find(e=>e.cat==="moon"&&e.q===0&&e.day.slice(5,7)==="03")||ev.find(e=>e.cat==="moon"&&e.q===0&&e.day.slice(5,7)==="04");
+ if(nm){let best=null;Object.values(N).forEach(n=>{if(n.wd!==6)return;const dd=Math.abs(new Date(Date.UTC(Y,n.m-1,n.d))-new Date(nm.day+"T00:00Z"));if(!best||dd<best[0])best=[dd,n]});
+  if(best){const n=best[1];ev.push({d:new Date(Date.UTC(Y,n.m-1,n.d,14)),day:key(Y,n.m,n.d),cat:"day",title:"Messier marathon night",detail:"The one night of the year when all 110 Messier objects can be seen from dusk to dawn. Pune's latitude is ideal for it. A challenge for experienced observers with a telescope and a star atlas.",allday:1,star:1,party:1})}}
+ ev.sort((a,b)=>a.d-b.d);
+ $("#status").textContent="";render()}
+
+function shown(e){const f=STATE.flt;if(f.star&&!e.star)return false;if(e.cat==="moon"&&!e.star&&!/Blue|Smallest/.test(e.title))return f.moon;if(e.sunday&&f.sunday)return true;return !!f[e.cat]}
+function evsOn(k){return STATE.ev.filter(e=>e.day===k&&shown(e))}
+function render(){const Y=STATE.year,f=STATE.flt,N=STATE.nights;
+ /* plan cards */
+ const parties=Object.entries(N).filter(([k,n])=>n.party).map(([k,n])=>[k,n]);
+ const byM={};parties.forEach(([k,n])=>{(byM[n.m]=byM[n.m]||[]).push([k,n])});
+ $("#p-party").innerHTML=Object.keys(byM).length?`<ul class="dl">${Object.entries(byM).map(([m,a])=>`<li><b>${MON[m-1].slice(0,3)}</b> ${a.map(([k,n])=>`<button class="dchip${n.eveH>=4.5?" best":""}" data-k="${k}" title="${n.eveH.toFixed(1)} dark hours before 12:30 am">${n.d}${n.wd===5?"F":"S"}</button>`).join("")}</li>`).join("")}</ul><p class="muted sm">F = Friday night, S = Saturday night. Bold ones are dark from the end of twilight right through to midnight.</p>`:"<p>None.</p>";
+ const mev=Object.entries(N).filter(([k,n])=>n.moonev&&!monsoon(n.m));const sp=STATE.ev.filter(e=>e.cat==="day"&&/Moon Night|Astronomy Day/.test(e.title));
+ $("#p-moon").innerHTML=`<ul class="dl">${sp.map(e=>`<li><button class="dchip best" data-k="${e.day}">${fmtD(e.day)}</button> ${e.title}</li>`).join("")}</ul><p class="sm"><b>Other good Moon evenings:</b> ${mev.map(([k,n])=>`<button class="dchip" data-k="${k}">${n.d} ${MON[n.m-1].slice(0,3)}</button>`).join("")}</p>`;
+ const sun=STATE.ev.filter(e=>e.sunday);$("#p-sun").innerHTML=`<ul class="dl">${sun.map(e=>`<li><button class="dchip${e.star?" best":""}" data-k="${e.day}">${fmtD(e.day)}</button> ${e.title.replace(/^[^·]*· /,"")}${e.cat==="eclipse"?" (partial from Pune)":""}</li>`).join("")}</ul><p class="muted sm">Any clear morning is good for sunspots, with a proper filter or projection.</p>`;
+ const hi=STATE.ev.filter(e=>e.star&&e.cat!=="moon"||/Supermoon/.test(e.title));$("#p-hi").innerHTML=`<ul class="dl">${hi.map(e=>`<li><button class="dchip best" data-k="${e.day}">${fmtD(e.day)}</button> ${e.title}</li>`).join("")}</ul>`;
+ /* months */
+ let h="";for(let m=1;m<=12;m++){const first=new Date(Date.UTC(Y,m-1,1)).getUTCDay(),dim=new Date(Date.UTC(Y,m,0)).getUTCDate(),pl=CAL.planetsFor(Y,m);
+  let g=`<div class="mgrid${monsoon(m)?" monsoon":""}">${WD.map(w=>`<div class="wd">${w}</div>`).join("")}`;for(let i=0;i<first;i++)g+=`<div></div>`;
+  for(let d=1;d<=dim;d++){const k=key(Y,m,d),n=N[k],es=evsOn(k),cls=["day"];if(n){if(f.party&&n.party)cls.push("party");else if(f.party&&n.dark&&!monsoon(m))cls.push("dark");if(f.moonev&&n.moonev&&!monsoon(m))cls.push("moonev")}
+   if(f.sunday&&es.some(e=>e.sunday))cls.push("sunday");if(es.some(e=>e.star))cls.push("hasstar");if(k===CAL.dayKey(now))cls.push("today");
+   const ic=[...new Set(es.filter(e=>e.cat!=="moon").map(e=>e.sunday?"☀️":ICON[e.cat]))].join("");const q=es.find(e=>e.cat==="moon"&&e.q!=null);
+   g+=`<button class="${cls.join(" ")}" data-k="${k}" aria-label="${fmtD(k)}${es.length?": "+es.map(e=>e.title.replace(/"/g,"")).join("; "):""}"><span class="dn">${d}</span>${n?moonSVG(n.E,6):""}<span class="ic">${ic}${es.some(e=>e.star)?"<b>★</b>":""}</span>${q?`<span class="qn">${["New","1st Q","Full","Last Q"][q.q]}</span>`:""}</button>`}
+  g+="</div>";
+  const list=STATE.ev.filter(e=>+e.day.slice(5,7)===m&&shown(e)&&!(e.cat==="moon"&&!e.star&&!/Blue|Smallest/.test(e.title)));
+  const pm=Object.values(N).filter(n=>n.m===m&&n.party).map(n=>`${n.d} ${n.wd===5?"Fri":"Sat"}`);
+  h+=`<section class="month" id="m${m}"><h3>${MR[m-1]} <small>${MON[m-1]} ${Y}</small></h3>${g}
+   <p class="pl"><b>Evening planets:</b> ${pl.eve.join(", ")||"none bright"} · <b>Before dawn:</b> ${pl.morn.join(", ")||"none bright"}${monsoon(m)?" · <i>Monsoon month: clear nights are rare.</i>":""}</p>
+   ${f.party&&pm.length?`<p class="pl"><b>🔭 Star-party nights:</b> ${pm.join(", ")}</p>`:""}
+   <ul class="evl">${list.map(e=>`<li class="${e.star?"st":""}"><button class="dlink" data-k="${e.day}">${fmtD(e.day)}${e.time?`, ${e.time}`:""}</button> <b>${e.star?"★ ":""}${e.title}</b>${e.detail?` <span class="muted">${e.detail}</span>`:""}</li>`).join("")}</ul></section>`}
+ $("#cal").innerHTML=h;
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>openDay(b.dataset.k))}
+function openDay(k){const n=STATE.nights[k],es=STATE.ev.filter(e=>e.day===k);const[y,m,d]=k.split("-").map(Number);
+ let h=`<h3>${fmtD(k)} ${y}</h3>`;
+ if(n){h+=`<p>${moonSVG(n.E,10)} Moon: <b>${CAL.tithiOf(n.E)}</b>, ${(n.ill*100).toFixed(0)}% lit. ${n.moon.length?n.moon.join(", ")+" (IST).":"No moonrise or moonset during the dark hours."}</p>
+  <p>Truly dark (astronomical twilight) from <b>${CAL.hm(n.dusk)}</b> to <b>${CAL.hm(n.dawn)}</b>. Moon-free dark time: <b>${n.darkH.toFixed(1)} h</b>, of which <b>${n.eveH.toFixed(1)} h</b> before 12:30 am.</p>
+  <p>${n.party?"🔭 <b>Good night for a star party.</b>":n.dark&&!monsoon(m)?"A dark evening: good for observing, though not a weekend night.":n.moonev?"🌓 <b>Good evening for showing the Moon.</b>":monsoon(m)?"Monsoon: clouds are likely.":"The Moon brightens the sky for much of the evening: good for the Moon and planets rather than faint objects."}</p>`}
+ if(es.length)h+=`<ul class="evl">${es.map(e=>`<li class="${e.star?"st":""}"><b>${e.time?e.time+" IST · ":""}${e.star?"★ ":""}${e.title}</b>${e.detail?`<br><span class="muted">${e.detail}</span>`:""}</li>`).join("")}</ul>`;
+ const pl=CAL.planetsFor(y,m);h+=`<p class="muted sm">This month, evening planets: ${pl.eve.join(", ")||"none bright"}; before dawn: ${pl.morn.join(", ")||"none bright"}. See <a href="sky-today.html">Sky today</a> for the full sky on this date.</p>`;
+ $("#dlg-body").innerHTML=h;const dl=$("#dlg");if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
+/* filters */
+document.querySelectorAll(".calbar [data-c],.calbar [data-f]").forEach(b=>b.onclick=()=>{const k=b.dataset.c||b.dataset.f;STATE.flt[k]=!STATE.flt[k];b.setAttribute("aria-pressed",!!STATE.flt[k]);render()});
+ys.onchange=build;
+/* .ics export of what is shown */
+$("#ics").onclick=()=>{const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Puranic Vishwa//Sky calendar Pune//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Sky calendar (Pune) "+STATE.year];
+ const esc=s=>s.replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g,"\\n"),utc=d=>d.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",dd=k=>k.replace(/-/g,"");let i=0;
+ STATE.ev.filter(e=>shown(e)&&!(e.cat==="moon"&&!e.star&&!/Blue|Smallest/.test(e.title))).forEach(e=>{L.push("BEGIN:VEVENT","UID:pv-"+STATE.year+"-"+(i++)+"@puranic-vishwa","DTSTAMP:"+utc(new Date()));
+  if(e.allday||!e.time){const[y,m,d]=e.day.split("-").map(Number),end=new Date(Date.UTC(y,m-1,d+(e.len||1)));L.push("DTSTART;VALUE=DATE:"+dd(e.day),"DTEND;VALUE=DATE:"+end.toISOString().slice(0,10).replace(/-/g,""))}else{L.push("DTSTART:"+utc(e.d),"DTEND:"+utc(new Date(e.d.getTime()+3600e3)))}
+  L.push("SUMMARY:"+esc((e.star?"★ ":"")+e.title),"DESCRIPTION:"+esc(e.detail||""),"END:VEVENT")});
+ if(STATE.flt.party)Object.entries(STATE.nights).filter(([k,n])=>n.party).forEach(([k,n])=>{L.push("BEGIN:VEVENT","UID:pv-party-"+k+"@puranic-vishwa","DTSTAMP:"+utc(new Date()),"DTSTART:"+utc(n.dusk),"DTEND:"+utc(new Date(Math.min(n.dawn.getTime(),n.dusk.getTime()+5*3600e3))),"SUMMARY:"+esc("🔭 Star-party night ("+n.eveH.toFixed(1)+" dark hours before midnight)"),"END:VEVENT")});
+ L.push("END:VCALENDAR");const enc=new TextEncoder(),fold=l=>{const out=[];let cur="",n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>(out.length?73:74)){out.push(cur);cur="";n=0}cur+=ch;n+=b}out.push(cur);return out.join("\r\n ")};const blob=new Blob([L.map(fold).join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`sky-calendar-pune-${STATE.year}.ics`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+build();
+
+}
+</script>
+</body>
+</html>
