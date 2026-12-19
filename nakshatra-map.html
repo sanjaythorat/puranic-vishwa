@@ -1013,12 +1013,12 @@ function drawAn(){let T,T2;
  o+=rose(W2-44,H2-44,AK);
  $("#an-svg").innerHTML=rotArrows(o,AK);setVB("#an-svg",W2,H2,AK);
 }
-function drawAnZoom(){let T;
+function drawAnZoom(){let T,HOP=null;const LEAD=[],CL=[];
  const{ra,de,S,W,H}=AZ,p=gno(ra,de),dp=S*D,RT=rotor(W,H,AK),W2=RT.W2,H2=RT.H2,R=RT.f,P=(r,d)=>{const q=p(r,d);return q?R(W/2-S*q[0],H/2-S*q[1]):null},Q=q=>q[0].toFixed(1)+" "+q[1].toFixed(1),A=k=>P(...AS[k]);
  T=mkT(AK,W2);let o=`<defs>${neb("az3","#FFF6E6","#E8B8D8")}<radialGradient id="az4"><stop offset="0" stop-color="#FFF6E6" stop-opacity=".95"/><stop offset=".35" stop-color="#F2D7C8" stop-opacity=".55"/><stop offset="1" stop-color="#C8A8D8" stop-opacity="0"/></radialGradient></defs><rect width="${W2}" height="${H2}" rx="14" fill="#0B1230"/>`;
  for(let d=20;d<=50;d+=5){let s="";for(let r=-20;r<=45;r+=1){const q=P(r,d);if(q)s+=(s?"L":"M")+Q(q)}o+=`<path d="${s}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
  for(let r=-15;r<=45;r+=5){let s="";for(let d=18;d<=52;d+=1){const q=P(r,d);if(q)s+=(s?"L":"M")+Q(q)}o+=`<path d="${s}" fill="none" stroke="#1C2757" stroke-width="1"/>`}
- if(NZL){let d="";SK.lines.forEach(([r1,d1,r2,d2])=>{const a=P(r1,d1),b=P(r2,d2);if(!a||!b)return;const out=(u,v)=>(a[u]<0&&b[u]<0)||(a[u]>v&&b[u]>v);if(out(0,W2)||out(1,H2))return;d+=`M${Q(a)}L${Q(b)}`});o+=`<path d="${d}" stroke="#7D97E8" stroke-width="1.6" fill="none" opacity=".45"/>`}
+ if(NZL){let d="";SK.lines.forEach(([r1,d1,r2,d2])=>{const a=P(r1,d1),b=P(r2,d2);if(!a||!b)return;const out=(u,v)=>(a[u]<0&&b[u]<0)||(a[u]>v&&b[u]>v);if(out(0,W2)||out(1,H2))return;CL.push([a,b]);d+=`M${Q(a)}L${Q(b)}`});o+=`<path d="${d}" stroke="#7D97E8" stroke-width="1.6" fill="none" opacity=".45"/>`}
  const m31=A("m31"),m33=A("m33");
  o+=galEl(m31,3.2,1.0,35,dp,"none",.75,`stroke="#FFB8DC" stroke-width="1.2" stroke-dasharray="5 4"`)+galEl(m31,3.0,0.9,35,dp,"url(#az4)",.35)+galEl(m31,1.1,0.4,35,dp,"url(#az4)",.95);
  o+=galEl(m33,1.1,0.7,23,dp,"url(#az3)",.55);
@@ -1027,17 +1027,23 @@ function drawAnZoom(){let T;
  SK.stars.forEach(([r,d,m,bv])=>{const q=P(r,d);if(!q||q[0]<0||q[0]>W2||q[1]<0||q[1]>H2)return;o+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(1.5,(5.2-m)*2.2).toFixed(2)}" fill="${col(bv)}"/>`});
  if(NZH){const c="#7CF0D0",al=A("alph"),dA=A("delA"),mi=A("mirach"),mu=A("mu"),nu=A("nu");
   o+=arrowP(al,dA,c,2)+arrowP(dA,mi,c,2)+arrowP(mi,mu,c,2)+arrowP(mu,nu,c,2)+arrowP(nu,m31,"#FFB8DC",2)+arrowP(mi,m33,"#FFB8DC",2);
-  const step=(q,n,dx0,dy0)=>{const[dx,dy]=ROTV(AK,dx0,dy0);o+=`<circle cx="${(q[0]+dx).toFixed(1)}" cy="${(q[1]+dy).toFixed(1)}" r="11" fill="#0B1230" stroke="${c}" stroke-width="1.6"/>`+txt(q[0]+dx,q[1]+dy+4.5+0,String(n),{a:"middle",s:12.5,w:700,c})};
-  step(al,1,0,-26);step(dA,2,0,-26);step(mi,3,0,-28);step(mu,4,22,8);step(nu,5,24,4);}
- const lb=(q,x0,y0,t1,t2,c,alt)=>{if(alt&&AK%2)[x0,y0]=alt;let[x,y]=R(x0,y0);const a=x>=q[0]?"start":"end",w=Math.max(tw(t1,13),...(t2||"").split("|").map(l=>tw(l,11.5)));x=clampX(x,a,w,W2);y=Math.max(18,Math.min(H2-14-(t2?t2.split("|").length*15:0),y));let s=`<line x1="${q[0].toFixed(1)}" y1="${q[1].toFixed(1)}" x2="${x+(a==="start"?-2:2)}" y2="${y-4}" stroke="${c}" stroke-width="1" opacity=".55"/>`+txt(x,y,t1,{a,s:13,w:700,c});if(t2)t2.split("|").forEach((l,i)=>{s+=txt(x,y+16+i*15,l,{a,s:11.5,c:"#C9D3F2"})});return s};
+  HOP={c,steps:[al,dA,mi,mu,nu],segs:[[al,dA],[dA,mi],[mi,mu],[mu,nu],[nu,m31],[mi,m33]]};}
+ const lb=(q,x0,y0,t1,t2,c,alt)=>{if(alt&&AK%2)[x0,y0]=alt;let[x,y]=R(x0,y0);const a=x>=q[0]?"start":"end",w=Math.max(tw(t1,13),...(t2||"").split("|").map(l=>tw(l,11.5)));x=clampX(x,a,w,W2);y=Math.max(18,Math.min(H2-14-(t2?t2.split("|").length*15:0),y));LEAD.push([q,[x+(a==="start"?-2:2),y-4]]);let s=`<line x1="${q[0].toFixed(1)}" y1="${q[1].toFixed(1)}" x2="${x+(a==="start"?-2:2)}" y2="${y-4}" stroke="${c}" stroke-width="1" opacity=".55"/>`+txt(x,y,t1,{a,s:13,w:700,c});if(t2)t2.split("|").forEach((l,i)=>{s+=txt(x,y+16+i*15,l,{a,s:11.5,c:"#C9D3F2"})});return s};
  o+=lb(m31,760,80,"M31 · Andromeda Galaxy","2.5 million light years away;|the bright core is what the eye sees","#FFB8DC",[720,60]);
  o+=lb(m32,760,200,"M32","small companion galaxy","#FFE3C8",[860,230]);
  o+=lb(m110,470,60,"M110","another companion","#FFE3C8");
  o+=lb(m33,240,640,"M33 · Triangulum Galaxy","faint and spread out:|needs a really dark sky","#FFB8DC");
  o+=lb(n752,150,335,"NGC 752","a wide cluster for binoculars","#FFD166");
- const st=(k,t,dx,dy,a="start",c="#E2E7FA")=>{const q=A(k);o+=T(q,+dx,+dy,t,{a,s:12.5,w:600,c})};
+ const BOX=[],st=(k,t,dx,dy,a="start",c="#E2E7FA")=>{const q=A(k),fs=12.5;let[x,y,an]=lpos(q,dx,dy,a,fs,AK);const w=tw(t,fs);x=clampX(x,an,w,W2);const L=an==="start"?x:an==="end"?x-w:x-w/2;BOX.push([L,y-fs*0.8,L+w,y+fs*0.2]);o+=txt(x,y,t,{a:an,s:fs,w:600,c})};
  st("alph","Alpheratz",14,22);st("delA","δ Andromedae",-12,24,"end");st("mirach","Mirach",14,22);st("mu","μ Andromedae",-14,4,"end");st("nu","ν Andromedae",-14,4,"end");st("almach","Almach · golden and blue double",-10,24,"start");
  {const q=P(28.27,29.58);if(q)o+=T(q,+10,+18,"α Trianguli",{s:11.5,c:"#D5DCF5"})}
+ // numbered star-hop steps: put each circle where it is farthest from the hop lines, the labels and the other circles
+ if(HOP){const dSeg=(p,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy)));return Math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vy)};
+  const dBox=(p,b)=>Math.hypot(Math.max(b[0]-p[0],0,p[0]-b[2]),Math.max(b[1]-p[1],0,p[1]-b[3]));const placed=[];
+  HOP.steps.forEach((q,i)=>{let best=null,bs=-1;for(let j=0;j<24;j++){const an=j/24*2*Math.PI,cp=[q[0]+27*Math.cos(an),q[1]+27*Math.sin(an)];if(cp[0]<14||cp[0]>W2-14||cp[1]<14||cp[1]>H2-14)continue;
+    const ax=1.6*dp,t35=35*D,ex=ROTV(AK,-Math.sin(t35)*ax,-Math.cos(t35)*ax),e1=[m31[0]+ex[0],m31[1]+ex[1]],e2=[m31[0]-ex[0],m31[1]-ex[1]];
+    const sc=Math.min(...HOP.segs.map(([a,b])=>dSeg(cp,a,b)),...LEAD.map(([a,b])=>dSeg(cp,a,b)+2),...CL.map(([a,b])=>dSeg(cp,a,b)+6),dSeg(cp,e1,e2)-0.25*dp,...BOX.map(b=>dBox(cp,b)+3),...placed.map(p=>Math.hypot(cp[0]-p[0],cp[1]-p[1])-12));if(sc>bs){bs=sc;best=cp}}
+   placed.push(best);o+=`<circle cx="${best[0].toFixed(1)}" cy="${best[1].toFixed(1)}" r="11" fill="#0B1230" stroke="${HOP.c}" stroke-width="1.6"/>`+txt(best[0],best[1]+4.5,String(i+1),{a:"middle",s:12.5,w:700,c:HOP.c})})}
  const[mx,my]=R(880,420),mr=0.26*dp;o+=`<circle cx="${mx}" cy="${my}" r="${mr.toFixed(1)}" fill="#E8E4D8"/>`+txt(mx,my+mr+18,"full Moon to scale",{a:"middle",s:11.5,c:"#C9D3F2"});
  {const d5=5*dp,X=W2,Y=H2;o+=`<line x1="${X-40-d5}" y1="${Y-24}" x2="${X-40}" y2="${Y-24}" stroke="#C9D3F2" stroke-width="2"/><line x1="${X-40-d5}" y1="${Y-30}" x2="${X-40-d5}" y2="${Y-18}" stroke="#C9D3F2"/><line x1="${X-40}" y1="${Y-30}" x2="${X-40}" y2="${Y-18}" stroke="#C9D3F2"/>`+txt(X-40,Y-32,"5° ≈ three fingers at arm's length",{a:"end",s:12,c:"#C9D3F2"});}
  o+=rose(AK>=2?W2-44:44,44,AK);
