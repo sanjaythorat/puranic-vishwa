@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>सूर्य निरीक्षण · Observing the Sun</title>
+<meta name="description" content="How to observe the Sun safely with a child: pinhole and mirror projection, telescope projection and solar filters, with calculators; what sunspots are and how to log them with a live solar grid for Pune; how solar eclipses work, eclipses visible from Pune and central eclipses in India; transits. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌞</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
+
+#sheet{display:none}
+@media print{body.printing>*:not(#sheet){display:none!important}body.printing{background:#fff;color:#000}body.printing #sheet{display:block;padding:0 1cm}}
+.calc .card .in input{width:6.5em}
+.photos figure>figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+#ecTable td,#indTable td,#trTable td{font-size:15px}
+.mm-side .kv dd{font-variant-numeric:tabular-nums}
+select.btn{appearance:auto}
+#tdDisc{cursor:crosshair}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html" aria-current="page">सूर्य निरीक्षण · Observing the Sun</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>सूर्य निरीक्षण <small>Observing the Sun: sunspots, eclipses and how to look safely</small></h1>
+<p class="lead">The Sun is the only star close enough to show us its surface. With a pinhole, a mirror, or your 70 mm telescope and the right filter, you can watch sunspots grow, shrink and turn with the Sun from day to day, and follow an eclipse from its first touch (स्पर्श) to its end (मोक्ष). This page explains what you are seeing and how to see it <b>safely</b>, with calculators and a live view of today's Sun from Pune.</p>
+<ul class="toc">
+<li><a href="#safety">⚠️ Safety first</a></li><li><a href="#sun">What the Sun is</a></li><li><a href="#spots">Sunspots</a></li><li><a href="#ways">Ways to observe</a></li><li><a href="#today">The Sun today</a></li><li><a href="#log">Sunspot log</a></li><li><a href="#eclipse">How eclipses work</a></li><li><a href="#eclist">Eclipses from Pune</a></li><li><a href="#ecwatch">Eclipse-day plan</a></li><li><a href="#transits">Transits</a></li><li><a href="#india">India and the Sun</a></li><li><a href="#photos">Photos</a></li>
+</ul>
+
+<h2 class="sec" id="safety">आधी सुरक्षा <span>Safety first: the rules that never change</span></h2>
+<div class="two">
+<div class="card warn"><h3>Five rules for every Sun session</h3>
+<ol class="steps">
+<li><b>Never look at the Sun through a telescope, binoculars, finder or camera viewfinder</b> unless a proper solar filter covers the <b>front</b> of every lens. Damage to the retina can happen in a second, and it does not hurt while it happens.</li>
+<li><b>Filters go on the front, never at the eyepiece.</b> Throw away screw-in eyepiece "SUN" filters that came with cheap telescopes: concentrated sunlight can crack them.</li>
+<li><b>Cap or remove the finder</b> before pointing at the Sun. Aim by the tube's shadow: the shadow is smallest when the telescope points straight at the Sun.</li>
+<li><b>An adult stays at the telescope</b> the whole time. Never leave a telescope pointing near the Sun unattended, especially with children around.</li>
+<li><b>Check every filter before use.</b> Hold it in front of a bright lamp: any pinhole, scratch or crease means it is not safe.</li>
+</ol></div>
+<div class="card"><h3>Why optics make it so dangerous</h3>
+<p>In bright daylight the eye's pupil is only about 2–3 mm wide. Your 70 mm telescope collects light over a circle 70 mm wide, so it gathers roughly <b>(70 ÷ 2.5)² ≈ 800 times</b> as much sunlight as your eye does, and focuses it to a tiny spot. That is why a telescope can burn paper, and the retina, in moments.</p>
+<p>A proper visual solar filter lets through only <b>1 part in 100,000</b> of the light (optical density 5), and also blocks the invisible ultraviolet and infrared.</p>
+<div class="tbl" style="margin-top:10px"><table>
+<tr><th>Safe for looking</th><th>Not safe</th></tr>
+<tr><td>ISO 12312-2 certified eclipse glasses or solar viewers (eyes only)</td><td>Sunglasses, even several together</td></tr>
+<tr><td>Welding glass <b>shade 14</b> or darker (eyes only)</td><td>Smoked glass, X-ray or photo film, CDs, floppy discs</td></tr>
+<tr><td>Solar film or glass filter made for telescopes, fitted on the front</td><td>Eyepiece "SUN" filters; eclipse glasses held behind a telescope or binoculars</td></tr>
+<tr><td>Any kind of projection (pinhole, mirror, telescope onto card)</td><td>Looking at the Sun "just for a second" at sunrise or sunset through optics</td></tr>
+</table></div></div>
+</div>
+
+<h2 class="sec" id="sun">सूर्य म्हणजे काय <span>What the Sun is: a ball of hot gas, layer by layer</span></h2>
+<div class="two">
+<div><div class="fig"><svg id="layers" viewBox="0 0 660 400" role="img" aria-label="Cut-away diagram of the Sun's layers"></svg></div>
+<p class="figcap">Not to scale. With a white-light filter you see the <b>photosphere</b> (the "surface"); with a hydrogen-alpha filter you see the <b>chromosphere</b> and prominences; the <b>corona</b> shows to the eye only during a total eclipse.</p></div>
+<div>
+<div class="card"><h3>The Sun in numbers</h3>
+<dl class="kv">
+<dt>Size</dt><dd>1.39 million km across: 109 Earths side by side</dd>
+<dt>Distance</dt><dd>147.1 million km in early January, 152.1 million km in early July. Light takes about 8 minutes 20 seconds to reach us.</dd>
+<dt>How big it looks</dt><dd>About half a degree (31.5′ to 32.5′): the same as the Moon, which is why eclipses can be total. <span id="sizeToday"></span></dd>
+<dt>Temperatures</dt><dd>Core about 15 million °C; photosphere about 5,500 °C; sunspot centres about 3,500 °C; corona over 1 million °C</dd>
+<dt>Spin</dt><dd>Not solid: about 25 days at the equator and about 35 days near the poles. Seen from the moving Earth, a spot near the equator takes about 27 days to come round again.</dd>
+<dt>Age</dt><dd>About 4.6 billion years; about halfway through its life</dd>
+</dl></div>
+<div class="card"><h3>Things you can see on the photosphere</h3>
+<ul class="plain">
+<li><b>Sunspots</b>: dark patches, with a darker centre (<i>umbra</i>) and a lighter, streaky surround (<i>penumbra</i>).</li>
+<li><b>Limb darkening</b>: the edge looks darker and more orange than the middle, because near the edge we look slantwise into cooler, higher gas.</li>
+<li><b>Faculae</b>: bright, veiny patches, easiest to see near the edge, often around spot groups.</li>
+<li><b>Granulation</b>: a fine "rice grain" texture of rising hot gas. Each grain is about 1,000 km across, wider than Maharashtra, and lasts about 10 minutes. It needs steady air and a good telescope.</li>
+</ul></div>
+</div>
+</div>
+
+<h2 class="sec" id="spots">सौर डाग <span>Sunspots: magnetic storms on the Sun</span></h2>
+<div class="grid">
+<div class="card"><h3>What a sunspot is</h3>
+<p>Under the photosphere, hot gas churns and boils. Where a bundle of strong magnetic field pokes up through the surface, it chokes off the rising heat. That patch is about 2,000 °C cooler than its surroundings, so it looks dark, though on its own it would shine brighter than a welding arc.</p>
+<p>The field in a spot is thousands of times stronger than Earth's. Spots usually come in pairs or groups with opposite magnetic poles, like the two ends of a bar magnet.</p></div>
+<div class="card"><h3>How spots change</h3>
+<p>Small spots (pores) can appear and vanish within a day. Big groups grow over a week or two and can last for several rotations. The very largest groups, several times wider than Earth, can be seen through eclipse glasses without any magnification.</p>
+<p>Spots near the edge look squeezed into thin ovals because we see them slantwise. Large spots near the edge often look like dishes, with the penumbra on the near side looking narrower: the <b>Wilson effect</b>, a sign the umbra sits lower than its surroundings.</p></div>
+<div class="card"><h3>The 11-year cycle</h3>
+<p>The number of spots rises and falls over about 11 years. Each cycle's first spots appear at about 30° north and south of the Sun's equator, and later spots form closer and closer to the equator, drawing the "butterfly" pattern below. The magnetic poles of the spot pairs swap each cycle, so the full magnetic cycle is about 22 years.</p>
+<p>The current cycle, number 25, began in December 2019 and reached its maximum in October 2024, with a smoothed sunspot number of about 161. Through 2027 spots are fewer than at the peak but still common; the next minimum is expected around 2030.</p></div>
+</div>
+<figure class="card" style="margin-top:14px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sunspot_butterfly_diagram.svg/1280px-Sunspot_butterfly_diagram.svg.png" alt="Butterfly diagram showing sunspot latitude against time, 1875 to 2013" loading="lazy" style="width:100%;background:#fff;border-radius:8px">
+<figcaption class="figcap">The butterfly diagram: where sunspots appeared (latitude, up the side) each year from 1874. Each "wing" is one cycle starting at high latitudes and moving towards the equator. Lower panel: spot area as a share of the visible disc. Chart: Con-struct, CC BY-SA 3.0, from Royal Observatory Greenwich/USAF/NOAA data via Wikimedia Commons.</figcaption></figure>
+
+<h2 class="sec" id="ways">निरीक्षणाचे मार्ग <span>Ways to observe: from a pinhole to a hydrogen-alpha telescope</span></h2>
+<div class="tbl"><table>
+<tr><th>Method</th><th>What you see</th><th>Cost in India (approx.)</th><th>Good for</th><th>Watch out for</th></tr>
+<tr><td><b>Pinhole</b> (card, colander, leaf gaps)</td><td>The Sun's disc; eclipse crescents; only the very biggest spots at long distances</td><td>Free</td><td>Eclipses, measuring the Sun, young children</td><td>Image is small and dim; shade the screen</td></tr>
+<tr><td><b>Mirror projection</b></td><td>A 5–10 cm Sun on a wall; big sunspots</td><td>Free</td><td>Sunspots for a group, indoors in a darkened room</td><td>Keep the reflected beam away from people's eyes</td></tr>
+<tr><td><b>Eclipse glasses</b> (ISO 12312-2)</td><td>Disc; eclipse; giant spots</td><td>About ₹50–200 each</td><td>Eclipses; quick naked-eye checks</td><td>Buy from known astronomy suppliers; never use behind optics</td></tr>
+<tr><td><b>Telescope projection</b></td><td>A 5–15 cm image with spots, limb darkening, faculae</td><td>Uses your telescope</td><td>Showing many people at once</td><td>Small refractors only; heat can damage plastic parts; cap the finder</td></tr>
+<tr><td><b>White-light front filter</b> (solar film or glass)</td><td>Sharp spots, penumbra detail, faculae, on a good day granulation</td><td>A few thousand rupees for an A4 sheet of film</td><td>Regular sunspot logging and photography</td><td>Must fit firmly; check for damage each time</td></tr>
+<tr><td><b>Herschel wedge</b> (refractors only)</td><td>The sharpest white-light view</td><td>About ₹15,000 and up</td><td>Keen observers with a good refractor</td><td>Never with reflectors or catadioptric telescopes; still needs its filters</td></tr>
+<tr><td><b>Hydrogen-alpha telescope</b></td><td>Prominences, filaments, flares, the chromosphere's texture</td><td>₹1 lakh and up</td><td>The "living" Sun; club and public events</td><td>A special dedicated instrument; try one at a public event first</td></tr>
+</table></div>
+
+<h3 class="sub">1. Pinhole and mirror projection</h3>
+<div class="calc">
+<div><div class="fig"><svg id="pinfig" viewBox="0 0 520 250" role="img" aria-label="Pinhole projection geometry"></svg></div>
+<p class="figcap">Light from the top of the Sun passes through the hole and lands at the bottom of the screen, so the image is upside down and turned round. Every point of the Sun makes a blur about as wide as the hole, so the image is sharp only when it is many times bigger than the hole.</p></div>
+<div class="card" style="margin-top:0"><h3>Pinhole calculator</h3>
+<div class="in">
+<label for="pinD">Distance hole → screen (m)</label><input id="pinD" type="number" value="1" min="0.1" max="30" step="0.1">
+<label for="pinH">Hole diameter (mm)</label><input id="pinH" type="number" value="1" min="0.1" max="30" step="0.1">
+<label for="pinT">Screen tilt from square (°)</label><input id="pinT" type="number" value="0" min="0" max="80" step="5">
+</div>
+<dl class="res" id="pinOut"></dl>
+<div class="fig" style="margin-top:10px;background:#2a2418"><svg id="pinPrev" viewBox="0 0 300 140" role="img" aria-label="Preview of the projected Sun"></svg></div>
+<p class="figcap">Preview of the image on a shaded white card, with blur from the hole. Try 1 mm at 1 m, then a mirror with a 5 mm hole at 10 m.</p>
+</div>
+</div>
+<div class="two">
+<div class="card"><h3>Make a pinhole viewer</h3>
+<ol class="steps">
+<li>Cut a 2 cm square window in one end of a long box (a shoe box or cereal box). Tape aluminium foil over it and push a needle through the foil for a clean, round hole.</li>
+<li>Tape white paper inside the far end. Cut a viewing window in the side near that end.</li>
+<li>Stand with your back to the Sun, so sunlight falls on the foil, and look in through the side window. Turn the box until the shadow of the box is smallest: the image appears on the paper.</li>
+<li>A 30 cm box gives a Sun about 3 mm across, enough for an eclipse. For a bigger image use a longer tube or a mirror.</li>
+</ol></div>
+<div class="card"><h3>Mirror projection for sunspots</h3>
+<ol class="steps">
+<li>Cover a small flat mirror with paper, leaving a round hole about 5–10 mm across (or use a small round mirror that size).</li>
+<li>Put it in a sunny window or on a stand outside, and reflect the Sun onto a white wall or sheet 5–10 m away, inside a darkened room.</li>
+<li>The image is about 1 cm across for every metre of distance: 9–10 cm at 10 m. Big spots show as grey smudges.</li>
+<li>The Sun moves about its own width every 2 minutes, so nudge the mirror to keep the image on the paper.</li>
+<li>Only look at the wall, never into the mirror, and keep the beam away from people's eyes.</li>
+</ol></div>
+<div class="card"><h3>Measure the Sun with a pinhole</h3>
+<p>The image and the hole-to-screen distance make a small triangle with the same shape as the triangle from the Sun to the hole. So</p>
+<p style="text-align:center"><b>Sun's diameter = image diameter × (Sun's distance ÷ screen distance)</b></p>
+<div class="in" style="margin-top:6px">
+<label for="msImg">Image diameter you measured (mm)</label><input id="msImg" type="number" value="9.3" step="0.1">
+<label for="msD">Screen distance (m)</label><input id="msD" type="number" value="1" step="0.05">
+</div>
+<p class="verdict" id="msOut"></p></div>
+</div>
+
+<h3 class="sub">2. Projection with your telescope</h3>
+<div class="calc">
+<div><div class="fig"><svg id="projfig" viewBox="0 0 520 220" role="img" aria-label="Telescope projection set-up"></svg></div>
+<p class="figcap">Without a diagonal, the eyepiece throws an enlarged image onto a card held behind it. A cardboard collar around the tube shades the card so the image shows clearly.</p></div>
+<div class="card" style="margin-top:0"><h3>Projection image size</h3>
+<div class="in">
+<label for="prF">Telescope focal length (mm)</label><input id="prF" type="number" value="700" step="10">
+<label for="prE">Eyepiece focal length (mm)</label><input id="prE" type="number" value="20" step="1">
+<label for="prS">Eyepiece → card (mm)</label><input id="prS" type="number" value="300" step="10">
+</div>
+<dl class="res" id="prOut"></dl>
+<p class="figcap">Defaults are your Celestron PowerSeeker 70EQ (700 mm) with its 20 mm eyepiece.</p></div>
+</div>
+<div class="card warn"><h3>Projection with the PowerSeeker 70EQ, step by step</h3>
+<ol class="steps">
+<li>Remove or cap the finder. Remove the star diagonal; put the 20 mm eyepiece straight into the focuser. Never use the 4 mm eyepiece or the Barlow: they get too hot.</li>
+<li>Fit a cardboard collar (a square of card with a hole for the tube) near the front to throw a shadow on the projection card.</li>
+<li>With the lens cap still on, point the telescope by its shadow until the tube's shadow is a small circle. Then take the cap off.</li>
+<li>Hold white card 20–30 cm behind the eyepiece; focus until the Sun's edge is sharp. Moving the card further away makes a bigger, dimmer image.</li>
+<li>Work in sessions of a few minutes, then cover the lens to let things cool. Nobody looks into the eyepiece, and no hands or faces go in the beam.</li>
+<li>For a larger telescope (like the 150 mm you plan to buy), do not project: use a front filter instead, because the heat at the eyepiece is too much.</li>
+</ol></div>
+
+<h3 class="sub">3. A white-light filter for the front of the telescope</h3>
+<div class="calc">
+<div><div class="fig"><svg id="filtfig" viewBox="0 0 520 240" role="img" aria-label="How to make a front solar filter cell"></svg></div>
+<p class="figcap">A simple filter cell: two cardboard rings sandwich the film, and a cardboard sleeve slides snugly over the tube. The film should be loose and slightly wavy, never stretched tight: this does not spoil the view.</p></div>
+<div class="card" style="margin-top:0"><h3>Making it</h3>
+<ol class="steps">
+<li>Buy <b>visual</b> solar film (optical density 5, such as Baader AstroSolar Visual). "Photographic" film (OD 3.8) is brighter and is for cameras only, never for eyes.</li>
+<li>Measure the outside diameter of the front of the tube. Cut two card rings with an inner hole a little bigger than the lens and an outer edge 2 cm bigger than the tube.</li>
+<li>Lay the film between the rings, loosely, and glue the rings together. Do not touch the film with fingers.</li>
+<li>Make a card sleeve that slides over the tube firmly, and glue it to the rings. Add tape so it cannot blow off in wind.</li>
+<li>Check it against a lamp before each use. Make a second small one for the finder, or keep the finder capped.</li>
+<li>Binoculars need a filter over <b>both</b> big lenses, fitted the same way.</li>
+</ol></div>
+</div>
+
+<h3 class="sub">4. Seeing the Sun in other colours</h3>
+<div class="two">
+<div class="card"><h3>Hydrogen-alpha (656 nm, deep red)</h3>
+<p>A very narrow filter lets through only the red light of hot hydrogen, from the chromosphere just above the photosphere. You see prominences arching off the edge, dark filaments (prominences seen against the disc), bright areas round spot groups, and sometimes a flare brightening within minutes. Dedicated solar telescopes such as the Lunt and Coronado ranges do this safely. Look out for public solar sessions by Pune clubs to try one.</p></div>
+<div class="card"><h3>Calcium-K and ultraviolet</h3>
+<p>Calcium-K light (393 nm, deep violet) shows a network of bright magnetic patches. It is hard to see by eye and is usually photographed. Space telescopes go further: India's Aditya-L1 photographs the Sun in near-ultraviolet with its SUIT camera, and NASA's SDO in extreme ultraviolet, which shows the corona's glowing loops.</p></div>
+</div>
+
+<h2 class="sec" id="today">आजचा सूर्य <span>The Sun today from Pune: where it is, and which way is up</span></h2>
+<p class="sub">The Sun's axis is tilted, and the tilt we see changes through the year. This view shows the Sun's north pole, its equator and a grid of solar latitude and longitude for any time, so you can tell where each spot sits. Tap the disc to read the solar latitude and longitude of that point.</p>
+<div class="ctl">
+<label>Date <input type="date" id="tdDate"></label><label>Time (IST) <input type="time" id="tdTime"></label>
+<button class="btn sm" id="tdNow">Now</button>
+</div>
+<div class="ctl" role="group" aria-label="Orientation"><span class="ctl-l">Turn the view:</span>
+<button class="btn sm" data-view="sky" aria-pressed="true">Sky: north up, east left</button>
+<button class="btn sm" data-view="zen" aria-pressed="false">As in Pune's sky now (zenith up)</button>
+<button class="btn sm" data-view="sol" aria-pressed="false">Sun's north up (like SDO pictures)</button>
+<label><input type="checkbox" id="tdFlip"> Mirror left–right</label>
+</div>
+<div class="mm">
+<div><div class="fig" style="background:#0A1030;max-width:560px;margin:0 auto"><svg id="tdDisc" viewBox="-130 -130 260 260" role="img" aria-label="The Sun's disc with solar grid"></svg></div>
+<p class="figcap" id="tdPick">Tap the disc to read solar latitude and longitude. If the Sun is down now, this opens on the next morning at 9:30.</p></div>
+<div class="mm-side">
+<div class="card"><h3>From Pune <small id="tdWhen"></small></h3><dl class="kv" id="tdKv"></dl></div>
+<div class="card"><h3>Today's latest picture from space</h3>
+<div style="text-align:center"><img id="sdoImg" onerror="this.style.display='none'" src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_512_HMIIF.jpg" alt="Latest visible-light picture of the Sun from NASA's Solar Dynamics Observatory" loading="lazy" style="width:100%;max-width:300px;border-radius:50%;background:#000;transition:transform .3s"></div>
+<p class="figcap">NASA's Solar Dynamics Observatory (HMI instrument), updated every few minutes; turned to match the view chosen above. Compare its spots with your own drawing. If it does not load, open <a href="https://sdo.gsfc.nasa.gov/data/" target="_blank" rel="noopener">SDO's The Sun Now</a>.</p></div>
+</div>
+</div>
+
+<h2 class="sec" id="log">डाग नोंदवणे <span>Keeping a sunspot log, step by step</span></h2>
+<div class="two">
+<div class="card"><h3>The method</h3>
+<ol class="steps">
+<li><b>Set up</b> projection or a front-filtered telescope in the morning, between about 8:30 and 10:30, when the air is steadier and the Sun is not overhead. October to May is the best season in Pune.</li>
+<li><b>Find west.</b> Let the Sun drift without moving the telescope. The edge it drifts towards, and leaves the view by, is <b>west</b>. Mark W on your sheet at that edge and E opposite.</li>
+<li><b>Find north.</b> Nudge the telescope slightly towards the north (towards Dhruva). The Sun's image moves towards the <b>south</b> edge. Mark N on the other side. These two tests work whatever mirrors or eyepieces flip the image.</li>
+<li><b>Draw</b> on a printed sheet with a 15 cm circle, lined up with your N and W marks: trace the outline of each spot; shade the umbra dark and the penumbra lighter.</li>
+<li><b>Count</b> the groups (g) and the individual spots (s), and work out the <b>Wolf number</b> R = 10g + s below.</li>
+<li><b>Note</b> the date, time (IST), sky (clear, hazy, thin cloud), how steady the image was (1 = boiling, 5 = rock steady) and the telescope used.</li>
+<li><b>Compare</b> with the SDO picture above (turn it to "Sky: north up") and repeat every clear day.</li>
+</ol>
+<button class="btn" id="printSheet" style="margin-top:10px">🖨️ Print a sketch sheet for the date above</button></div>
+<div>
+<div class="card"><h3>Wolf number calculator</h3>
+<p>Rudolf Wolf's count from 1848, still used worldwide. A group counts as 10 because a group is a bigger event than a single spot; a lone spot is a group of 1.</p>
+<div class="in" style="margin-top:8px">
+<label for="wG">Groups (g)</label><input id="wG" type="number" value="4" min="0">
+<label for="wS">Spots in all groups (s)</label><input id="wS" type="number" value="17" min="0">
+</div>
+<p class="verdict" id="wOut"></p></div>
+<div class="card"><h3>Projects for Swayam</h3>
+<ul class="plain">
+<li><b>Watch the Sun turn</b>: follow one spot group for a week. Measure how far it moves each day across the grid (about 13° of solar longitude a day), and work out how many days a full turn takes.</li>
+<li><b>Spots change shape</b>: draw one big group every day. Does it grow, split or fade?</li>
+<li><b>Northern or southern?</b> Over a month, count spots in the Sun's northern and southern halves. Where on the butterfly diagram are we now?</li>
+<li><b>Edge darkening</b>: compare the brightness of the centre and the edge in a phone photo of a projected image.</li>
+<li><b>Zero Shadow Days</b>: on 14 May and 30 July (in 2027) the noon Sun is straight overhead in Pune. See the <a href="astronomy-calendar.html">sky calendar</a> for other Sun days.</li>
+</ul></div>
+</div>
+</div>
+
+<h2 class="sec" id="eclipse">सूर्यग्रहण कसे होते <span>How solar eclipses work</span></h2>
+<div class="calc">
+<div><div class="fig"><svg id="shadowfig" viewBox="0 0 640 260" role="img" aria-label="The Moon's shadow cones during a solar eclipse"></svg></div>
+<p class="figcap">Not to scale. Inside the dark <b>umbra</b> the Moon hides the whole Sun: a total eclipse (खग्रास). Beyond the umbra's tip, in the <b>antumbra</b>, the Moon is too small and leaves a ring: an annular eclipse (कंकणाकृती). In the much wider <b>penumbra</b> part of the Sun is hidden: a partial eclipse (खंडग्रास).</p></div>
+<div class="card" style="margin-top:0"><h3>Total or annular? Try it</h3>
+<div class="phase"><label for="ecMd">Moon's distance from Earth's centre</label><output id="ecMdO"></output><input type="range" id="ecMd" min="356400" max="406700" step="100" value="384400" style="grid-column:1/-1">
+<label for="ecSd">Sun's distance</label><output id="ecSdO"></output><input type="range" id="ecSd" min="147.1" max="152.1" step="0.1" value="149.6" style="grid-column:1/-1"></div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:8px"><svg id="ecDisc" viewBox="-60 -60 120 120" width="120" height="120" aria-label="Sun and Moon discs compared"></svg><dl class="res" id="ecOut" style="flex:1"></dl></div>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h3>Why not every new Moon?</h3>
+<p>The Moon's orbit is tilted about 5° to Earth's orbit, so at most new Moons the Moon passes above or below the Sun. An eclipse happens only when new Moon falls near one of the two crossing points, the nodes, which Indian astronomy calls <b>Rahu and Ketu</b>. That happens in two "eclipse seasons" about 173 days apart. See the 3D model on the <a href="moon-eclipses.html#moon">Moon and eclipses</a> page.</p></div>
+<div class="card"><h3>The four contacts</h3>
+<dl class="kv"><dt>स्पर्श · C1</dt><dd>The Moon first touches the Sun's edge: the partial eclipse begins.</dd><dt>C2</dt><dd>Total or annular phase begins (only inside the path).</dd><dt>मध्य · Maximum</dt><dd>Greatest eclipse.</dd><dt>C3</dt><dd>Total or annular phase ends.</dd><dt>मोक्ष · C4</dt><dd>The Moon leaves the Sun's edge.</dd></dl></div>
+<div class="card"><h3>Saros: eclipses that repeat</h3>
+<p>After 18 years, 11 days and 8 hours (6,585.3 days), the Sun, Moon and nodes line up almost the same way again, so a very similar eclipse happens. The extra 8 hours means Earth has turned a third of the way round, so the repeat is seen about 120° of longitude further west. Babylonian astronomers used this cycle to predict eclipses.</p></div>
+<div class="card"><h3>What a total eclipse looks like</h3>
+<ul class="plain">
+<li>The last bits of sunlight shine through lunar valleys as <b>Baily's beads</b>, then one bright point: the <b>diamond ring</b>.</li>
+<li>The pearly <b>corona</b> appears, with pink <b>prominences</b> at the edge. Bright stars and planets come out, the temperature drops and birds go quiet.</li>
+<li>Totality lasts at most about 7½ minutes; an annular "ring of fire" up to about 12½ minutes.</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="eclist">पुण्यातून दिसणारी ग्रहणे <span>Solar eclipses visible from Pune, and where to travel in India</span></h2>
+<p class="sub" id="ecIntro">Worked out in your browser for Pune (18.52° N, 73.86° E) for the next 50 years. From Pune itself every one of them is partial; the "Kind worldwide" column says what people inside the central path see.</p>
+<div class="tbl"><table id="ecTable"><tr><th>Date</th><th>Kind worldwide</th><th>From Pune</th><th>Times (IST)</th><th>Sun's height at maximum</th><th></th></tr></table></div>
+<h3 class="sub">Watch an eclipse from Pune</h3>
+<div class="ctl"><label>Eclipse <select id="simSel" class="btn sm"></select></label>
+<button class="btn sm" id="simPlay">▶ Play</button></div>
+<div class="ctl" role="group" aria-label="Simulator orientation"><span class="ctl-l">View:</span>
+<button class="btn sm" data-sv="zen" aria-pressed="true">As in the sky (zenith up)</button>
+<button class="btn sm" data-sv="sky" aria-pressed="false">North up</button>
+<button class="btn sm" data-sv="pin" aria-pressed="false">Pinhole image on the ground</button></div>
+<div class="mm">
+<div><div class="fig" style="background:#0A1030;max-width:520px;margin:0 auto"><svg id="simSvg" viewBox="-60 -60 120 120" role="img" aria-label="Simulated view of the eclipse"></svg></div>
+<input type="range" id="simT" min="0" max="1000" value="500" style="width:100%;accent-color:var(--accent);margin-top:8px" aria-label="Time during the eclipse"></div>
+<div class="mm-side"><div class="card"><h3 id="simH"></h3><dl class="kv" id="simKv"></dl><p class="figcap">The "zenith up" view is how the Sun looks when you face it. A pinhole image on the ground is turned upside down, so the bite appears on the opposite side.</p></div></div>
+</div>
+<h3 class="sub">Total and annular eclipses inside India</h3>
+<p class="sub">To see a total or annular eclipse you have to travel into its narrow path. Checked for a list of Indian cities from now to 2065 (the list fills in after the page loads):</p>
+<div class="tbl"><table id="indTable"><tr><th>Date</th><th>Kind</th><th>Places on the list that see it (length, Sun's height)</th></tr><tr><td colspan="3" class="muted" id="indWait">Working it out…</td></tr></table></div>
+
+<h2 class="sec" id="ecwatch">ग्रहण पाहण्याची तयारी <span>Eclipse-day plan: before, during and after</span></h2>
+<div class="grid">
+<div class="card"><h3>Weeks before</h3>
+<ul class="plain">
+<li>Look up local times in the table above, and the Sun's direction and height: will buildings or trees block it?</li>
+<li>Buy certified eclipse glasses and solar film early; test every one against a lamp.</li>
+<li>Make the filters, a pinhole box and a mirror projector, and rehearse on a normal sunny day.</li>
+<li>Plan a cloud backup: a second site, or follow a live stream.</li>
+</ul></div>
+<div class="card"><h3>On the day</h3>
+<ul class="plain">
+<li>Set up an hour early; align the telescope by shadow with the filter on.</li>
+<li>Note the exact time of first contact (C1) and last contact (C4) with a phone clock.</li>
+<li>Every 10 minutes: sketch the Sun, note the temperature and the light level (a phone light-meter app works).</li>
+<li>Look under trees for crescent Suns; hold a colander or crossed fingers over a white sheet.</li>
+<li>Watch shadows get sharper near maximum, and the light turn strangely silvery.</li>
+<li>Filters stay on for the whole of a partial or annular eclipse. Only inside the path of a <b>total</b> eclipse, and only between C2 and C3, can filters come off.</li>
+</ul></div>
+<div class="card"><h3>Photographs</h3>
+<ul class="plain">
+<li>A phone can photograph the Sun through eclipse glasses or a sheet of solar film held flat over the lens.</li>
+<li>Through a telescope, photograph a projected image, or use a camera behind the front filter.</li>
+<li>Never look through an optical camera viewfinder at the Sun without a front filter.</li>
+</ul></div>
+<div class="card"><h3>Afterwards</h3>
+<ul class="plain">
+<li>Put the sketches in order to make a flip-book of the Moon's path across the Sun.</li>
+<li>Plot temperature and light level against time.</li>
+<li>Compare your contact times with the predicted ones in the table.</li>
+<li>Store filters flat in a box for the next eclipse.</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="transits">अधिक्रमणे <span>Transits: Mercury and Venus crossing the Sun</span></h2>
+<p class="sub">When Mercury or Venus passes exactly between us and the Sun, it shows as a tiny black dot crossing the disc over a few hours. You need a filtered telescope or good projection: Mercury is far too small for eclipse glasses. Worked out for Pune:</p>
+<div class="tbl"><table id="trTable"><tr><th>Date</th><th>Planet</th><th>Times (IST)</th><th>From Pune</th></tr></table></div>
+
+<h2 class="sec" id="india">भारत आणि सूर्य <span>India and the Sun</span></h2>
+<div class="grid">
+<div class="card"><h3>Aryabhata's explanation <small>499 CE</small></h3><p>In the <i>Aryabhatiya</i>, Aryabhata explained that a solar eclipse is the Moon covering the Sun and a lunar eclipse is the Moon entering Earth's shadow, and gave methods to calculate them. The older story of Rahu swallowing the Sun lives on in the names of the nodes, Rahu and Ketu.</p></div>
+<div class="card"><h3>Helium found from Guntur <small>1868</small></h3><p>During the total eclipse of 18 August 1868, the French astronomer Jules Janssen, observing from Guntur in Andhra Pradesh, saw a bright yellow line in the light of the prominences. It came from an element then unknown on Earth, later named helium after Helios, the Greek Sun.</p></div>
+<div class="card"><h3>Kodaikanal Solar Observatory <small>1899</small></h3><p>Set up in the hills of Tamil Nadu for clear, steady air, it has photographed the Sun almost daily since the early 1900s, one of the longest sunspot records in the world. There, in 1909, John Evershed found the outward flow of gas in sunspot penumbras, the <b>Evershed effect</b>.</p></div>
+<div class="card"><h3>Aditya-L1 <small>2023</small></h3><p>India's first solar observatory in space was launched on 2 September 2023 and reached a halo orbit around the L1 point, about 1.5 million km towards the Sun, on 6 January 2024. From there it watches the Sun without interruption with seven instruments, including the SUIT ultraviolet camera and the VELC coronagraph.</p></div>
+<div class="card"><h3>Eclipses Indians travelled for</h3><p>The total eclipse of 22 July 2009, the longest of this century, crossed India from Gujarat to Bihar; crowds watched it from the ghats of Varanasi. The annular eclipse of 26 December 2019 made a "ring of fire" over Kerala, Karnataka and Tamil Nadu. The next central eclipses inside India are in the table above.</p></div>
+</div>
+
+<h2 class="sec" id="photos">छायाचित्रे <span>Photos</span></h2>
+<div class="grid photos" id="photoGrid"></div>
+
+<h2 class="sec" id="about">कसे काढले <span>How it is worked out</span></h2>
+<p class="notes">Positions of the Sun and Moon, eclipses (with Pune and city visibility) and transits are computed in your browser with Astronomy Engine (Don Cross, MIT licence). The Sun's orientation angles P, B0 and L0 follow Meeus, <i>Astronomical Algorithms</i>, chapter 29, and were checked against NASA's SDO/HMI and the Paris Observatory's BASS2000 ephemeris (P and B0 agree to 0.01°, L0 to about 0.3°). The Carrington rotation number is approximate near its change-over. The pinhole sharpness uses an optimum hole of about 1.9√(λ·distance) with λ = 550 nm. Solar cycle figures are from SILSO, Royal Observatory of Belgium; Aditya-L1 dates from ISRO. This page is for learning: always follow the safety rules at the top, and buy filters from known astronomy suppliers.</p>
+<ul class="credits" id="credits"></ul>
+</main>
+<div id="sheet" aria-hidden="true"></div>
+<script src="lib/astronomy.min.js"></script>
+<script>
+// Sun page engine: window.SUN
+(function(root){
+const A=root.Astronomy||(typeof require!=="undefined"?require("./lib/astronomy.min.js"):null);
+const D2R=Math.PI/180,R2D=180/Math.PI,LAT=18.52,LON=73.86,ELEV=560;
+const OBS=new A.Observer(LAT,LON,ELEV);
+const mod=(x,m)=>((x%m)+m)%m;
+const unit=v=>{const r=Math.hypot(v[0],v[1],v[2]);return[v[0]/r,v[1]/r,v[2]/r]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const V=v=>[v.x,v.y,v.z];
+// Meeus ch.29 physical ephemeris of the Sun (independent of AE geometry)
+function meeus(date){
+ const t=A.MakeTime(date),jd=t.ut+2451545.0+(t.tt-t.ut);// JDE
+ const T=(jd-2451545)/36525;
+ const th=mod((jd-2398220)*360/25.38,360);
+ const I=7.25,K=73.6667+1.3958333*(jd-2396758)/36525;
+ // apparent longitude of Sun and obliquity
+ const ecl=A.SunPosition(t);const lam=ecl.elon;// true ecliptic of date
+ const eps=A.e_tilt?A.e_tilt(t).tobl:23.4393-0.0130*T;
+ const lamc=lam; // apparent (aberration incl. in SunPosition)
+ const x=Math.atan(-Math.cos(lamc*D2R)*Math.tan(eps*D2R))*R2D;
+ const y=Math.atan(-Math.cos((lam-K)*D2R)*Math.tan(I*D2R))*R2D;
+ const P=x+y;
+ const B0=Math.asin(Math.sin((lam-K)*D2R)*Math.sin(I*D2R))*R2D;
+ const eta=Math.atan2(-Math.sin((lam-K)*D2R)*Math.cos(I*D2R),-Math.cos((lam-K)*D2R))*R2D;
+ const L0=mod(eta-th,360);
+ return{P,B0,L0};
+}
+// AE-based geometry: sun pole from IAU rotation model
+function orient(date){
+ const t=A.MakeTime(date);
+ const rot=A.Rotation_EQJ_EQD(t);
+ const g=A.GeoVector(A.Body.Sun,t,true);const s=unit(V(A.RotateVector(rot,g)));
+ const ax=A.RotationAxis(A.Body.Sun,t);const p=unit(V(A.RotateVector(rot,ax.north)));
+ const z=[0,0,1];const e=unit(cross(z,s));const n=cross(s,e);
+ const P=Math.atan2(dot(p,e),dot(p,n))*R2D;
+ const B0=Math.asin(-dot(p,s))*R2D;
+ // L0 from spin W in J2000 frame
+ const pj=unit(V(ax.north)),sj=unit(V(g));const Q=unit(cross([0,0,1],pj)),Q2=cross(pj,Q);
+ const em=[-sj[0],-sj[1],-sj[2]];
+ const L0=mod(Math.atan2(dot(em,Q2),dot(em,Q))*R2D-ax.spin,360);
+ const distAU=Math.hypot(g.x,g.y,g.z);
+ const semi=959.63/distAU/60;// arcmin radius
+ const jd=t.ut+2451545;const N0=(jd-2398140.227)/27.2752316+1;const CR=Math.round(N0-(360-L0)/360)-1;
+ return{P,B0,L0,CR,distAU,semi,diam:2*semi};
+}
+// Parallactic angle at Pune (angle from celestial north to zenith, measured east), for the Sun
+function skyPos(date,body){
+ const t=A.MakeTime(date);body=body||A.Body.Sun;
+ const eq=A.Equator(body,t,OBS,true,true);const h=A.Horizon(t,OBS,eq.ra,eq.dec,"normal");
+ const ha=mod((A.SiderealTime(t)+LON/15-eq.ra)*15+180,360)-180;
+ const q=Math.atan2(Math.sin(ha*D2R),Math.tan(LAT*D2R)*Math.cos(eq.dec*D2R)-Math.sin(eq.dec*D2R)*Math.cos(ha*D2R))*R2D;
+ return{alt:h.altitude,az:h.azimuth,ra:eq.ra,dec:eq.dec,dist:eq.dist,q};
+}
+function dayInfo(date){// rise/set/noon for the IST day containing date
+ const ist=new Date(date.getTime()+19800e3);const d0=new Date(Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate())-19800e3);
+ const t0=A.MakeTime(d0);
+ const r=A.SearchRiseSet(A.Body.Sun,OBS,+1,t0,1),s=A.SearchRiseSet(A.Body.Sun,OBS,-1,t0,1),n=A.SearchHourAngle(A.Body.Sun,OBS,0,t0,+1);
+ return{rise:r&&r.date,set:s&&s.date,noon:n.time.date,noonAlt:n.hor.altitude};
+}
+// heliographic (Stonyhurst lat, lon from central meridian) -> disc xy (unit radius, solar north up, west +x)
+function helio2disc(lat,lon,B0){
+ const la=lat*D2R,lo=lon*D2R,b=B0*D2R;
+ const x=Math.cos(la)*Math.sin(lo);
+ const y=Math.sin(la)*Math.cos(b)-Math.cos(la)*Math.cos(lo)*Math.sin(b);
+ const zz=Math.sin(la)*Math.sin(b)+Math.cos(la)*Math.cos(lo)*Math.cos(b);
+ return[x,y,zz];
+}
+function disc2helio(x,y,B0){// solar-north-up disc, west +x
+ const r2=x*x+y*y;if(r2>1)return null;const z=Math.sqrt(1-r2),b=B0*D2R;
+ const lat=Math.asin(y*Math.cos(b)+z*Math.sin(b))*R2D;
+ const lon=Math.atan2(x,z*Math.cos(b)-y*Math.sin(b))*R2D;
+ return{lat,lon};
+}
+// Eclipses from Pune
+function sunMoonAt(date){
+ const t=A.MakeTime(date);
+ const es=A.Equator(A.Body.Sun,t,OBS,true,true),em=A.Equator(A.Body.Moon,t,OBS,true,true);
+ const rs=Math.asin(696000/(es.dist*149597870.7))*R2D,rm=Math.asin(1737.4/(em.dist*149597870.7))*R2D;
+ // offsets of moon from sun in arcmin on the tangent plane (east +x, north +y)
+ const d1=es.dec*D2R,d2=em.dec*D2R,da=(em.ra-es.ra)*15*D2R;
+ const cosc=Math.sin(d1)*Math.sin(d2)+Math.cos(d1)*Math.cos(d2)*Math.cos(da);
+ const x=Math.cos(d2)*Math.sin(da)/cosc*R2D*60;
+ const y=(Math.cos(d1)*Math.sin(d2)-Math.sin(d1)*Math.cos(d2)*Math.cos(da))/cosc*R2D*60;
+ const sp=skyPos(date);
+ return{rs:rs*60,rm:rm*60,x,y,sep:Math.hypot(x,y),alt:sp.alt,az:sp.az,q:sp.q};
+}
+function obsc(rs,rm,d){// fraction of solar disc area covered
+ if(d>=rs+rm)return 0;if(d<=Math.abs(rm-rs))return rm>=rs?1:(rm*rm)/(rs*rs);
+ const a=Math.acos((d*d+rs*rs-rm*rm)/(2*d*rs)),b=Math.acos((d*d+rm*rm-rs*rs)/(2*d*rm));
+ return(rs*rs*(a-Math.sin(2*a)/2)+rm*rm*(b-Math.sin(2*b)/2))/(Math.PI*rs*rs);
+}
+function eclipses(from,years){
+ const out=[];let e=A.SearchLocalSolarEclipse(A.MakeTime(from),OBS);const lim=from.getTime()+years*365.25*864e5;
+ let g=A.SearchGlobalSolarEclipse(A.MakeTime(from));const glob=[];
+ while(g.peak.date.getTime()<lim){glob.push(g);g=A.NextGlobalSolarEclipse(g.peak)}
+ while(e.peak.time.date.getTime()<lim){
+  const pk=e.peak.time.date,sm=sunMoonAt(pk);
+  const mag=(sm.rs+sm.rm-sm.sep)/(2*sm.rs);
+  const gl=glob.find(x=>Math.abs(x.peak.date-pk)<864e5);
+  out.push({kind:e.kind,obsc:e.obscuration,mag,c1:e.partial_begin.time.date,c1alt:e.partial_begin.altitude,c2:e.total_begin?e.total_begin.time.date:null,c3:e.total_end?e.total_end.time.date:null,peak:pk,peakAlt:e.peak.altitude,c4:e.partial_end.time.date,c4alt:e.partial_end.altitude,gkind:gl?gl.kind:null,glat:gl&&gl.latitude,glon:gl&&gl.longitude});
+  e=A.NextLocalSolarEclipse(e.peak.time,OBS);
+ }
+ return{local:out,glob};
+}
+function transits(from,years){
+ const out=[],lim=from.getTime()+years*365.25*864e5;
+ for(const b of[A.Body.Mercury,A.Body.Venus]){let tr=A.SearchTransit(b,A.MakeTime(from));let n=0;
+  while(tr.start.date.getTime()<lim&&n<20){
+   const alts=[tr.start,tr.peak,tr.finish].map(t=>skyPos(t.date).alt);
+   out.push({body:b,start:tr.start.date,peak:tr.peak.date,finish:tr.finish.date,sep:tr.separation,alts});
+   tr=A.NextTransit(b,tr.finish);n++}}
+ return out.sort((a,b)=>a.start-b.start);
+}
+const SUN={A,OBS,LAT,LON,meeus,orient,skyPos,dayInfo,helio2disc,disc2helio,sunMoonAt,obsc,eclipses,transits,mod};
+if(typeof module!=="undefined")module.exports=SUN;else root.SUN=SUN;
+})(typeof window!=="undefined"?window:globalThis);
+
+(function(){
+const S=window.SUN,A=S.A,D2R=Math.PI/180,R2D=180/Math.PI,$=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const ist=d=>new Date(d.getTime()+19800e3);
+const hm=d=>{const x=ist(d);return pad(x.getUTCHours())+":"+pad(x.getUTCMinutes())};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dstr=(d,wd)=>{const x=ist(d);return(wd?WD[x.getUTCDay()]+" ":"")+x.getUTCDate()+" "+MON[x.getUTCMonth()]+" "+x.getUTCFullYear()};
+const compass=az=>["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"][Math.round(az/22.5)%16];
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(parent)parent.appendChild(e);return e};
+const txt=(parent,x,y,s,at)=>{const t=el("text",Object.assign({x,y},at||{}),parent);t.textContent=s;return t};
+const rot=(p,a)=>{const c=Math.cos(a*D2R),s=Math.sin(a*D2R);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c]};
+const fmt=(x,n)=>x.toLocaleString("en-IN",{maximumFractionDigits:n,minimumFractionDigits:n});
+const NOW=new Date();const OR0=S.orient(NOW);
+const THETA=OR0.diam/60*D2R;// Sun's angular diameter now, radians
+
+/* ---------- Layers diagram ---------- */
+(function(){const g=$("layers");
+ const d=el("defs",{},g);
+ const rg=el("radialGradient",{id:"lyCore"},d);el("stop",{offset:"0",  "stop-color":"#FFFFF0"},rg);el("stop",{offset:"1","stop-color":"#FFE27A"},rg);
+ const rg2=el("radialGradient",{id:"lyCor",cx:"0.5",cy:"0.5",r:"0.5"},d);el("stop",{offset:"0.55","stop-color":"#FFF6D8","stop-opacity":"0.55"},rg2);el("stop",{offset:"1","stop-color":"#FFF6D8","stop-opacity":"0"},rg2);
+ const cx=200,cy=205;
+ el("circle",{cx,cy,r:190,fill:"url(#lyCor)"},g);
+ el("circle",{cx,cy,r:146,fill:"#F2A33A"},g);
+ el("circle",{cx,cy,r:143,fill:"#FF7A2E"},g);// chromosphere ring look
+ el("circle",{cx,cy,r:140,fill:"#F6B33C"},g);
+ // cut-away wedge
+ const wedge=(r,col)=>{const a0=-70*D2R,a1=20*D2R;el("path",{d:`M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 0 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z`,fill:col},g)};
+ wedge(140,"#E8862A");
+ // convection cells
+ for(let a=-66;a<=16;a+=8.2){const r=124,x=cx+r*Math.cos(a*D2R),y=cy+r*Math.sin(a*D2R);el("circle",{cx:x,cy:y,r:7.5,fill:"none",stroke:"#FFD27A","stroke-width":1.4,opacity:.8},g)}
+ wedge(108,"#F3B04A");
+ for(let r=60;r<108;r+=9)el("path",{d:`M${cx+r*Math.cos(-70*D2R)},${cy+r*Math.sin(-70*D2R)} A${r},${r} 0 0 1 ${cx+r*Math.cos(20*D2R)},${cy+r*Math.sin(20*D2R)}`,fill:"none",stroke:"#FFE7A8","stroke-width":.8,"stroke-dasharray":"3 4",opacity:.7},g);
+ el("circle",{cx,cy,r:50,fill:"url(#lyCore)"},g);
+ // spots on the visible face
+ [[-80,30,6],[-60,58,4],[-100,-20,5]].forEach(([x,y,r])=>{el("circle",{cx:cx+x,cy:cy+y,r:r+3,fill:"#8A4A12",opacity:.6},g);el("circle",{cx:cx+x,cy:cy+y,r,fill:"#3A1C08"},g)});
+ // prominence
+ el("path",{d:`M${cx-105},${cy+97} C ${cx-150},${cy+150} ${cx-95},${cy+175} ${cx-80},${cy+118}`,fill:"none",stroke:"#FF5A4A","stroke-width":5,"stroke-linecap":"round",opacity:.9},g);
+ const lab=(x,y,lx,ly,t1,t2,anchor)=>{if(lx===420)lx=400;el("line",{x1:x,y1:y,x2:lx,y2:ly,stroke:"#C9D2F0","stroke-width":.8},g);const t=txt(g,lx+(anchor==="end"?-4:4),ly-2,t1,{fill:"#EEF0FA","font-size":16,"font-weight":600,"text-anchor":anchor||"start"});txt(g,lx+(anchor==="end"?-4:4),ly+15,t2,{fill:"#A6AECB","font-size":13,"text-anchor":anchor||"start"})};
+ lab(cx+18,cy-12,420,70,"गाभा · Core","15 million °C; energy made here");
+ lab(cx+70,cy-50,420,118,"प्रारण विभाग · Radiative zone","light creeps out over 100,000+ years");
+ lab(cx+114,cy-30,420,166,"संवहन विभाग · Convection zone","boiling, like a pot of dal");
+ lab(cx+136,cy+30,420,214,"प्रकाशमंडल · Photosphere","about 5,500 °C: the 'surface'");
+ lab(cx+139,cy+55,420,262,"वर्णमंडल · Chromosphere","thin pink layer (H-alpha)");
+ lab(cx+170,cy+100,420,310,"किरीट · Corona","over 1 million °C; seen at totality");
+ lab(cx-128,cy+150,30,385,"Prominence","glowing gas held up by magnetism","start");
+ lab(cx-80,cy+30,30,28,"Sunspots","cooler, magnetic patches","start");
+})();
+$("sizeToday").textContent=`Right now: ${fmt(OR0.diam,1)}′ across, at ${fmt(OR0.distAU*149.5978707,1)} million km.`;
+
+/* ---------- Pinhole ---------- */
+const LAMBDA=550e-6;// mm
+function pinhole(){
+ const D=Math.max(.05,+$("pinD").value)*1000,h=Math.max(.05,+$("pinH").value),t=Math.min(80,Math.max(0,+$("pinT").value));
+ const img=D*THETA,diff=2.44*LAMBDA*D/h,blur=Math.hypot(h,diff),opt=1.9*Math.sqrt(LAMBDA*D);
+ const ratio=img/blur,bright=(h/img)**2*100,longax=img/Math.cos(t*D2R);
+ let v;if(ratio<3)v='<b class="bad">Very blurred</b>: a fuzzy blob; use a smaller hole or a longer distance.';else if(ratio<10)v='<b>Good for eclipses</b>: a clear disc, and crescents during an eclipse.';else if(ratio<25)v='<b class="good">Sharp disc</b>: the very largest sunspot groups may just show.';else v='<b class="good">Very sharp</b>: big sunspot groups show if the screen is well shaded.';
+ $("pinOut").innerHTML=`<dt>Image of the Sun</dt><dd>${fmt(img,img<20?1:0)} mm across${t>0?` (an oval ${fmt(longax,img<20?1:0)} mm long)`:""}</dd><dt>Blur from the hole</dt><dd>${fmt(blur,1)} mm (image is ${fmt(ratio,0)}× the blur)</dd><dt>Best hole for this distance</dt><dd>${fmt(opt,1)} mm</dd><dt>Brightness</dt><dd>${bright>=1?fmt(bright,1):fmt(bright,3)}% of direct sunlight</dd><dt>Verdict</dt><dd style="font-weight:400">${v}</dd>`;
+ const g=$("pinPrev");g.innerHTML="";const d=el("defs",{},g);const f=el("filter",{id:"pbl",x:"-50%",y:"-50%",width:"200%",height:"200%"},d);
+ const R=50,sd=Math.min(25,R*blur/img*0.45);el("feGaussianBlur",{stdDeviation:sd.toFixed(2)},f);
+ const op=Math.max(.18,Math.min(1,.35+Math.log10(bright+1e-4)/5));
+ const grp=el("g",{filter:"url(#pbl)",transform:`translate(150 70) scale(1 ${Math.cos(t*D2R).toFixed(3)})`},g);
+ el("circle",{cx:0,cy:0,r:R,fill:"#FFF1C8",opacity:op.toFixed(2)},grp);
+ el("ellipse",{cx:-14,cy:10,rx:3.2,ry:2.4,fill:"#2a2418"},grp);el("ellipse",{cx:-7,cy:12,rx:2,ry:1.6,fill:"#2a2418"},grp);
+ txt(g,6,134,"Not to the same scale as other settings; shows shape, blur and brightness",{fill:"#C9BFA8","font-size":9});
+}
+["pinD","pinH","pinT"].forEach(i=>$(i).addEventListener("input",pinhole));pinhole();
+function measure(){const im=+$("msImg").value,Dm=+$("msD").value;if(!(im>0&&Dm>0)){$("msOut").textContent="";return}
+ const km=im/1000/Dm*OR0.distAU*149597870.7;const err=(km/1392700-1)*100;
+ $("msOut").innerHTML=`Your Sun is <b>${fmt(km/1e6,2)} million km</b> across. The true value is 1.39 million km (${err>=0?"+":""}${fmt(err,0)}%). Today the Sun is ${fmt(OR0.distAU*149.5978707,1)} million km away.`}
+["msImg","msD"].forEach(i=>$(i).addEventListener("input",measure));measure();
+(function(){const g=$("pinfig");
+ el("rect",{x:0,y:0,width:520,height:250,fill:"#0A1030"},g);
+ el("circle",{cx:40,cy:125,r:34,fill:"#FFD45A"},g);txt(g,40,182,"Sun",{fill:"#EEF0FA","font-size":13,"text-anchor":"middle"});
+ el("rect",{x:268,y:20,width:8,height:98,fill:"#8C93B8"},g);el("rect",{x:268,y:132,width:8,height:98,fill:"#8C93B8"},g);
+ txt(g,272,14,"card with hole",{fill:"#C9D2F0","font-size":12,"text-anchor":"middle"});
+ el("rect",{x:470,y:60,width:8,height:130,fill:"#F4F1E8"},g);txt(g,474,52,"screen",{fill:"#C9D2F0","font-size":12,"text-anchor":"middle"});
+ el("line",{x1:40,y1:93,x2:470,y2:171,stroke:"#FFB34A","stroke-width":1.6},g);
+ el("line",{x1:40,y1:157,x2:470,y2:79,stroke:"#FF7A4A","stroke-width":1.6},g);
+ el("circle",{cx:40,cy:93,r:4,fill:"#FFB34A"},g);el("circle",{cx:40,cy:157,r:4,fill:"#FF7A4A"},g);
+ txt(g,52,90,"top of Sun",{fill:"#FFB34A","font-size":11});txt(g,52,170,"bottom",{fill:"#FF7A4A","font-size":11});
+ el("rect",{x:466,y:168,width:16,height:6,fill:"#FFB34A"},g);el("rect",{x:466,y:76,width:16,height:6,fill:"#FF7A4A"},g);
+ txt(g,488,82,"bottom",{fill:"#FF7A4A","font-size":11});txt(g,488,175,"top",{fill:"#FFB34A","font-size":11});
+ el("line",{x1:276,y1:236,x2:470,y2:236,stroke:"#C9D2F0","stroke-width":1,"marker-end":""},g);txt(g,373,232,"distance D",{fill:"#C9D2F0","font-size":12,"text-anchor":"middle"});
+ txt(g,373,200,"image ≈ D ÷ 108",{fill:"#FFD45A","font-size":13,"text-anchor":"middle","font-weight":600});
+})();
+
+/* ---------- Projection ---------- */
+function proj(){const F=+$("prF").value,E=+$("prE").value,Sd=+$("prS").value;if(!(F>0&&E>0&&Sd>E)){$("prOut").innerHTML="<dt>Check the numbers</dt><dd>The card must be further than one eyepiece focal length.</dd>";return}
+ const prime=F*THETA,m=(Sd-E)/E,img=prime*m;
+ const note=img>160?'<span class="bad">very dim; bring the card closer</span>':img<40?"small but bright; move the card further":'<span class="good">a good size</span>';
+ $("prOut").innerHTML=`<dt>Sun at the telescope's focus</dt><dd>${fmt(prime,1)} mm</dd><dt>Enlarged by the eyepiece</dt><dd>${fmt(m,1)}×</dd><dt>Image on the card</dt><dd>${fmt(img,0)} mm across</dd><dt>Comment</dt><dd style="font-weight:400">${note}</dd><dt>A big sunspot group</dt><dd>about ${fmt(img/20,0)}–${fmt(img/10,0)} mm</dd>`}
+["prF","prE","prS"].forEach(i=>$(i).addEventListener("input",proj));proj();
+(function(){const g=$("projfig");
+ el("rect",{x:0,y:0,width:520,height:220,fill:"#0A1030"},g);
+ txt(g,14,24,"sunlight →",{fill:"#FFD45A","font-size":13});
+ for(let y=50;y<=150;y+=20)el("line",{x1:10,y1:y,x2:60,y2:y,stroke:"#FFD45A","stroke-width":1,opacity:.6},g);
+ el("rect",{x:60,y:85,width:250,height:30,rx:4,fill:"#D9DCE8"},g);el("ellipse",{cx:62,cy:100,rx:4,ry:15,fill:"#8FD3FF"},g);
+ el("rect",{x:110,y:40,width:6,height:120,fill:"#B08A5A"},g);txt(g,113,34,"shade collar",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ el("rect",{x:310,y:92,width:26,height:16,fill:"#5B607A"},g);txt(g,323,128,"20 mm eyepiece",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ el("path",{d:"M336,96 L470,55 L470,145 L336,104 Z",fill:"#FFD45A",opacity:.18},g);
+ el("rect",{x:470,y:40,width:8,height:120,fill:"#F4F1E8"},g);el("circle",{cx:466,cy:100,r:22,fill:"#FFE9A8",opacity:.9},g);
+ el("circle",{cx:460,cy:94,r:2.5,fill:"#4a3410"},g);txt(g,474,178,"white card",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ el("rect",{x:118,y:160,width:360,height:14,fill:"#151C44"},g);txt(g,300,192,"the collar's shadow keeps the card dark",{fill:"#A6AECB","font-size":11,"text-anchor":"middle"});
+ el("line",{x1:200,y1:115,x2:200,y2:150,stroke:"#8C93B8","stroke-width":3},g);el("circle",{cx:200,cy:78,r:7,fill:"#3A3F5A",stroke:"#FF6B6B","stroke-width":2},g);txt(g,214,74,"finder capped",{fill:"#FF8A8A","font-size":11});
+})();
+(function(){const g=$("filtfig");
+ el("rect",{x:0,y:0,width:520,height:240,fill:"#0A1030"},g);
+ const ring=(x,lab)=>{el("ellipse",{cx:x,cy:120,rx:26,ry:80,fill:"#C8A46A"},g);el("ellipse",{cx:x,cy:120,rx:15,ry:50,fill:"#0A1030"},g);txt(g,x,222,lab,{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"})};
+ ring(70,"card ring");
+ el("ellipse",{cx:150,cy:120,rx:20,ry:62,fill:"#B9C0CF",opacity:.85},g);el("path",{d:"M150,62 q8,20 0,40 q-8,20 0,40 q8,18 0,36",fill:"none",stroke:"#EEF0FA","stroke-width":1},g);txt(g,150,222,"solar film (loose)",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ ring(230,"card ring");
+ el("path",{d:"M262,60 h120 v120 h-120 z",fill:"#C8A46A",opacity:.75},g);txt(g,322,222,"sleeve over the tube",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ el("rect",{x:382,y:78,width:130,height:84,fill:"#D9DCE8"},g);txt(g,447,124,"telescope tube",{fill:"#1B2242","font-size":12,"text-anchor":"middle"});
+ txt(g,160,30,"glue the rings together with the film between →",{fill:"#FFD45A","font-size":12,"text-anchor":"middle"});
+ txt(g,322,44,"tape it on firmly",{fill:"#FF8A8A","font-size":12,"text-anchor":"middle"});
+})();
+
+/* ---------- The Sun today ---------- */
+const TD={view:"sky",flip:false,date:new Date(),pick:null};
+function setDT(d){const x=ist(d);$("tdDate").value=x.toISOString().slice(0,10);$("tdTime").value=pad(x.getUTCHours())+":"+pad(x.getUTCMinutes())}
+function getDT(){const[y,m,d]=$("tdDate").value.split("-").map(Number),[h,mi]=($("tdTime").value||"12:00").split(":").map(Number);if(!y)return new Date();return new Date(Date.UTC(y,m-1,d,h,mi)-19800e3)}
+function viewAngle(view,P,q){return view==="zen"?-q:view==="sol"?-P:0}
+function drawDisc(svg,o,a,flip,R,opts){
+ // a = rotation of the sky frame for this view; solar frame -> view = P + a
+ opts=opts||{};const tot=o.P+a;const T=p=>{let r=rot(p,tot);if(flip)r[0]=-r[0];return[r[0]*R,-r[1]*R]};
+ const Tsky=p=>{let r=rot(p,a);if(flip)r[0]=-r[0];return[r[0]*R,-r[1]*R]};
+ const d=el("defs",{},svg);const lg=el("radialGradient",{id:opts.id||"tdLimb"},d);
+ [[0,"#FFF4D6"],[.7,"#FFE3A3"],[.92,"#F7BE63"],[1,"#E8953A"]].forEach(([o2,c])=>el("stop",{offset:o2,"stop-color":opts.print?"#fff":c},lg));
+ el("circle",{cx:0,cy:0,r:R,fill:`url(#${opts.id||"tdLimb"})`,stroke:opts.print?"#000":"none","stroke-width":opts.print?1.2:0},svg);
+ const gcol=opts.print?"#888":"rgba(90,60,20,.45)",eqc=opts.print?"#000":"rgba(150,40,20,.8)";
+ const path=pts=>{let s="",pen=false;pts.forEach(p=>{if(p){const q=T(p);s+=(pen?"L":"M")+q[0].toFixed(1)+","+q[1].toFixed(1)+" ";pen=true}else pen=false});return s};
+ for(let lat=-75;lat<=75;lat+=15){const pts=[];for(let lon=-90;lon<=90;lon+=3){const v=S.helio2disc(lat,lon,o.B0);pts.push(v[2]>=0?[v[0],v[1]]:null)}el("path",{d:path(pts),fill:"none",stroke:lat===0?eqc:gcol,"stroke-width":lat===0?1.3:.6},svg)}
+ for(let lon=-90;lon<=90;lon+=15){const pts=[];for(let lat=-90;lat<=90;lat+=3){const v=S.helio2disc(lat,lon,o.B0);pts.push(v[2]>=0?[v[0],v[1]]:null)}el("path",{d:path(pts),fill:"none",stroke:lon===0?eqc:gcol,"stroke-width":lon===0?1:.6,"stroke-dasharray":lon===0?"4 3":""},svg)}
+ // solar poles
+ const np=S.helio2disc(90,0,o.B0),sp=S.helio2disc(-90,0,o.B0);
+ const nTip=T([0,1.13]),sTip=T([0,-1.13]);
+ el("line",{x1:T([0,1])[0],y1:T([0,1])[1],x2:nTip[0],y2:nTip[1],stroke:opts.print?"#000":"#FF8A5A","stroke-width":1.5},svg);
+ el("line",{x1:T([0,-1])[0],y1:T([0,-1])[1],x2:sTip[0],y2:sTip[1],stroke:opts.print?"#000":"#FF8A5A","stroke-width":1.5},svg);
+ const fs=opts.fs||9;
+ txt(svg,T([0,1.21])[0],T([0,1.21])[1]+fs/3,"Sun's N",{fill:opts.print?"#000":"#FFB08A","font-size":fs,"text-anchor":"middle"});
+ if(np[2]>=0){const q=T([np[0],np[1]]);el("circle",{cx:q[0],cy:q[1],r:2,fill:eqc},svg)}
+ if(sp[2]>=0){const q=T([sp[0],sp[1]]);el("circle",{cx:q[0],cy:q[1],r:2,fill:eqc},svg)}
+ // spin arrow along equator near limb: features move to solar west (+x)
+ if(!opts.print){const a1=T([.35,-0.02-Math.sin(o.B0*D2R)*.9]),a2=T([.7,-0.02-Math.sin(o.B0*D2R)*.6]);el("line",{x1:a1[0],y1:a1[1],x2:a2[0],y2:a2[1],stroke:"#7A2A10","stroke-width":1.6,"marker-end":"url(#arr)"},svg);
+  const m=el("marker",{id:"arr",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:5,markerHeight:5,orient:"auto"},d);el("path",{d:"M0,0 L10,5 L0,10 z",fill:"#7A2A10"},m)}
+ // celestial compass
+ const cc=opts.print?"#000":"#C9D2F0";[["N",[0,1]],["S",[0,-1]],["E",[-1,0]],["W",[1,0]]].forEach(([l,v])=>{const p=Tsky([v[0]*1.1,v[1]*1.1]);txt(svg,p[0],p[1]+fs/3,l,{fill:cc,"font-size":fs+2,"font-weight":700,"text-anchor":"middle"})});
+ return{T,inv:(x,y)=>{let p=[x/R,-y/R];if(flip)p[0]=-p[0];return rot(p,-tot)}};
+}
+function today(){
+ const date=getDT();TD.date=date;const o=S.orient(date),m=S.meeus(date),sp=S.skyPos(date),di=S.dayInfo(date);
+ o.L0=m.L0;// Meeus L0
+ const a=viewAngle(TD.view,o.P,sp.q);
+ const svg=$("tdDisc");svg.innerHTML="";const tr=drawDisc(svg,o,a,TD.flip,100,{});
+ if(TD.view==="zen"||TD.view==="sky"){const z=rot([-Math.sin(sp.q*D2R),Math.cos(sp.q*D2R)],a);if(TD.flip)z[0]=-z[0];
+  if(TD.view==="sky"){el("line",{x1:z[0]*104,y1:-z[1]*104,x2:z[0]*122,y2:-z[1]*122,stroke:"#7FE0A0","stroke-width":2},svg);txt(svg,z[0]*126,-z[1]*126+3,"zenith",{fill:"#7FE0A0","font-size":8,"text-anchor":"middle"})}
+  else txt(svg,0,-122,"↑ zenith (up in the sky)",{fill:"#7FE0A0","font-size":8,"text-anchor":"middle"})}
+ if(TD.pick){const v=S.helio2disc(TD.pick.lat,TD.pick.lon,o.B0);if(v[2]>=0){const q=tr.T([v[0],v[1]]);el("circle",{cx:q[0],cy:q[1],r:4,fill:"none",stroke:"#1B6FE0","stroke-width":2},svg)}}
+ TD.inv=tr.inv;TD.o=o;
+ $("tdWhen").textContent=dstr(date,true)+", "+hm(date)+" IST";
+ const up=sp.alt>0;
+ $("tdKv").innerHTML=`<dt>Sun now</dt><dd>${up?`${fmt(sp.alt,0)}° high, towards ${compass(sp.az)} (${fmt(sp.az,0)}°)`:"below the horizon"}</dd>
+<dt>Sunrise · noon · sunset</dt><dd>${di.rise?hm(di.rise):"–"} · ${hm(di.noon)} (${fmt(di.noonAlt,0)}° high) · ${di.set?hm(di.set):"–"}</dd>
+<dt>Distance</dt><dd>${fmt(o.distAU*149.5978707,2)} million km</dd>
+<dt>Size</dt><dd>${fmt(o.diam,1)}′ across</dd>
+<dt>P (axis tilt)</dt><dd>${fmt(o.P,1)}°: the Sun's north pole leans ${Math.abs(o.P)<.5?"straight up":o.P>0?"towards the east":"towards the west"} of celestial north</dd>
+<dt>B0</dt><dd>${fmt(o.B0,2)}°: we see the Sun's ${o.B0>=0?"north":"south"} pole tipped towards us</dd>
+<dt>L0</dt><dd>${fmt(o.L0,1)}° (Carrington longitude of the disc centre)</dd>
+<dt>Carrington rotation</dt><dd>about no. ${o.CR}</dd>`;
+ const sdo=$("sdoImg");const ang=o.P+a;sdo.style.transform=`${TD.flip?"scaleX(-1) ":""}rotate(${(-ang).toFixed(1)}deg)`;
+}
+$("tdDisc").addEventListener("click",ev=>{const svg=$("tdDisc"),r=svg.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width*260-130,y=(ev.clientY-r.top)/r.height*260-130;
+ const p=TD.inv(x,y);const h=S.disc2helio(p[0],p[1],TD.o.B0);if(!h){TD.pick=null;$("tdPick").textContent="That point is off the disc.";today();return}
+ TD.pick=h;const car=S.mod(TD.o.L0+h.lon,360);
+ $("tdPick").innerHTML=`Solar latitude <b>${fmt(Math.abs(h.lat),0)}° ${h.lat>=0?"N":"S"}</b>, <b>${fmt(Math.abs(h.lon),0)}° ${h.lon>=0?"W":"E"}</b> of the central meridian (Carrington longitude ${fmt(car,0)}°). ${Math.abs(h.lon)>60?"Spots this far out look squeezed.":""}`;today()});
+$("tdNow").addEventListener("click",()=>{setDT(new Date());today()});
+["tdDate","tdTime"].forEach(i=>$(i).addEventListener("change",today));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{TD.view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b));today()}));
+$("tdFlip").addEventListener("change",e=>{TD.flip=e.target.checked;today()});
+(function(){const n=new Date();if(S.skyPos(n).alt>5){setDT(n);return}const x=ist(n);let d=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),9,30)-19800e3);if(d<n)d=new Date(d.getTime()+864e5);setDT(d)})();today();
+
+/* ---------- Print sheet ---------- */
+$("printSheet").addEventListener("click",()=>{
+ const date=getDT(),o=S.orient(date),m=S.meeus(date);o.L0=m.L0;
+ const sh=$("sheet");sh.innerHTML=`<h2 style="margin:0 0 4px;font-size:18px">Sunspot sketch · सौर डाग नोंद</h2><p style="margin:0 0 6px;font-size:12px">Grid for ${dstr(date,true)}, ${hm(date)} IST: P ${fmt(o.P,1)}°, B0 ${fmt(o.B0,2)}°, L0 ${fmt(o.L0,1)}°. North up, east left${TD.flip?", mirrored":""}. Line your N and W marks up with the letters.</p>`;
+ const svg=el("svg",{viewBox:"-130 -130 260 260",style:"width:17cm;height:17cm;display:block;margin:0 auto"});sh.appendChild(svg);
+ drawDisc(svg,o,0,TD.flip,100,{print:true,id:"pl",fs:7});
+ const f=document.createElement("div");f.style.cssText="font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:6px";
+ f.innerHTML=["Date","Time (IST)","Observer","Telescope / method","Sky (clear / hazy / cloud)","Steadiness (1–5)","Groups g","Spots s","Wolf number R = 10g + s","Notes"].map(x=>`<div>${x}: ______________________</div>`).join("");sh.appendChild(f);
+ document.body.classList.add("printing");setTimeout(()=>window.print(),50)});
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+
+/* ---------- Wolf ---------- */
+function wolf(){const g=Math.max(0,+$("wG").value|0),s=Math.max(0,+$("wS").value|0);let R=10*g+s,n="";
+ if(s<g)n=' <span class="bad">Each group has at least one spot, so s cannot be less than g.</span>';
+ $("wOut").innerHTML=`R = 10 × ${g} + ${s} = <b>${R}</b>.${n} Near the 2024 maximum, monthly averages were around 150–220; near a minimum, many days have R = 0.`}
+["wG","wS"].forEach(i=>$(i).addEventListener("input",wolf));wolf();
+
+/* ---------- Shadow geometry ---------- */
+function shadow(){
+ const Md=+$("ecMd").value,Sd=+$("ecSd").value,Rm=1737.4,Rs=696000,Re=6378;
+ const L=Sd*1e6*Rm/(Rs-Rm),dObs=Md-Re;
+ const sunA=2*Math.asin(Rs/(Sd*1e6))*R2D*60,moonA=2*Math.asin(Rm/dObs)*R2D*60;
+ $("ecMdO").textContent=fmt(Md,0)+" km";$("ecSdO").textContent=fmt(Sd,1)+" million km";
+ const tot=moonA>sunA,w=2*Rm*Math.abs(L-dObs)/L;
+ $("ecOut").innerHTML=`<dt>Sun looks</dt><dd>${fmt(sunA,1)}′</dd><dt>Moon looks</dt><dd>${fmt(moonA,1)}′ (from the point under it)</dd><dt>Umbra length</dt><dd>${fmt(L/1000,0)} thousand km</dd><dt>Result</dt><dd>${tot?`<span class="good">Total</span>: path about ${fmt(w,0)} km wide`:`<span class="bad">Annular</span>: ring path about ${fmt(w,0)} km wide`}</dd>`;
+ const dg=$("ecDisc");dg.innerHTML="";const k=50/Math.max(sunA,moonA);
+ if(!tot){el("circle",{cx:0,cy:0,r:sunA/2*k*1.02,fill:"#FFD45A"},dg)}else{el("circle",{cx:0,cy:0,r:sunA/2*k*1.25,fill:"#F4F1FF",opacity:.35},dg);el("circle",{cx:0,cy:0,r:sunA/2*k,fill:"#FFD45A"},dg)}
+ el("circle",{cx:0,cy:0,r:moonA/2*k,fill:"#141A3A"},dg);
+ // shadow figure
+ const g=$("shadowfig");g.innerHTML="";el("rect",{x:0,y:0,width:640,height:260,fill:"#0A1030"},g);
+ const cy=130,Mx=300,mr=12,k2=230/380000,tipX=Mx+L*k2,surfX=Mx+dObs*k2;
+ el("circle",{cx:-40,cy,r:110,fill:"#FFD45A"},g);txt(g,20,250,"Sun (far bigger and further than drawn)",{fill:"#C9D2F0","font-size":11});
+ // penumbra
+ const sTop=[-40,cy-110],sBot=[-40,cy+110];
+ const ext=(p,q,x)=>{const t=(x-p[0])/(q[0]-p[0]);return[x,p[1]+t*(q[1]-p[1])]};
+ const p1=ext(sTop,[Mx,cy+mr],640),p2=ext(sBot,[Mx,cy-mr],640);
+ el("path",{d:`M${Mx},${cy-mr} L${p2[0]},${p2[1]} L${p1[0]},${p1[1]} L${Mx},${cy+mr} Z`,fill:"#5A6AA8",opacity:.28},g);
+ el("path",{d:`M${Mx},${cy-mr} L${tipX},${cy} L${Mx},${cy+mr} Z`,fill:"#000",opacity:.85},g);
+ if(tipX<640){const a1=ext([Mx,cy-mr],[tipX,cy],640),a2=ext([Mx,cy+mr],[tipX,cy],640);el("path",{d:`M${tipX},${cy} L${a1[0]},${a1[1]} L${a2[0]},${a2[1]} Z`,fill:"#C0392B",opacity:.35},g)}
+ el("line",{x1:-40,y1:cy-110,x2:Mx,y2:cy-mr,stroke:"#FFD45A","stroke-width":.6,opacity:.5},g);el("line",{x1:-40,y1:cy+110,x2:Mx,y2:cy+mr,stroke:"#FFD45A","stroke-width":.6,opacity:.5},g);
+ el("circle",{cx:Mx,cy,r:mr,fill:"#B9BED6"},g);txt(g,Mx,cy-20,"Moon",{fill:"#EEF0FA","font-size":12,"text-anchor":"middle"});
+ el("path",{d:`M${surfX},${cy-120} A260,260 0 0 1 ${surfX},${cy+120}`,fill:"none",stroke:"#5FB3FF","stroke-width":3},g);
+ el("path",{d:`M${surfX},${cy-120} A260,260 0 0 1 ${surfX},${cy+120} L640,${cy+120} L640,${cy-120} Z`,fill:"#1D4F8F",opacity:.6},g);
+ txt(g,Math.min(600,surfX+40),cy-100,"Earth",{fill:"#BFE0FF","font-size":12});
+ txt(g,(Mx+Math.min(tipX,630))/2,cy+4,"umbra",{fill:"#FFFFFF","font-size":11,"text-anchor":"middle"});
+ txt(g,560,cy+75,"penumbra: partial",{fill:"#C9D2F0","font-size":11,"text-anchor":"middle"});
+ if(tipX<surfX)txt(g,(tipX+surfX)/2,cy-16,"antumbra",{fill:"#FF9A8A","font-size":11,"text-anchor":"middle"});
+ txt(g,Math.min(surfX,600),cy+(tot?-22:30),tot?"total here":"annular here",{fill:tot?"#7FE0A0":"#FF9A8A","font-size":12,"font-weight":700,"text-anchor":"middle"});
+}
+["ecMd","ecSd"].forEach(i=>$(i).addEventListener("input",shadow));shadow();
+
+/* ---------- Eclipses from Pune ---------- */
+const EC=S.eclipses(new Date(),50).local.filter(e=>{if(Math.max(e.c1alt,e.peakAlt,e.c4alt)<=0)return false;if(e.peakAlt>0)return true;const di=S.dayInfo(e.peak),tt=e.c1alt<0?di.rise:di.set;if(!tt)return false;const sm=S.sunMoonAt(tt);return S.obsc(sm.rs,sm.rm,sm.sep)>=0.05});
+const KIND={total:"Total",annular:"Annular",partial:"Partial",hybrid:"Hybrid (total–annular)"};
+(function(){const t=$("ecTable");if(EC.some(e=>e.kind!=="partial"))$("ecIntro").textContent="Worked out in your browser for Pune (18.52° N, 73.86° E) for the next 50 years. \"From Pune\" says how much of the Sun is covered there; the \"Kind worldwide\" column says what people inside the central path see.";EC.forEach((e,i)=>{const tr=document.createElement("tr");
+ let note=e.c1alt<0?"the Sun rises already eclipsed":e.c4alt<0?"the Sun sets before it ends":"";
+ if(e.peakAlt<=0){const di=S.dayInfo(e.peak),tt=e.c1alt<0?di.rise:di.set;if(tt){const sm=S.sunMoonAt(tt);note+=`; about ${fmt(S.obsc(sm.rs,sm.rm,sm.sep)*100,0)}% covered at ${e.c1alt<0?"sunrise":"sunset"} (${hm(tt)})`}}
+ note=note?"("+note+")":"";
+ tr.innerHTML=`<td class="num">${dstr(e.peak,true)}</td><td>${KIND[e.gkind]||"–"}</td><td><b>${fmt(e.obsc*100,0)}%</b> of the Sun covered<br><span class="muted">magnitude ${fmt(e.mag,2)}</span></td><td class="num">${hm(e.c1)} – ${hm(e.peak)} – ${hm(e.c4)}<br><span class="muted">${note}</span></td><td>${e.peakAlt>0?fmt(e.peakAlt,0)+"°":"below horizon"}</td><td><button class="btn sm" data-ec="${i}">Watch</button></td>`;t.appendChild(tr)});
+ t.querySelectorAll("[data-ec]").forEach(b=>b.addEventListener("click",()=>{$("simSel").value=b.dataset.ec;simSel();document.getElementById("simSvg").scrollIntoView({behavior:"smooth",block:"center"})}));
+ EC.forEach((e,i)=>{const o=document.createElement("option");o.value=i;o.textContent=dstr(e.peak)+" · "+fmt(e.obsc*100,0)+"%";$("simSel").appendChild(o)});
+})();
+const SIM={i:0,view:"zen",t0:0,t1:0,play:null};
+function simSel(){const e=EC[+$("simSel").value];SIM.i=+$("simSel").value;if(!e)return;
+ const di=S.dayInfo(e.peak);let t0=e.c1.getTime(),t1=e.c4.getTime();if(e.c1alt<0&&di.rise)t0=Math.max(t0,di.rise.getTime());if(e.c4alt<0&&di.set)t1=Math.min(t1,di.set.getTime());
+ SIM.t0=t0;SIM.t1=t1;$("simT").value=Math.round((e.peak-t0)/(t1-t0)*1000);sim()}
+function sim(){const e=EC[SIM.i];if(!e)return;const t=new Date(SIM.t0+(SIM.t1-SIM.t0)*(+$("simT").value/1000));
+ const sm=S.sunMoonAt(t),g=$("simSvg");g.innerHTML="";const R=40,k=R/sm.rs;
+ const a=SIM.view==="zen"?-sm.q:SIM.view==="pin"?180-sm.q:0;
+ const P=v=>{const r=rot(v,a);return[r[0],-r[1]]};
+ const d=el("defs",{},g);const lg=el("radialGradient",{id:"smL"},d);[[0,"#FFF4D6"],[.75,"#FFE3A3"],[1,"#EE9F44"]].forEach(([o,c])=>el("stop",{offset:o,"stop-color":c},lg));
+ const sky=sm.alt>0?"#4E7FC7":"#0A1030";el("rect",{x:-60,y:-60,width:120,height:120,fill:SIM.view==="pin"?"#7A6A55":sky},g);
+ el("circle",{cx:0,cy:0,r:R,fill:"url(#smL)"},g);
+ const mp=P([-sm.x*k,sm.y*k]);el("circle",{cx:mp[0],cy:mp[1],r:sm.rm*k,fill:SIM.view==="pin"?"#7A6A55":sky,opacity:1},g);
+ el("circle",{cx:mp[0],cy:mp[1],r:sm.rm*k,fill:"none",stroke:"rgba(255,255,255,.15)","stroke-width":.4},g);
+ if(SIM.view!=="pin"){const n=P([0,48]),ea=P([-48,0]);txt(g,n[0],n[1]+2,"N",{fill:"#EEF0FA","font-size":5,"text-anchor":"middle","font-weight":700});txt(g,ea[0],ea[1]+2,"E",{fill:"#EEF0FA","font-size":5,"text-anchor":"middle","font-weight":700})}
+ if(SIM.view!=="sky")txt(g,0,-54,SIM.view==="pin"?"pinhole image (upside down)":"↑ up in the sky",{fill:"#EEF0FA","font-size":4.5,"text-anchor":"middle"});
+ const ob=S.obsc(sm.rs,sm.rm,sm.sep);
+ $("simH").textContent=dstr(e.peak,true);
+ $("simKv").innerHTML=`<dt>Time</dt><dd>${hm(t)} IST</dd><dt>Covered</dt><dd><b>${fmt(ob*100,0)}%</b> of the Sun's area</dd><dt>Sun</dt><dd>${sm.alt>0?`${fmt(sm.alt,0)}° high, towards ${compass(sm.az)}`:"below the horizon"}</dd><dt>Begins</dt><dd>${hm(e.c1)}${e.c1alt<0?" (before sunrise)":""}</dd><dt>Maximum</dt><dd>${hm(e.peak)}, ${fmt(e.obsc*100,0)}%</dd><dt>Ends</dt><dd>${hm(e.c4)}${e.c4alt<0?" (after sunset)":""}</dd>`}
+$("simSel").addEventListener("change",simSel);$("simT").addEventListener("input",sim);
+document.querySelectorAll("[data-sv]").forEach(b=>b.addEventListener("click",()=>{SIM.view=b.dataset.sv;document.querySelectorAll("[data-sv]").forEach(x=>x.setAttribute("aria-pressed",x===b));sim()}));
+$("simPlay").addEventListener("click",()=>{if(SIM.play){cancelAnimationFrame(SIM.play);SIM.play=null;$("simPlay").textContent="▶ Play";return}
+ $("simPlay").textContent="⏸ Pause";if(+$("simT").value>=1000)$("simT").value=0;let last=performance.now();
+ const step=now=>{const v=Math.min(1000,+$("simT").value+(now-last)/8);last=now;$("simT").value=v;sim();if(v<1000)SIM.play=requestAnimationFrame(step);else{SIM.play=null;$("simPlay").textContent="▶ Play"}};SIM.play=requestAnimationFrame(step)});
+if(EC.length)simSel();
+
+/* ---------- Central eclipses in India (async) ---------- */
+const CITIES=[["Thiruvananthapuram",8.52,76.94],["Kanyakumari",8.08,77.54],["Tirunelveli",8.71,77.76],["Madurai",9.93,78.12],["Kochi",9.93,76.27],["Rameswaram",9.29,79.31],["Kozhikode",11.26,75.78],["Coimbatore",11.02,76.96],["Puducherry",11.94,79.81],["Chennai",13.08,80.27],["Bengaluru",12.97,77.59],["Mangaluru",12.91,74.86],["Kavaratti",10.57,72.64],["Port Blair",11.62,92.73],["Hyderabad",17.39,78.49],["Pune",18.52,73.86],["Mumbai",19.08,72.88],["Nagpur",21.15,79.09],["Bhubaneswar",20.30,85.82],["Bhuj",23.24,69.67],["Ahmedabad",23.02,72.57],["Kolkata",22.57,88.36],["Varanasi",25.32,82.97],["Jaipur",26.91,75.79],["Delhi",28.61,77.21],["Guwahati",26.14,91.74],["Dibrugarh",27.47,94.91],["Srinagar",34.08,74.80],["Leh",34.16,77.58],["Kargil",34.56,76.13]];
+const IND={};let ci=0;const END=new Date(Date.UTC(2066,0,1));
+function cityStep(){if(ci>=CITIES.length){indDone();return}const[n,la,lo]=CITIES[ci++];const o=new A.Observer(la,lo,0);
+ try{let e=A.SearchLocalSolarEclipse(A.MakeTime(new Date()),o);while(e.peak.time.date<END){if(e.kind!=="partial"&&e.peak.altitude>0){const k=dstr(e.peak.time.date);(IND[k]=IND[k]||{d:e.peak.time.date,kind:e.kind,list:[]}).list.push(`${n} (${Math.floor((e.total_end.time.date-e.total_begin.time.date)/60000)} min ${pad(Math.round((e.total_end.time.date-e.total_begin.time.date)/1000)%60)} s, Sun ${fmt(e.peak.altitude,0)}°)`)}e=A.NextLocalSolarEclipse(e.peak.time,o)}}catch(err){}
+ setTimeout(cityStep,0)}
+function indDone(){const t=$("indTable");$("indWait").parentNode.remove();const rows=Object.values(IND).sort((a,b)=>a.d-b.d);
+ if(!rows.length){t.insertAdjacentHTML("beforeend",'<tr><td colspan="3">None found for these places.</td></tr>');return}
+ rows.forEach(r=>t.insertAdjacentHTML("beforeend",`<tr><td class="num">${dstr(r.d,true)}</td><td>${r.kind==="total"?"<b>Total</b>":"Annular"}</td><td>${r.list.join("; ")}</td></tr>`));
+ t.insertAdjacentHTML("beforeend",'<tr><td colspan="3" class="muted">Times are the length of the total or annular phase at that place. Places between those listed may see it too: paths are a few hundred km wide.</td></tr>')}
+setTimeout(cityStep,300);
+
+/* ---------- Transits ---------- */
+(function(){const t=$("trTable");S.transits(new Date(),130).forEach(r=>{const up=r.alts.map(x=>x>0);let v;
+ if(up.every(Boolean))v='<span class="good">Whole transit visible</span>';else if(up.some(Boolean))v=(up[0]?"Visible until sunset":"Sun rises with the transit under way");else v='<span class="muted">Not visible (night in Pune)</span>';
+ const tr=document.createElement("tr");tr.innerHTML=`<td class="num">${dstr(r.peak,true)}</td><td>${r.body==="Venus"?"शुक्र · Venus":"बुध · Mercury"}</td><td class="num">${hm(r.start)} – ${hm(r.finish)}</td><td>${v}</td>`;t.appendChild(tr)})})();
+
+/* ---------- Photos and credits ---------- */
+const PH=[
+["Aditya_L1_sun_image2.png","6/6c","The Sun from Aditya-L1","India's Aditya-L1 SUIT camera, 6 December 2023, in near-ultraviolet light: sunspots are the dark specks.","ISRO","CC0 (as marked on Commons)",1],
+["SunSpotGranulation.jpg","0/0f","Sunspot and granulation","A sunspot's dark umbra and streaky penumbra, surrounded by the 'rice grain' granulation.","Vacuum Tower Telescope","Public domain"],
+["Sunspot_with_exceptional_detail_%28noao-5016%29.jpg","7/7a","Umbra and penumbra","The same sunspot at two exposures, taken at Kitt Peak in exceptionally steady air.","Bill Livingston/NSO/AURA/NSF","CC BY 4.0"],
+["The_Sun_with_prominences_in_the_H-alpha_line.jpg","8/80","The Sun in hydrogen-alpha","Prominences on the edge and the chromosphere's texture, through an H-alpha telescope.","Astrobond","CC BY-SA 4.0",1],
+["Telescope_projection_of_transit_of_Venus_and_sunspots_-_5_June_2012.jpg","5/5b","Telescope projection","A projected Sun with sunspots and Venus (the round black dot) during the 2012 transit.","Justin Dolske","CC BY-SA 2.0"],
+["Colander_eclipse_viewing_01.jpg","c/cf","A colander projector","Each hole of a kitchen colander projects its own little eclipsed Sun.","Joe Mabel","CC BY 4.0"],
+["Crescent_suns_projected_through_holes_in_tree_leaves_onto_pavement.jpg","5/53","Crescents under a tree","Gaps between leaves act as pinholes, making dozens of crescent Suns, 21 August 2017.","Ron Clausen","CC BY-SA 4.0"],
+["Nilambur_2019_12_26_Annular_Solar_Eclipse_Brijesh_Pookkottur4.jpg","5/52","Ring of fire over Kerala","The annular eclipse of 26 December 2019 from Nilambur, Kerala (through a filter).","Brijesh Pookkottur","CC BY-SA 4.0",1],
+["Baily%27s_Beads_at_Third_Contact_from_Batam.jpg","d/d6","Baily's beads","The last sunlight through lunar valleys, Batam, Indonesia, 9 March 2016.","Wibu lu","CC BY-SA 4.0",1],
+["Diamond_Ring_Stage_of_21-8-2017_Eclipse_2.jpg","1/17","Diamond ring","One bright point of Sun next to the corona, 21 August 2017.","Sixflashphoto","CC BY-SA 4.0",1],
+["Solar_eclipse_1999_4.jpg","c/c7","The corona","The corona and pink prominences during totality, France, 11 August 1999.","Luc Viatour","CC BY-SA 3.0",1],
+["Varanasi_during_Total_Solar_Eclipse_2009.jpg","1/18","Varanasi, 22 July 2009","Crowds on the ghats of Varanasi during the total eclipse of 22 July 2009.","Schwiki","CC BY-SA 3.0"]];
+(function(){const g=$("photoGrid"),c=$("credits");PH.forEach(([f,h,t,cap,by,lic,contain])=>{const url=`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-${f}`,page=`https://commons.wikimedia.org/wiki/File:${f}`;
+ g.insertAdjacentHTML("beforeend",`<figure><div class="ph${contain?" contain":""}"><img src="${url}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></div><figcaption>${cap} <a href="${page}" target="_blank" rel="noopener">${by}, ${lic}</a></figcaption></figure>`);
+ c.insertAdjacentHTML("beforeend",`<li>${t}: ${by}, ${lic}, via <a href="${page}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`)});
+ c.insertAdjacentHTML("beforeend",'<li>Butterfly diagram: Con-struct, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Sunspot_butterfly_diagram.svg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Latest Sun picture: NASA/SDO and the HMI science team</li>')})();
+})();
+
+</script>
+</body>
+</html>
