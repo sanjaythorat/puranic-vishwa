@@ -115,6 +115,9 @@ th{font-size:14px;color:var(--muted);font-weight:600}
 .libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 .photos figure{margin:0}
 .photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
 </style>
 </head>
 <body>
@@ -123,7 +126,7 @@ th{font-size:14px;color:var(--muted);font-weight:600}
 <main class="wrap">
 <h1>चंद्राचा नकाशा <small>The Moon up close: a map to study, with the phase and the view for any night from Pune</small></h1>
 <p class="lead">This is a map of the side of the Moon that always faces us: the dark lava plains called seas, the big craters and mountain ranges, and the places where spacecraft and astronauts landed, including India's three Chandrayaan points. Move the slider to change the phase and see how sunlight creeps across the map from amavasya to purnima and back. The <b>Today</b> button shows exactly which part is lit tonight, how the Moon is tipped (libration), and when it rises and sets in Pune.</p>
-<ul class="toc"><li><a href="#map">Map</a></li><li><a href="#list">What to look for</a></li><li><a href="#oneface">Why we see one face</a></li><li><a href="#india">शशांक and Chandrayaan</a></li><li><a href="#photos">Photographs</a></li></ul>
+<ul class="toc"><li><a href="#map">Map</a></li><li><a href="#list">What to look for</a></li><li><a href="#words">Map words</a></li><li><a href="#names-t">Names and their stories</a></li><li><a href="#landings">Landing sites</a></li><li><a href="#oneface">Why we see one face</a></li><li><a href="#india">शशांक and Chandrayaan</a></li><li><a href="#photos">Photographs</a></li></ul>
 
 <h2 class="sec" id="map">नकाशा आणि कला <span>The map, its phase and today's view</span></h2>
 <div class="mm">
@@ -139,8 +142,10 @@ th{font-size:14px;color:var(--muted);font-weight:600}
   <div class="fig moonfig"><svg id="moon" viewBox="0 0 800 800" role="img" aria-label="Map of the near side of the Moon with seas, craters, mountains and landing sites, shaded for the chosen phase"></svg>
    <div class="zoom"><button class="btn sm" id="z-in" aria-label="Zoom in">＋</button><button class="btn sm" id="z-out" aria-label="Zoom out">－</button><button class="btn sm" id="z-0" aria-label="Show the whole Moon">Fit</button></div></div>
   <div class="ctl" id="views"><span class="ctl-l">View as:</span><button class="btn sm" data-v="eye" aria-pressed="true">North up · eyes and binoculars</button><button class="btn sm" data-v="scope" aria-pressed="false">Upside down · telescope</button><button class="btn sm" data-v="diag" aria-pressed="false">Mirrored · telescope with diagonal</button><button class="btn sm" data-v="sky" aria-pressed="false">Tilted as in Pune's sky</button></div>
-  <div class="ctl" id="layers"><span class="ctl-l">Show:</span><button class="btn sm" data-l="maria" aria-pressed="true">Seas</button><button class="btn sm" data-l="craters" aria-pressed="true">Craters</button><button class="btn sm" data-l="mountains" aria-pressed="true">Mountains</button><button class="btn sm" data-l="sites" aria-pressed="true">Landing sites</button><button class="btn sm" data-l="term" aria-pressed="true">Sunrise/sunset line</button><button class="btn sm" data-l="grid" aria-pressed="false">Latitude and longitude</button><button class="btn sm" data-l="night" aria-pressed="true">Map on the night side</button></div>
-  <p class="figcap">Drag to move and scroll or pinch to zoom; more names appear as you zoom in. The dashed orange line is the <b>terminator</b>, where the Sun is rising (waxing Moon) or setting (waning Moon) on the Moon. The night side is shaded but kept faintly visible so you can still study it; turn off “Map on the night side” for the real look. Orange diamonds are India's landing points; blue ones are other countries'. In the north-up view the Moon looks the way books and photos show it: Mare Crisium on the right. The E and W on the little compass are directions on the Moon's own map; in our sky the Mare Crisium side actually faces west, towards the setting Sun.</p>
+  <div class="ctl" id="names"><span class="ctl-l">Names:</span><button class="btn sm" data-n="all" aria-pressed="true">All</button><button class="btn sm" data-n="pop" aria-pressed="false">⭐ Popular only</button><button class="btn sm" data-n="sites" aria-pressed="false">🚀 Landing sites only</button></div>
+  <div class="ctl" id="layers"><span class="ctl-l">Show:</span><button class="btn sm" data-l="photo" aria-pressed="false">📷 Real Moon photo</button><button class="btn sm" data-l="maria" aria-pressed="true">Seas</button><button class="btn sm" data-l="craters" aria-pressed="true">Craters</button><button class="btn sm" data-l="mountains" aria-pressed="true">Mountains</button><button class="btn sm" data-l="sites" aria-pressed="true">Landing sites</button><button class="btn sm" data-l="term" aria-pressed="true">Sunrise/sunset line</button><button class="btn sm" data-l="grid" aria-pressed="false">Latitude and longitude</button><button class="btn sm" data-l="night" aria-pressed="true">Map on the night side</button></div>
+  <p class="figcap" id="ph-note" aria-live="polite"></p>
+  <p class="figcap">Drag to move and scroll or pinch to zoom; more names appear as you zoom in. The dashed orange line is the <b>terminator</b>, where the Sun is rising (waxing Moon) or setting (waning Moon) on the Moon. The night side is shaded but kept faintly visible so you can still study it; turn off “Map on the night side” for the real look. Orange diamonds are India's landing points; blue ones are other countries'. “Real Moon photo” wraps a map made from NASA spacecraft pictures onto the globe with the same tilt, so the names sit on the real features; “Popular only” keeps the best-known names, and “Landing sites only” labels every landing with its year. In the north-up view the Moon looks the way books and photos show it: Mare Crisium on the right. The E and W on the little compass are directions on the Moon's own map; in our sky the Mare Crisium side actually faces west, towards the setting Sun.</p>
  </div>
  <aside class="mm-side">
   <div class="card" id="info"></div>
@@ -157,6 +162,100 @@ th{font-size:14px;color:var(--muted);font-weight:600}
  <div class="card"><h3>Week 2: the moving shadow line</h3><p>With binoculars on a tripod, watch the terminator for five evenings in a row. Each night it moves about 12° of lunar longitude, roughly 370 km, and new craters are born out of the dark.</p></div>
  <div class="card"><h3>Purnima: rays</h3><p>At full moon, look for the bright streaks of Tycho near the bottom. They are splashes of fresh rock thrown out by the impact; they hide again when shadows return.</p></div>
 </div>
+
+
+<h2 class="sec" id="words">नकाशावरचे शब्द <span>Words used on Moon maps: what Mare, Sinus and Rupes mean, and how to say them</span></h2>
+<p class="sub">Moon maps use Latin, the shared language of European scholars when the first telescopic maps were made. The pronunciations below are the way astronomers usually say them in English.</p>
+<div class="tbl"><table>
+<thead><tr><th>Word</th><th>उच्चार</th><th>Latin meaning</th><th>Used for</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><b>Mare</b>, plural <b>Maria</b></td><td>मारे, मारिया</td><td>sea · सागर</td><td>The dark, smooth plains. Early astronomers thought they might be water; they are hardened lava, 3–3.9 billion years old.</td><td><button class="lnk jump" data-id="tranquillitatis">Mare Tranquillitatis</button></td></tr>
+<tr><td><b>Oceanus</b></td><td>ओशियानस</td><td>ocean · महासागर</td><td>Used only once, for the biggest dark plain.</td><td><button class="lnk jump" data-id="procellarum">Oceanus Procellarum</button></td></tr>
+<tr><td><b>Sinus</b></td><td>सायनस</td><td>bay · उपसागर</td><td>A dark bay opening off a sea.</td><td><button class="lnk jump" data-id="iridum">Sinus Iridum</button></td></tr>
+<tr><td><b>Lacus</b></td><td>लेकस</td><td>lake · तळे</td><td>A small dark patch.</td><td><button class="lnk jump" data-id="somniorum">Lacus Somniorum</button></td></tr>
+<tr><td><b>Palus</b></td><td>पेलस</td><td>marsh · दलदल</td><td>A dark area with a rough, patchy look.</td><td><button class="lnk jump" data-id="epidemiarum">Palus Epidemiarum</button></td></tr>
+<tr><td><b>Terra</b>, plural <b>Terrae</b></td><td>टेरा, टेरी</td><td>land · भूमी</td><td>The bright highlands. An old name, rarely printed on modern maps, but still used by scientists.</td><td>the southern highlands around Tycho</td></tr>
+<tr><td><b>Crater</b></td><td>क्रेटर</td><td>from Greek <i>krater</i>, a wide mixing bowl · वाडगा</td><td>Round hollows blasted out by impacts. By tradition they are named after scientists, scholars and explorers.</td><td><button class="lnk jump" data-id="copernicus">Copernicus</button></td></tr>
+<tr><td>Lettered crater</td><td>मँझिनस सी</td><td></td><td>A small crater near a named one takes its name plus a capital letter.</td><td>Manzinus C, beside Shiv Shakti Point</td></tr>
+<tr><td><b>Mons</b>, plural <b>Montes</b></td><td>मॉन्झ, मॉन्टीझ</td><td>mountain(s) · पर्वत</td><td>Single peaks and ranges, mostly the rims of the huge basins.</td><td><button class="lnk jump" data-id="apenninus">Montes Apenninus</button></td></tr>
+<tr><td><b>Promontorium</b></td><td>प्रॉमॉन्टोरियम</td><td>headland · भूशिर</td><td>A cape sticking out into a sea.</td><td>Promontorium Laplace on Sinus Iridum</td></tr>
+<tr><td><b>Rupes</b></td><td>रूपीझ</td><td>cliff · कडा</td><td>A long cliff or scarp, often a fault.</td><td><button class="lnk jump" data-id="recta">Rupes Recta</button></td></tr>
+<tr><td><b>Vallis</b></td><td>व्हॅलिस</td><td>valley · दरी</td><td>A long valley.</td><td><button class="lnk jump" data-id="vallisalpes">Vallis Alpes</button></td></tr>
+<tr><td><b>Rima</b>, plural <b>Rimae</b></td><td>रायमा, रायमी</td><td>crack · भेग</td><td>A narrow channel or crack (rille), some carved by flowing lava.</td><td>Rima Hadley, beside Apollo 15</td></tr>
+<tr><td><b>Dorsum</b>, plural <b>Dorsa</b></td><td>डॉर्सम, डॉर्सा</td><td>back, ridge · कणा</td><td>Low wrinkle ridges on the seas, seen only near the terminator.</td><td>Dorsa Smirnov in Mare Serenitatis</td></tr>
+<tr><td><b>Catena</b></td><td>कॅटीना</td><td>chain · साखळी</td><td>A chain of small craters.</td><td>Catena Davy</td></tr>
+<tr><td><b>Statio</b></td><td>स्टाटिओ</td><td>station, post · स्थानक</td><td>A landing site. The IAU uses it for only a few, such as Statio Tranquillitatis (Apollo 11) and Statio Shiv Shakti (2024).</td><td><button class="lnk jump" data-id="cy3">Statio Shiv Shakti</button></td></tr>
+</tbody></table></div>
+<div class="card hist"><h3>Who named the Moon?</h3><p>The first telescope maps, by Thomas Harriot (1609) and Galileo (1610), had no names. Michael van Langren (1645) named features after kings and saints, and Johannes Hevelius (1647) after places on Earth; his <b>Apennines, Alps and Caucasus</b> survive today. The system we use comes from the Jesuit astronomers <b>Giovanni Riccioli and Francesco Grimaldi</b>, whose 1651 map named craters after astronomers and philosophers. They named the seas after weather and moods: the western half, roughly, after bad weather (Storms, Showers, Clouds, Cold) and the eastern half after good (Serenity, Tranquillity, Fertility, Nectar). Since 1935 the <b>International Astronomical Union</b> has set the official names; it now names craters after scientists and explorers who have died, and lets landing sites have their own names. That is how <b>Aryabhata</b> (1979), <b>Sarabhai</b> and <b>Raman</b> (C. V. Raman) got craters on the near side, and Bhabha and Saha got craters on the far side.</p></div>
+
+<h2 class="sec" id="names-t">नावे आणि त्यांच्या कथा <span>Names on the map: how to say them, and where they come from</span></h2>
+<p class="sub">Tap a name to find it on the map. Indian names are in orange on the map too.</p>
+<div class="tbl"><table>
+<thead><tr><th>Name</th><th>उच्चार</th><th>Type</th><th>Meaning or named after</th></tr></thead>
+<tbody>
+<tr><td><button class="lnk jump" data-id="procellarum">Oceanus Procellarum</button></td><td>ओशियानस प्रोसेलारम</td><td>Sea</td><td>“Ocean of Storms” (<i>procella</i>, a storm).</td></tr>
+<tr><td><button class="lnk jump" data-id="imbrium">Mare Imbrium</button></td><td>मारे इम्ब्रियम</td><td>Sea</td><td>“Sea of Showers” (<i>imber</i>, rain shower).</td></tr>
+<tr><td><button class="lnk jump" data-id="serenitatis">Mare Serenitatis</button></td><td>मारे सेरेनिटाटिस</td><td>Sea</td><td>“Sea of Serenity”: clear, calm weather.</td></tr>
+<tr><td><button class="lnk jump" data-id="tranquillitatis">Mare Tranquillitatis</button></td><td>मारे ट्रँक्विलिटाटिस</td><td>Sea</td><td>“Sea of Tranquillity”. Apollo 11's call sign on landing was “Tranquility Base”.</td></tr>
+<tr><td><button class="lnk jump" data-id="crisium">Mare Crisium</button></td><td>मारे क्रिसियम</td><td>Sea</td><td>“Sea of Crises”: in old medicine a <i>crisis</i> was the turning point of an illness.</td></tr>
+<tr><td><button class="lnk jump" data-id="fecunditatis">Mare Fecunditatis</button></td><td>मारे फेकुंडिटाटिस</td><td>Sea</td><td>“Sea of Fertility”.</td></tr>
+<tr><td><button class="lnk jump" data-id="nectaris">Mare Nectaris</button></td><td>मारे नेक्टारिस</td><td>Sea</td><td>“Sea of Nectar”, the drink of the Greek gods, like अमृत.</td></tr>
+<tr><td><button class="lnk jump" data-id="nubium">Mare Nubium</button></td><td>मारे न्यूबियम</td><td>Sea</td><td>“Sea of Clouds” (<i>nubes</i>).</td></tr>
+<tr><td><button class="lnk jump" data-id="humorum">Mare Humorum</button></td><td>मारे ह्यूमोरम</td><td>Sea</td><td>“Sea of Moisture”.</td></tr>
+<tr><td><button class="lnk jump" data-id="frigoris">Mare Frigoris</button></td><td>मारे फ्रिगोरिस</td><td>Sea</td><td>“Sea of Cold” (<i>frigus</i>).</td></tr>
+<tr><td><button class="lnk jump" data-id="iridum">Sinus Iridum</button></td><td>सायनस इरिडम</td><td>Bay</td><td>“Bay of Rainbows”, after Iris, the Greek goddess of the rainbow.</td></tr>
+<tr><td><button class="lnk jump" data-id="apenninus">Montes Apenninus</button></td><td>मॉन्टीझ ॲपेनायनस</td><td>Mountains</td><td>Named by Hevelius in 1647 after Italy's Apennine mountains, as were the <button class="lnk jump" data-id="alpes">Alpes</button> (Alps) and <button class="lnk jump" data-id="caucasus">Caucasus</button>.</td></tr>
+<tr><td><button class="lnk jump" data-id="recta">Rupes Recta</button></td><td>रूपीझ रेक्टा</td><td>Cliff</td><td>“Straight Cliff”, also called the Straight Wall.</td></tr>
+<tr><td><button class="lnk jump" data-id="tycho">Tycho</button></td><td>टायको</td><td>Crater</td><td>Tycho Brahe (1546–1601), Danish astronomer whose careful measurements of the planets, made without a telescope, let Kepler find his laws.</td></tr>
+<tr><td><button class="lnk jump" data-id="copernicus">Copernicus</button></td><td>कोपर्निकस</td><td>Crater</td><td>Nicolaus Copernicus (1473–1543), who put the Sun, not the Earth, at the centre.</td></tr>
+<tr><td><button class="lnk jump" data-id="kepler">Kepler</button></td><td>केप्लर</td><td>Crater</td><td>Johannes Kepler (1571–1630): planets move in ellipses.</td></tr>
+<tr><td><button class="lnk jump" data-id="aristarchus">Aristarchus</button></td><td>ॲरिस्टार्कस</td><td>Crater</td><td>Aristarchus of Samos (about 310–230 BCE), the first known to say the Earth goes round the Sun.</td></tr>
+<tr><td><button class="lnk jump" data-id="plato">Plato</button></td><td>प्लेटो</td><td>Crater</td><td>The Greek philosopher (about 428–348 BCE).</td></tr>
+<tr><td><button class="lnk jump" data-id="clavius">Clavius</button></td><td>क्लेव्हियस</td><td>Crater</td><td>Christopher Clavius (1538–1612), mathematician behind the Gregorian calendar of 1582.</td></tr>
+<tr><td><button class="lnk jump" data-id="grimaldi">Grimaldi</button></td><td>ग्रिमाल्डी</td><td>Crater</td><td>Francesco Maria Grimaldi (1618–1663), who drew the 1651 map with Riccioli and discovered the diffraction of light.</td></tr>
+<tr><td><button class="lnk jump" data-id="ptolemaeus">Ptolemaeus</button></td><td>टॉलेमियस</td><td>Crater</td><td>Claudius Ptolemy (about 100–170 CE), author of the Almagest.</td></tr>
+<tr><td><button class="lnk jump" data-id="alphonsus">Alphonsus</button></td><td>अल्फॉन्सस</td><td>Crater</td><td>Alfonso X, king of Castile (1221–1284), who sponsored the Alfonsine tables of planetary positions.</td></tr>
+<tr><td><button class="lnk jump" data-id="arzachel">Arzachel</button></td><td>आर्झाकेल</td><td>Crater</td><td>al-Zarqali (1029–1087), astronomer and instrument maker of Toledo.</td></tr>
+<tr><td><button class="lnk jump" data-id="theophilus">Theophilus</button></td><td>थिओफिलस</td><td>Crater</td><td>Theophilus, bishop of Alexandria (died 412).</td></tr>
+<tr><td><button class="lnk jump" data-id="posidonius">Posidonius</button></td><td>पोसिडोनियस</td><td>Crater</td><td>Greek philosopher (about 135–51 BCE) who estimated the size of the Earth.</td></tr>
+<tr><td><button class="lnk jump" data-id="langrenus">Langrenus</button></td><td>लँग्रेनस</td><td>Crater</td><td>Michael van Langren (1598–1675), who made one of the first Moon maps with names (1645).</td></tr>
+<tr><td><button class="lnk jump" data-id="petavius">Petavius</button></td><td>पेटाव्हियस</td><td>Crater</td><td>Denis Pétau (1583–1652), French scholar of calendars and dates.</td></tr>
+<tr><td><button class="lnk jump" data-id="archimedes">Archimedes</button></td><td>आर्किमिडीज</td><td>Crater</td><td>The Greek mathematician and engineer (about 287–212 BCE).</td></tr>
+<tr><td><button class="lnk jump" data-id="eratosthenes">Eratosthenes</button></td><td>एराटॉस्थेनीझ</td><td>Crater</td><td>Eratosthenes (about 276–194 BCE), who measured the Earth's size from shadows.</td></tr>
+<tr><td><button class="lnk jump" data-id="gassendi">Gassendi</button></td><td>गॅसेंडी</td><td>Crater</td><td>Pierre Gassendi (1592–1655), the first to watch Mercury cross the Sun (1631).</td></tr>
+<tr><td><button class="lnk jump" data-id="aristoteles">Aristoteles</button></td><td>ॲरिस्टॉटेलीझ (ॲरिस्टॉटल)</td><td>Crater</td><td>Aristotle (384–322 BCE).</td></tr>
+<tr><td><button class="lnk jump" data-id="messier">Messier</button></td><td>मेसिए</td><td>Crater</td><td>Charles Messier (1730–1817), comet hunter whose list gives the M-numbers of nebulae and galaxies.</td></tr>
+<tr><td><button class="lnk jump" data-id="manzinus">Manzinus</button></td><td>मँझिनस</td><td>Crater</td><td>Carlo Antonio Manzini (1599–1677), Italian astronomer who wrote about telescope lenses. Shiv Shakti Point lies between Manzinus C and Simpelius N.</td></tr>
+<tr><td><button class="lnk jump" data-id="simpelius">Simpelius</button></td><td>सिम्पेलियस</td><td>Crater</td><td>Hugh Sempill (1596–1654), Scottish mathematician.</td></tr>
+<tr><td><button class="lnk jump" data-id="shackleton">Shackleton</button></td><td>शॅकलटन</td><td>Crater</td><td>Ernest Shackleton (1874–1922), the Antarctic explorer: a polar name for a polar crater.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="aryabhata">Aryabhata</button></td><td>आर्यभट</td><td>Crater</td><td>आर्यभट (476–c. 550), who explained eclipses and the Earth's daily spin. Named in 1979; before that it was “Maskelyne E”.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="sarabhai">Sarabhai</button></td><td>साराभाई</td><td>Crater</td><td>Vikram Sarabhai (1919–1971), who founded India's space programme. Before that it was “Bessel A”.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="raman">Raman</button></td><td>रामन</td><td>Crater</td><td>C. V. Raman (1888–1970), Nobel Prize in Physics, 1930.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy3">Statio Shiv Shakti</button></td><td>स्टाटिओ शिव शक्ती</td><td>Landing site</td><td>Named by India on 26 August 2023 and approved by the IAU in March 2024. Shiva and Shakti stand for the male and female sides of nature.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy2">Tiranga Point</button></td><td>तिरंगा पॉइंट</td><td>Landing site</td><td>After India's tricolour flag; Chandrayaan-2's lander came down here.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy1">Jawahar Point</button></td><td>जवाहर पॉइंट (जवाहर स्थळ)</td><td>Impact site</td><td>Suggested by Dr A. P. J. Abdul Kalam because the probe struck on Jawaharlal Nehru's birthday.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="landings">चंद्रावर उतरलेली याने <span>Landing sites on this map and why each one matters</span></h2>
+<p class="sub">Turn on “Landing sites only” above to see all of them labelled with their years. Two famous landings are on the far side and so are not on this map: China's Chang'e 4 (2019), the first landing on the far side, and Chang'e 6 (2024), the first rocks brought back from it.</p>
+<div class="tbl"><table>
+<thead><tr><th>Mission</th><th>Country</th><th>Date</th><th>Where</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><button class="lnk jump" data-id="l2">Luna 2</button></td><td>USSR</td><td>13 Sep 1959</td><td>Near Archimedes</td><td>Crashed by design: the first human-made object to reach another world.</td></tr>
+<tr><td><button class="lnk jump" data-id="l9">Luna 9</button></td><td>USSR</td><td>3 Feb 1966</td><td>Oceanus Procellarum</td><td>First soft landing and first pictures from the surface; it proved the ground was firm enough to stand on.</td></tr>
+<tr><td><button class="lnk jump" data-id="a11">Apollo 11</button></td><td>USA</td><td>20 Jul 1969</td><td>Mare Tranquillitatis</td><td>Neil Armstrong and Buzz Aldrin, the first humans on another world. They walked for about 2½ hours and brought back 21.5 kg of rock.</td></tr>
+<tr><td><button class="lnk jump" data-id="a12">Apollo 12</button></td><td>USA</td><td>19 Nov 1969</td><td>Oceanus Procellarum</td><td>A pinpoint landing within walking distance of the robot lander Surveyor 3; the crew brought pieces of it home.</td></tr>
+<tr><td><button class="lnk jump" data-id="a14">Apollo 14</button></td><td>USA</td><td>5 Feb 1971</td><td>Fra Mauro hills</td><td>Rocks thrown out by the Imbrium impact; Alan Shepard hit two golf balls.</td></tr>
+<tr><td><button class="lnk jump" data-id="a15">Apollo 15</button></td><td>USA</td><td>30 Jul 1971</td><td>Hadley–Apennine</td><td>First Moon car (rover). Found the “Genesis Rock”, a piece of the Moon's ancient crust.</td></tr>
+<tr><td><button class="lnk jump" data-id="a16">Apollo 16</button></td><td>USA</td><td>21 Apr 1972</td><td>Descartes highlands</td><td>First landing in the bright highlands; showed they are made of rock smashed by impacts, not old volcanoes.</td></tr>
+<tr><td><button class="lnk jump" data-id="a17">Apollo 17</button></td><td>USA</td><td>11 Dec 1972</td><td>Taurus–Littrow valley</td><td>The last people on the Moon so far. Geologist Harrison Schmitt found orange volcanic glass; 110 kg of samples came back.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy1">Chandrayaan-1 · Jawahar Point</button></td><td>India</td><td>14 Nov 2008</td><td>Near Shackleton, south pole</td><td>India's first object on the Moon. The mission helped discover water on the Moon.</td></tr>
+<tr><td><button class="lnk jump" data-id="ce3">Chang'e 3</button></td><td>China</td><td>14 Dec 2013</td><td>Mare Imbrium</td><td>The first soft landing anywhere on the Moon since 1976, with the Yutu rover.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy2">Chandrayaan-2 · Tiranga Point</button></td><td>India</td><td>7 Sep 2019 (IST)</td><td>About 71° south</td><td>Vikram was lost in the last minutes of descent. The orbiter kept working, and the lessons made Chandrayaan-3 succeed.</td></tr>
+<tr><td><button class="lnk jump" data-id="ce5">Chang'e 5</button></td><td>China</td><td>1 Dec 2020</td><td>Oceanus Procellarum</td><td>Brought back 1.73 kg of the youngest Moon rocks known, about 2 billion years old.</td></tr>
+<tr class="in"><td><button class="lnk jump" data-id="cy3">Chandrayaan-3 · Statio Shiv Shakti</button></td><td>India</td><td>23 Aug 2023</td><td>69.4° south</td><td>First landing near the south pole; India became the fourth country to land softly. The Pragyan rover confirmed sulphur in the soil, and Vikram measured how hot and cold the ground gets and even made a small hop.</td></tr>
+<tr><td><button class="lnk jump" data-id="slim">SLIM</button></td><td>Japan</td><td>20 Jan 2024 (Japan time)</td><td>Near Mare Nectaris</td><td>Japan's first landing, a test of precision landing: it came down about 55 m from its target, though it tipped onto its nose.</td></tr>
+</tbody></table></div>
 
 <h2 class="sec" id="oneface">एकच बाजू का? <span>Why we always see the same face, and the 59% we can see</span></h2>
 <div class="grid">
@@ -192,6 +291,7 @@ th{font-size:14px;color:var(--muted);font-weight:600}
  <li><a href="https://commons.wikimedia.org/wiki/File:Image_of_Chandrayaan-3_Lander_captured_by_OHRC_camera_aboard_Chandrayaan-2_Orbiter.webp">Vikram from orbit</a> and <a href="https://commons.wikimedia.org/wiki/File:Chandrayaan-3_%E2%80%93_Image_of_Vikram_lander_on_lunar_surface_taken_by_Pragyan_rover_at_0735_IST,_30_August_2023_(taken_using_rover_navigation_camera_or_Navcam).webp">Vikram from Pragyan</a>: ISRO, Government Open Data License – India</li>
  <li><a href="https://commons.wikimedia.org/wiki/File:Apollo11-LRO-March2012.jpg">Apollo 11 site</a>: NASA/GSFC/Arizona State University, public domain</li>
  <li><a href="https://commons.wikimedia.org/wiki/File:Lunar_libration_with_phase_Oct_2007.gif">Libration animation</a>: Tomruen (NASA data), public domain</li>
+ <li><a href="https://commons.wikimedia.org/wiki/File:Solarsystemscope_texture_2k_moon.jpg">Photo map used for “Real Moon photo”</a>: Solar System Scope, from NASA imagery and elevation data, CC BY 4.0 (small gaps near the poles are filled in artificially)</li>
 </ul>
 <p class="notes">The map is drawn from the Moon's official feature coordinates (IAU), with the seas simplified to soft outlines; it is a guide for finding things, not a photograph. Phase, libration, position angle and rise and set times are computed in your browser with Astronomy Engine (Don Cross, MIT licence) for Pune (18.52° N, 73.86° E). Lunar east and west follow the modern rule: Mare Crisium is on the east side.</p>
 </main>
@@ -280,6 +380,9 @@ const CRATERS=[
  ["hevelius","Hevelius",2.2,-67.6,115,3,"",""],
  ["manzinus","Manzinus",-67.7,26.8,98,3,"","Chandrayaan-3 landed between Manzinus C and Simpelius N."],
  ["simpelius","Simpelius",-73.0,15.2,70,3,"",""],
+ ["aryabhata","Aryabhata",6.2,35.1,22,3,"i","Named in 1979 after आर्यभट (476–c. 550), the Indian astronomer and mathematician. Lava has nearly drowned it; only an arc of its rim shows."],
+ ["sarabhai","Sarabhai",24.7,21.0,8,3,"i","A small bowl in Mare Serenitatis named after Vikram Sarabhai (1919–1971), founder of India's space programme. Chandrayaan-2 photographed it in 2020."],
+ ["raman","Raman",27.0,-55.1,10,3,"i","Named after C. V. Raman (1888–1970), who won the 1930 Nobel Prize in Physics for the Raman effect."],
  ["shackleton","Shackleton",-89.67,129.78,21,3,"","Right at the south pole; its floor never sees the Sun. Chandrayaan-1's probe hit its rim."]
 ];
 /* mountains and valleys: [id, name, points [lat,lon]..., priority, note] */
@@ -327,7 +430,7 @@ const dayStartIST=d=>{const s=fmtIST(d,{year:"numeric",month:"2-digit",day:"2-di
 const isoIST=d=>{const t=new Date(d.getTime()+5.5*3600e3).toISOString();return[t.slice(0,10),t.slice(11,16)]};
 const fromIST=(ds,ts)=>new Date(Date.parse(ds+"T"+(ts||"21:00")+":00Z")-5.5*3600e3);
 
-let ST={date:new Date(),view:"eye",night:"faint",lay:{maria:1,craters:1,mountains:1,sites:1,grid:0,term:1},zoom:1,cx:0,cy:0,sel:null};
+let ST={date:new Date(),view:"eye",night:"faint",lbl:"all",photo:0,lay:{maria:1,craters:1,mountains:1,sites:1,grid:0,term:1},zoom:1,cx:0,cy:0,sel:null};
 let G=null; /* geometry for the current date */
 
 function geometry(date){
@@ -364,6 +467,19 @@ TEX.forEach(t=>t.push(inMare(t[0],t[1])));
 const RAYS={tycho:[26,50],copernicus:[22,24],kepler:[14,11],aristarchus:[12,9],proclus:[8,12],messier:[2,18]};
 const RAYDATA={};(()=>{let z=42;const rnd=()=>(z=(z*1103515245+12345)%2147483648)/2147483648;for(const k in RAYS){const[n,L]=RAYS[k];RAYDATA[k]=Array.from({length:n},(_,j)=>[k==="messier"?(j?268:272):k==="proclus"?(rnd()*220+60):j*360/n+rnd()*10,L*(0.35+rnd()*0.65)])}})();
 
+/* ---------- real Moon photo: an equirectangular map re-projected onto the disc ---------- */
+const TEXURL=["https://upload.wikimedia.org/wikipedia/commons/2/26/Solarsystemscope_texture_2k_moon.jpg","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Solarsystemscope_texture_8k_moon.jpg/3840px-Solarsystemscope_texture_8k_moon.jpg"];
+const TEX2={lvl:-1,data:null,w:0,h:0,loading:false,failed:false,cacheKey:"",url:""};
+function loadTex(lvl){if(TEX2.loading||TEX2.lvl>=lvl)return;TEX2.loading=true;const im=new Image();im.crossOrigin="anonymous";
+ im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);TEX2.data=x.getImageData(0,0,c.width,c.height).data;TEX2.w=c.width;TEX2.h=c.height;TEX2.lvl=lvl;TEX2.cacheKey=""}catch(e){TEX2.failed=true}TEX2.loading=false;if(ST.photo)draw()};
+ im.onerror=()=>{TEX2.loading=false;if(TEX2.lvl<0)TEX2.failed=true;if(ST.photo)draw()};im.src=TEXURL[lvl]}
+function photoURL(){const N=ST.zoom>=1.8?1400:760,key=[N,TEX2.lvl,G.lat0.toFixed(2),G.lon0.toFixed(2),ST.view,rotAng().toFixed(3),G.s.map(v=>v.toFixed(3)).join()].join("|");if(key===TEX2.cacheKey)return TEX2.url;
+ const c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),img=x.createImageData(N,N),o=img.data,T=TEX2.data,TW=TEX2.w,TH=TEX2.h,f0=G.lat0*D,l0=G.lon0*D,sf=Math.sin(f0),cf=Math.cos(f0),r=rotAng(),cr=Math.cos(r),sr=Math.sin(r),s=G.s,v=ST.view;
+ for(let j=0;j<N;j++){const Y=1-(j+.5)/N*2;for(let i=0;i<N;i++){const X=(i+.5)/N*2-1,q=X*X+Y*Y;if(q>1)continue;let a=X,b=Y;if(v==="scope"){a=-X;b=-Y}else if(v==="diag"){a=-X}else if(v==="sky"){a=X*cr+Y*sr;b=-X*sr+Y*cr}
+   const z=Math.sqrt(Math.max(0,1-a*a-b*b)),lat=Math.asin(z*sf+b*cf),lon=l0+Math.atan2(a,z*cf-b*sf);let u=((lon/D+180)%360+360)%360/360*TW|0,w=((90-lat/D)/180*TH)|0;if(u>=TW)u=TW-1;if(w>=TH)w=TH-1;if(w<0)w=0;
+   const k=(w*TW+u)*4,sp=a*s[0]+b*s[1]+z*s[2],lit=sp>0?0.3+0.7*Math.min(1,sp*2.5):1,limb=0.82+0.18*z,p=(j*N+i)*4;
+   o[p]=T[k]*lit*limb;o[p+1]=T[k+1]*lit*limb;o[p+2]=T[k+2]*lit*limb;o[p+3]=255}}
+ x.putImageData(img,0,0);TEX2.url=c.toDataURL("image/jpeg",.9);TEX2.cacheKey=key;return TEX2.url}
 /* ---------- drawing ---------- */
 function nightPath(){const s=G.s,m=Math.hypot(s[0],s[1]);let bx=1,by=0;if(m>1e-6){bx=s[0]/m;by=s[1]/m}const k=s[2],pts=[];
  for(let j=0;j<=60;j++){const w=1-2*j/60,u=-Math.sqrt(Math.max(0,1-w*w));pts.push([u,w])}
@@ -372,6 +488,9 @@ function nightPath(){const s=G.s,m=Math.hypot(s[0],s[1]);let bx=1,by=0;if(m>1e-6
 function draw(){
  const svg=$("#moon"),lay=ST.lay,vb=viewBox(),zf=vb[2]/SZ;let o=`<defs><radialGradient id="limb" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="g"/><feGaussianBlur in="g" stdDeviation="1.3"/></filter><filter id="pen" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="disc"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>`;
  o+=`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#050816"/><g clip-path="url(#disc)"><circle cx="${C}" cy="${C}" r="${R}" fill="#B9BAC0"/>`;
+ const PH=ST.photo&&TEX2.data;if(ST.photo&&!TEX2.data&&!TEX2.failed)loadTex(0);if(PH&&ST.zoom>=1.8)loadTex(1);
+ $("#ph-note").textContent=ST.photo?(TEX2.failed?"The photo map could not be loaded (it comes from Wikimedia Commons, so it needs the internet); showing the drawn map.":TEX2.data?"":"Loading the photo map…"):"";
+ if(PH){o+=`<image href="${photoURL()}" x="${C-R}" y="${C-R}" width="${2*R}" height="${2*R}" preserveAspectRatio="none"/>`}else{
  /* seas */
  let mp="";MARIA.forEach(m=>m[6].forEach(([a,b,r])=>{const p=circ(a,b,r,48);mp+="M"+p.map(q=>F(q[0])+" "+F(q[1])).join("L")+"Z"}));
  o+=`<path d="${mp}" fill="#72757F" filter="url(#soft)"/>`;
@@ -386,8 +505,9 @@ function draw(){
    if(h>0&&h<28&&rr>1.2){const v=p.v,sd=G.s[0]*v[0]+G.s[1]*v[1]+G.s[2]*v[2],t=[G.s[0]-sd*v[0],G.s[1]-sd*v[1]];const a=scr(v[0]+t[0]*0.01,v[1]+t[1]*0.01),dx=a[0]-p[0],dy=a[1]-p[1],m=Math.hypot(dx,dy)||1,sinI=Math.hypot(G.s[0],G.s[1]),f=(1-h/28)*0.95*Math.min(rx,ry)*1.6*sinI;if(f<0.4)return;
     cl+=`<clipPath id="cc${ix}"><ellipse ${base}/></clipPath>`;o+=`<ellipse ${base} fill="#1E2027" opacity=".85"/><ellipse cx="${F(p[0]-dx/m*f)}" cy="${F(p[1]-dy/m*f)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" transform="rotate(${F(ang)} ${F(p[0]-dx/m*f)} ${F(p[1]-dy/m*f)})" fill="${fill}" clip-path="url(#cc${ix})"/>`}});
   o=o.replace("</defs>",cl+"</defs>")}
+ }/* end of drawn base */
  /* mountains */
- if(lay.mountains){RANGES.forEach(r=>{const pts=r[2].map(([a,b])=>P2(a,b));if(pts.every(p=>p.z<0.02))return;const isV=/Vallis|Rupes/.test(r[1]);
+ if(lay.mountains&&!PH){RANGES.forEach(r=>{const pts=r[2].map(([a,b])=>P2(a,b));if(pts.every(p=>p.z<0.02))return;const isV=/Vallis|Rupes/.test(r[1]);
    if(isV){o+=`<path d="M${pts.map(p=>F(p[0])+" "+F(p[1])).join("L")}" stroke="#3E414A" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;return}
    let tri="";for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/9));for(let k=0;k<n;k++){const t=(k+.5)/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,z=a.z+(b.z-a.z)*t;if(z<0.03)continue;const w=3.6,hh=5.5*(0.75+0.5*((j*7+k*13)%5)/4);tri+=`M${F(x-w)} ${F(y+2)}L${F(x)} ${F(y+2-hh)}L${F(x+w)} ${F(y+2)}Z`}}
    o+=`<path d="${tri}" fill="#E8E9ED" stroke="#5A5D66" stroke-width=".7" stroke-linejoin="round"/>`});
@@ -396,7 +516,7 @@ function draw(){
  if(lay.grid){for(let la=-75;la<=75;la+=15){let d="";for(let lo=-180;lo<=180;lo+=4){const p=P2(la,lo);if(p.z<0){d+=" ";continue}d+=(d.endsWith(" ")||!d?"M":"L")+F(p[0])+" "+F(p[1])}o+=`<path d="${d.replace(/ +/g,"")}" stroke="${la===0?"#4FD8E8":"#2C6E8A"}" stroke-width="${la===0?1.4:.8}" fill="none" opacity=".75"/>`}
   for(let lo=-90;lo<=90;lo+=15){let d="";for(let la=-90;la<=90;la+=3){const p=P2(la,lo);if(p.z<0){d+=" ";continue}d+=(d.endsWith(" ")||!d?"M":"L")+F(p[0])+" "+F(p[1])}o+=`<path d="${d.replace(/ +/g,"")}" stroke="${lo===0?"#4FD8E8":"#2C6E8A"}" stroke-width="${lo===0?1.4:.8}" fill="none" opacity=".75"/>`}}
  /* landing sites */
- if(lay.sites){SITES.forEach(s=>{const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FF9933":"#4FD8E8",z=s[6]===1||s[5]==="in"?6:4;o+=`<path d="M${F(p[0])} ${F(p[1]-z)}l${z} ${z}l-${z} ${z}l-${z} -${z}z" fill="${c}" stroke="#0B1230" stroke-width="1.4"/>`})}
+ if(lay.sites||ST.lbl==="sites"){SITES.forEach(s=>{if(ST.lbl==="pop"&&s[6]>1)return;const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FF9933":"#4FD8E8",z=ST.lbl==="sites"?7:s[6]===1||s[5]==="in"?6:4;o+=`<path d="M${F(p[0])} ${F(p[1]-z)}l${z} ${z}l-${z} ${z}l-${z} -${z}z" fill="${c}" stroke="#0B1230" stroke-width="1.4"/>`})}
  o+=`<circle cx="${C}" cy="${C}" r="${R}" fill="url(#limb)"/>`;
  /* night side */
  const nt=nightPath();o+=`<path d="${nt.d}" fill="#04060E" opacity="${ST.night==="dark"?.96:.74}" filter="url(#pen)"/>`;
@@ -414,16 +534,19 @@ function compass(vb){const zf=vb[2]/SZ*Math.max(1,Math.min(1.8,600/(($("#moon").
  if(ST.view==="sky")o+=`<text x="${F(vb[0]+vb[2]/2)}" y="${F(vb[1]+vb[3]-12*zf)}" text-anchor="middle" font-size="${13*zf}" fill="#8BE28B">↓ towards the horizon${G.alt<0?" (the Moon is below the horizon now)":""}</text>`;
  return o}
 /* ---------- labels with simple collision avoidance ---------- */
-function labels(zf0){const LS=Math.max(1,Math.min(2,600/(($("#moon").clientWidth)||800))),zf=zf0*LS,out=[],boxes=[],lay=ST.lay,lvl=ST.zoom>=2.6?3:ST.zoom>=1.6?2:1,fs=13*zf;
+function labels(zf0){const LS=Math.max(1,Math.min(2,600/(($("#moon").clientWidth)||800))),zf=zf0*LS,out=[],boxes=[],lay=ST.lay,lvl=ST.lbl==="pop"?1:ST.zoom>=2.6?3:ST.zoom>=1.6?2:1,SO=ST.lbl==="sites",fs=13*zf;
  const fits=(b)=>!boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
  const lit=v=>sunAlt(v)>0;
  const VB=viewBox(),put=(x,y,t,o,force)=>{const s=(o.s||13)*zf,w=t.length*s*0.53,a=o.a||"start";let L0=a==="start"?x:a==="end"?x-w:x-w/2;const sh=L0<VB[0]+4*zf?VB[0]+4*zf-L0:L0+w>VB[0]+VB[2]-4*zf?VB[0]+VB[2]-4*zf-(L0+w):0;x+=sh;const L=L0+sh,b=[L-2*zf,y-s*0.85,L+w+2*zf,y+s*0.25];if(!force&&!fits(b))return false;boxes.push(b);
   out.push(`<text x="${F(x)}" y="${F(y)}" text-anchor="${a}" font-size="${F(s)}" font-weight="${o.w||400}" ${o.i?'font-style="italic"':""} fill="${o.c}" opacity="${o.op||1}" paint-order="stroke" stroke="#050816" stroke-width="${F(3*zf)}" stroke-linejoin="round" data-id="${o.id||""}" class="lbl">${t}</text>`);return true};
  const hits=[];
- if(lay.maria)MARIA.forEach(m=>{if(m[7]>lvl&&ST.sel!==m[0])return;const p=P2(m[4],m[5]);if(p.z<0.12)return;const l=lit(p.v);put(p[0],p[1],m[1].replace("Mare ","Mare ").replace("Oceanus ","Oceanus "),{a:"middle",s:m[7]===1?14:12.5,i:1,c:"#E8D9B0",op:l?1:.55,id:m[0],w:m[7]===1?600:400});hits.push([m[0],p[0],p[1],14*zf])});
- if(lay.sites)SITES.slice().sort((a,b)=>a[6]-b[6]).forEach(s=>{if(s[6]>lvl&&ST.sel!==s[0])return;const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FFB15C":"#7DE3F0";const lbl=s[1].split(" · ");const dx=(p[0]>C?-10:10)*zf;put(p[0]+dx,p[1]+4*zf,lbl.length>1?lbl[1]:lbl[0],{a:p[0]>C?"end":"start",c,w:600,id:s[0],s:12.5},s[0]==="cy3"||ST.sel===s[0]);hits.push([s[0],p[0],p[1],10*zf])});
- if(lay.craters)CRATERS.slice().sort((a,b)=>a[5]-b[5]||b[4]-a[4]).forEach(c=>{if(c[5]>lvl&&ST.sel!==c[0])return;const p=P2(c[2],c[3]);if(p.z<0.1)return;const rr=c[4]/2/1737*R*Math.max(.3,p.z);const l=lit(p.v);put(p[0]+rr+4*zf,p[1]+4*zf,c[1],{c:"#F2F3F8",op:l?1:.6,id:c[0],s:12},ST.sel===c[0]);hits.push([c[0],p[0],p[1],Math.max(rr,8*zf)])});
- if(lay.mountains)RANGES.forEach(r=>{if(r[3]>lvl&&ST.sel!==r[0])return;const m=r[2][Math.floor(r[2].length/2)],p=P2(m[0],m[1]);if(p.z<0.1)return;put(p[0]+8*zf,p[1]-6*zf,r[1].replace(" (the Straight Wall)",""),{c:"#C9F0D8",i:1,id:r[0],s:11.5},ST.sel===r[0]);r[2].forEach(([a,b])=>{const q=P2(a,b);hits.push([r[0],q[0],q[1],9*zf])})});
+ if(lay.maria&&!SO)MARIA.forEach(m=>{if(m[7]>lvl&&ST.sel!==m[0])return;const p=P2(m[4],m[5]);if(p.z<0.12)return;const l=lit(p.v);put(p[0],p[1],m[1].replace("Mare ","Mare ").replace("Oceanus ","Oceanus "),{a:"middle",s:m[7]===1?14:12.5,i:1,c:"#E8D9B0",op:l?1:.55,id:m[0],w:m[7]===1?600:400});hits.push([m[0],p[0],p[1],14*zf])});
+ if(lay.sites||SO)SITES.slice().sort((a,b)=>a[6]-b[6]).forEach(s=>{if(!SO&&s[6]>lvl&&ST.sel!==s[0])return;const p=P2(s[2],s[3]);if(p.z<-0.02)return;const c=s[5]==="in"?"#FFB15C":"#7DE3F0";const lbl=s[1].split(" · "),t=(lbl.length>1?lbl[1]:lbl[0])+(SO?" · "+s[4]:"");
+   const cand=p[0]>C?[[-12,4,"end"],[12,4,"start"],[0,-12,"middle"],[0,20,"middle"],[-12,-9,"end"],[-12,17,"end"],[12,-9,"start"],[12,17,"start"]]:[[12,4,"start"],[-12,4,"end"],[0,-12,"middle"],[0,20,"middle"],[12,-9,"start"],[12,17,"start"],[-12,-9,"end"],[-12,17,"end"]];
+   let ok=false;for(const[dx,dy,a]of cand){if(put(p[0]+dx*zf,p[1]+dy*zf,t,{a,c,w:600,id:s[0],s:12.5}))
+    {ok=true;break}}if(!ok&&(SO||s[0]==="cy3"||ST.sel===s[0]))put(p[0]+cand[0][0]*zf,p[1]+cand[0][1]*zf,t,{a:cand[0][2],c,w:600,id:s[0],s:12.5},true);hits.push([s[0],p[0],p[1],10*zf])});
+ if(lay.craters&&!SO)CRATERS.slice().sort((a,b)=>a[5]-b[5]||b[4]-a[4]).forEach(c=>{if(c[5]>lvl&&ST.sel!==c[0])return;const p=P2(c[2],c[3]);if(p.z<0.1)return;const rr=c[4]/2/1737*R*Math.max(.3,p.z);const l=lit(p.v);put(p[0]+rr+4*zf,p[1]+4*zf,c[1],{c:c[6]==="i"?"#FFB15C":"#F2F3F8",op:l?1:.6,id:c[0],s:12,w:c[6]==="i"?600:400},ST.sel===c[0]);hits.push([c[0],p[0],p[1],Math.max(rr,8*zf)])});
+ if(lay.mountains&&!SO)RANGES.forEach(r=>{if(r[3]>lvl&&ST.sel!==r[0])return;const m=r[2][Math.floor(r[2].length/2)],p=P2(m[0],m[1]);if(p.z<0.1)return;put(p[0]+8*zf,p[1]-6*zf,r[1].replace(" (the Straight Wall)",""),{c:"#C9F0D8",i:1,id:r[0],s:11.5},ST.sel===r[0]);r[2].forEach(([a,b])=>{const q=P2(a,b);hits.push([r[0],q[0],q[1],9*zf])})});
  if(ST.sel){const f=findF(ST.sel);if(f){const p=P2(f.lat,f.lon);if(p.z>-0.05)out.push(`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${F(Math.max(14*zf,(f.d||0)/2/1737*R+6*zf))}" fill="none" stroke="#FFD166" stroke-width="${F(2.2*zf)}"/>`)}}
  HITS=hits;return out.join("")}
 let HITS=[];
@@ -493,8 +616,10 @@ document.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>setPhase(+b.data
 $("#now").onclick=()=>setDate(new Date());
 const onDT=()=>{const d=fromIST($("#d-date").value,$("#d-time").value);if(!isNaN(d))setDate(d)};$("#d-date").addEventListener("change",onDT);$("#d-time").addEventListener("change",onDT);
 document.querySelectorAll("#views .btn").forEach(b=>b.onclick=()=>{ST.view=b.dataset.v;document.querySelectorAll("#views .btn").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
-document.querySelectorAll("#layers .btn").forEach(b=>b.onclick=()=>{const k=b.dataset.l;if(k==="night"){ST.night=ST.night==="dark"?"faint":"dark";b.setAttribute("aria-pressed",ST.night==="faint")}else{ST.lay[k]=ST.lay[k]?0:1;b.setAttribute("aria-pressed",!!ST.lay[k])}draw()});
+document.querySelectorAll("#layers .btn").forEach(b=>b.onclick=()=>{const k=b.dataset.l;if(k==="photo"){ST.photo=ST.photo?0:1;b.setAttribute("aria-pressed",!!ST.photo)}else if(k==="night"){ST.night=ST.night==="dark"?"faint":"dark";b.setAttribute("aria-pressed",ST.night==="faint")}else{ST.lay[k]=ST.lay[k]?0:1;b.setAttribute("aria-pressed",!!ST.lay[k])}draw()});
 
+document.querySelectorAll("#names .btn").forEach(b=>b.onclick=()=>{ST.lbl=b.dataset.n;document.querySelectorAll("#names .btn").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.querySelectorAll(".jump[data-id]").forEach(b=>b.onclick=()=>{select(b.dataset.id);$("#map").scrollIntoView({behavior:"smooth"})});
 /* ---------- observing list ---------- */
 function list(){const rows=[];const need={1:"Eyes",2:"Binoculars",3:"Small telescope"};
  MARIA.filter(m=>m[7]<=2).forEach(m=>rows.push([m[1],`${m[2]}<br><span class="muted">${m[3]}</span>`,"Sea",m[7]===1?"Eyes":"Binoculars",bestE(m[5]),m[0]]));
