@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>पृथ्वी: अक्ष, दिशा आणि निर्देशांक · Earth: axis, directions and coordinates</title>
+<meta name="description" content="A simple guide to Earth's axis, spin, poles, hemispheres, latitude and longitude, directions, and how the same lines extend into the sky as the celestial poles, celestial equator, declination and right ascension, plus the ecliptic and seasons. Interactive globe and sky model, Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
+
+.globefig{max-width:560px;margin:0 auto;border-radius:14px;overflow:hidden;background:#060A1E}
+.globefig canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
+.rowsl{display:grid;grid-template-columns:auto 7.5em 1fr;gap:6px 12px;align-items:center;max-width:620px;margin:8px 0}
+.rowsl output{font-weight:700;font-variant-numeric:tabular-nums}
+.rowsl input[type=range]{width:100%;accent-color:var(--accent)}
+select.btn{appearance:auto}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html" aria-current="page">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>पृथ्वी: अक्ष, दिशा आणि निर्देशांक <small>Earth: its axis, directions and map lines, and how they reach into the sky</small></h1>
+<p class="lead">Earth is a giant ball that spins. To find our way on it, people drew imaginary lines on it: the axis, the poles, the equator, and lines of latitude and longitude. Astronomers then stretched the same lines out into the sky to find their way among the stars. This page builds it up one step at a time.</p>
+<ul class="toc">
+<li><a href="#spin">Earth spins</a></li><li><a href="#latlon">Latitude and longitude</a></li><li><a href="#dirs">Directions</a></li><li><a href="#sky">Out into the sky</a></li><li><a href="#dhruva">Dhruva and your latitude</a></li><li><a href="#ecliptic">The Sun's path: the ecliptic</a></li><li><a href="#seasons">Tilt and seasons</a></li>
+</ul>
+
+<h2 class="sec" id="spin">पृथ्वी फिरते <span>Earth spins on its axis</span></h2>
+<div class="mm">
+<div><div class="fig globefig"><canvas id="globe" width="640" height="640" aria-label="Spinning globe of Earth with its axis, poles and map lines"></canvas></div>
+<div class="ctl"><button class="btn sm" id="gPlay">▶ Spin</button><button class="btn sm" id="gPune">📍 Show Pune</button><button class="btn sm" id="gReset">Front view</button>
+<label>Speed <input type="range" id="gSpeed" min="0.2" max="3" step="0.1" value="1" style="width:90px;accent-color:var(--accent)"></label></div>
+<div class="ctl" role="group" aria-label="What to show"><span class="ctl-l">Show:</span>
+<button class="btn sm" data-g="axis" aria-pressed="true">Axis and poles</button>
+<button class="btn sm" data-g="eq" aria-pressed="true">Equator</button>
+<button class="btn sm" data-g="lat" aria-pressed="false">Latitude lines</button>
+<button class="btn sm" data-g="lon" aria-pressed="false">Longitude lines</button>
+<button class="btn sm" data-g="vals" aria-pressed="false">Numbers</button>
+<button class="btn sm" data-g="special" aria-pressed="false">Tropics and polar circles</button>
+<button class="btn sm" data-g="night" aria-pressed="true">Day and night</button>
+<button class="btn sm" data-g="comp" aria-pressed="false">Compass arrows</button></div>
+<div class="ctl" role="group" aria-label="Colour the halves"><span class="ctl-l">Colour the halves:</span>
+<button class="btn sm" data-h="none" aria-pressed="true">No</button><button class="btn sm" data-h="ns" aria-pressed="false">North and south</button><button class="btn sm" data-h="ew" aria-pressed="false">East and west</button></div>
+<div class="ctl" role="group" aria-label="Axis tilt"><span class="ctl-l">Axis:</span>
+<button class="btn sm" data-t="0" aria-pressed="true">Straight up</button><button class="btn sm" data-t="23.44" aria-pressed="false">Tilted 23.4° (June)</button><button class="btn sm" data-t="-23.44" aria-pressed="false">Tilted 23.4° (December)</button></div>
+<p class="figcap">Drag the globe to turn it. The Sun is off to the right, so the left half is in night. Watch a place travel from the dark side into sunlight: that is its sunrise.</p>
+</div>
+<div class="mm-side">
+<div class="card"><h3>The axis <small>अक्ष</small></h3><p>Earth spins around an imaginary straight line through its middle, called the <b>axis</b>. Where the axis comes out of the ground are the <b>North Pole</b> (उत्तर ध्रुव) and the <b>South Pole</b> (दक्षिण ध्रुव).</p></div>
+<div class="card"><h3>One turn = one day</h3><p>Earth turns once in about 24 hours, from west to east. That is why the Sun, Moon and stars all seem to rise in the east and set in the west: we are the ones moving.</p>
+<dl class="kv" id="gKv"></dl></div>
+<div class="card"><h3>Two halves</h3><p>The <b>equator</b> (विषुववृत्त) goes round the middle, the same distance from both poles. It splits Earth into the <b>northern hemisphere</b>, where India is, and the <b>southern hemisphere</b>. "Hemi" means half and "sphere" means ball.</p></div>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h3>How fast are we moving?</h3><p>The ground at the equator goes 40,075 km round in a day: about 1,670 km/h, faster than a passenger jet. Pune is on a smaller circle, so it goes about <b>1,580 km/h</b>. We don't feel it because everything around us, even the air, moves along with us.</p></div>
+<div class="card"><h3>The tilt</h3><p>Earth's axis is not straight up and down compared with its path round the Sun. It leans by <b>23.4°</b>, and it always leans the same way in space. This tilt gives us seasons, and you will meet it again in the sky below.</p></div>
+<div class="card"><h3>Which way does it spin?</h3><p>Looking down from above the North Pole, Earth spins <b>anticlockwise</b>. Seen from above the South Pole, the same spin looks clockwise. Either way, every place moves towards the east.</p></div>
+</div>
+
+<h2 class="sec" id="latlon">अक्षांश आणि रेखांश <span>Latitude and longitude: an address for every place</span></h2>
+<p class="sub">Two numbers are enough to find any place on Earth. Choose a place, or move the sliders, and watch both numbers on the globe above and in the two pictures below.</p>
+<div class="ctl"><label>Place <select id="place" class="btn sm"></select></label></div>
+<div class="rowsl">
+<label for="pLat">Latitude</label><output id="pLatO"></output><input type="range" id="pLat" min="-90" max="90" step="0.5" value="18.5">
+<label for="pLon">Longitude</label><output id="pLonO"></output><input type="range" id="pLon" min="-180" max="180" step="0.5" value="74">
+</div>
+<p class="verdict" id="pSay"></p>
+<div class="two">
+<div class="card"><h3>Latitude <small>अक्षांश · how far north or south</small></h3>
+<div class="fig" style="background:#0A1030"><svg id="latFig" viewBox="0 0 380 330" role="img" aria-label="Latitude as an angle from Earth's centre"></svg></div>
+<ul class="plain">
+<li>Measured from the <b>equator</b>, which is <b>0°</b>, up to <b>90°</b> at each pole.</li>
+<li>It is an angle at Earth's centre, between the equator and the place.</li>
+<li>Lines of latitude are circles that go round Earth side by side, like rings. They get smaller towards the poles. They are also called <b>parallels</b>, because they never meet.</li>
+<li>Each degree of latitude is about 111 km on the ground.</li>
+</ul></div>
+<div class="card"><h3>Longitude <small>रेखांश · how far east or west</small></h3>
+<div class="fig" style="background:#0A1030"><svg id="lonFig" viewBox="0 0 380 330" role="img" aria-label="Longitude seen from above the North Pole"></svg></div>
+<ul class="plain">
+<li>Measured from a line through <b>Greenwich</b> in London, the <b>prime meridian</b>, which is <b>0°</b>, up to <b>180°</b> east or west.</li>
+<li>Seen from above the North Pole, it is the angle between Greenwich's line and the place's line.</li>
+<li>Lines of longitude, called <b>meridians</b>, run from pole to pole like the segments of an orange, and all meet at the poles.</li>
+<li>Earth turns 15° of longitude every hour. Indian time is set by the Sun at <b>82.5° E</b>. Pune, at 73.9° E, is further west, so the Sun reaches its highest point there at about <b>12:35</b> by the clock, not 12:00.</li>
+</ul></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Special lines of latitude</h3><dl class="kv">
+<dt>Equator, 0°</dt><dd>The Sun is overhead here at the equinoxes, around 21 March and 23 September.</dd>
+<dt>Tropic of Cancer, 23.4° N</dt><dd>कर्कवृत्त. The Sun is overhead here around 21 June. It crosses India, near Ujjain and Bhopal.</dd>
+<dt>Tropic of Capricorn, 23.4° S</dt><dd>मकरवृत्त. The Sun is overhead here around 22 December.</dd>
+<dt>Arctic and Antarctic Circles, 66.6°</dt><dd>Beyond them the Sun stays up all day in midsummer and stays down all day in midwinter.</dd>
+</dl></div>
+<div class="card"><h3>Writing an address</h3><p>Pune is at <b>18.52° N, 73.86° E</b>. The first number is latitude with N or S; the second is longitude with E or W. Some apps write south and west with a minus sign, so Sydney is −33.9°, 151.2°.</p><p>Degrees can be split into 60 minutes (′): 18.52° is the same as 18° 31′.</p></div>
+<div class="card"><h3>Try it with a ball</h3><p>Draw the equator round the middle of a ball with a marker, then the poles at top and bottom. Draw three lines from pole to pole, and a few rings between the equator and the poles. You have made a globe with a grid: now mark where you live.</p></div>
+</div>
+
+<h2 class="sec" id="dirs">दिशा <span>Directions on a round Earth</span></h2>
+<div class="two">
+<div class="card"><h3>What north, south, east and west really mean</h3>
+<ul class="plain">
+<li><b>North</b> (उत्तर) is the way towards the North Pole, along a line of longitude. <b>South</b> (दक्षिण) is the way to the South Pole.</li>
+<li><b>East</b> (पूर्व) is the way Earth spins, along a line of latitude. That is why the Sun rises in the east. <b>West</b> (पश्चिम) is the opposite.</li>
+<li>Turn on "Compass arrows" on the globe and drag it: every little compass, everywhere on Earth, points its N arrow towards the North Pole.</li>
+<li>Between them are the corners: ईशान्य (north-east), आग्नेय (south-east), नैऋत्य (south-west) and वायव्य (north-west). See them on the <a href="sky-today.html">tonight's sky</a> page.</li>
+</ul></div>
+<div class="card"><h3>Funny places</h3>
+<ul class="plain">
+<li>Standing exactly on the <b>North Pole</b>, every direction is south. There is no east or west there at all.</li>
+<li>On the <b>South Pole</b>, every direction is north.</li>
+<li>If you walk east and keep going, you go round the world and come back from the west. You never reach an "east end".</li>
+<li>A magnetic compass points to Earth's <b>magnetic</b> north, which is near, but not at, the North Pole. In Pune the difference is small, about a degree. The star <b>Dhruva</b> shows true north even better.</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="sky">पृथ्वीपासून आकाशाकडे <span>Out into the sky: Earth's lines on the sky</span></h2>
+<div class="mm">
+<div><div class="fig globefig"><canvas id="sphere" width="640" height="640" aria-label="Model of the sky as a big ball around a small Earth"></canvas></div>
+<div class="ctl"><button class="btn sm" id="sPlay">▶ Spin Earth</button><button class="btn sm" id="sReset">Side view</button><button class="btn sm" id="sTop">View from above</button></div>
+<div class="ctl" role="group" aria-label="What to show in the sky model"><span class="ctl-l">Show:</span>
+<button class="btn sm" data-s="poles" aria-pressed="true">Axis to the sky poles</button>
+<button class="btn sm" data-s="ceq" aria-pressed="true">Sky equator</button>
+<button class="btn sm" data-s="grid" aria-pressed="false">Sky latitude and longitude lines</button>
+<button class="btn sm" data-s="stars" aria-pressed="true">Bright stars</button>
+<button class="btn sm" data-s="ecl" aria-pressed="false">Sun's path (ecliptic)</button>
+<button class="btn sm" data-s="rashi" aria-pressed="false">Rashis</button></div>
+<p class="figcap">A model: the sky drawn as a huge ball around a tiny Earth, seen from outside like a glass globe. Drag to turn it. (Seen from inside, as we really see the sky, east and west are swapped.)</p>
+</div>
+<div class="mm-side">
+<div class="card"><h3>Stretch the axis</h3><p>Make Earth's axis longer and longer, until it touches the sky. It meets the sky at the <b>north celestial pole</b>, right beside our pole star <b>Dhruva</b> (ध्रुव), and at the <b>south celestial pole</b>. As Earth spins, the whole sky seems to turn around these two points.</p></div>
+<div class="card"><h3>Stretch the equator</h3><p>Make the equator bigger and bigger, until it touches the sky. That ring is the <b>celestial equator</b> (खगोलीय विषुववृत्त), the sky's equator.</p></div>
+<div class="card"><h3>Stretch latitude and longitude</h3><dl class="kv">
+<dt>Declination</dt><dd>क्रांती: the sky's latitude, 0° on the sky equator to 90° at the sky poles. Dhruva is at +89.3°.</dd>
+<dt>Right ascension</dt><dd>विषुवांश: the sky's longitude, measured in <b>hours</b>, 0h to 24h, eastwards from the point where the Sun crosses the sky equator in March.</dd>
+</dl><p>Earth turns underneath, but the stars keep the same "sky address" year after year.</p></div>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h3>A star right over Pune</h3><p>A star whose declination equals your latitude passes straight overhead. Pune is at 18.5° N, and <b>Arcturus</b> (स्वाती) is at +19.2°: on April to June evenings it passes within a degree of the top of Pune's sky.</p></div>
+<div class="card"><h3>Stars that never set</h3><p>The closer a star is to Dhruva, the smaller the circle it makes. From Pune, stars within 18.5° of the north celestial pole never set: they just circle round Dhruva all night.</p></div>
+<div class="card"><h3>Stars we never see</h3><p>Stars within 18.5° of the south celestial pole never rise above Pune's horizon. The Southern Cross is just far enough north to peep up low in the south on April and May evenings. Go further south in India and more southern stars rise.</p></div>
+</div>
+
+<h2 class="sec" id="dhruva">ध्रुवाची उंची <span>Dhruva tells you your latitude</span></h2>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="dhFig" viewBox="0 0 560 380" role="img" aria-label="Why the pole star's height equals your latitude"></svg></div>
+<div class="rowsl"><label for="dhLat">Your latitude</label><output id="dhLatO"></output><input type="range" id="dhLat" min="0" max="90" step="0.5" value="18.5"></div></div>
+<div class="card" style="margin-top:0"><h3>Why it works</h3>
+<p>Dhruva is so far away that its light comes to every place on Earth in parallel lines, all along the direction of Earth's axis.</p>
+<ul class="plain">
+<li>At the <b>equator</b> (0°), Dhruva sits right on the northern horizon.</li>
+<li>At the <b>North Pole</b> (90°), it is straight overhead.</li>
+<li>In between, its height above the northern horizon is equal to your latitude.</li>
+<li>In <b>Pune</b> it is about <b>18.5°</b> up: roughly two fists held out at arm's length, stacked one on another, above the northern horizon.</li>
+<li>Sailors used this for hundreds of years to know how far north they were.</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="ecliptic">क्रांतिवृत्त <span>The Sun's yearly path: the ecliptic, and the sky's other grid</span></h2>
+<p class="sub">Earth goes once round the Sun in a year. Because we are moving, the Sun seems to creep slowly eastwards against the background stars, about one Sun-width a day. Its path round the sky is called the <b>ecliptic</b> (क्रांतिवृत्त), because eclipses happen on it.</p>
+<div class="rowsl" style="max-width:none"><label for="sDay">Date</label><output id="sDayO"></output><input type="range" id="sDay" min="0" max="364" step="1" value="0"></div>
+<div class="fig" style="background:#0A1030;margin-top:8px"><svg id="flatFig" viewBox="0 0 960 420" role="img" aria-label="The ecliptic and the celestial equator spread out flat"></svg></div>
+<p class="figcap">The whole sky band spread out flat, from 0h to 24h of right ascension. The straight line is the sky equator; the wave is the Sun's path. Move the date to move the Sun. The rashis shown are the ones used in Indian calendars.</p>
+<div class="grid">
+<div class="card"><h3>Why the path is tilted</h3><p>The sky equator is Earth's equator stretched out. The ecliptic is the line of Earth's path round the Sun. Earth's axis is tilted 23.4°, so these two circles are tilted 23.4° to each other. In June the Sun is 23.4° north of the sky equator, so it passes nearly overhead in Pune and days are long. In December it is 23.4° south, and days are short.</p></div>
+<div class="card"><h3>Where they cross</h3><dl class="kv">
+<dt>About 21 March</dt><dd><b>वसंत संपात</b>, the spring equinox: the Sun crosses the sky equator going north. This point is 0h right ascension and 0° ecliptic longitude.</dd>
+<dt>About 21 June</dt><dd>The Sun is furthest north; then it starts moving south (दक्षिणायन).</dd>
+<dt>About 23 September</dt><dd><b>शरद संपात</b>, the autumn equinox: the Sun crosses going south.</dd>
+<dt>About 22 December</dt><dd>The Sun is furthest south; then it starts moving north (उत्तरायण).</dd>
+</dl></div>
+<div class="card"><h3>Ecliptic coordinates</h3><p>The ecliptic makes a second grid on the sky, handy for the Sun, Moon and planets:</p><dl class="kv">
+<dt>Ecliptic longitude</dt><dd>How far along the Sun's path, 0° to 360°, starting from the spring point. Each rashi covers 30°.</dd>
+<dt>Ecliptic latitude</dt><dd>How far north or south of the Sun's path. Planets stay within a few degrees of it, and the Moon within about 5°, because they all move in nearly the same flat plane.</dd>
+</dl><p>Indian calendars count the rashis from a point fixed among the stars, about 24° further along than the spring point. That is why Makar Sankranti is on 14 January, about three weeks after the December solstice. See the <a href="kundali.html">kundali</a> and <a href="months.html">months</a> pages.</p></div>
+</div>
+
+<h2 class="sec" id="seasons">कल आणि ऋतू <span>Tilt and seasons</span></h2>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="seaFig" viewBox="0 0 600 430" role="img" aria-label="Earth going round the Sun with its tilted axis"></svg></div></div>
+<div class="card" style="margin-top:0"><h3>Not because Earth is closer</h3>
+<p>Earth's axis keeps pointing the same way in space, towards Dhruva, all year.</p>
+<ul class="plain">
+<li>In <b>June</b> the northern half leans towards the Sun: the Sun climbs high, days are long, and it is summer in the north.</li>
+<li>In <b>December</b> the northern half leans away: the Sun stays low, days are short, and it is winter in the north and summer in Australia.</li>
+<li>In <b>March</b> and <b>September</b> neither half leans towards the Sun: day and night are about equal everywhere.</li>
+<li>Earth is actually <b>closest</b> to the Sun in early January, during northern winter. So distance is not the reason.</li>
+<li>Near the equator, like in Pune, the change is gentler; here the monsoon matters more than the Sun's height.</li>
+</ul></div>
+</div>
+<p class="notes">Map of the continents: Natural Earth (public domain). Star positions are rounded; the Sun's position on the ecliptic uses a standard formula accurate to about a hundredth of a degree. Rashi boundaries use an ayanamsha of about 24.2° (2027).</p>
+</main>
+<script src="land-data.js"></script>
+<script>
+(function(){
+const D=Math.PI/180,$=id=>document.getElementById(id),EPS=23.44;
+const fmt=(x,n)=>x.toLocaleString("en-IN",{maximumFractionDigits:n,minimumFractionDigits:n});
+const latS=v=>Math.abs(v)<0.05?"0°":fmt(Math.abs(v),1)+"° "+(v>0?"N":"S");
+const lonS=v=>Math.abs(v)<0.05?"0°":Math.abs(Math.abs(v)-180)<0.05?"180°":fmt(Math.abs(v),1)+"° "+(v>0?"E":"W");
+const wrap=x=>((x+180)%360+360)%360-180;
+function setupCanvas(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(200,Math.round(r.width));if(cv._w!==w||cv._d!==dpr){cv.width=w*dpr;cv.height=w*dpr;cv._w=w;cv._d=dpr}const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return{x,w}}
+const PLACES=[["Pune",18.52,73.86],["Mumbai",19.08,72.88],["Delhi",28.61,77.21],["Kanyakumari",8.08,77.54],["Leh",34.16,77.58],["Kolkata",22.57,88.36],["Greenwich, London",51.48,0],["Quito, Ecuador (on the equator)",-0.18,-78.47],["Singapore",1.35,103.82],["Tokyo",35.68,139.69],["Sydney",-33.87,151.21],["Cape Town",-33.92,18.42],["New York",40.71,-74.01],["Rio de Janeiro",-22.91,-43.17],["Reykjavik",64.15,-21.94],["North Pole",90,0],["South Pole",-90,0]];
+
+/* ================= Globe ================= */
+const G={lon0:40,tilt:12,roll:0,spin:false,speed:1,show:{axis:true,eq:true,lat:false,lon:false,vals:false,special:false,night:true,comp:false},half:"none",place:{name:"Pune",lat:18.52,lon:73.86}};
+function gProj(lat,lon){const cl=Math.cos(lat*D),x=cl*Math.sin((lon-G.lon0)*D),y=Math.sin(lat*D),z=cl*Math.cos((lon-G.lon0)*D),t=G.tilt*D,Y=y*Math.cos(t)-z*Math.sin(t),Z=y*Math.sin(t)+z*Math.cos(t),r=G.roll*D;return[x*Math.cos(r)+Y*Math.sin(r),-x*Math.sin(r)+Y*Math.cos(r),Z]}
+function gVec(v){const t=G.tilt*D,Y=v[1]*Math.cos(t)-v[2]*Math.sin(t),Z=v[1]*Math.sin(t)+v[2]*Math.cos(t),r=G.roll*D;return[v[0]*Math.cos(r)+Y*Math.sin(r),-v[0]*Math.sin(r)+Y*Math.cos(r),Z]}
+function drawGlobe(){
+ const cv=$("globe"),{x:c,w}=setupCanvas(cv),cx=w/2,cy=w/2,R=w*0.36;
+ const S=p=>[cx+R*p[0],cy-R*p[1]];
+ const limbS=p=>{if(p[2]>=0)return S(p);const m=Math.hypot(p[0],p[1])||1;return[cx+R*p[0]/m,cy-R*p[1]/m]};
+ c.clearRect(0,0,w,w);
+ // space + sun hint
+ c.fillStyle="#060A1E";c.fillRect(0,0,w,w);
+ if(G.show.night){const g=c.createLinearGradient(w,0,w*0.8,0);g.addColorStop(0,"rgba(255,210,90,.35)");g.addColorStop(1,"rgba(255,210,90,0)");c.fillStyle=g;c.fillRect(w*0.8,0,w*0.2,w);c.fillStyle="#FFD45A";c.font=`600 ${Math.round(w*0.026)}px Mukta,system-ui,sans-serif`;c.textAlign="right";c.fillText("Sun this way →",w-8,22)}
+ // ocean
+ const og=c.createRadialGradient(cx-R*0.3,cy-R*0.3,R*0.1,cx,cy,R);og.addColorStop(0,"#3A86D8");og.addColorStop(1,"#14427E");
+ c.beginPath();c.arc(cx,cy,R,0,2*Math.PI);c.fillStyle=og;c.fill();
+ c.save();c.beginPath();c.arc(cx,cy,R,0,2*Math.PI);c.clip();
+ // land
+ c.fillStyle="#6FB35A";c.strokeStyle="#3E7A35";c.lineWidth=0.6;
+ for(const poly of window.LAND||[]){let any=false;const pts=[];for(let i=0;i<poly.length;i+=2){const p=gProj(poly[i+1],poly[i]);if(p[2]>0)any=true;pts.push(limbS(p))}if(!any)continue;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();c.stroke()}
+ // hemisphere tint
+ if(G.half!=="none"){for(let la=-90;la<90;la+=6)for(let lo=-180;lo<180;lo+=6){const cs=[[la,lo],[la+6,lo],[la+6,lo+6],[la,lo+6]].map(([a,b])=>gProj(a,b));if(cs.every(p=>p[2]<0))continue;
+   const pos=G.half==="ns"?la>=0:(lo>=0&&lo<180);c.fillStyle=pos?"rgba(255,140,60,.4)":"rgba(120,90,255,.4)";c.beginPath();cs.map(limbS).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}}
+ // lines
+ const line=(pts,col,wd,dash)=>{c.strokeStyle=col;c.lineWidth=wd;c.setLineDash(dash||[]);c.beginPath();let pen=false;for(const p of pts){if(p[2]<0){pen=false;continue}const q=S(p);if(pen)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);pen=true}c.stroke();c.setLineDash([])};
+ const par=la=>{const a=[];for(let lo=-180;lo<=180;lo+=2)a.push(gProj(la,lo));return a},mer=lo=>{const a=[];for(let la=-90;la<=90;la+=2)a.push(gProj(la,lo));return a};
+ if(G.show.lat)for(let la=-75;la<=75;la+=15)if(la)line(par(la),"rgba(255,255,255,.55)",1);
+ if(G.show.lon)for(let lo=-165;lo<=180;lo+=15)line(mer(lo),lo===0?"#7CFF9A":"rgba(255,255,255,.55)",lo===0?2.2:1);
+ if(G.show.special){[[EPS,"#FFD45A"],[-EPS,"#FFD45A"],[90-EPS,"#9FE6FF"],[-(90-EPS),"#9FE6FF"]].forEach(([la,col])=>line(par(la),col,1.6,[6,4]))}
+ if(G.show.eq)line(par(0),"#FF5A4A",2.6);
+ // place highlight lines
+ const P=G.place;if(P){line(par(P.lat),"rgba(255,220,120,.9)",1.4,[3,3]);if(Math.abs(P.lat)<89.9)line(mer(P.lon),"rgba(255,220,120,.9)",1.4,[3,3])}
+ // night
+ if(G.show.night){const g=c.createLinearGradient(cx-R,0,cx+R*0.08,0);g.addColorStop(0,"rgba(0,0,20,.72)");g.addColorStop(0.92,"rgba(0,0,20,.6)");g.addColorStop(1,"rgba(0,0,20,0)");c.fillStyle=g;c.fillRect(cx-R,cy-R,R*1.08,2*R)}
+ c.restore();
+ // rim light
+ c.beginPath();c.arc(cx,cy,R,0,2*Math.PI);c.strokeStyle="rgba(160,200,255,.6)";c.lineWidth=1.5;c.stroke();
+ const fs=Math.max(11,Math.round(w*0.024));c.font=`600 ${fs}px Mukta,system-ui,sans-serif`;
+ const label=(q,t,col,al)=>{c.textAlign=al||"left";c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.75)";c.strokeText(t,q[0],q[1]);c.fillStyle=col;c.fillText(t,q[0],q[1])};
+ // values
+ if(G.show.vals){c.font=`600 ${fs*0.85}px Mukta,system-ui,sans-serif`;
+  if(G.show.lat||G.show.special||G.show.eq){const L=G.show.lat?[-75,-60,-45,-30,-15,0,15,30,45,60,75]:[0];L.forEach(la=>{const p=gProj(la,G.lon0+8);if(p[2]>0.15)label(S(p),la?Math.abs(la)+"°"+(la>0?"N":"S"):"0°",la?"#FFFFFF":"#FF8A7A")})}
+  if(G.show.lon){for(let lo=-165;lo<=180;lo+=15){const p=gProj(-3,lo);if(p[2]>0.25){const q=S(p);label([q[0],q[1]+fs],lo===0?"0°":lo===180?"180°":Math.abs(lo)+"°"+(lo>0?"E":"W"),lo===0?"#7CFF9A":"#FFFFFF","center")}}}}
+ c.font=`600 ${fs}px Mukta,system-ui,sans-serif`;
+ // axis
+ if(G.show.axis){[[1,"N · North Pole","उत्तर ध्रुव"],[-1,"S · South Pole","दक्षिण ध्रुव"]].forEach(([s,t])=>{const a=gVec([0,s,0]),b=gVec([0,s*1.32,0]);const qa=S(a),qb=S(b);const behind=a[2]<0;c.strokeStyle="#FFFFFF";c.lineWidth=2.4;c.setLineDash(behind?[5,4]:[]);c.beginPath();
+   // part outside the disc only
+   const start=behind?(()=>{const m=Math.hypot(a[0],a[1]);return m<1?S([a[0]/m*1.0,a[1]/m*1.0]):qa})():qa;c.moveTo(start[0],start[1]);c.lineTo(qb[0],qb[1]);c.stroke();c.setLineDash([]);
+   if(!behind){c.beginPath();c.arc(qa[0],qa[1],4,0,2*Math.PI);c.fillStyle="#FFFFFF";c.fill()}
+   label([qb[0]+8,qb[1]+(s>0?4:fs*0.4)],t,"#FFFFFF")});}
+ // compass arrows
+ const arrow=(la,lo,len,big)=>{const p=gProj(la,lo);if(p[2]<0.2)return;const q=S(p);const dl=0.5,pn=gProj(Math.min(89.99,la+dl),lo),pe=gProj(la,lo+dl/Math.max(.05,Math.cos(la*D)));
+  let n=[pn[0]-p[0],-(pn[1]-p[1])],e=[pe[0]-p[0],-(pe[1]-p[1])];const nn=Math.hypot(...n)||1,ne=Math.hypot(...e)||1;n=n.map(v=>v/nn);e=e.map(v=>v/ne);
+  const fore=Math.max(.35,p[2]);const L=len;const dir=(v,col,t)=>{const tx=q[0]+v[0]*L,ty=q[1]+v[1]*L;c.strokeStyle=col;c.lineWidth=big?2.6:1.8;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(tx,ty);c.stroke();const a=Math.atan2(v[1],v[0]);c.beginPath();c.moveTo(tx,ty);c.lineTo(tx-7*Math.cos(a-0.5),ty-7*Math.sin(a-0.5));c.lineTo(tx-7*Math.cos(a+0.5),ty-7*Math.sin(a+0.5));c.closePath();c.fillStyle=col;c.fill();if(t&&big)label([tx+v[0]*10,ty+v[1]*10+fs*0.35],t,col,"center")};
+  dir(n,"#FF6B6B","N");if(big){dir([-n[0],-n[1]],"#FFFFFF","S");dir(e,"#FFD45A","E");dir([-e[0],-e[1]],"#FFFFFF","W")}};
+ if(G.show.comp)for(let la=-60;la<=60;la+=30)for(let lo=-180;lo<180;lo+=30)arrow(la,lo,R*0.11,false);
+ // place marker
+ if(P){const p=gProj(P.lat,P.lon);if(p[2]>0){const q=S(p);if(G.show.comp&&Math.abs(P.lat)<85)arrow(P.lat,P.lon,R*0.16,true);c.beginPath();c.arc(q[0],q[1],5.5,0,2*Math.PI);c.fillStyle="#FFD45A";c.fill();c.strokeStyle="#000";c.lineWidth=1.5;c.stroke();label([q[0]+9,q[1]-8],P.name.replace(/ \(.*\)/,""),"#FFE7A8")}}
+ // side info
+ const pp=gProj(P.lat,P.lon),day=pp[0]>0;// sun along +x of the screen
+ const sunLon=(()=>{const r=G.roll*D,t=G.tilt*D,X=Math.cos(r),Y=Math.sin(r);const y=Y*Math.cos(t),z=-Y*Math.sin(t);return G.lon0+Math.atan2(X,z)/D})();
+ let lt=12+wrap(P.lon-sunLon)/15;lt=((lt%24)+24)%24;const hh=Math.floor(lt),mm=Math.floor((lt-hh)*60);
+ const part=Math.abs(P.lat)>89?"":lt<5||lt>=19.5?"night":lt<7?"around sunrise":lt<11?"morning":lt<13.5?"around midday":lt<17?"afternoon":"around sunset";
+ $("gKv").innerHTML=`<dt>${P.name.replace(/ \(.*\)/,"")}</dt><dd>${latS(P.lat)}, ${lonS(P.lon)}</dd>${G.show.night&&part?`<dt>Sun time there</dt><dd>about ${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}, ${part}</dd>`:""}<dt>Ground speed there</dt><dd>${fmt(1670*Math.cos(P.lat*D),0)} km/h</dd>`;
+}
+let gLast=0;function gLoop(t){if(G.spin){const dt=Math.min(.1,(t-(gLast||t))/1000);G.lon0-=dt*30*G.speed;drawGlobe()}gLast=t;requestAnimationFrame(gLoop)}
+requestAnimationFrame(gLoop);
+$("gPlay").onclick=()=>{G.spin=!G.spin;$("gPlay").textContent=G.spin?"⏸ Stop":"▶ Spin";gLast=0};
+$("gSpeed").oninput=e=>G.speed=+e.target.value;
+$("gReset").onclick=()=>{G.tilt=12;G.lon0=G.place.lon-30;drawGlobe()};
+$("gPune").onclick=()=>{setPlace(0);G.lon0=73.86-25;G.tilt=12;drawGlobe()};
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const k=b.dataset.g;G.show[k]=!G.show[k];b.setAttribute("aria-pressed",G.show[k]);if(k==="vals"&&G.show.vals&&!G.show.lat&&!G.show.lon){G.show.lat=G.show.lon=true;document.querySelector('[data-g="lat"]').setAttribute("aria-pressed",true);document.querySelector('[data-g="lon"]').setAttribute("aria-pressed",true)}drawGlobe()});
+document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{G.half=b.dataset.h;document.querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawGlobe()});
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{G.roll=+b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawGlobe()});
+function dragger(cv,onMove){let d=null;cv.addEventListener("pointerdown",e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(!d)return;const w=cv.getBoundingClientRect().width;onMove((e.clientX-d[0])/w,(e.clientY-d[1])/w);d=[e.clientX,e.clientY]});["pointerup","pointercancel"].forEach(k=>cv.addEventListener(k,()=>d=null))}
+dragger($("globe"),(dx,dy)=>{G.lon0-=dx*160;G.tilt=Math.max(-80,Math.min(80,G.tilt+dy*160));drawGlobe()});
+
+/* ================= Latitude / longitude pickers and figures ================= */
+const sel=$("place");PLACES.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p[0];sel.appendChild(o)});
+function setPlace(i){const p=PLACES[i];sel.value=i;$("pLat").value=p[1];$("pLon").value=p[2];G.place={name:p[0],lat:p[1],lon:p[2]};updLL(true)}
+sel.onchange=()=>setPlace(+sel.value);
+["pLat","pLon"].forEach(id=>$(id).oninput=()=>{G.place={name:"Your point",lat:+$("pLat").value,lon:+$("pLon").value};updLL(false)});
+function updLL(turn){const P=G.place;$("pLatO").textContent=latS(P.lat);$("pLonO").textContent=lonS(P.lon);
+ const ns=Math.abs(P.lat)<0.05?"right on the equator":Math.abs(P.lat)>89.9?(P.lat>0?"at the North Pole itself":"at the South Pole itself"):`${fmt(Math.abs(P.lat),1)}° ${P.lat>0?"north":"south"} of the equator, in the <b>${P.lat>0?"northern":"southern"} hemisphere</b>`;
+ const ew=Math.abs(P.lat)>89.9?"where all the lines of longitude meet":Math.abs(P.lon)<0.05?"right on the Greenwich line":`${fmt(Math.abs(P.lon),1)}° ${P.lon>0?"east":"west"} of Greenwich, in the <b>${P.lon>0?"eastern":"western"} hemisphere</b>`;
+ $("pSay").innerHTML=`<b>${P.name.replace(/ \(.*\)/,"")}</b> is ${ns}, and ${ew}. About ${fmt(Math.abs(P.lat)*111,0)} km from the equator.`;
+ if(turn){G.lon0=P.lon-25;G.tilt=Math.max(-60,Math.min(60,P.lat*0.5+8))}
+ drawGlobe();latFig();lonFig()}
+const NS="http://www.w3.org/2000/svg";const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};const tx=(p,x,y,s,a)=>{const t=el("text",Object.assign({x,y,"font-size":13,fill:"#EEF0FA","font-family":"Mukta,system-ui,sans-serif"},a||{}),p);t.textContent=s;return t};
+function latFig(){const g=$("latFig");g.innerHTML="";const cx=150,cy=165,R=105,P=G.place;
+ el("circle",{cx,cy,r:R,fill:"#1E5AA8",stroke:"#8FC0FF","stroke-width":1.5},g);
+ el("line",{x1:cx,y1:cy-R-22,x2:cx,y2:cy+R+22,stroke:"#FFFFFF","stroke-width":1.5,"stroke-dasharray":"4 3"},g);
+ tx(g,cx,cy-R-28,"North Pole",{"text-anchor":"middle"});tx(g,cx,cy+R+36,"South Pole",{"text-anchor":"middle"});
+ el("line",{x1:cx-R-20,y1:cy,x2:cx+R+20,y2:cy,stroke:"#FF5A4A","stroke-width":2.4},g);tx(g,cx+R+24,cy+4,"equator",{fill:"#FF8A7A"});tx(g,cx+R+24,cy+20,"0°",{fill:"#FF8A7A"});
+ const a=P.lat*D,px=cx+R*Math.cos(a),py=cy-R*Math.sin(a);
+ el("line",{x1:cx-R*Math.cos(a),y1:py,x2:px,y2:py,stroke:"#FFD45A","stroke-width":1.4,"stroke-dasharray":"3 3"},g);
+ el("line",{x1:cx,y1:cy,x2:px,y2:py,stroke:"#FFD45A","stroke-width":2},g);
+ const r2=38,large=0;el("path",{d:`M${cx+r2},${cy} A${r2},${r2} 0 ${large} ${P.lat>0?0:1} ${cx+r2*Math.cos(a)},${cy-r2*Math.sin(a)}`,fill:"none",stroke:"#FFD45A","stroke-width":2},g);
+ tx(g,cx+r2+6,cy-(P.lat>=0?8:-18),fmt(Math.abs(P.lat),1)+"°",{fill:"#FFD45A","font-weight":700});
+ el("circle",{cx:px,cy:py,r:5,fill:"#FFD45A",stroke:"#000"},g);tx(g,px+8,py-8,P.name.replace(/ \(.*\)/,""),{fill:"#FFE7A8","font-weight":600});
+ el("circle",{cx,cy,r:3,fill:"#fff"},g);tx(g,cx-6,cy+16,"centre",{"text-anchor":"end","font-size":11,fill:"#A6AECB"});
+ tx(g,8,322,"Earth cut in half from pole to pole, seen from the side",{"font-size":11,fill:"#A6AECB"})}
+function lonFig(){const g=$("lonFig");g.innerHTML="";const cx=190,cy=150,R=105,P=G.place;
+ el("circle",{cx,cy,r:R,fill:"#1E5AA8",stroke:"#8FC0FF","stroke-width":1.5},g);
+ // view from above North Pole: longitude increases anticlockwise; put Greenwich at bottom (towards viewer's south)
+ const ang=lo=>(-90+lo)*D;const pt=(lo,r)=>[cx+r*Math.cos(ang(lo)),cy-r*Math.sin(ang(lo))];
+ for(let lo=0;lo<360;lo+=30){const q=pt(lo,R);el("line",{x1:cx,y1:cy,x2:q[0],y2:q[1],stroke:"rgba(255,255,255,.25)"},g)}
+ const gq=pt(0,R+18);el("line",{x1:cx,y1:cy,x2:pt(0,R)[0],y2:pt(0,R)[1],stroke:"#7CFF9A","stroke-width":2.4},g);tx(g,gq[0],gq[1]+10,"Greenwich 0°",{fill:"#7CFF9A","text-anchor":"middle"});
+ const pq=pt(P.lon,R);el("line",{x1:cx,y1:cy,x2:pq[0],y2:pq[1],stroke:"#FFD45A","stroke-width":2},g);
+ const r2=40,sweep=P.lon>0?0:1,large=Math.abs(P.lon)>180?1:0;const a0=pt(0,r2),a1=pt(P.lon,r2);if(Math.abs(P.lon)>0.5)el("path",{d:`M${a0[0]},${a0[1]} A${r2},${r2} 0 ${large} ${sweep} ${a1[0]},${a1[1]}`,fill:"none",stroke:"#FFD45A","stroke-width":2},g);
+ const mid=pt(P.lon/2,r2+16);tx(g,mid[0],mid[1]+4,fmt(Math.abs(P.lon),1)+"° "+(P.lon>=0?"E":"W"),{fill:"#FFD45A","font-weight":700,"text-anchor":"middle"});
+ el("circle",{cx:pq[0],cy:pq[1],r:5,fill:"#FFD45A",stroke:"#000"},g);const lq=pt(P.lon,R+16);tx(g,lq[0],lq[1]+4,P.name.replace(/ \(.*\)/,""),{fill:"#FFE7A8","font-weight":600,"text-anchor":lq[0]<cx-10?"end":lq[0]>cx+10?"start":"middle"});
+ el("circle",{cx,cy,r:4,fill:"#fff"},g);const npx=P.lon>-90&&P.lon<90?-6:6;tx(g,cx+npx,cy-8,"North Pole",{"font-size":11,fill:"#DDE3F5","text-anchor":npx<0?"end":"start"});
+ tx(g,cx+R*0.72,cy+R*0.95,"east ↺",{fill:"#FFD45A","font-size":12});
+ tx(g,8,322,"Earth seen from above the North Pole; it spins anticlockwise",{"font-size":11,fill:"#A6AECB"})}
+
+/* ================= Celestial sphere ================= */
+const STARS=[["Dhruva · Polaris",2.53,89.26,2],["Sirius · व्याध",6.75,-16.72,-1.5],["Canopus · अगस्ती",6.40,-52.70,-0.7],["Arcturus · स्वाती",14.26,19.18,0],["Vega · अभिजित",18.62,38.78,0],["Capella · ब्रह्महृदय",5.28,46.0,0.1],["Rigel",5.24,-8.2,0.1],["Procyon",7.66,5.22,0.4],["Betelgeuse · आर्द्रा",5.92,7.41,0.5],["Altair · श्रवण",19.85,8.87,0.8],["Aldebaran · रोहिणी",4.60,16.51,0.9],["Antares · ज्येष्ठा",16.49,-26.43,1.0],["Spica · चित्रा",13.42,-11.16,1.0],["Pollux · पुनर्वसू",7.76,28.03,1.1],["Deneb",20.69,45.28,1.3],["Regulus · मघा",10.14,11.97,1.4],["Fomalhaut",22.96,-29.62,1.2],["Achernar",1.63,-57.24,0.5],["Alpha Centauri",14.66,-60.83,0],["Acrux",12.44,-63.10,0.8]];
+const SAPT=[[11.06,61.75],[11.03,56.38],[11.90,53.69],[12.26,57.03],[12.90,55.96],[13.40,54.93],[13.79,49.31]];
+const RASHI=["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तूळ","वृश्चिक","धनु","मकर","कुंभ","मीन"],AYAN=24.2;
+const CS={az:160,el:18,spin:false,rot:0,show:{poles:true,ceq:true,grid:false,stars:true,ecl:false,rashi:false}};
+const eqv=(ra,dec)=>[Math.cos(dec*D)*Math.cos(ra*15*D),Math.cos(dec*D)*Math.sin(ra*15*D),Math.sin(dec*D)];
+const eclv=(lam,bet)=>{const l=lam*D,b=(bet||0)*D,x=Math.cos(b)*Math.cos(l),y=Math.cos(b)*Math.sin(l),z=Math.sin(b),e=EPS*D;return[x,y*Math.cos(e)-z*Math.sin(e),y*Math.sin(e)+z*Math.cos(e)]};
+function cProj(v){const A=CS.az*D,E=CS.el*D;const x1=v[0]*Math.cos(A)+v[1]*Math.sin(A),y1=-v[0]*Math.sin(A)+v[1]*Math.cos(A),z1=v[2];return[x1,z1*Math.cos(E)+y1*Math.sin(E),z1*Math.sin(E)-y1*Math.cos(E)]}
+function sunLam(day){const d0=Date.UTC(2027,0,1)+day*864e5+6.5*3600e3,n=(d0-Date.UTC(2000,0,1,12))/864e5,L=280.460+0.9856474*n,g=(357.528+0.9856003*n)*D;return((L+1.915*Math.sin(g)+0.020*Math.sin(2*g))%360+360)%360}
+function drawSphere(){
+ const cv=$("sphere"),{x:c,w}=setupCanvas(cv),cx=w/2,cy=w/2,R=w*0.42,re=R*0.17;
+ const S=(p,r)=>[cx+(r||R)*p[0],cy-(r||R)*p[1]];
+ c.fillStyle="#060A1E";c.fillRect(0,0,w,w);
+ const fs=Math.max(11,Math.round(w*0.023));c.font=`600 ${fs}px Mukta,system-ui,sans-serif`;
+ const label=(q,t,col,al)=>{al=al||"left";const tw=c.measureText(t).width;let x=q[0];const left=al==="left"?x:al==="right"?x-tw:x-tw/2;if(left+tw>w-4)x-=left+tw-(w-4);if(left<4)x+=4-left;c.textAlign=al;c.lineWidth=3;c.strokeStyle="rgba(0,0,0,.8)";c.strokeText(t,x,q[1]);c.fillStyle=col;c.fillText(t,x,q[1])};
+ const curve=(vs,col,wd,front,dash)=>{c.strokeStyle=col;c.lineWidth=wd;c.setLineDash(dash||[]);c.beginPath();let pen=false;for(const v of vs){const p=cProj(v);if((p[2]>=0)!==front){pen=false;continue}const q=S(p);if(pen)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);pen=true}c.stroke();c.setLineDash([])};
+ const circle=(f,n)=>{const a=[];for(let i=0;i<=n;i++)a.push(f(i/n));return a};
+ const ceq=circle(t=>eqv(t*24,0),180),ecl=circle(t=>eclv(t*360,0),180);
+ const layers=[];// [vs,col,wd,dash]
+ if(CS.show.grid){for(let d=-60;d<=60;d+=30)if(d)layers.push([circle(t=>eqv(t*24,d),120),"rgba(140,170,255,.5)",1]);for(let h=0;h<24;h+=2)layers.push([circle(t=>eqv(h,-90+t*180),90),"rgba(140,170,255,.5)",1])}
+ if(CS.show.ceq)layers.push([ceq,"#FF5A4A",2.4]);
+ if(CS.show.ecl)layers.push([ecl,"#FFD45A",2.4]);
+ // back halves
+ layers.forEach(([vs,col,wd])=>curve(vs,col.replace(/[\d.]+\)$/,".25)").replace(/^#FF5A4A$/,"rgba(255,90,74,.3)").replace(/^#FFD45A$/,"rgba(255,212,90,.3)"),wd*0.7,false,[4,4]));
+ // back stars
+ const starPts=CS.show.stars?STARS.map(s=>({s,p:cProj(eqv(s[1],s[2]))})):[];
+ starPts.filter(o=>o.p[2]<0).forEach(({s,p})=>{const q=S(p);c.beginPath();c.arc(q[0],q[1],Math.max(1.2,2.8-s[3]*0.6)*0.8,0,2*Math.PI);c.fillStyle="rgba(255,255,255,.3)";c.fill()});
+ // sphere glass
+ const sg=c.createRadialGradient(cx-R*.3,cy-R*.3,R*.2,cx,cy,R);sg.addColorStop(0,"rgba(90,110,200,.10)");sg.addColorStop(1,"rgba(90,110,200,.22)");c.beginPath();c.arc(cx,cy,R,0,2*Math.PI);c.fillStyle=sg;c.fill();c.strokeStyle="rgba(160,180,255,.5)";c.lineWidth=1.2;c.stroke();
+ // axis to sky poles (behind earth part)
+ const npl=cProj([0,0,1]),spl=cProj([0,0,-1]);
+ if(CS.show.poles){[[npl,"North celestial pole"],[spl,"South celestial pole"]].forEach(([p,t])=>{const q=S(p),e=S(p,re*1.0);c.strokeStyle="#FFFFFF";c.lineWidth=1.8;c.setLineDash([6,5]);c.beginPath();c.moveTo(cx+(q[0]-cx)*re/R,cy+(q[1]-cy)*re/R);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);c.beginPath();c.arc(q[0],q[1],4.5,0,2*Math.PI);c.fillStyle="#fff";c.fill();label([q[0]-10,q[1]+(p[1]>0?-8:fs+2)],t,"#FFFFFF","right")})}
+ // earth
+ const eg=c.createRadialGradient(cx-re*.3,cy-re*.3,re*.1,cx,cy,re);eg.addColorStop(0,"#4A9BE8");eg.addColorStop(1,"#174A8A");c.beginPath();c.arc(cx,cy,re,0,2*Math.PI);c.fillStyle=eg;c.fill();
+ c.save();c.beginPath();c.arc(cx,cy,re,0,2*Math.PI);c.clip();c.fillStyle="#6FB35A";
+ for(const poly of window.LAND||[]){const pts=[];let any=false;for(let i=0;i<poly.length;i+=2){const lo=poly[i]+CS.rot,la=poly[i+1];const p=cProj(eqv(lo/15,la));if(p[2]>0)any=true;pts.push(p)}if(!any)continue;c.beginPath();pts.forEach((p,i)=>{let X=p[0],Y=p[1];if(p[2]<0){const m=Math.hypot(X,Y)||1;X/=m;Y/=m}const q=[cx+re*X,cy-re*Y];i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fill()}
+ c.restore();
+ // earth equator
+ c.strokeStyle="#FF5A4A";c.lineWidth=1.5;c.beginPath();let pen=false;for(let i=0;i<=120;i++){const p=cProj(eqv(i/5,0));if(p[2]<0){pen=false;continue}const q=S(p,re);pen?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);pen=true}c.stroke();
+ // pune on earth
+ const pu=cProj(eqv((73.86+CS.rot)/15,18.52));if(pu[2]>0){const q=S(pu,re);c.beginPath();c.arc(q[0],q[1],3.5,0,2*Math.PI);c.fillStyle="#FFD45A";c.fill();label([q[0]+5,q[1]-5],"Pune","#FFE7A8")}
+ // front halves
+ layers.forEach(([vs,col,wd])=>curve(vs,col,wd,true));
+ if(CS.show.ceq){const p=cProj(eqv(3,0));if(p[2]>0)label(S(p),"sky equator","#FF8A7A")}
+ if(CS.show.grid){[-60,-30,30,60].forEach(d=>{const p=cProj(eqv(1,d));if(p[2]>0.1)label(S(p),(d>0?"+":"−")+Math.abs(d)+"°","#AFC2FF")});for(let h=0;h<24;h+=4){const p=cProj(eqv(h,4));if(p[2]>0.1)label(S(p),h+"h","#AFC2FF","center")}}
+ // ecliptic extras
+ if(CS.show.ecl){const day=+$("sDay").value,lam=sunLam(day),sp=cProj(eclv(lam,0)),q=S(sp);const front=sp[2]>=0;
+  c.beginPath();c.arc(q[0],q[1],front?9:6,0,2*Math.PI);c.fillStyle=front?"#FFD45A":"rgba(255,212,90,.45)";c.fill();label([q[0]+11,q[1]+4],"Sun","#FFD45A");
+  const vp=cProj(eclv(0,0));if(vp[2]>0){const q2=S(vp);c.beginPath();c.arc(q2[0],q2[1],4,0,2*Math.PI);c.fillStyle="#7CFF9A";c.fill();label([q2[0]+6,q2[1]+fs+4],"spring point","#7CFF9A")}}
+ if(CS.show.rashi){for(let k=0;k<12;k++){const p=cProj(eclv(AYAN+30*k+15,0));if(p[2]<0.05)continue;const p2=cProj(eclv(AYAN+30*k,0));const q2=S(p2);if(p2[2]>0){c.beginPath();c.arc(q2[0],q2[1],2.5,0,2*Math.PI);c.fillStyle="#FFD45A";c.fill()}const q=S([p[0]*1.06,p[1]*1.06]);label(q,RASHI[k],"#FFE7A8","center")}}
+ // stars front
+ starPts.filter(o=>o.p[2]>=0).forEach(({s,p})=>{const q=S(p);c.beginPath();c.arc(q[0],q[1],Math.max(1.6,3.4-s[3]*0.7),0,2*Math.PI);c.fillStyle="#FFFFFF";c.fill();if(s[0].startsWith("Dhruva"))label([q[0]+8,q[1]+fs+2],s[0],"#FFE7A8");else if(s[3]<1.05)label([q[0]+6,q[1]-4],s[0],"#DDE3F5")});
+ if(CS.show.stars){c.strokeStyle="rgba(200,215,255,.7)";c.lineWidth=1.2;c.beginPath();let pen2=false;SAPT.forEach(([ra,de])=>{const p=cProj(eqv(ra,de));if(p[2]<0){pen2=false;return}const q=S(p);pen2?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);pen2=true});c.stroke();SAPT.forEach(([ra,de])=>{const p=cProj(eqv(ra,de));if(p[2]<0)return;const q=S(p);c.beginPath();c.arc(q[0],q[1],2,0,2*Math.PI);c.fillStyle="#fff";c.fill()});const sp=cProj(eqv(12.3,60));if(sp[2]>0)label(S([sp[0]*1.02,sp[1]*1.02+0.04]),"सप्तर्षी","#C8D4FF")}
+}
+let sLast=0;function sLoop(t){if(CS.spin){const dt=Math.min(.1,(t-(sLast||t))/1000);CS.rot+=dt*36;drawSphere()}sLast=t;requestAnimationFrame(sLoop)}requestAnimationFrame(sLoop);
+$("sPlay").onclick=()=>{CS.spin=!CS.spin;$("sPlay").textContent=CS.spin?"⏸ Stop":"▶ Spin Earth";sLast=0};
+$("sReset").onclick=()=>{CS.az=160;CS.el=18;drawSphere()};$("sTop").onclick=()=>{CS.el=80;drawSphere()};
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const k=b.dataset.s;CS.show[k]=!CS.show[k];b.setAttribute("aria-pressed",CS.show[k]);drawSphere()});
+dragger($("sphere"),(dx,dy)=>{CS.az-=dx*160;CS.el=Math.max(-85,Math.min(85,CS.el+dy*160));drawSphere()});
+
+/* ================= Dhruva height ================= */
+function dhFig(){const g=$("dhFig");g.innerHTML="";const lat=+$("dhLat").value;$("dhLatO").textContent=fmt(lat,1)+"° N";
+ const cx=160,cy=225,R=105;el("circle",{cx,cy,r:R,fill:"#1E5AA8",stroke:"#8FC0FF","stroke-width":1.5},g);
+ el("line",{x1:cx,y1:cy+R+14,x2:cx,y2:cy-R-44,stroke:"#FFFFFF","stroke-width":1.6,"stroke-dasharray":"5 4"},g);tx(g,cx-6,cy-R-30,"axis → towards Dhruva",{fill:"#FFFFFF","font-size":12,"text-anchor":"end"});
+ el("line",{x1:cx-R,y1:cy,x2:cx+R,y2:cy,stroke:"#FF5A4A","stroke-width":2},g);tx(g,cx-R-6,cy+4,"equator",{fill:"#FF8A7A","font-size":12,"text-anchor":"end"});
+ const a=lat*D,px=cx+R*Math.cos(a),py=cy-R*Math.sin(a);
+ // horizon: tangent line at place
+ const tx1=[-Math.sin(a),Math.cos(a)];const L=115;el("line",{x1:px-tx1[0]*L*0.55,y1:py+tx1[1]*L*0.55,x2:px+tx1[0]*L,y2:py-tx1[1]*L,stroke:"#7CFF9A","stroke-width":2.2},g);
+ const hx=px+tx1[0]*L,hy=py-tx1[1]*L;tx(g,hx+(lat>70?-4:-6),hy+(lat>70?-8:-8),"northern horizon",{fill:"#7CFF9A","font-size":12,"text-anchor":lat>45?"start":"end"});
+ // star direction from place: parallel to axis (up)
+ el("line",{x1:px,y1:py,x2:px,y2:py-110,stroke:"#FFD45A","stroke-width":2.2},g);el("path",{d:`M${px},${py-116} l5,10 h-10 z`,fill:"#FFD45A"},g);
+ tx(g,px+8,py-100,"Dhruva's light",{fill:"#FFD45A","font-size":13,"font-weight":700});
+ // angle arc between horizon direction (tx1 toward north) and vertical
+ const r=44;const a0=Math.atan2(tx1[1],tx1[0]);// math angle (y up) of horizon dir
+ const s0=[px+r*Math.cos(a0),py-r*Math.sin(a0)],s1=[px,py-r];
+ if(lat>0.5)el("path",{d:`M${s0[0]},${s0[1]} A${r},${r} 0 0 1 ${s1[0]},${s1[1]}`,fill:"none",stroke:"#FFD45A","stroke-width":2},g);
+ tx(g,px+(lat<45?-62:10),py-r-4,fmt(lat,1)+"°",{fill:"#FFD45A","font-size":15,"font-weight":700});
+ el("line",{x1:cx,y1:cy,x2:px,y2:py,stroke:"rgba(255,255,255,.6)","stroke-width":1.2},g);
+ const r2=34;if(lat>0.5)el("path",{d:`M${cx+r2},${cy} A${r2},${r2} 0 0 0 ${cx+r2*Math.cos(a)},${cy-r2*Math.sin(a)}`,fill:"none",stroke:"#FFFFFF","stroke-width":1.5},g);
+ tx(g,cx+r2+4,cy-6,"latitude "+fmt(lat,1)+"°",{fill:"#FFFFFF","font-size":12});
+ el("circle",{cx:px,cy:py,r:5,fill:"#FFD45A",stroke:"#000"},g);tx(g,px+8,py+16,"you",{fill:"#FFE7A8","font-size":13});
+ tx(g,370,300,"Dhruva is "+fmt(lat,1)+"° above the",{fill:"#EEF0FA","font-size":15});tx(g,370,320,"northern horizon",{fill:"#EEF0FA","font-size":15});
+ tx(g,370,344,lat<1?"(right on the horizon)":lat>89?"(straight overhead)":Math.abs(lat-18.5)<0.6?"(this is Pune)":"",{fill:"#A6AECB","font-size":13})}
+$("dhLat").oninput=dhFig;
+
+/* ================= Flat ecliptic chart ================= */
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function flatFig(){const g=$("flatFig");g.innerHTML="";const day=+$("sDay").value,dt=new Date(Date.UTC(2027,0,1)+day*864e5);$("sDayO").textContent=dt.getUTCDate()+" "+MON[dt.getUTCMonth()];
+ const X0=50,X1=930,Y0=230,K=5.2;const X=ra=>X0+(X1-X0)*ra/24,Y=dec=>Y0-dec*K;
+ for(let d=-20;d<=20;d+=10)if(d){el("line",{x1:X0,y1:Y(d),x2:X1,y2:Y(d),stroke:"rgba(140,170,255,.25)"},g);tx(g,X0-6,Y(d)+4,(d>0?"+":"−")+Math.abs(d)+"°",{fill:"#AFC2FF","font-size":12,"text-anchor":"end"})}
+ for(let h=0;h<=24;h+=2){el("line",{x1:X(h),y1:Y(30),x2:X(h),y2:Y(-30),stroke:"rgba(140,170,255,.18)"},g);tx(g,X(h),Y(-30)+18,h+"h",{fill:"#AFC2FF","font-size":12,"text-anchor":"middle"})}
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"#FF5A4A","stroke-width":2.4},g);tx(g,X1,Y0-8,"sky equator (declination 0°)",{fill:"#FF8A7A","font-size":13,"text-anchor":"end"});
+ const pt=lam=>{const l=lam*D,e=EPS*D;let ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/D/15;ra=(ra+24)%24;return[ra,Math.asin(Math.sin(e)*Math.sin(l))/D]};
+ let d="";for(let lam=0;lam<=360;lam+=2){const[ra,de]=pt(lam);d+=(d?"L":"M")+X(lam===360?24:ra).toFixed(1)+" "+Y(de).toFixed(1)}el("path",{d,fill:"none",stroke:"#FFD45A","stroke-width":2.4},g);
+ tx(g,X(15.2),Y(-5),"ecliptic: the Sun's path",{fill:"#FFD45A","font-size":13,"text-anchor":"middle"});
+ // rashi boundaries
+ for(let k=0;k<12;k++){const[ra,de]=pt(AYAN+30*k),[rm,dm]=pt(AYAN+30*k+15);el("line",{x1:X(ra),y1:Y(de)-7,x2:X(ra),y2:Y(de)+7,stroke:"#FFD45A","stroke-width":1.4},g);tx(g,X(rm),Y(dm)+(dm>0?-12:22),RASHI[k],{fill:"#FFE7A8","font-size":13,"text-anchor":"middle"})}
+ // key points
+ [[0,"21 Mar · वसंत संपात",1],[90,"21 Jun · furthest north",-1],[180,"23 Sep · शरद संपात",1],[270,"22 Dec · furthest south",1]].forEach(([lam,t,s])=>{const[ra,de]=pt(lam);const x=X(lam===0?0:ra);el("circle",{cx:x,cy:Y(de),r:4.5,fill:"#7CFF9A"},g);tx(g,lam===180?x-8:Math.min(X1-4,Math.max(X0+4,x)),Y(de)+(lam===90?-32:lam===270?40:lam===180?22:30),t,{fill:"#7CFF9A","font-size":12.5,"text-anchor":lam===0?"start":lam===180?"end":"middle"})});
+ const lam=sunLam(day),[ra,de]=pt(lam);el("circle",{cx:X(ra),cy:Y(de),r:10,fill:"#FFD45A",stroke:"#FFF3C0","stroke-width":2},g);
+ tx(g,X0,28,`Sun on ${dt.getUTCDate()} ${MON[dt.getUTCMonth()]}: right ascension ${Math.floor(ra)}h ${String(Math.floor(ra%1*60)).padStart(2,"0")}m, declination ${de>=0?"+":"−"}${fmt(Math.abs(de),1)}°, ecliptic longitude ${fmt(lam,0)}°, in ${RASHI[Math.floor(((lam-AYAN)%360+360)%360/30)]} rashi`,{fill:"#EEF0FA","font-size":14});
+ tx(g,X0,50,de>18?"Nearly overhead in Pune at midday: long days":de<-15?"Low in Pune's southern sky at midday: short days":"",{fill:"#A6AECB","font-size":13});
+ if(CS.show.ecl)drawSphere()}
+$("sDay").oninput=flatFig;
+
+/* ================= Seasons ================= */
+(function(){const g=$("seaFig");const cx=300,cy=225,a=230,b=125;el("ellipse",{cx,cy,rx:a,ry:b,fill:"none",stroke:"rgba(160,180,255,.5)","stroke-width":1.5,"stroke-dasharray":"5 4"},g);
+ const sun=el("circle",{cx,cy,r:30,fill:"#FFD45A"},g);tx(g,cx,cy+5,"Sun",{fill:"#5A3A00","font-size":14,"text-anchor":"middle","font-weight":700});
+ const E=[[0,"June","summer in the north"],[270,"September","equal day and night"],[180,"December","winter in the north"],[90,"March","equal day and night"]];
+ E.forEach(([ang,m,lab])=>{const th=ang*D,x=cx-a*Math.cos(th),y=cy+b*Math.sin(th)*(-1);const ex=ang===0?cx-a:ang===180?cx+a:cx,ey=ang===90?cy-b:ang===270?cy+b:cy;
+  const R=24;const gd=el("g",{},g);el("circle",{cx:ex,cy:ey,r:R,fill:"#1E5AA8"},gd);
+  // lit half facing sun
+  const dx=cx-ex,dy=cy-ey,m2=Math.hypot(dx,dy)||1,ux=dx/m2,uy=dy/m2;const ang2=Math.atan2(uy,ux)/D;
+  el("path",{d:`M${ex+R*Math.cos((ang2-90)*D)},${ey+R*Math.sin((ang2-90)*D)} A${R},${R} 0 0 1 ${ex+R*Math.cos((ang2+90)*D)},${ey+R*Math.sin((ang2+90)*D)} Z`,fill:"#5FA8F0"},gd);
+  // tilted axis: always leaning to the left (towards the June position's sun side)
+  const t=EPS*D,ax=Math.sin(t),ay=-Math.cos(t);el("line",{x1:ex-ax*(R+12),y1:ey-ay*(R+12),x2:ex+ax*(R+12),y2:ey+ay*(R+12),stroke:"#FFFFFF","stroke-width":2},gd);
+  el("circle",{cx:ex+ax*(R+12),cy:ey+ay*(R+12),r:2.5,fill:"#fff"},gd);
+  const ly=ang===90?ey-R-28:ang===270?ey+R+22:ey+R+26;tx(g,ex,ly,m,{fill:"#FFE7A8","font-size":14,"font-weight":700,"text-anchor":"middle"});tx(g,ex,ly+16,lab,{fill:"#A6AECB","font-size":12,"text-anchor":"middle"})});
+ tx(g,12,24,"The white line is Earth's axis; its top (north) end always leans the same way, towards Dhruva.",{fill:"#DDE3F5","font-size":12.5});
+ tx(g,12,422,"Seen from above, not to scale.",{fill:"#8C93B8","font-size":11})})();
+
+/* ================= start ================= */
+setPlace(0);dhFig();(function(){const now=new Date(),y0=Date.UTC(now.getUTCFullYear(),0,1);$("sDay").value=Math.min(364,Math.floor((now-y0)/864e5));flatFig()})();drawSphere();
+let rs=null;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>{drawGlobe();drawSphere()},150)});
+})();
+
+</script>
+</body>
+</html>
