@@ -118,6 +118,10 @@ th{font-size:14px;color:var(--muted);font-weight:600}
 tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
 .hist{margin-top:14px}.hist p{max-width:90ch}
 #ph-note:empty{display:none}
+#chartSheet{display:none}
+@media print{body.printing>*:not(#chartSheet){display:none!important}body.printing{background:#fff}body.printing #chartSheet{display:block}}
+.chartwrap .fig{max-width:820px;margin:0 auto;border-radius:12px;overflow:hidden}
+#chartSvg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -126,7 +130,7 @@ tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
 <main class="wrap">
 <h1>चंद्राचा नकाशा <small>The Moon up close: a map to study, with the phase and the view for any night from Pune</small></h1>
 <p class="lead">This is a map of the side of the Moon that always faces us: the dark lava plains called seas, the big craters and mountain ranges, and the places where spacecraft and astronauts landed, including India's three Chandrayaan points. Move the slider to change the phase and see how sunlight creeps across the map from amavasya to purnima and back. The <b>Today</b> button shows exactly which part is lit tonight, how the Moon is tipped (libration), and when it rises and sets in Pune.</p>
-<ul class="toc"><li><a href="#map">Map</a></li><li><a href="#list">What to look for</a></li><li><a href="#words">Map words</a></li><li><a href="#names-t">Names and their stories</a></li><li><a href="#landings">Landing sites</a></li><li><a href="#oneface">Why we see one face</a></li><li><a href="#india">शशांक and Chandrayaan</a></li><li><a href="#photos">Photographs</a></li></ul>
+<ul class="toc"><li><a href="#map">Map</a></li><li><a href="#chart">Map to print</a></li><li><a href="#list">What to look for</a></li><li><a href="#words">Map words</a></li><li><a href="#names-t">Names and their stories</a></li><li><a href="#landings">Landing sites</a></li><li><a href="#oneface">Why we see one face</a></li><li><a href="#india">शशांक and Chandrayaan</a></li><li><a href="#photos">Photographs</a></li></ul>
 
 <h2 class="sec" id="map">नकाशा आणि कला <span>The map, its phase and today's view</span></h2>
 <div class="mm">
@@ -152,6 +156,27 @@ tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
   <div class="card"><h3>टिपण्यासारखे आज <small>Good to look at on this night</small></h3><div id="tonight"></div></div>
   <div class="card" id="card"></div>
  </aside>
+</div>
+
+<h2 class="sec" id="chart">छापण्याजोगा नकाशा <span>A labelled map of the near side to print and take outside</span></h2>
+<p class="sub">The whole face of the full Moon with the names of its seas, big craters, mountains and landing sites, all at once. It is drawn with north at the top, the way the Moon looks to the eye and in binoculars when it is high in the sky. Print it and hold it up next to the Moon.</p>
+<div class="chartwrap">
+ <div class="fig" style="background:#000"><svg id="chartSvg" viewBox="0 0 1100 1100" role="img" aria-label="Labelled map of the near side of the full Moon"></svg></div>
+ <div class="ctl" style="margin-top:8px"><button class="btn sm" id="chartPng">⬇ Download as picture (PNG)</button><button class="btn sm" id="chartPrint">🖨️ Print</button><label><input type="checkbox" id="chartGrid"> Latitude and longitude lines</label><span class="muted" id="chartNote" aria-live="polite"></span></div>
+ <div class="two" style="margin-top:6px">
+  <div class="card"><h3>How to read it</h3><ul class="plain">
+   <li><b>CAPITAL LETTERS</b>: the dark seas (Mare, Oceanus, Sinus, Lacus). They are old lava plains, not water.</li>
+   <li><b>White names</b>: craters. <b style="color:#C96A00">Orange names</b>: craters named after Indian scientists.</li>
+   <li><i>Blue italic names</i>: mountain ranges, valleys and the Straight Wall.</li>
+   <li><b>Diamonds</b>: landing sites; orange ones are India's.</li>
+   <li><b>E</b> is the side with Mare Crisium. Moon maps use the directions an astronaut standing on the Moon would use, so east is on the right, the opposite of a sky map.</li>
+   <li>In a telescope the Moon is upside down; with a star diagonal it is mirrored. Use the "View as" buttons on the map above to see those versions.</li>
+  </ul></div>
+  <div class="card"><h3>Another good map to print</h3>
+   <p>Sky &amp; Telescope magazine offers a free labelled Moon map as a PDF. It is made from Lunar Reconnaissance Orbiter photos taken at different phases, so craters show their shadows all over the face. It prints well on A4 for binocular sessions.</p>
+   <p><a class="btn sm" href="https://skyandtelescope.org/wp-content/uploads/MoonMap.pdf" target="_blank" rel="noopener">Open Sky &amp; Telescope's Moon map (PDF) ↗</a></p>
+   <p class="muted" style="font-size:14px">It opens on Sky &amp; Telescope's own website; the map is their work.</p></div>
+ </div>
 </div>
 
 <h2 class="sec" id="list">काय पहावे <span>What to look for, and on which tithi</span></h2>
@@ -637,6 +662,73 @@ function list(){const rows=[];const need={1:"Eyes",2:"Binoculars",3:"Small teles
 let rsT=null;addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(G)draw()},150)});
 /* ---------- start ---------- */
 if(!AE){$("#info").innerHTML="<p>The astronomy library did not load, so today's Moon cannot be worked out.</p>"}else{setDate(new Date());list()}
+
+/* ---------- printable labelled chart ---------- */
+(function(){
+ const svg=document.getElementById("chartSvg");if(!svg)return;
+ const W=1100,CX=550,CY=560,CR=455,NS="http://www.w3.org/2000/svg";
+ const CH={tex:null,failed:false,grid:false,photo:""};
+ const pr=(lat,lon)=>{const x=Math.cos(lat*D)*Math.sin(lon*D),y=Math.sin(lat*D),z=Math.cos(lat*D)*Math.cos(lon*D);return{x:CX+CR*x,y:CY-CR*y,z}};
+ function photo(){if(!CH.tex)return"";if(CH.photo)return CH.photo;const N=920,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),img=x.createImageData(N,N),o=img.data,T=CH.tex.d,TW=CH.tex.w,TH=CH.tex.h;
+  for(let j=0;j<N;j++){const Y=1-(j+.5)/N*2;for(let i=0;i<N;i++){const X=(i+.5)/N*2-1,q=X*X+Y*Y;if(q>1)continue;const z=Math.sqrt(1-q),lat=Math.asin(Y),lon=Math.atan2(X,z);
+   let u=((lon/D+180)%360+360)%360/360*TW|0,w=((90-lat/D)/180*TH)|0;if(u>=TW)u=TW-1;if(w>=TH)w=TH-1;const k=(w*TW+u)*4,p=(j*N+i)*4,l=0.86+0.14*z;o[p]=Math.min(255,T[k]*l*1.05);o[p+1]=Math.min(255,T[k+1]*l*1.05);o[p+2]=Math.min(255,T[k+2]*l*1.05);o[p+3]=255}}
+  x.putImageData(img,0,0);CH.photo=c.toDataURL("image/jpeg",.9);return CH.photo}
+ function loadChartTex(){const im=new Image();im.crossOrigin="anonymous";document.getElementById("chartNote").textContent="Loading the Moon photo…";
+  im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);CH.tex={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height}}catch(e){CH.failed=true}document.getElementById("chartNote").textContent=CH.failed?"The photo could not be loaded, so the seas are drawn instead.":"";render()};
+  im.onerror=()=>{CH.failed=true;document.getElementById("chartNote").textContent="The photo needs the internet (it comes from Wikimedia Commons), so the seas are drawn instead.";render()};im.src=TEXURL[1]}
+ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ function render(){
+  const boxes=[],out=[],lbl=[];
+  const hit=b=>b[0]<4||b[1]<4||b[2]>W-4||b[3]>W-4||boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
+  const tw=(t,fs,caps)=>t.length*fs*(caps?0.74:0.53);
+  let o=`<defs><radialGradient id="chLimb" cx="50%" cy="50%" r="50%"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient><filter id="chSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="chDisc"><circle cx="${CX}" cy="${CY}" r="${CR}"/></clipPath></defs><rect width="${W}" height="${W}" fill="#000"/>`;
+  const ph=photo();
+  if(ph)o+=`<image href="${ph}" x="${CX-CR}" y="${CY-CR}" width="${2*CR}" height="${2*CR}" preserveAspectRatio="none"/>`;
+  else{o+=`<circle cx="${CX}" cy="${CY}" r="${CR}" fill="#A9AAB1"/><g clip-path="url(#chDisc)" filter="url(#chSoft)">`;MARIA.forEach(m=>m[6].forEach(([a,b,r])=>{let d="";for(let k=0;k<=40;k++){const t=k/40*2*Math.PI,la=a+r*Math.sin(t),lo=b+r*Math.cos(t)/Math.cos(a*D),p=pr(la,lo);if(p.z<0)continue;d+=(d?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)}if(d)o+=`<path d="${d}Z" fill="#5F626B"/>`}));o+="</g>"}
+  o+=`<circle cx="${CX}" cy="${CY}" r="${CR}" fill="url(#chLimb)"/>`;
+  if(CH.grid){o+=`<g clip-path="url(#chDisc)" fill="none" stroke="#4FD8E8" stroke-width=".8" opacity=".55">`;for(let la=-60;la<=60;la+=30){let d="";for(let lo=-90;lo<=90;lo+=3){const p=pr(la,lo);d+=(d?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)}o+=`<path d="${d}"${la===0?' stroke-width="1.6"':""}/>`}
+   for(let lo=-60;lo<=60;lo+=30){let d="";for(let la=-90;la<=90;la+=3){const p=pr(la,lo);d+=(d?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)}o+=`<path d="${d}"${lo===0?' stroke-width="1.6"':""}/>`}o+="</g>";
+   [[0,-60],[0,-30],[0,30],[0,60]].forEach(([la,lo])=>{const p=pr(la,lo);o+=`<text x="${p.x+3}" y="${p.y-4}" fill="#9FEAF2" font-size="11">${Math.abs(lo)}°${lo<0?"W":"E"}</text>`});
+   [[30,0],[60,0],[-30,0],[-60,0]].forEach(([la,lo])=>{const p=pr(la,lo);o+=`<text x="${p.x+3}" y="${p.y-4}" fill="#9FEAF2" font-size="11">${Math.abs(la)}°${la<0?"S":"N"}</text>`})}
+  /* markers first, so labels avoid them */
+  const sites=SITES.map(s=>({s,p:pr(s[2],s[3])})).filter(q=>q.p.z>0.03);
+  sites.forEach(({s,p})=>{const z=7;boxes.push([p.x-z,p.y-z,p.x+z,p.y+z]);out.push(`<path d="M${p.x.toFixed(1)} ${(p.y-z).toFixed(1)}l${z} ${z}l-${z} ${z}l-${z} -${z}z" fill="${s[5]==="in"?"#FF9933":"#5FD0F0"}" stroke="#000" stroke-width="1.5"/>`)});
+  const crs=CRATERS.map(c=>({c,p:pr(c[2],c[3])})).filter(q=>q.p.z>0.1);
+  crs.forEach(({c,p})=>{const r=Math.max(2.2,c[4]/2/1737*CR*.35);if(c[4]<40){out.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="${c[6]==="i"?"#FF9933":"#FFF"}" stroke="#000" stroke-width="1"/>`);boxes.push([p.x-3,p.y-3,p.x+3,p.y+3])}});
+  /* label placer */
+  function place(ax,ay,text,fs,style,rr,opts){opts=opts||{};const caps=!!opts.caps,w=tw(text,fs,caps),h=fs*1.05;
+   const cand=[];if(opts.center){[[0,0],[0,-h],[0,h],[0,-2*h],[0,2*h],[w*.3,0],[-w*.3,0]].forEach(([dx,dy])=>cand.push([ax-w/2+dx,ay-h/2+dy,false]))}
+   const dirs=[[1,0],[-1,0],[0,-1],[0,1],[.7,-.7],[-.7,-.7],[.7,.7],[-.7,.7]];
+   [rr+3,rr+16,rr+32,rr+52].forEach((d,ri)=>dirs.forEach(([dx,dy])=>{const x=ax+dx*d,y=ay+dy*d;const bx=dx>0.3?x:dx<-0.3?x-w:x-w/2,by=dy>0.3?y:dy<-0.3?y-h:y-h/2;cand.push([bx,by,ri>0])}));
+   for(const[bx,by,lead]of cand){const b=[bx-1,by-1,bx+w+1,by+h+1];if(hit(b))continue;boxes.push(b);
+    if(lead){const tx=Math.max(bx,Math.min(ax,bx+w)),ty=Math.max(by,Math.min(ay,by+h));lbl.push(`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="${opts.lc||"#DDD"}" stroke-width=".9" opacity=".85"/>`)}
+    lbl.push(`<text x="${(bx+(caps?0:0)).toFixed(1)}" y="${(by+h*0.8).toFixed(1)}" font-size="${fs}" ${style}>${esc(text)}</text>`);return true}
+   return false}
+  const halo='stroke="#000" stroke-width="3.2" stroke-opacity=".8" paint-order="stroke" stroke-linejoin="round"';
+  let miss=0;
+  MARIA.slice().sort((a,b)=>a[7]-b[7]).forEach(m=>{const p=pr(m[4],m[5]);const fs=m[7]===1?17:m[7]===2?14.5:12;const name=m[1].toUpperCase();
+   if(p.z<0.25){const q=pr(m[4],Math.sign(m[5])*Math.min(Math.abs(m[5]),84));if(!place(q.x,q.y,name,fs-1.5,`fill="#FFE7A8" letter-spacing="1.2" font-weight="600" ${halo}`,8,{caps:true,lc:"#FFE7A8"}))miss++;return}
+   if(!place(p.x,p.y,name,fs,`fill="#FFE7A8" letter-spacing="1.4" font-weight="600" ${halo}`,0,{caps:true,center:true,lc:"#FFE7A8"}))miss++});
+  sites.sort((a,b)=>a.s[6]-b.s[6]).forEach(({s,p})=>{const n=s[1].replace(/ · .*/,"")+" "+s[4];if(!place(p.x,p.y,n,12.5,`fill="${s[5]==="in"?"#FFB060":"#9FE6FF"}" font-weight="600" ${halo}`,7,{lc:s[5]==="in"?"#FFB060":"#9FE6FF"}))miss++});
+  crs.sort((a,b)=>a.c[5]-b.c[5]||b.c[4]-a.c[4]).forEach(({c,p})=>{const fs=c[5]===1?15:c[5]===2?13.5:12;const rr=c[4]<40?4:Math.max(4,c[4]/2/1737*CR*0.8);if(!place(p.x,p.y,c[1],fs,`fill="${c[6]==="i"?"#FFB060":"#FFFFFF"}" font-weight="${c[5]===1?700:500}" ${halo}`,rr,{lc:c[6]==="i"?"#FFB060":"#DDD"}))miss++});
+  RANGES.forEach(r=>{const m=r[2][Math.floor(r[2].length/2)],p=pr(m[0],m[1]);if(p.z<0.1)return;if(!place(p.x,p.y,r[1].replace(" (the Straight Wall)",""),12.5,`fill="#9FE6FF" font-style="italic" ${halo}`,4,{lc:"#9FE6FF"}))miss++});
+  PEAKS.forEach(([id,n,a,b])=>{const p=pr(a,b);if(!place(p.x,p.y,n,11.5,`fill="#9FE6FF" font-style="italic" ${halo}`,4,{lc:"#9FE6FF"}))miss++});
+  const t=(x,y,s,a)=>`<text x="${x}" y="${y}" ${a||""}>${s}</text>`;
+  o+=out.join("")+lbl.join("");
+  o+=t(CX,CY-CR-14,"N · उत्तर",`fill="#FFF" font-size="18" font-weight="700" text-anchor="middle"`)+t(CX,CY+CR+28,"S · दक्षिण",`fill="#FFF" font-size="18" font-weight="700" text-anchor="middle"`)+t(CX+CR+14,CY+6,"E",`fill="#FFF" font-size="18" font-weight="700"`)+t(CX-CR-28,CY+6,"W",`fill="#FFF" font-size="18" font-weight="700"`);
+  o+=t(18,34,"चंद्राची जवळची बाजू",`fill="#FFE7A8" font-size="26" font-weight="700"`)+t(18,58,"The near side of the Moon · north up",`fill="#DDE3F5" font-size="17"`);
+  o+=t(W-18,34,"◆ landing site (orange: India)",`fill="#DDE3F5" font-size="13" text-anchor="end"`)+t(W-18,52,"CAPITALS: seas · italic: mountains",`fill="#DDE3F5" font-size="13" text-anchor="end"`);
+  o+=t(18,W-14,ph?"Photo map: Solar System Scope, CC BY 4.0, from NASA data · Labels: Puranic Vishwa":"Seas drawn approximately · Labels: Puranic Vishwa",`fill="#8C93B8" font-size="12"`);
+  svg.innerHTML=o.replace(/ font-size=/g,' font-family="Mukta,Noto Sans Devanagari,Arial,sans-serif" font-size=');CH.miss=miss}
+ document.getElementById("chartGrid").addEventListener("change",e=>{CH.grid=e.target.checked;render()});
+ document.getElementById("chartPng").addEventListener("click",()=>{let s=new XMLSerializer().serializeToString(svg);if(!/^<svg[^>]*xmlns=/.test(s))s=s.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');s=s.replace("<svg",'<svg width="2200" height="2200"');
+  const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=2200;c.getContext("2d").drawImage(im,0,0,2200,2200);c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="moon-near-side-labelled.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)},"image/png")};
+  im.onerror=()=>{document.getElementById("chartNote").textContent="Sorry, this browser could not make the picture; use Print instead."};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)});
+ document.getElementById("chartPrint").addEventListener("click",()=>{let h=document.getElementById("chartSheet");if(!h){h=document.createElement("div");h.id="chartSheet";document.body.appendChild(h)}h.innerHTML="";const cl=svg.cloneNode(true);cl.removeAttribute("id");cl.setAttribute("style","width:18cm;height:18cm;display:block;margin:0 auto");h.appendChild(cl);document.body.classList.add("printing");setTimeout(()=>window.print(),50)});
+ addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+ render();
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadChartTex()}},{rootMargin:"600px"});io.observe(svg)}else loadChartTex();
+})();
 
 }
 </script>
