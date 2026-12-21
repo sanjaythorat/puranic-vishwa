@@ -125,6 +125,7 @@ tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
 .rowsl output{font-weight:700;font-variant-numeric:tabular-nums}
 .rowsl input[type=range]{width:100%;accent-color:var(--accent)}
 select.btn{appearance:auto}
+.clocks{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 10px}.clocks div{display:flex;flex-direction:column}.clocks b{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -133,7 +134,7 @@ select.btn{appearance:auto}
 <h1>पृथ्वी: अक्ष, दिशा आणि निर्देशांक <small>Earth: its axis, directions and map lines, and how they reach into the sky</small></h1>
 <p class="lead">Earth is a giant ball that spins. To find our way on it, people drew imaginary lines on it: the axis, the poles, the equator, and lines of latitude and longitude. Astronomers then stretched the same lines out into the sky to find their way among the stars. This page builds it up one step at a time.</p>
 <ul class="toc">
-<li><a href="#spin">Earth spins</a></li><li><a href="#latlon">Latitude and longitude</a></li><li><a href="#dirs">Directions</a></li><li><a href="#sky">Out into the sky</a></li><li><a href="#dhruva">Dhruva and your latitude</a></li><li><a href="#ecliptic">The Sun's path: the ecliptic</a></li><li><a href="#seasons">Tilt and seasons</a></li>
+<li><a href="#spin">Earth spins</a></li><li><a href="#latlon">Latitude and longitude</a></li><li><a href="#dirs">Directions</a></li><li><a href="#sky">Out into the sky</a></li><li><a href="#dhruva">Dhruva and your latitude</a></li><li><a href="#ecliptic">The Sun's path: the ecliptic</a></li><li><a href="#sidereal">Sidereal time</a></li><li><a href="#seasons">Tilt and seasons</a></li>
 </ul>
 
 <h2 class="sec" id="spin">पृथ्वी फिरते <span>Earth spins on its axis</span></h2>
@@ -288,6 +289,32 @@ select.btn{appearance:auto}
 <dt>Ecliptic longitude</dt><dd>How far along the Sun's path, 0° to 360°, starting from the spring point. Each rashi covers 30°.</dd>
 <dt>Ecliptic latitude</dt><dd>How far north or south of the Sun's path. Planets stay within a few degrees of it, and the Moon within about 5°, because they all move in nearly the same flat plane.</dd>
 </dl><p>Indian calendars count the rashis from a point fixed among the stars, about 24° further along than the spring point. That is why Makar Sankranti is on 14 January, about three weeks after the December solstice. See the <a href="kundali.html">kundali</a> and <a href="months.html">months</a> pages.</p></div>
+</div>
+
+<h2 class="sec" id="sidereal">नाक्षत्र वेळ <span>Sidereal time: why a "star day" is 4 minutes shorter</span></h2>
+<p class="sub">Earth does two things at once: it <b>spins</b> on its axis, and it <b>travels</b> round the Sun. Because of the travelling, a turn measured against the far-away stars is a little shorter than a turn measured against the Sun.</p>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="sidFig" viewBox="0 0 620 440" role="img" aria-label="Earth spinning and going round the Sun, showing the sidereal and solar day"></svg></div>
+<div class="ctl"><button class="btn sm" id="sdPlay">▶ Play</button><button class="btn sm" id="sdSid">+1 star day</button><button class="btn sm" id="sdSol">+1 Sun day</button><button class="btn sm" id="sdReset">Start again</button></div>
+<div class="ctl" role="group" aria-label="Length of the year in the picture"><span class="ctl-l">Year in the picture:</span><button class="btn sm" data-yr="12" aria-pressed="true">12 days (to make it easy to see)</button><button class="btn sm" data-yr="365.25" aria-pressed="false">Real: 365¼ days</button></div>
+<p class="figcap">Seen from above the North Pole, not to scale. The yellow arrow is Pune's "straight up". The white arrows point to one far-away star: it is so far that its direction is the same from everywhere on the orbit.</p></div>
+<div class="card" style="margin-top:0"><h3>What the picture shows <small id="sdDay"></small></h3><dl class="kv" id="sdKv"></dl>
+<p class="muted" style="font-size:14.5px">Press <b>+1 star day</b>: Pune points at the star again, but not quite at the Sun yet. Press <b>+1 Sun day</b> instead: Earth has to turn that little bit extra to face the Sun.</p></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Two kinds of day</h3><dl class="kv">
+<dt>Solar day</dt><dd>सौर दिवस: from noon to noon, Sun to Sun: <b>24 hours</b> on average. Our clocks use this.</dd>
+<dt>Sidereal day</dt><dd>नाक्षत्र दिवस: from a star back to the same star: <b>23 h 56 min 4 s</b>. This is one true turn of Earth.</dd>
+</dl></div>
+<div class="card"><h3>Why 4 minutes?</h3><p>In one day Earth moves about 1/365 of the way round its orbit, about 1°. So after one full turn (360°) the Sun is about 1° "behind", and Earth must turn about 361° to bring it back overhead. Earth turns 1° in about 4 minutes. Over a whole year those minutes add up to one extra turn: 366¼ star days fit in 365¼ Sun days.</p></div>
+<div class="card"><h3>What you notice in the sky</h3><p>Each star rises about <b>4 minutes earlier</b> every night: 2 hours earlier after a month. That is why the night sky changes with the seasons. Orion is high on December and January evenings; by April it is setting soon after dark, and Scorpius has taken its place by May and June.</p></div>
+</div>
+<div class="two">
+<div class="card"><h3>Sidereal time in Pune now <small>स्थानिक नाक्षत्र वेळ</small></h3>
+<div class="clocks"><div><span class="muted">Indian time</span><b id="clIST">--:--:--</b></div><div><span class="muted">Pune sidereal time</span><b id="clLST">--:--:--</b></div></div>
+<p id="clSay"></p></div>
+<div class="card"><h3>What sidereal time means</h3><p>Sidereal time tells you which part of the sky is on top. It equals the <b>right ascension</b> that is crossing Pune's meridian, the north–south line overhead, right now. At 05h 35m sidereal time Orion is at its highest in the south; at 16h 30m it is Scorpius's turn. Astronomers use it to know when an object is best placed, and telescope mounts use it to find objects.</p>
+<p>A sidereal clock runs a little fast: it gains about 3 min 56 s a day on an ordinary watch. Once a year, around 21 September, the two read about the same at midnight.</p></div>
 </div>
 
 <h2 class="sec" id="seasons">कल आणि ऋतू <span>Tilt and seasons</span></h2>
@@ -507,7 +534,7 @@ function drawSphere(){
  if(CS.show.stars){c.lineWidth=1.2;c.beginPath();let pen2=false;SAPT.forEach(([ra,de])=>{const v=SK(eqv(ra,de)),p=PJ(v);if(p[2]<0){pen2=false;return}const q=S(p);pen2?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);pen2=true});c.strokeStyle="rgba(200,215,255,.7)";c.stroke();SAPT.forEach(([ra,de])=>{const v=SK(eqv(ra,de)),p=PJ(v);if(p[2]<0)return;dot(v,2,dim(v)?"rgba(255,255,255,.35)":"#fff")});const sp=PJ(SK(eqv(12.3,60)));if(sp[2]>0)label(S([sp[0]*1.02,sp[1]*1.02+0.04]),"सप्तर्षी","#C8D4FF")}
  // status of a few objects
  if(hor){const tell=(name,v)=>{if(name==="Dhruva")return`<dt>Dhruva</dt><dd>about ${fmt(alt(v),0)}° up, due north, and it hardly moves</dd>`;const a=alt(v),az=(Math.atan2(dot3(v,H.E),dot3(v,H.N))/D+360)%360;let s;if(a<0)s='<span class="muted">below the horizon</span>';else if(az>165&&az<195||az<15||az>345)s=`up ${fmt(a,0)}°, at its highest (${az<90||az>270?"north":"south"})`;else s=`up ${fmt(a,0)}°, ${az<180?"rising in the east":"setting in the west"}`;return`<dt>${name}</dt><dd>${s}</dd>`};
-  let o=tell("Orion · मृग",SK(eqv(5.6,-1.2)))+tell("Scorpius · वृश्चिक",SK(eqv(16.49,-26.43)))+tell("Cassiopeia · शर्मिष्ठा",SK(eqv(0.95,60.7)))+tell("Saptarishi",SK(eqv(12.3,56)))+tell("Dhruva",SK(eqv(2.53,89.26)));if(sunV)o=tell("Sun",sunV)+o;$("sStat").innerHTML=o}else $("sStat").innerHTML='<dt>Horizon</dt><dd>Turn on "Pune\'s horizon" to see what is up.</dd>';
+  let o=tell("Orion · मृग",SK(eqv(5.6,-1.2)))+tell("Scorpius · वृश्चिक",SK(eqv(16.49,-26.43)))+tell("Cassiopeia · शर्मिष्ठा",SK(eqv(0.95,60.7)))+tell("Saptarishi",SK(eqv(12.3,56)))+tell("Dhruva",SK(eqv(2.53,89.26)));if(sunV)o=tell("Sun",sunV)+o;const zs=Rz(H.Z,-CS.sky);let lst=Math.atan2(zs[1],zs[0])/D/15;lst=(lst+24)%24;o=`<dt>Sidereal time</dt><dd><b>${String(Math.floor(lst)).padStart(2,"0")}h ${String(Math.floor(lst%1*60)).padStart(2,"0")}m</b>: the right ascension now on Pune's meridian</dd>`+o;$("sStat").innerHTML=o}else $("sStat").innerHTML='<dt>Horizon</dt><dd>Turn on "Pune\'s horizon" to see what is up.</dd>';
 }
 let sLast=0;function sLoop(t){if(CS.mode){const dt=Math.min(.1,(t-(sLast||t))/1000);if(CS.mode==="earth")CS.rot+=dt*30;else CS.sky-=dt*30;drawSphere()}sLast=t;requestAnimationFrame(sLoop)}requestAnimationFrame(sLoop);
 function setMode(m){CS.mode=CS.mode===m?null:m;$("sPlay").textContent=CS.mode==="earth"?"⏸ Stop Earth":"▶ Spin Earth";$("sSky").textContent=CS.mode==="sky"?"⏸ Stop the sky":"▶ Turn the sky";$("sPlay").setAttribute("aria-pressed",CS.mode==="earth");$("sSky").setAttribute("aria-pressed",CS.mode==="sky");$("sNow").textContent=CS.mode==="earth"?"Now: Earth is turning eastwards; the stars stay still.":CS.mode==="sky"?"Now: the sky is turning westwards round the axis; Earth stays still.":"";sLast=0}
@@ -579,8 +606,62 @@ $("sDay").oninput=flatFig;
  tx(g,12,24,"The white line is Earth's axis; its top (north) end always leans the same way, towards Dhruva.",{fill:"#DDE3F5","font-size":12.5});
  tx(g,12,422,"Seen from above, not to scale.",{fill:"#8C93B8","font-size":11})})();
 
+/* ================= Sidereal vs solar day ================= */
+const SD={t:0,Y:12,play:false};
+function sidFig(){const g=$("sidFig");g.innerHTML="";const cx=290,cy=230,R=150,re=30,Y=SD.Y,Psid=Y/(Y+1);
+ const t=SD.t,th=2*Math.PI*t/Y,ex=cx+R*Math.cos(th),ey=cy-R*Math.sin(th);
+ const phi=Math.PI+2*Math.PI*t/Psid;// Pune's "up": towards the Sun and the star at t=0
+ // star arrows from the left
+ tx(g,14,26,"to a far-away star ←",{fill:"#FFFFFF","font-size":13});
+ for(const yy of[70,cy,390])el("line",{x1:10,y1:yy,x2:60,y2:yy,stroke:"rgba(255,255,255,.55)","stroke-width":1.4,"marker-start":"url(#sdA)"},g);
+ const d=el("defs",{},g);const m=el("marker",{id:"sdA",viewBox:"0 0 10 10",refX:2,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},d);el("path",{d:"M0,0 L10,5 L0,10 z",fill:"rgba(255,255,255,.8)"},m);
+ const m2=el("marker",{id:"sdB",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},d);el("path",{d:"M0,0 L10,5 L0,10 z",fill:"#FFD45A"},m2);
+ el("circle",{cx,cy,r:R,fill:"none",stroke:"rgba(160,180,255,.45)","stroke-dasharray":"5 4"},g);
+ // day marks along the orbit (where Earth is at each Sun-noon)
+ const nMarks=Y<20?Y:0;for(let k=0;k<nMarks;k++){const a=2*Math.PI*k/Y;el("circle",{cx:cx+R*Math.cos(a),cy:cy-R*Math.sin(a),r:2.5,fill:"rgba(160,180,255,.6)"},g)}
+ el("circle",{cx,cy,r:34,fill:"#FFD45A"},g);tx(g,cx,cy+5,"Sun",{fill:"#5A3A00","font-size":14,"font-weight":700,"text-anchor":"middle"});
+ el("path",{d:`M${cx+R+18},${cy+30} A${R+18},${R+18} 0 0 0 ${cx+(R+18)*Math.cos(0.45)},${cy-(R+18)*Math.sin(0.45)}`,fill:"none",stroke:"#9FB0E8","stroke-width":1.4,"marker-end":"url(#sdA)"},g);
+ // earth
+ el("circle",{cx:ex,cy:ey,r:re,fill:"#1E5AA8",stroke:"#8FC0FF"},g);
+ const sa=Math.atan2(-(cy-ey),cx-ex);// math angle (y up) towards the Sun
+ // night half
+ const sx=Math.cos(sa),sy=Math.sin(sa);el("path",{d:`M${ex-re*sy},${ey-re*sx} A${re},${re} 0 0 0 ${ex+re*sy},${ey+re*sx} Z`,fill:"rgba(0,0,20,.55)"},g);
+ // direction lines from earth: to sun (yellow dashed) and to star (white dashed)
+ el("line",{x1:ex,y1:ey,x2:ex+70*Math.cos(Math.PI),y2:ey,stroke:"rgba(255,255,255,.7)","stroke-width":1.2,"stroke-dasharray":"4 3"},g);
+ el("line",{x1:ex,y1:ey,x2:ex+70*Math.cos(sa),y2:ey-70*Math.sin(sa),stroke:"rgba(255,212,90,.8)","stroke-width":1.2,"stroke-dasharray":"4 3"},g);
+ // gap wedge between star direction (pi) and sun direction
+ let gap=((sa-Math.PI)/D+540)%360-180;// degrees, sun relative to star direction
+ if(Math.abs(gap)>0.3){const r2=52,a0=Math.PI,a1=sa;el("path",{d:`M${ex},${ey} L${ex+r2*Math.cos(a0)},${ey-r2*Math.sin(a0)} A${r2},${r2} 0 0 ${gap>0?0:1} ${ex+r2*Math.cos(a1)},${ey-r2*Math.sin(a1)} Z`,fill:"rgba(124,255,154,.25)",stroke:"#7CFF9A","stroke-width":1},g)}
+ // Pune arrow
+ el("line",{x1:ex,y1:ey,x2:ex+(re+26)*Math.cos(phi),y2:ey-(re+26)*Math.sin(phi),stroke:"#FFD45A","stroke-width":3,"marker-end":"url(#sdB)"},g);
+ el("circle",{cx:ex+re*Math.cos(phi),cy:ey-re*Math.sin(phi),r:4,fill:"#FFD45A",stroke:"#000"},g);
+ el("circle",{cx:ex,cy:ey,r:3,fill:"#fff"},g);
+ tx(g,ex+(ex>cx?re+10:-re-10),ey+re+18,"Earth",{fill:"#BFE0FF","font-size":13,"text-anchor":ex>cx?"start":"end"});
+ tx(g,600,26,"Earth goes round the Sun ↺",{fill:"#9FB0E8","font-size":12,"text-anchor":"end"});tx(g,600,44,"and spins ↺ (same way)",{fill:"#9FB0E8","font-size":12,"text-anchor":"end"});
+ // readout
+ const turnsStar=t/Psid,turnsSun=t;const ang=a=>((a%360)+360)%360;
+ const pStar=((phi-Math.PI)/D),offStar=((pStar%360)+540)%360-180,offSun=((phi-sa)/D%360+540)%360-180;
+ const near=x=>Math.abs(x)<(Y<20?1.5:0.25);
+ const facing=near(offStar)&&near(offSun)?"both the star and the Sun":near(offStar)?"the star (but not the Sun)":near(offSun)?"the Sun: noon in Pune":"neither";
+ const hoursSol=t*24,hh=Math.floor(hoursSol),mm=Math.round((hoursSol-hh)*60);
+ $("sdDay").textContent=`after ${fmt(t,Y<20?2:3)} Sun days`;
+ $("sdKv").innerHTML=`<dt>Time passed</dt><dd>${hh} h ${String(mm).padStart(2,"0")} min (in this picture's world)</dd><dt>Turns against the stars</dt><dd>${fmt(turnsStar,Y<20?2:3)}</dd><dt>Turns against the Sun</dt><dd>${fmt(turnsSun,Y<20?2:3)}</dd><dt>Pune's arrow points at</dt><dd>${facing}</dd><dt>Green wedge</dt><dd>the extra ${fmt(Math.abs(gap),Y<20?0:1)}° Earth must turn to face the Sun again</dd><dt>Star day here</dt><dd>${Y<20?`${fmt(24*Psid,2)} h (because the year is only ${Y} days)`:"23 h 56 min 4 s"}</dd>`}
+let sdLast=0;function sdLoop(t){if(SD.play){const dt=Math.min(.1,(t-(sdLast||t))/1000);SD.t+=dt*(SD.Y<20?0.35:0.35);sidFig()}sdLast=t;requestAnimationFrame(sdLoop)}requestAnimationFrame(sdLoop);
+$("sdPlay").onclick=()=>{SD.play=!SD.play;$("sdPlay").textContent=SD.play?"⏸ Pause":"▶ Play";sdLast=0};
+$("sdSid").onclick=()=>{SD.play=false;$("sdPlay").textContent="▶ Play";const P=SD.Y/(SD.Y+1);SD.t=(Math.round(SD.t/P*1000)/1000|0)*P+P;sidFig()};
+$("sdSol").onclick=()=>{SD.play=false;$("sdPlay").textContent="▶ Play";SD.t=Math.floor(SD.t+1e-6)+1;sidFig()};
+$("sdReset").onclick=()=>{SD.play=false;$("sdPlay").textContent="▶ Play";SD.t=0;sidFig()};
+document.querySelectorAll("[data-yr]").forEach(b=>b.onclick=()=>{SD.Y=+b.dataset.yr;SD.t=0;document.querySelectorAll("[data-yr]").forEach(x=>x.setAttribute("aria-pressed",x===b));sidFig()});
+/* live sidereal clock */
+function lstNow(d){const jd=d.getTime()/864e5+2440587.5,D0=jd-2451545.0;let g=(18.697374558+24.06570982441908*D0)%24;if(g<0)g+=24;return((g+73.86/15)%24+24)%24}
+const hms=h=>{const s=Math.floor(h*3600)%86400;return[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,"0")).join(":")};
+function clocks(){const n=new Date(),i=new Date(n.getTime()+19800e3),ih=i.getUTCHours()+i.getUTCMinutes()/60+i.getUTCSeconds()/3600,l=lstNow(n);$("clIST").textContent=hms(ih);$("clLST").textContent=hms(l);
+ const near=STARS.concat([["Orion's belt · मृग",5.6,-1.2,0],["Antares · वृश्चिक",16.49,-26.43,1],["Cassiopeia · शर्मिष्ठा",0.95,60.7,2]]).filter(s=>!s[0].startsWith("Dhruva")&&s[2]>-71&&Math.abs(((s[1]-l)%24+36)%24-12)<1).map(s=>s[0]);
+ $("clSay").innerHTML=`Right ascension <b>${hms(l).slice(0,5)}</b> is on Pune's meridian now.${near.length?` Near it: ${near.join(", ")}, at their highest right now (day or night).`:" None of the bright stars in this page's list is on the meridian right now."}`}
+clocks();setInterval(clocks,1000);
+
 /* ================= start ================= */
-setPlace(0);dhFig();(function(){const now=new Date(),y0=Date.UTC(now.getUTCFullYear(),0,1);$("sDay").value=Math.min(364,Math.floor((now-y0)/864e5));flatFig()})();drawSphere();
+setPlace(0);dhFig();sidFig();(function(){const now=new Date(),y0=Date.UTC(now.getUTCFullYear(),0,1);$("sDay").value=Math.min(364,Math.floor((now-y0)/864e5));flatFig()})();drawSphere();
 let rs=null;addEventListener("resize",()=>{clearTimeout(rs);rs=setTimeout(()=>{drawGlobe();drawSphere()},150)});
 })();
 
