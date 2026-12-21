@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>स्टारशिप · Starship flights</title>
+<meta name="description" content="Starship explained simply: its two parts, size, how a test flight works, every flight from 2023 to 2026 with how high it went, how many times it went round Earth and where each part ended up, amazing facts and the road to the Moon and Mars.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
+
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ftab{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:var(--card,#fff);font-weight:800;font-size:16px;cursor:pointer;color:inherit}
+.ftab[aria-selected=true]{background:var(--c);color:#fff}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card,#fff)}
+.fhead{border-left:6px solid;padding-left:10px;margin-bottom:10px}.fnum{font-size:22px}
+.badge{display:inline-block;color:#fff;border-radius:12px;padding:1px 10px;font-size:13px;font-weight:700;vertical-align:middle}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.fbox{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;line-height:1.35}.fi{font-size:26px;display:block}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.road{list-style:none;padding:0;margin:10px 0;border-left:4px solid var(--line)}
+.road li{position:relative;padding:8px 12px 8px 18px;margin:0 0 8px 0}
+.road li::before{content:"";position:absolute;left:-10px;top:14px;width:14px;height:14px;border-radius:50%;background:#2E9E5B}
+.road li.r-next::before{background:#D9A21B}.road li.r-far::before{background:#7B6CD9}
+.road .rw{display:block;font-weight:700}
+.bigsteps li{margin-bottom:8px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card,#fff);border-top:6px solid var(--c)}
+.mcard h3{margin:0 0 4px}.mcard .when{font-weight:700;color:var(--c)}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.crew div{border:1px solid var(--line);border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html" aria-current="page">स्टारशिप · Starship flights</a><a href="artemis.html">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>स्टारशिप <small>Starship: the biggest rocket ever built, flight by flight</small></h1>
+<p class="lead">Starship is a giant rocket made by the company SpaceX in Texas, USA. It is the tallest and most powerful rocket ever flown. The big idea: a rocket that comes back and flies again and again, like an aeroplane, instead of being thrown away after one trip. One day it is meant to carry astronauts to the Moon and people to Mars.</p>
+<ul class="toc">
+<li><a href="#parts">Two parts</a></li><li><a href="#size">How big?</a></li><li><a href="#how">How a flight works</a></li><li><a href="#words">Rocket words</a></li><li><a href="#flights">Every flight</a></li><li><a href="#heights">How high</a></li><li><a href="#facts">Amazing facts</a></li><li><a href="#roadmap">What's next</a></li><li><a href="#photos">Photos</a></li>
+</ul>
+
+<h2 class="sec" id="parts">दोन भाग <span>Two parts that work as a team</span></h2>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="stackFig" viewBox="0 0 520 640" role="img" aria-label="Diagram of Starship's two stages with labels"></svg></div>
+<p class="figcap">Starship Version 3 (2026). The two parts are stacked one on top of the other at launch.</p></div>
+<div>
+<div class="card" style="margin-top:0"><h3>1. Super Heavy, the booster <small>खालचा भाग</small></h3>
+<p>The bottom part. It has <b>33 Raptor engines</b> and lifts everything off the ground. After about two and a half minutes it lets go, turns round and flies back home. It never goes all the way to space.</p></div>
+<div class="card"><h3>2. Ship, the spacecraft <small>वरचा भाग</small></h3>
+<p>The top part, also called Starship. It has <b>6 Raptor engines</b>: 3 for flying in air and 3 with big bell-shaped nozzles for flying in space. It carries satellites today, and one day people. It has a <b>heat shield</b> of black tiles to survive the fiery trip back through the air, and <b>four flaps</b> to steer, like a skydiver using arms and legs.</p></div>
+<div class="card"><h3>What does it burn?</h3>
+<p>Liquid <b>methane</b> (the gas in some kitchen stoves) and liquid <b>oxygen</b>, both so cold they are liquids: oxygen at about −183 °C. Fully loaded, Starship weighs about <b>5,000 tonnes</b>, as much as 1,000 elephants. Almost all of that weight is fuel.</p></div>
+</div>
+</div>
+<div class="tbl"><table>
+<tr><th></th><th>Version 1 (2023–24)</th><th>Version 2 (2025)</th><th>Version 3 (2026)</th></tr>
+<tr><td>Total height</td><td>121 m</td><td>123 m</td><td><b>124 m</b></td></tr>
+<tr><td>Booster height</td><td>71 m</td><td>71 m</td><td>72 m</td></tr>
+<tr><td>Ship height</td><td>50 m</td><td>52 m</td><td>about 52 m</td></tr>
+<tr><td>Width</td><td colspan="3">9 m: about five small cars parked side by side would fit across it</td></tr>
+<tr><td>Engines</td><td colspan="3">33 on the booster + 6 on the ship = 39 Raptor engines</td></tr>
+<tr><td>Can carry to orbit (when reused)</td><td>about 15 t</td><td>about 35 t</td><td>about 100 t, as heavy as 100 small cars</td></tr>
+</table></div>
+
+<h2 class="sec" id="size">किती मोठे? <span>How big is it? Compared with things you know</span></h2>
+<div class="fig" style="background:#0A1030"><svg id="sizeFig" viewBox="0 0 960 430" role="img" aria-label="Height comparison of Starship with other rockets and buildings"></svg></div>
+<p class="figcap">All drawn to the same scale. Starship is taller than Qutub Minar and NASA's Moon rocket, but India's Statue of Unity is still taller.</p>
+
+<h2 class="sec" id="how">उड्डाण कसे होते <span>How a test flight works, step by step</span></h2>
+<div class="fig" style="background:#0A1030"><svg id="pathFig" viewBox="0 0 960 420" role="img" aria-label="Path of a Starship test flight from Texas to the Indian Ocean"></svg></div>
+<div class="ctl" role="group" aria-label="Kind of flight"><span class="ctl-l">Show:</span><button class="btn sm" data-path="sub" aria-pressed="true">Most test flights (part way round)</button><button class="btn sm" data-path="orb" aria-pressed="false">Flights 14 and 15 (all the way round)</button></div>
+<ol class="steps bigsteps" id="stepList"></ol>
+
+<h2 class="sec" id="words">रॉकेटचे शब्द <span>Rocket words to know</span></h2>
+<div class="grid">
+<div class="card"><h3>Space</h3><p>Space is said to start about <b>100 km</b> up. Planes fly at about 10 km. Starship test flights usually reached about 150 to 230 km.</p></div>
+<div class="card"><h3>Suborbital and orbital</h3><p>Throw a ball and it falls back. Throw it faster and it lands further away. Go fast enough, about <b>27,000 km/h</b>, and you keep falling <i>around</i> Earth without ever hitting it: that is an <b>orbit</b>. Most Starship tests were <b>suborbital</b>: they went to space but came down part way round.</p></div>
+<div class="card"><h3>Hot staging</h3><p>The ship lights its engines <i>while still attached</i> to the booster, then pushes away. It saves fuel. There is a vented ring between the two parts for the flames to escape.</p></div>
+<div class="card"><h3>Boostback</h3><p>After letting go, the booster flips round and fires some engines to stop flying away from home and head back towards Texas.</p></div>
+<div class="card"><h3>Mechazilla and the chopsticks</h3><p>The launch tower has two huge metal arms nicknamed the <b>chopsticks</b>. Instead of landing on legs, the booster (and now the ship) hovers next to the tower and the arms catch it. No legs means a lighter rocket.</p></div>
+<div class="card"><h3>Belly flop and flip</h3><p>The ship falls back through the air lying flat on its belly, like a skydiver, using its flaps to steer. Just before landing it swings upright and fires its engines to slow down.</p></div>
+<div class="card"><h3>Splashdown</h3><p>Landing gently on the sea. SpaceX practises the landing over the ocean first, where it is safe, before trying it at the tower.</p></div>
+<div class="card"><h3>RUD</h3><p>Engineers' joke for an explosion: a "Rapid Unscheduled Disassembly". Test rockets are expected to fail sometimes; each failure teaches something.</p></div>
+</div>
+
+<h2 class="sec" id="flights">प्रत्येक उड्डाण <span>Every flight so far (15 flights, April 2023 to November 2026)</span></h2>
+<p class="sub">Pick a flight. Green: everything important worked. Yellow: some big goals worked, something important failed. Red: the rocket was lost early.</p>
+<div class="ftabs" id="fTabs" role="tablist" aria-label="Choose a flight"></div>
+<div class="fcard" id="fCard" aria-live="polite"></div>
+<details class="card" style="margin-top:14px" open><summary><b>All flights in one table</b></summary>
+<div class="tbl"><table id="fTable"><tr><th>#</th><th>Date</th><th>Version</th><th>How high</th><th>Laps of Earth</th><th>Booster ended</th><th>Ship ended</th><th>Big first</th></tr></table></div></details>
+
+<h2 class="sec" id="heights">किती उंच गेले <span>How high did each flight go?</span></h2>
+<div class="fig" style="background:#0A1030"><svg id="altFig" viewBox="0 0 960 420" role="img" aria-label="Bar chart of the highest point of each Starship flight"></svg></div>
+<p class="figcap">The highest point of each flight. Space starts at about 100 km; the International Space Station flies at about 400 km. Flights 14 and 15 stayed up at their height, going round and round. * Approximate.</p>
+
+<h2 class="sec" id="facts">भारी गोष्टी <span>Amazing facts</span></h2>
+<div class="grid">
+<div class="card"><h3>Twice as strong as the Moon rockets</h3><p>At liftoff the booster pushes with a force of about <b>8,000 tonnes</b>, about twice as much as Apollo's Saturn V or NASA's new SLS Moon rocket.</p></div>
+<div class="card"><h3>Made of steel</h3><p>Most rockets use light metals like aluminium. Starship is made of <b>stainless steel</b>, like kitchen spoons, which stays strong when very cold and very hot, and is cheap.</p></div>
+<div class="card"><h3>A pet banana</h3><p>On Flight 6 the only cargo was a <b>toy banana</b>, a joke on "banana for scale". It floated when the ship was in space, showing there was no gravity pull felt inside.</p></div>
+<div class="card"><h3>Seen from the Space Station</h3><p>An astronaut on the International Space Station photographed the Flight 6 launch from space as a bright streak over the Gulf of Mexico. See the photos below.</p></div>
+<div class="card"><h3>The tower caught a 71 m rocket</h3><p>On Flight 5, in October 2024, the 71 m booster came back from the edge of space and was caught by the tower's arms just minutes after launch. Nobody had ever done that before.</p></div>
+<div class="card"><h3>22 hours in space</h3><p>On Flight 15 the ship went round Earth 14 times in about 22½ hours, then flew back to Texas and was caught by the tower, the first time an upper stage from orbit was ever caught.</p></div>
+<div class="card"><h3>Thousands of tiles</h3><p>The ship's heat shield is made of thousands of black six-sided tiles, each a bit bigger than your hand. Coming back from space, the air around it glows hotter than 1,400 °C.</p></div>
+<div class="card"><h3>Starlink</h3><p>From Flight 13 Starship began carrying real <b>Starlink</b> internet satellites. On Flight 14 it put 26 of them into orbit, the first flight that earned money.</p></div>
+</div>
+
+<h2 class="sec" id="roadmap">पुढे काय <span>The road ahead: what is done and what comes next</span></h2>
+<p class="sub">Plans in space often take longer than hoped. The dates in the "next" part are targets, not promises.</p>
+<ol class="road" id="road"></ol>
+<div class="two">
+<div class="card"><h3>Why refuelling in space matters</h3><p>To land on the Moon, the ship must leave Earth orbit with full tanks, but it uses up most of its fuel just getting to orbit. So SpaceX plans to launch <b>tanker Starships</b> that meet it in orbit and pour fuel into it, like a petrol tanker meeting a car. It will take many tanker flights for one Moon landing. This has not been tried between two ships yet.</p></div>
+<div class="card"><h3>Starship and the Moon</h3><p>NASA has chosen a special Moon version of Starship, called <b>Starship HLS</b> (Human Landing System), as one of two landers for its <a href="artemis.html">Artemis</a> missions. It has no heat shield or flaps, because it never comes back to Earth, and astronauts ride a lift down to the surface. See the Artemis page for the plan.</p></div>
+</div>
+
+<h2 class="sec" id="photos">छायाचित्रे <span>Photos</span></h2>
+<div class="grid photos" id="photoGrid"></div>
+<p class="notes">Flight details from SpaceX flight summaries and news reports (Wikipedia flight pages, Spaceflight Now, Space.com, CBS News, NPR, Scientific American), checked December 2026. Heights are the highest point reached by the ship; a few are approximate. Plans and dates in "What's next" are the latest public targets and may change.</p>
+<ul class="credits" id="credits"></ul>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,a)=>{const t=el("text",Object.assign({x,y,"font-size":13,fill:"#EEF0FA","font-family":"Mukta,system-ui,sans-serif"},a||{}),p);t.textContent=s;return t};
+
+/* ---------- stack diagram ---------- */
+(function(){const g=$("stackFig");const k=4.5,cx=170,W=9*k,top=40,shipH=52.1*k,boH=72.3*k,y1=top+shipH,y2=y1+boH;
+ el("rect",{width:520,height:640,fill:"#0A1030"},g);
+ const steel="#C9CED8",dark="#2B2F3A";
+ // ship body
+ el("path",{d:`M${cx-W/2},${y1} L${cx-W/2},${top+60} Q${cx-W/2},${top} ${cx},${top-2} Q${cx+W/2},${top} ${cx+W/2},${top+60} L${cx+W/2},${y1} Z`,fill:steel},g);
+ // heat shield half (left side darker)
+ el("path",{d:`M${cx-W/2},${y1} L${cx-W/2},${top+60} Q${cx-W/2},${top} ${cx},${top-2} L${cx},${y1} Z`,fill:dark,opacity:.9},g);
+ // flaps
+ el("path",{d:`M${cx-W/2},${top+22} l-14,8 l0,28 l14,6 z`,fill:"#3A3F4E"},g);el("path",{d:`M${cx+W/2},${top+22} l14,8 l0,28 l-14,6 z`,fill:"#8C93A8"},g);
+ el("path",{d:`M${cx-W/2},${y1-58} l-18,10 l0,40 l18,4 z`,fill:"#3A3F4E"},g);el("path",{d:`M${cx+W/2},${y1-58} l18,10 l0,40 l-18,4 z`,fill:"#8C93A8"},g);
+ // payload door
+ el("rect",{x:cx+2,y:top+90,width:W/2-4,height:30,fill:"#7A8296"},g);
+ // tanks hint
+ el("line",{x1:cx-W/2,y1:top+150,x2:cx+W/2,y2:top+150,stroke:"#6A7186","stroke-dasharray":"3 3"},g);
+ // engines ship
+ [-12,0,12].forEach(d=>el("path",{d:`M${cx+d-4},${y1} l-3,8 h14 l-3,-8 z`,fill:"#555"},g));
+ // hot staging ring
+ el("rect",{x:cx-W/2,y:y1,width:W,height:10,fill:"#4A5060"},g);for(let i=0;i<6;i++)el("rect",{x:cx-W/2+3+i*6.5,y:y1+2,width:3.5,height:6,fill:"#0A1030"},g);
+ // booster
+ el("rect",{x:cx-W/2,y:y1+10,width:W,height:boH-10,fill:steel},g);
+ el("rect",{x:cx-W/2-9,y:y1+16,width:9,height:14,fill:"#8C93A8"},g);el("rect",{x:cx+W/2,y:y1+16,width:9,height:14,fill:"#8C93A8"},g);
+ el("line",{x1:cx-W/2,y1:y1+boH*0.42,x2:cx+W/2,y2:y1+boH*0.42,stroke:"#6A7186","stroke-dasharray":"3 3"},g);
+ for(let i=0;i<7;i++)el("path",{d:`M${cx-W/2+2+i*5.6},${y2} l-1,7 h5 l-1,-7 z`,fill:"#555"},g);
+ // flame
+ el("path",{d:`M${cx-W/2+2},${y2+7} Q${cx},${y2+60} ${cx+W/2-2},${y2+7} Z`,fill:"#FFB34A",opacity:.85},g);
+ // labels
+ const lab=(y,x0,t1,t2,side)=>{const lx=side<0?60:300;el("line",{x1:x0,y1:y,x2:side<0?lx+108:lx-6,y2:y,stroke:"#8FA0D8","stroke-width":1},g);tx(g,lx,y-2,t1,{fill:"#FFE7A8","font-size":14,"font-weight":600});if(t2)tx(g,lx,y+14,t2,{fill:"#A6AECB","font-size":12})};
+ lab(top+40,cx+W/2+14,"Front flaps","steer during the fall",1);
+ lab(top+105,cx+W/2,"Payload door","satellites come out here",1);
+ lab(top+165,cx+W/2,"Fuel tanks","liquid oxygen and methane",1);
+ lab(y1-22,cx+W/2+18,"Back flaps",null,1);
+ lab(y1+4,cx+W/2,"Ship engines: 6","3 for air, 3 for space",1);
+ lab(top+130,cx-W/2,"Heat shield",null,-1);
+ lab(y1+4,cx-W/2,"Hot-staging ring",null,-1);
+ lab(y1+27,cx-W/2-9,"Grid fins",null,-1);
+ lab(y1+boH*0.5,cx+W/2,"Booster fuel tanks","about 3,650 tonnes of fuel",1);
+ lab(y2+4,cx+W/2,"33 Raptor engines",null,1);
+ // dimension arrows
+ const dim=(x,ya,yb,t)=>{el("line",{x1:x,y1:ya,x2:x,y2:yb,stroke:"#7CFF9A","stroke-width":1.4},g);el("line",{x1:x-5,y1:ya,x2:x+5,y2:ya,stroke:"#7CFF9A"},g);el("line",{x1:x-5,y1:yb,x2:x+5,y2:yb,stroke:"#7CFF9A"},g);const t2=tx(g,x-8,(ya+yb)/2,t,{fill:"#7CFF9A","font-size":13,"text-anchor":"middle",transform:`rotate(-90 ${x-8} ${(ya+yb)/2})`})};
+ dim(32,top-2,y1,"Ship ≈ 52 m");dim(32,y1,y2+7,"Booster ≈ 72 m");dim(486,top-2,y2+7,"Whole rocket ≈ 124 m");
+ el("line",{x1:cx-W/2,y1:y2+66,x2:cx+W/2,y2:y2+66,stroke:"#7CFF9A"},g);tx(g,cx,y2+80,"9 m wide",{fill:"#7CFF9A","font-size":12,"text-anchor":"middle"});
+ tx(g,cx-W/2-6,top+8,"Ship",{fill:"#FFFFFF","font-size":15,"font-weight":700,"text-anchor":"end"});tx(g,cx-W/2-14,y1+boH*0.3,"Super Heavy",{fill:"#FFFFFF","font-size":15,"font-weight":700,"text-anchor":"end"});tx(g,cx-W/2-14,y1+boH*0.3+16,"booster",{fill:"#FFFFFF","font-size":13,"text-anchor":"end"});
+})();
+
+/* ---------- size comparison ---------- */
+(function(){const g=$("sizeFig");el("rect",{width:960,height:430,fill:"#0A1030"},g);const base=395,k=1.95;
+ el("rect",{x:0,y:base,width:960,height:35,fill:"#2E4A2E"},g);
+ const items=[["Person","1.7 m",1.7,"person"],["LVM3 (India's Moon rocket)","43.5 m",43.5,"rocket"],["Qutub Minar","72.5 m",72.5,"minar"],["SLS (NASA)","98 m",98.1,"sls"],["Saturn V (Apollo)","111 m",110.6,"rocket"],["Starship V3","124 m",124.4,"starship"],["Statue of Unity","182 m",182,"statue"]];
+ const xs=[60,170,290,420,540,680,850];
+ items.forEach(([n,h,m,kind],i)=>{const x=xs[i],H=m*k,y=base-H;const gg=el("g",{},g);
+  if(kind==="person"){el("circle",{cx:x,cy:base-3.6,r:.6,fill:"#FFD45A"},gg);el("rect",{x:x-0.5,y:base-3,width:1,height:3,fill:"#FFD45A"},gg);el("line",{x1:x,y1:base-5,x2:x,y2:base-30,stroke:"#FFD45A","stroke-dasharray":"2 2"},gg)}
+  else if(kind==="minar"){el("path",{d:`M${x-9},${base} L${x-4},${y} L${x+4},${y} L${x+9},${base} Z`,fill:"#C4774A"},gg);for(let j=1;j<5;j++)el("line",{x1:x-9+j,y1:base-H*j/5,x2:x+9-j,y2:base-H*j/5,stroke:"#8A4A2A"},gg)}
+  else if(kind==="statue"){el("path",{d:`M${x-12},${base} L${x-9},${y+40} L${x-6},${y+18} L${x},${y} L${x+6},${y+18} L${x+9},${y+40} L${x+12},${base} Z`,fill:"#9A7A55"},gg);el("circle",{cx:x,cy:y+8,r:6,fill:"#9A7A55"},gg)}
+  else if(kind==="sls"){el("rect",{x:x-4.2,y:y+14,width:8.4,height:H-14,fill:"#E8892E"},gg);el("rect",{x:x-9,y:y+40,width:3.6,height:H-40,fill:"#F2F2F2"},gg);el("rect",{x:x+5.4,y:y+40,width:3.6,height:H-40,fill:"#F2F2F2"},gg);el("path",{d:`M${x-3},${y+14} L${x},${y} L${x+3},${y+14} Z`,fill:"#F2F2F2"},gg)}
+  else if(kind==="starship"){const w=9*k;el("rect",{x:x-w/2,y:y+12,width:w,height:H-12,fill:"#C9CED8"},gg);el("path",{d:`M${x-w/2},${y+14} Q${x},${y-6} ${x+w/2},${y+14} Z`,fill:"#C9CED8"},gg);el("line",{x1:x-w/2,y1:base-72.3*k,x2:x+w/2,y2:base-72.3*k,stroke:"#4A5060","stroke-width":2},gg)}
+  else{const w=m>100?10*k:4*k;el("rect",{x:x-w/2,y:y+10,width:w,height:H-10,fill:"#F2F2F2"},gg);el("path",{d:`M${x-w/2},${y+10} L${x},${y} L${x+w/2},${y+10} Z`,fill:"#F2F2F2"},gg)}
+  tx(g,x,Math.min(base-30,y)-22,n,{fill:"#FFE7A8","font-size":13,"font-weight":600,"text-anchor":"middle"});tx(g,x,Math.min(base-30,y)-7,h,{fill:"#A6AECB","font-size":12,"text-anchor":"middle"})});
+})();
+
+/* ---------- flight path ---------- */
+const STEPS={sub:[["Liftoff","T+0","All 33 booster engines light. The rocket climbs off the pad at Starbase, Texas, and heads east over the Gulf of Mexico."],["Max Q","about 1 min","The moment when the air pushes hardest on the rocket. It is going faster than sound."],["Hot staging","about 2½ min, 65 km up","The booster turns off most engines; the ship lights its 6 engines and pushes away."],["Booster comes home","about 7 min","The booster flips, fires engines to head back, falls, and lights its engines again to land: either a splashdown in the Gulf, or a catch by the tower's arms."],["Ship reaches space","about 8½ min","The ship turns its engines off. It is now in space, coasting at almost 27,000 km/h."],["Jobs in space","15–40 min","Open the payload door, push out satellites, test relighting an engine."],["Re-entry","about 45 min","The ship falls back into the air belly-first. The air in front of it glows like fire; the heat shield protects it."],["Flip and splash","about 1 hour","Near the sea, the ship swings upright, fires its engines, and splashes down in the Indian Ocean, near Australia."]],
+ orb:[["Liftoff and staging","first 3 min","Same as other flights: booster lifts, hot staging, booster flies back."],["Into orbit","about 25 min","The ship goes a little faster than before, enough to stay up and circle Earth, at about 270 km height."],["Satellites out","first hour","Flights 14 and 15 each put 26 real Starlink internet satellites into orbit."],["Round and round","3 hours to 22 hours","Flight 14 went round about twice; Flight 15 went round 14 times."],["Deorbit burn","before coming home","One engine fires against the direction of travel to slow down, so the ship drops back into the air."],["Home","end","Flight 14 splashed down in the Pacific north of Hawaii. Flight 15 flew all the way back to Texas and was caught by the tower."]]};
+function pathFig(kind){const g=$("pathFig");g.innerHTML="";el("rect",{width:960,height:420,fill:"#060A1E"},g);
+ // Earth curve
+ const R=1500,cx=480,cy=R+330;el("circle",{cx,cy,r:R,fill:"#1E5AA8"},g);el("circle",{cx,cy,r:R+40,fill:"none",stroke:"rgba(120,180,255,.25)","stroke-width":40},g);
+ const P=(a,h)=>[cx+(R+h)*Math.sin(a),cy-(R+h)*Math.cos(a)];
+ const aT=-0.27,aI=0.27;// Texas, Indian Ocean
+ const pt=(a,h)=>P(a,h).map(v=>v.toFixed(1)).join(",");
+ const lab=(q,t,col,anc,dy)=>tx(g,q[0],q[1]+(dy||0),t,{fill:col||"#EEF0FA","font-size":13,"text-anchor":anc||"middle","font-weight":600});
+ const T=P(aT,0);el("rect",{x:T[0]-5,y:T[1]-16,width:4,height:16,fill:"#C9CED8",transform:`rotate(${aT*57.3} ${T[0]} ${T[1]})`},g);lab([T[0],T[1]+22],"Starbase, Texas","#FFE7A8");
+ // space line 100 km scaled (h scale 0.9 px per km)
+ const hs=0.9;let d="";for(let a=-0.33;a<=0.33;a+=0.01)d+=(d?"L":"M")+pt(a,100*hs);el("path",{d,fill:"none",stroke:"rgba(255,255,255,.35)","stroke-dasharray":"4 5"},g);lab(P(-0.2,100*hs+6),"space starts ≈100 km","#A6AECB","middle");
+ // booster path
+ let b="";for(let t=0;t<=1;t+=0.05){const a=aT+0.05*t,h=(65*Math.sin(t*Math.PI/2))*hs;b+=(b?"L":"M")+pt(a,h)}
+ for(let t=0;t<=1;t+=0.05){const a=aT+0.05-0.048*t,h=65*(1-t*t)*hs+0;b+="L"+pt(a,h)}
+ el("path",{d:b,fill:"none",stroke:"#FFB34A","stroke-width":2.5},g);lab(P(aT+0.035,75*hs),"booster turns back","#FFB34A");
+ lab(P(aT+0.06,10),"Gulf of Mexico","#BFE0FF","start",28);
+ if(kind==="sub"){let s="";for(let t=0;t<=1;t+=0.01){const a=aT+0.05+(aI-aT-0.05)*t,h=(65+150*Math.sin(Math.min(1,t*1.15)*Math.PI))*hs*(t<0.87?1:Math.max(0,(1-t)/0.13));s+=(s?"L":"M")+pt(a,Math.max(0,h))}
+  el("path",{d:s,fill:"none",stroke:"#7FE0FF","stroke-width":2.5},g);lab(P(0,215*hs+12),"ship coasts through space, ≈200 km up","#7FE0FF");
+  const I=P(aI,0);el("circle",{cx:I[0],cy:I[1],r:6,fill:"#7FE0FF"},g);lab([I[0],I[1]+22],"splashdown: Indian Ocean","#7FE0FF");
+  lab(P(0.0,30),"(about half way round Earth, in about 1 hour)","#A6AECB")}
+ else{const oc=[cx,cy],R2=R+270*hs;el("circle",{cx,cy,r:R2,fill:"none",stroke:"#7FE0FF","stroke-width":2.5,"stroke-dasharray":"8 5"},g);
+  let s="";for(let t=0;t<=1;t+=0.02){const a=aT+0.05+0.15*t,h=(65+205*Math.sin(t*Math.PI/2))*hs;s+=(s?"L":"M")+pt(a,h)}el("path",{d:s,fill:"none",stroke:"#7FE0FF","stroke-width":2.5},g);
+  lab(P(0.05,270*hs+14),"orbit ≈270 km up: round and round Earth, once every 90 minutes","#7FE0FF");
+  lab(P(0.0,30),"Flight 15 came all the way back to Starbase and was caught","#A6AECB")}
+ const L=$("stepList");L.innerHTML=STEPS[kind].map(([t,w,d])=>`<li><b>${t}</b> <span class="muted">(${w})</span><br>${d}</li>`).join("")}
+document.querySelectorAll("[data-path]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-path]").forEach(x=>x.setAttribute("aria-pressed",x===b));pathFig(b.dataset.path)});
+pathFig("sub");
+
+/* ---------- flights ---------- */
+// [n, date, version, booster, ship, apogee km, approx?, laps, boosterEnd, bIcon, shipEnd, sIcon, result g/y/r, new, wrong]
+const F=[
+[1,"20 Apr 2023","V1","B7","S24",39,0,"0","Never separated: the whole rocket spun and was blown up on purpose about 4 minutes in","💥","Same: lost with the booster","💥","r","The very first launch of the full rocket. It cleared the tower.","Several engines failed, the stages did not separate, and the launch pad was badly damaged."],
+[2,"18 Nov 2023","V1","B9","S25",149,0,"0","Exploded over the Gulf soon after separating","💥","Lost about 8 minutes in, high above the sea","💥","r","Hot staging worked for the first time. The ship reached space.","The booster broke apart on its way back; the ship was lost near the end of its engine burn."],
+[3,"14 Mar 2024","V1","B10","S28",234,0,"0, about half way round","Lost just above the Gulf (about 460 m up)","💥","Lost during re-entry over the Indian Ocean","💥","y","Reached orbital speed. Opened the payload door in space and moved fuel inside the ship.","The ship rolled out of control in space and broke up coming back; the booster's landing engines failed."],
+[4,"6 Jun 2024","V1","B11","S29",213,0,"0, about half way round","Soft splashdown in the Gulf","🌊","Controlled splashdown in the Indian Ocean","🌊","g","Both parts came back to Earth under control for the first time.","A flap was half burnt through on the way down, but it still steered."],
+[5,"13 Oct 2024","V1","B12","S30",213,0,"0, about half way round","CAUGHT by the tower's chopsticks!","🦾","Splashed down right on target in the Indian Ocean","🌊","g","The first ever catch of a booster by its launch tower.","Nothing big."],
+[6,"19 Nov 2024","V1","B13","S31",190,0,"0, about half way round","Catch called off for safety: splashdown in the Gulf","🌊","Daytime splashdown in the Indian Ocean","🌊","g","First engine relight in space. First cargo: a toy banana. Seen from the Space Station.","A tower sensor was damaged at launch, so the booster was sent to the sea instead of the tower."],
+[7,"16 Jan 2025","V2","B14","S33",146,0,"0","CAUGHT by the tower","🦾","Lost about 8½ minutes in; pieces fell near the Caribbean islands","💥","y","First Version 2 ship. The second booster catch.","A fire started at the back of the ship and it was lost before reaching its path."],
+[8,"6 Mar 2025","V2","B15","S34",146,0,"0","CAUGHT by the tower","🦾","Lost about 9½ minutes in; pieces seen from Florida and the Bahamas","💥","y","The third booster catch.","The ship lost several engines and control near the end of its burn."],
+[9,"27 May 2025","V2","B14 (2nd flight)","S35",189,0,"0","Broke up during a landing test over the Gulf","💥","Reached space, then lost control and broke up coming back over the Indian Ocean","💥","y","First time a booster flew a second time.","A fuel leak made the ship spin; the payload door did not open."],
+[10,"26 Aug 2025","V2","B16","S37",192,0,"0, about half way round","Planned test splashdown in the Gulf","🌊","Landed within a few metres of its target in the Indian Ocean","🌊","g","Pushed out 8 dummy Starlink satellites. Relit an engine in space.","One booster engine stopped, but the others made up for it."],
+[11,"13 Oct 2025","V2","B15 (2nd flight)","S38",192,0,"0, about half way round","Controlled splashdown in the Gulf","🌊","On-target splashdown in the Indian Ocean","🌊","g","The last Version 2 flight. The ship practised a banking turn like the one needed to fly back to the tower.","Nothing big."],
+[12,"22 May 2026","V3","B19","S39",195,0,"0, about half way round","Lost: too few engines relit and it hit the Gulf hard","💥","Splashed down in the Indian Ocean","🌊","y","First Version 3 rocket, from the new Pad 2. First 2 real Starlink V3 satellites, plus 20 dummies.","The booster lost engines on its way back; the ship lost one of its 6 engines but still made it."],
+[13,"24 Jul 2026","V3","B20","S40",190,1,"0, about half way round","Hit the Gulf hard, but on target (only some landing engines lit)","🌊","The softest splashdown yet: it tipped over and floated, in one piece","🌊","g","20 real Starlink V3 satellites pushed out (on a short path, so they burned up as planned). First relight of the new Raptor 3 engine in space.","The booster could not light all its landing engines."],
+[14,"28 Sep 2026","V3","B21","S41",275,0,"about 2","Controlled splashdown in the Gulf","🌊","Splashdown in the Pacific Ocean, north of Hawaii, after about 3 hours","🌊","g","FIRST TIME IN ORBIT. 26 Starlink satellites put to work: the first flight to earn money.","One ship engine stopped early, so the planned 10-hour flight was cut to about 3 hours."],
+[15,"13–14 Nov 2026","V3","B22","S42",270,1,"14, in about 22½ hours","Catch called off after a low-fuel reading; lost over the Gulf","💥","CAUGHT BY THE TOWER back in Texas, the first ship ever caught","🦾","g","The longest flight. 26 more Starlink satellites. The ship came home from orbit and was caught.","The booster could not finish its trip home, so the hoped-for double catch did not happen."]];
+const COL={g:"#2E9E5B",y:"#D9A21B",r:"#D2453C"},WORD={g:"Success",y:"Partly worked",r:"Lost early"};
+(function(){const t=$("fTabs");F.forEach((f,i)=>{const b=document.createElement("button");b.className="ftab";b.style.setProperty("--c",COL[f[12]]);b.textContent=f[0];b.setAttribute("role","tab");b.setAttribute("aria-label","Flight "+f[0]);b.onclick=()=>showF(i);t.appendChild(b)});
+ const tb=$("fTable");F.forEach(f=>{const tr=document.createElement("tr");tr.innerHTML=`<td><span class="dot" style="background:${COL[f[12]]}"></span>${f[0]}</td><td class="num">${f[1]}</td><td>${f[2]}</td><td class="num">${f[6]?"≈":""}${f[5]} km</td><td>${f[7]}</td><td>${f[9]} ${f[8]}</td><td>${f[11]} ${f[10]}</td><td>${f[13]}</td>`;tb.appendChild(tr)})})();
+function showF(i){const f=F[i];document.querySelectorAll(".ftab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+ const ev=(f[5]/8.85).toFixed(0);
+ $("fCard").innerHTML=`<div class="fhead" style="border-color:${COL[f[12]]}"><div><b class="fnum">Flight ${f[0]}</b> <span class="badge" style="background:${COL[f[12]]}">${WORD[f[12]]}</span><br><span class="muted">${f[1]} · Version ${f[2].slice(1)} · Booster ${f[3]}, Ship ${f[4]}</span></div></div>
+ <div class="fgrid"><div class="fbox"><span class="fi">⬆️</span><b>How high</b><br>${f[6]?"about ":""}${f[5]} km<br><span class="muted">${ev}× Mount Everest</span></div>
+ <div class="fbox"><span class="fi">🌍</span><b>Laps round Earth</b><br>${f[7]}</div>
+ <div class="fbox"><span class="fi">${f[9]}</span><b>Booster</b><br>${f[8]}</div>
+ <div class="fbox"><span class="fi">${f[11]}</span><b>Ship</b><br>${f[10]}</div></div>
+ <p><b>New this time:</b> ${f[13]}</p><p><b>What went wrong:</b> ${f[14]}</p>`}
+showF(F.length-1);
+
+/* ---------- altitude chart ---------- */
+(function(){const g=$("altFig");el("rect",{width:960,height:420,fill:"#0A1030"},g);const X0=70,X1=930,Y0=370,K=0.72;
+ const Y=v=>Y0-v*K;[[100,"space starts (≈100 km)","#A6AECB"],[400,"Space Station (≈400 km)","#7CFF9A"]].forEach(([v,t,c])=>{el("line",{x1:X0,y1:Y(v),x2:X1,y2:Y(v),stroke:c,"stroke-dasharray":"5 4",opacity:.7},g);tx(g,X0+4,Y(v)-6,t,{fill:c,"font-size":12})});
+ [0,100,200,300,400].forEach(v=>tx(g,X0-8,Y(v)+4,v+" km",{fill:"#AFC2FF","font-size":11,"text-anchor":"end"}));
+ const bw=(X1-X0)/F.length;F.forEach((f,i)=>{const x=X0+i*bw+bw*0.18,w=bw*0.64,h=f[5]*K;el("rect",{x,y:Y0-h,width:w,height:h,fill:COL[f[12]],rx:3},g);tx(g,x+w/2,Y0-h-6,(f[6]?"≈":"")+f[5]+(f[6]?"*":""),{fill:"#EEF0FA","font-size":11,"text-anchor":"middle"});tx(g,x+w/2,Y0+16,f[0],{fill:"#FFE7A8","font-size":13,"font-weight":700,"text-anchor":"middle"});if(f[0]>=14)tx(g,x+w/2,Y0-h/2,"orbit",{fill:"#fff","font-size":11,"text-anchor":"middle",transform:`rotate(-90 ${x+w/2} ${Y0-h/2})`})});
+ tx(g,(X0+X1)/2+150,Y0+36,"Flight number",{fill:"#A6AECB","font-size":12,"text-anchor":"middle"});
+ el("line",{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:"#fff","stroke-width":1},g);tx(g,X0,Y0+36,"(Mount Everest, 8.8 km, would be too small to see)",{fill:"#A6AECB","font-size":11})})();
+
+/* ---------- roadmap ---------- */
+const ROAD=[["done","2023","Fly the whole rocket (Flight 1) and reach space (Flight 2)"],["done","2024","Reach orbital speed (Flight 3); bring both parts back gently (Flight 4); catch the booster (Flight 5); relight an engine in space (Flight 6)"],["done","2025","Fly a booster a second time (Flight 9); push out dummy satellites (Flight 10)"],["done","2026","New, bigger Version 3 (Flight 12); first real satellites (Flight 13); first orbit (Flight 14); first ship caught by the tower (Flight 15)"],
+["next","Soon","Catch both parts on the same flight, and fly a caught ship again"],["next","2027 (target)","Launch from Florida as well as Texas: a Version 3 booster reached NASA's Kennedy Space Center in December 2026"],["next","2027 (target)","Refuelling in orbit: two Starships meet and one fills the other's tanks"],["next","2027 (target)","Artemis III: a Moon-lander Starship meets NASA's Orion capsule, with astronauts, in Earth orbit to practise docking"],["next","2028 (target)","Artemis IV: if Starship is chosen, carry two astronauts down to the Moon's south pole"],["far","Around 2029 at the earliest","First uncrewed Starships to Mars (they can only leave when Earth and Mars line up, about every 26 months)"]];
+$("road").innerHTML=ROAD.map(([k,w,t])=>`<li class="r-${k}"><span class="rw">${k==="done"?"✅ ":k==="next"?"🔜 ":"🔭 "}${w}</span>${t}</li>`).join("");
+
+/* ---------- photos ---------- */
+const PH=[["Full_Stack_starship_crop_straight.jpg","7/73","The full rocket on its pad","Booster 7 and Ship 24 stacked at Starbase before Flight 1 (2023).","Jenny Hautmann","CC BY-SA 4.0",0],
+["Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg","e/e9","Booster coming home","The Flight 5 booster falling back towards the tower, engines firing (October 2024).","Steve Jurvetson","CC BY 2.0",0],
+["Starship_5_Booster_Landing_on_Mechzilla.jpg","4/42","Caught!","The tower's arms catching the Flight 5 booster, the first catch ever.","Steve Jurvetson and others","CC BY 2.0",0],
+["Starship_IFT-6_ISS.jpg","2/2e","Seen from space","The Flight 6 launch photographed from the International Space Station.","Donald Pettit (NASA)","Public domain",0],
+["Banana_for_Scale_%E2%80%94_SpaceX_Starship_IFT-6_Mementos_%2854259045463%29.jpg","0/0e","The space banana","Toy bananas like the one that flew on Flight 6 as its only cargo.","Steve Jurvetson","CC BY 2.0",0],
+["Starship_internal_structure-int.png","2/26","Inside the ship","Engines, fuel tanks, transfer tube and payload area of the Starship upper stage.","US Federal Aviation Administration","Public domain",1]];
+(function(){const g=$("photoGrid"),c=$("credits");PH.forEach(([f,h,t,cap,by,lic,contain])=>{const url=`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-${f}`,page=`https://commons.wikimedia.org/wiki/File:${f}`;
+ g.insertAdjacentHTML("beforeend",`<figure><div class="ph${contain?" contain":""}"><img src="${url}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></div><figcaption>${cap} <a href="${page}" target="_blank" rel="noopener">${by}, ${lic}</a></figcaption></figure>`);
+ c.insertAdjacentHTML("beforeend",`<li>${t}: ${by}, ${lic}, via <a href="${page}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`)})})();
+})();
+
+</script>
+</body>
+</html>

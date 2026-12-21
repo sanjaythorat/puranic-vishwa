@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>आर्टेमिस · Artemis missions</title>
+<meta name="description" content="NASA's Artemis programme explained simply: the SLS rocket, Orion capsule and Moon landers, every mission from Artemis I to the Moon base, Artemis II around the Moon in detail, how the first landing will work, and why the lunar south pole.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+
+.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn[aria-pressed="true"]{color:#1B2242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn[aria-pressed="true"]{color:#1B2242}}
+.btn.sm{font-size:14px;padding:3px 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}
+.ctl label{font-size:15px;display:flex;gap:6px;align-items:center}
+.ctl input[type=date],.ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.ctl-l{font-size:14px;color:var(--muted)}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.phase input[type=range]{width:100%;accent-color:var(--accent)}
+.phase output{grid-column:1/-1;font-weight:600}
+.phase .qp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.ph-l{font-size:15px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.mm{grid-template-columns:1fr}}
+.moonfig{position:relative;border-radius:14px;touch-action:pan-y}
+.moonfig svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+.moonfig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom .btn{background:rgba(23,30,66,.85);color:#EEF0FA;border-color:#2C3566}
+.mm-side .card{margin-top:0;margin-bottom:12px}
+.big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.big small{font-size:.6em;font-weight:400;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.card h3 small{display:block}
+#card p,#tonight p{font-size:15.5px;margin:6px 0 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+.tips{margin-top:14px}
+.libfig{max-width:420px;margin:16px auto 0;text-align:center}
+.libfig img{width:100%;border-radius:12px;background:#000}
+.libfig figcaption,.photos figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos figure{margin:0}
+.photos .ph{aspect-ratio:4/3}
+tr.in td:first-child{box-shadow:inset 3px 0 0 #FF9933}
+.hist{margin-top:14px}.hist p{max-width:90ch}
+#ph-note:empty{display:none}
+
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ftab{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);background:var(--card,#fff);font-weight:800;font-size:16px;cursor:pointer;color:inherit}
+.ftab[aria-selected=true]{background:var(--c);color:#fff}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card,#fff)}
+.fhead{border-left:6px solid;padding-left:10px;margin-bottom:10px}.fnum{font-size:22px}
+.badge{display:inline-block;color:#fff;border-radius:12px;padding:1px 10px;font-size:13px;font-weight:700;vertical-align:middle}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.fbox{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;line-height:1.35}.fi{font-size:26px;display:block}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.road{list-style:none;padding:0;margin:10px 0;border-left:4px solid var(--line)}
+.road li{position:relative;padding:8px 12px 8px 18px;margin:0 0 8px 0}
+.road li::before{content:"";position:absolute;left:-10px;top:14px;width:14px;height:14px;border-radius:50%;background:#2E9E5B}
+.road li.r-next::before{background:#D9A21B}.road li.r-far::before{background:#7B6CD9}
+.road .rw{display:block;font-weight:700}
+.bigsteps li{margin-bottom:8px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card,#fff);border-top:6px solid var(--c)}
+.mcard h3{margin:0 0 4px}.mcard .when{font-weight:700;color:var(--c)}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.crew div{border:1px solid var(--line);border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html">स्टारशिप · Starship flights</a><a href="artemis.html" aria-current="page">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<main class="wrap">
+<h1>आर्टेमिस <small>Artemis: going back to the Moon, this time to stay</small></h1>
+<p class="lead">Between 1969 and 1972, NASA's Apollo missions landed 12 astronauts on the Moon. Then nobody went back for more than 50 years. <b>Artemis</b> is NASA's plan, with partner countries, to return people to the Moon, land near its icy south pole, and build a Moon base. In Greek stories, Artemis is the goddess of the Moon and the twin sister of Apollo.</p>
+<ul class="toc">
+<li><a href="#machines">The machines</a></li><li><a href="#missions">All the missions</a></li><li><a href="#a2">Artemis II</a></li><li><a href="#landing">How the landing will work</a></li><li><a href="#southpole">Why the south pole</a></li><li><a href="#apollo">Apollo and Artemis</a></li><li><a href="#facts">Fun facts</a></li><li><a href="#photos">Photos</a></li>
+</ul>
+
+<h2 class="sec" id="machines">यंत्रे <span>The machines</span></h2>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="slsFig" viewBox="0 0 520 600" role="img" aria-label="Diagram of the SLS rocket with Orion on top"></svg></div>
+<p class="figcap">The SLS rocket with Orion on top, as flown on Artemis I and II.</p></div>
+<div>
+<div class="card" style="margin-top:0"><h3>SLS: the rocket <small>Space Launch System</small></h3>
+<p>NASA's Moon rocket, <b>98 m</b> tall, a bit shorter than a 30-storey building. The orange middle part has <b>4 engines</b> that once flew on the Space Shuttle. Two white <b>solid rocket boosters</b>, burning a rubbery fuel, give most of the push for the first two minutes. Unlike Starship, every part of SLS is used only once.</p></div>
+<div class="card"><h3>Orion: the spaceship for the crew</h3>
+<p>A cone-shaped capsule for <b>4 astronauts</b>, about 5 m wide, with roughly as much space inside as a small bedroom. Behind it is the <b>European Service Module</b>, built in Europe, with the main engine, fuel, air, water and four solar "wings". Orion comes home by falling into the sea under parachutes.</p></div>
+<div class="card"><h3>Moon landers</h3>
+<p>Orion cannot land on the Moon. Astronauts will change into a lander: either <b>SpaceX's Starship HLS</b>, a tall Moon version of <a href="starship.html">Starship</a>, or <b>Blue Origin's Blue Moon</b>. Both are still being built and tested.</p></div>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h3>New spacesuits</h3><p>Moonwalkers will wear new suits made by the company Axiom Space, designed to let them bend, kneel and pick up rocks more easily than Apollo suits.</p></div>
+<div class="card"><h3>Moon cars</h3><p>NASA is planning a <b>Lunar Terrain Vehicle</b>, an electric Moon car, and later a <b>pressurised rover</b>: a little house on wheels where astronauts can take off their helmets.</p></div>
+<div class="card"><h3>What happened to Gateway?</h3><p>NASA once planned a small space station going round the Moon, called <b>Gateway</b>. In 2026 NASA stopped it and decided to use its parts for a base on the Moon's surface instead.</p></div>
+</div>
+
+<h2 class="sec" id="missions">सर्व मोहिमा <span>All the Artemis missions</span></h2>
+<p class="sub">Done, next and later. Dates after 2026 are NASA's targets and may slip.</p>
+<div class="timeline" id="mTimeline"></div>
+
+<h2 class="sec" id="a2">आर्टेमिस २ <span>Artemis II: around the Moon with people, April 2026</span></h2>
+<div class="fig" style="background:#060A1E"><svg id="a2Fig" viewBox="0 0 960 400" role="img" aria-label="Path of Artemis II around Earth and the Moon"></svg></div>
+<p class="figcap">Not to scale: the Moon is really about 30 Earths away. Orion did not land or go into orbit round the Moon; it swung round the back and Earth's pull brought it home, a "free return" path.</p>
+<div class="two">
+<div class="card"><h3>The crew</h3>
+<div class="crew">
+<div><b>Reid Wiseman</b><br><span class="muted">Commander · NASA, USA</span></div>
+<div><b>Victor Glover</b><br><span class="muted">Pilot · NASA, USA</span></div>
+<div><b>Christina Koch</b><br><span class="muted">Mission specialist · NASA, USA</span></div>
+<div><b>Jeremy Hansen</b><br><span class="muted">Mission specialist · Canadian Space Agency</span></div>
+</div>
+<p style="margin-top:10px">Their Orion capsule was named <b>Integrity</b>. Christina Koch became the first woman, Victor Glover the first Black astronaut, and Jeremy Hansen the first person from outside the USA to travel to the Moon.</p></div>
+<div class="card"><h3>Day by day</h3>
+<ol class="steps" id="dayList"></ol></div>
+</div>
+<div class="grid">
+<div class="card"><h3>A new record</h3><p>On 6 April 2026 the crew went further from Earth than any humans ever before: about <b>406,770 km</b>. The old record, from Apollo 13 in 1970, was 400,171 km.</p></div>
+<div class="card"><h3>The far side</h3><p>Orion passed about <b>6,545 km</b> above the Moon, round the side we never see from Earth. The crew spent hours photographing it.</p></div>
+<div class="card"><h3>An eclipse from behind the Moon</h3><p>From behind the Moon, the crew watched the Moon cover the Sun: a total solar eclipse that could only be seen from where they were.</p></div>
+<div class="card"><h3>A fiery homecoming</h3><p>Orion hit the air at about <b>40,000 km/h</b>, more than 40 times faster than a jet plane. Its heat shield faced temperatures near 2,700 °C, half as hot as the Sun's surface. Parachutes slowed it down for a splashdown in the Pacific Ocean off San Diego, California.</p></div>
+</div>
+
+<h2 class="sec" id="landing">उतरणे कसे होईल <span>How the first landing will work (Artemis IV, planned for early 2028)</span></h2>
+<div class="ctl" role="group" aria-label="Choose a lander"><span class="ctl-l">If the lander is:</span><button class="btn sm" data-ld="ss" aria-pressed="true">Starship HLS</button><button class="btn sm" data-ld="bm" aria-pressed="false">Blue Moon</button></div>
+<div class="fig" style="background:#060A1E"><svg id="landFig" viewBox="0 0 960 360" role="img" aria-label="Steps of an Artemis Moon landing"></svg></div>
+<ol class="steps bigsteps" id="landSteps"></ol>
+<div class="card"><h3>Why Artemis III goes to Earth orbit first</h3><p>Docking two spaceships together, far from home, is tricky. So in 2027 the four <b>Artemis III</b> astronauts (Randy Bresnik, Luca Parmitano from Italy, Frank Rubio and Andre Douglas) will stay close to Earth, about 14 days in orbit, and practise meeting and docking Orion with test versions of both landers. It is like the Apollo 9 mission of 1969, which tested the Apollo lander near Earth before Apollo 11 landed.</p></div>
+
+<h2 class="sec" id="southpole">दक्षिण ध्रुव का? <span>Why go to the Moon's south pole?</span></h2>
+<div class="calc">
+<div><div class="fig" style="background:#0A1030"><svg id="spFig" viewBox="0 0 440 440" role="img" aria-label="The Moon's south pole region seen from below"></svg></div>
+<p class="figcap">Looking up at the Moon's south pole. Crater bottoms near the pole never see sunlight; some mountain tops nearby are sunlit most of the time.</p></div>
+<div class="card" style="margin-top:0"><h3>Ice in the dark</h3>
+<ul class="plain">
+<li>The Moon's axis is hardly tilted, so near the poles the Sun always skims the horizon. Deep craters there stay in shadow for billions of years and are colder than −200 °C.</li>
+<li>Scientists think these craters hold <b>water ice</b>. Ice can give astronauts drinking water, oxygen to breathe, and even rocket fuel, so not everything has to be carried from Earth.</li>
+<li>Nearby hilltops get sunshine most of the time: good places for <b>solar panels</b>.</li>
+<li>India's <b>Chandrayaan-3</b> became the first mission to land near the south pole, in August 2023, at about 69° south. See it on the <a href="moon-map.html#landings">Moon map</a>.</li>
+<li>Apollo landed near the Moon's equator. Nobody has walked near the poles yet.</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="apollo">अपोलो आणि आर्टेमिस <span>Apollo and Artemis side by side</span></h2>
+<div class="tbl"><table>
+<tr><th></th><th>Apollo</th><th>Artemis</th></tr>
+<tr><td>Years</td><td>1968–1972</td><td>2022 onwards</td></tr>
+<tr><td>Rocket</td><td>Saturn V, 111 m</td><td>SLS, 98 m, plus Starship or New Glenn for the landers</td></tr>
+<tr><td>Crew capsule</td><td>Command Module, 3 people</td><td>Orion, 4 people</td></tr>
+<tr><td>Landing places</td><td>Near the Moon's equator</td><td>Near the south pole</td></tr>
+<tr><td>People on the surface each time</td><td>2</td><td>2 at first</td></tr>
+<tr><td>Time on the surface</td><td>Up to 3 days (Apollo 17)</td><td>Several days at first, longer later</td></tr>
+<tr><td>Who took part</td><td>USA</td><td>USA with Canada, Europe, Japan and many partner countries</td></tr>
+<tr><td>Goal</td><td>Get there first</td><td>Stay, and learn to live on the Moon before going to Mars</td></tr>
+</table></div>
+
+<h2 class="sec" id="facts">मजेदार गोष्टी <span>Fun facts</span></h2>
+<div class="grid">
+<div class="card"><h3>Dummies first</h3><p>Artemis I in 2022 carried no people, only test dummies called "Moonikin" Campos, Helga and Zohar, covered in sensors, and a soft Snoopy toy that floated to show when the ship was weightless.</p></div>
+<div class="card"><h3>Even further without people</h3><p>The uncrewed Artemis I Orion went about 432,000 km from Earth, the furthest any spaceship built for people has gone.</p></div>
+<div class="card"><h3>Earthset</h3><p>Like Apollo 8's famous "Earthrise" photo, the Artemis II crew photographed Earth sinking behind the Moon's edge. See it in the photos below.</p></div>
+<div class="card"><h3>India is a partner</h3><p>India signed the <b>Artemis Accords</b> in June 2023, a list of rules for exploring the Moon peacefully and sharing what is learned. Dozens of countries have signed.</p></div>
+<div class="card"><h3>Moon base</h3><p>In 2026 NASA announced a plan to build a base near the south pole over the next several years, starting with robotic landers carrying supplies and equipment before the astronauts arrive.</p></div>
+<div class="card"><h3>A lift on the Moon</h3><p>Starship HLS is so tall that astronauts will ride a lift, an elevator, down about 10 storeys to the Moon's surface instead of climbing a ladder.</p></div>
+</div>
+
+<h2 class="sec" id="photos">छायाचित्रे <span>Photos</span></h2>
+<div class="grid photos" id="photoGrid"></div>
+<p class="notes">Mission facts from NASA, the Canadian Space Agency and news reports (CBS News, Space.com, Spaceflight Now, Scientific American, Al Jazeera), checked December 2026. Future dates are NASA's targets as announced in 2026 and may change. All photos are by NASA (public domain) via Wikimedia Commons.</p>
+<ul class="credits" id="credits"></ul>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,a)=>{const t=el("text",Object.assign({x,y,"font-size":13,fill:"#EEF0FA","font-family":"Mukta,system-ui,sans-serif"},a||{}),p);t.textContent=s;return t};
+
+/* ---------- SLS diagram ---------- */
+(function(){const g=$("slsFig");el("rect",{width:520,height:600,fill:"#0A1030"},g);const k=5.2,cx=190,base=565,top=base-98*k;
+ const core=65*k,cw=8.4*k,y0=base-core;
+ // core stage
+ el("rect",{x:cx-cw/2,y:y0,width:cw,height:core,fill:"#E8892E"},g);
+ [-1,1].forEach(s=>{const bx=cx+s*(cw/2+1.85*k);el("rect",{x:bx-1.85*k,y:base-54*k+10,width:3.7*k,height:54*k-10,fill:"#F2F2F2"},g);el("path",{d:`M${bx-1.85*k},${base-54*k+10} L${bx},${base-54*k-8} L${bx+1.85*k},${base-54*k+10} Z`,fill:"#F2F2F2"},g)});
+ // engines
+ for(let i=0;i<4;i++)el("path",{d:`M${cx-cw/2+6+i*(cw-12)/3-4},${base} l-2,9 h12 l-2,-9 z`,fill:"#555"},g);
+ // ICPS + adapter
+ const ic=13*k;el("path",{d:`M${cx-cw/2},${y0} L${cx-cw/2+10},${y0-14} L${cx+cw/2-10},${y0-14} L${cx+cw/2},${y0} Z`,fill:"#D9D9D9"},g);
+ el("rect",{x:cx-cw/2+10,y:y0-14-ic,width:cw-20,height:ic,fill:"#EDEDED"},g);
+ // Orion + LAS
+ const oy=y0-14-ic;el("rect",{x:cx-cw/2+6,y:oy-22,width:cw-12,height:22,fill:"#CFCFCF"},g);
+ el("path",{d:`M${cx-cw/2+6},${oy-22} L${cx-8},${oy-50} L${cx+8},${oy-50} L${cx+cw/2-6},${oy-22} Z`,fill:"#F5F5F5"},g);
+ el("line",{x1:cx,y1:oy-50,x2:cx,y2:top+4,stroke:"#F5F5F5","stroke-width":4},g);el("path",{d:`M${cx-5},${top+20} L${cx},${top} L${cx+5},${top+20} Z`,fill:"#F5F5F5"},g);
+ const lab=(y,x0,t1,t2)=>{el("line",{x1:x0,y1:y,x2:300,y2:y,stroke:"#8FA0D8"},g);tx(g,306,y-2,t1,{fill:"#FFE7A8","font-size":14,"font-weight":600});if(t2)tx(g,306,y+14,t2,{fill:"#A6AECB","font-size":12})};
+ lab(top+14,cx+4,"Launch abort tower","pulls Orion to safety in an emergency");
+ lab(oy-46,cx+12,"Orion crew capsule","4 astronauts sit here");
+ lab(oy-8,cx+cw/2-6,"Service module (Europe)","engine, air, water, solar wings");
+ lab(oy+ic/2+12,cx+cw/2-10,"Upper stage","pushes Orion towards the Moon");
+ lab(y0+core*0.35,cx+cw/2+3.7*k+2,"Solid rocket boosters (2)","most of the push at liftoff");
+ lab(y0+core*0.6,cx+cw/2,"Core stage","65 m tall, liquid hydrogen and oxygen");
+ lab(base+4,cx+cw/2,"4 RS-25 engines","once used on the Space Shuttle");
+ el("line",{x1:40,y1:top,x2:40,y2:base,stroke:"#7CFF9A","stroke-width":1.4},g);[top,base].forEach(y=>el("line",{x1:35,y1:y,x2:45,y2:y,stroke:"#7CFF9A"},g));
+ tx(g,32,(top+base)/2,"98 m tall",{fill:"#7CFF9A","font-size":14,"text-anchor":"middle",transform:`rotate(-90 32 ${(top+base)/2})`});
+})();
+
+/* ---------- missions timeline ---------- */
+const M=[["done","#2E9E5B","Artemis I","Nov–Dec 2022","No crew. SLS's first launch. Orion flew around the Moon for 25 days and came back to test everything, with dummies on board.","Splashdown: Pacific Ocean, 11 Dec 2022"],
+["done","#2E9E5B","Artemis II","1–10 April 2026","4 astronauts flew round the far side of the Moon and back in about 10 days: the first people near the Moon since 1972.","Splashdown: Pacific Ocean off San Diego, 10 April 2026"],
+["next","#D9A21B","Artemis III","2027 (target)","4 astronauts stay in orbit close to Earth for about 14 days and practise docking Orion with test versions of both Moon landers.","Crew: Randy Bresnik, Luca Parmitano, Frank Rubio, Andre Douglas"],
+["next","#D9A21B","Artemis IV","Early 2028 (target)","The first Moon landing since Apollo. 4 astronauts go; 2 ride the lander down to the south pole and walk on the Moon while 2 wait in Orion.","Lander: Starship HLS or Blue Moon"],
+["far","#7B6CD9","Artemis V","Late 2028 or later","A second landing, and the start of building the Moon base.",""],
+["far","#7B6CD9","Artemis VI and later","2029 onwards","Regular landings, perhaps two a year, with power stations, rovers and homes for longer stays. Practice for Mars.",""]];
+$("mTimeline").innerHTML=M.map(([k,c,t,w,d,x])=>`<div class="mcard" style="--c:${c}"><span class="when">${k==="done"?"✅":k==="next"?"🔜":"🔭"} ${w}</span><h3>${t}</h3><p>${d}</p>${x?`<p class="muted" style="font-size:14px">${x}</p>`:""}</div>`).join("");
+
+/* ---------- Artemis II path ---------- */
+(function(){const g=$("a2Fig");el("rect",{width:960,height:400,fill:"#060A1E"},g);for(let i=0;i<70;i++)el("circle",{cx:(i*137.5)%960,cy:(i*71.3)%400,r:i%5?0.7:1.2,fill:"#fff",opacity:.5},g);
+ const E=[170,210],Mo=[800,200];
+ el("circle",{cx:E[0],cy:E[1],r:46,fill:"#2F78D0"},g);el("path",{d:`M${E[0]-30},${E[1]-20} q20,-14 36,0 t20,20 q-10,18 -30,10 z`,fill:"#6FB35A"},g);tx(g,E[0],E[1]+6,"Earth",{fill:"#FFFFFF","font-size":15,"font-weight":700,"text-anchor":"middle"});
+ el("circle",{cx:Mo[0],cy:Mo[1],r:30,fill:"#B9BED6"},g);tx(g,Mo[0],Mo[1]+52,"Moon",{fill:"#DDE3F5","font-size":15,"font-weight":700,"text-anchor":"middle"});
+ // parking + high Earth orbit
+ el("ellipse",{cx:E[0]+22,cy:E[1],rx:110,ry:70,fill:"none",stroke:"#7FE0FF","stroke-width":2,"stroke-dasharray":"6 4"},g);
+ // outbound: from Earth upper right to behind Moon (top side), figure-8 return below
+ el("path",{d:`M${E[0]+120},${E[1]-30} C 420,90 640,70 ${Mo[0]-10},${Mo[1]-48} C ${Mo[0]+55},${Mo[1]-50} ${Mo[0]+70},${Mo[1]+40} ${Mo[0]+5},${Mo[1]+46} C 640,330 420,320 ${E[0]+58},${E[1]+36}`,fill:"none",stroke:"#FFD45A","stroke-width":2.6},g);
+ const arrow=(x,y,a)=>el("path",{d:"M0,-6 L12,0 L0,6 z",fill:"#FFD45A",transform:`translate(${x} ${y}) rotate(${a})`},g);arrow(450,98,-8);arrow(470,312,172);
+ const lab=(x,y,t,c,a)=>tx(g,x,y,t,{fill:c||"#EEF0FA","font-size":13,"text-anchor":a||"middle","font-weight":600});
+ lab(E[0]+22,E[1]-82,"Day 1: loop round Earth to check everything","#7FE0FF");
+ lab(430,78,"Day 2: engine burn sends Orion to the Moon (3–4 days)","#FFD45A");
+ lab(Mo[0]-40,Mo[1]-80,"Day 6: round the far side, 6,545 km up","#FFE7A8");
+ lab(Mo[0]-60,Mo[1]+105,"farthest point: ≈406,770 km from Earth","#FFE7A8");
+ lab(460,350,"Days 6–10: falling back home; no big engine burn needed","#FFD45A");
+ lab(E[0]-10,E[1]+100,"Day 10: splashdown in the Pacific","#7FE0FF","middle");
+})();
+$("dayList").innerHTML=[["1 April","Launch from Kennedy Space Center, Florida. Orion loops round Earth in a long oval while the crew test the ship."],["2 April","The engine fires to send Orion towards the Moon."],["3–5 April","Coasting through space. The crew film Earth shrinking and practise flying Orion by hand."],["6 April","Round the far side of the Moon; distance record; total solar eclipse."],["7–9 April","Heading home; tests of the emergency equipment and spacesuits."],["10 April","The crew module drops its service module, hits the air at about 40,000 km/h, opens parachutes and splashes down."]].map(([d,t])=>`<li><b>${d}:</b> ${t}</li>`).join("");
+
+/* ---------- landing steps ---------- */
+const LAND={ss:[["Launch the lander and fill it up","Starship HLS goes to Earth orbit, then many tanker Starships fly up and fill its tanks with fuel."],["Launch the crew","SLS launches Orion with 4 astronauts."],["Meet near Earth","Orion docks with Starship HLS in orbit around Earth."],["Off to the Moon","Starship pushes both spacecraft to an orbit round the Moon."],["Two go down","Two astronauts move into Starship and land near the south pole. Two stay in Orion."],["Moonwalks","Exploring, collecting rocks, looking for ice, setting up experiments, for several days."],["Back up","Starship lifts off, meets Orion again, and the two moonwalkers rejoin their crewmates."],["Home","Orion leaves the Moon and splashes down in the Pacific Ocean."]],
+ bm:[["Launch the lander","Blue Moon launches on Blue Origin's New Glenn rocket and is fuelled for the Moon."],["Lander waits at the Moon","Blue Moon flies to an orbit round the Moon and waits."],["Launch the crew","SLS sends Orion with 4 astronauts straight towards the Moon."],["Meet at the Moon","Orion docks with Blue Moon in orbit round the Moon."],["Two go down","Two astronauts land in Blue Moon near the south pole. Two stay in Orion."],["Moonwalks","Exploring and doing science for several days."],["Back up","Blue Moon lifts off and docks with Orion again."],["Home","Orion leaves the Moon and splashes down in the Pacific Ocean."]]};
+function landFig(k){const g=$("landFig");g.innerHTML="";el("rect",{width:960,height:360,fill:"#060A1E"},g);
+ const E=[110,250],Mo=[830,170];el("circle",{cx:E[0],cy:E[1],r:60,fill:"#2F78D0"},g);tx(g,E[0],E[1]+82,"Earth",{fill:"#BFE0FF","font-size":14,"text-anchor":"middle","font-weight":700});
+ el("circle",{cx:Mo[0],cy:Mo[1],r:44,fill:"#B9BED6"},g);tx(g,Mo[0],Mo[1]+66,"Moon",{fill:"#DDE3F5","font-size":14,"text-anchor":"middle","font-weight":700});
+ el("ellipse",{cx:E[0],cy:E[1],rx:92,ry:40,fill:"none",stroke:"#7FE0FF","stroke-dasharray":"5 4"},g);el("ellipse",{cx:Mo[0],cy:Mo[1],rx:74,ry:30,fill:"none",stroke:"#7FE0FF","stroke-dasharray":"5 4"},g);
+ const ship=(x,y,c,t)=>{el("rect",{x:x-5,y:y-14,width:10,height:28,rx:4,fill:c},g);tx(g,x,y-20,t,{fill:c,"font-size":12,"text-anchor":"middle","font-weight":600})};
+ const orion=(x,y)=>{el("path",{d:`M${x-9},${y+6} L${x-4},${y-7} L${x+4},${y-7} L${x+9},${y+6} Z`,fill:"#F2F2F2"},g);tx(g,x,y+22,"Orion",{fill:"#F2F2F2","font-size":12,"text-anchor":"middle","font-weight":600})};
+ const arr=(x1,y1,x2,y2,c)=>{el("line",{x1,y1,x2,y2,stroke:c,"stroke-width":2,"stroke-dasharray":"7 4"},g);const a=Math.atan2(y2-y1,x2-x1)*57.3;el("path",{d:"M0,-5 L10,0 L0,5 z",fill:c,transform:`translate(${x2} ${y2}) rotate(${a})`},g)};
+ if(k==="ss"){ship(E[0]+112,E[1]+4,"#C9CED8","Starship HLS");orion(E[0]+40,E[1]-78);for(let i=0;i<4;i++){const x=E[0]-30+i*22;el("rect",{x:x-3,y:E[1]-112,width:6,height:16,rx:2,fill:"#8C93A8"},g)}tx(g,E[0]+5,E[1]-120,"tanker flights bring fuel",{fill:"#A6AECB","font-size":12,"text-anchor":"middle"});
+  arr(E[0]+110,E[1]-20,Mo[0]-86,Mo[1]+6,"#FFD45A");tx(g,470,190,"Starship and Orion fly to the Moon docked together",{fill:"#FFD45A","font-size":13,"text-anchor":"middle"})}
+ else{ship(Mo[0]-74,Mo[1]-4,"#7FA8E8","Blue Moon");orion(E[0]+92,E[1]-6);arr(E[0]+108,E[1]-14,Mo[0]-90,Mo[1]+10,"#FFD45A");tx(g,470,195,"SLS sends Orion straight to the Moon to meet Blue Moon there",{fill:"#FFD45A","font-size":13,"text-anchor":"middle"});arr(250,80,Mo[0]-80,Mo[1]-26,"#7FA8E8");tx(g,430,70,"Blue Moon flies ahead on its own rocket",{fill:"#7FA8E8","font-size":13,"text-anchor":"middle"})}
+ // landing at south pole
+ const sp=[Mo[0]+8,Mo[1]+42];el("circle",{cx:sp[0],cy:sp[1],r:5,fill:"#7CFF9A"},g);arr(Mo[0]+60,Mo[1]+20,sp[0]+8,sp[1]-2,"#7CFF9A");tx(g,Mo[0]-60,Mo[1]+92,"2 astronauts land near the south pole",{fill:"#7CFF9A","font-size":12,"text-anchor":"middle"});
+ arr(Mo[0]-120,Mo[1]+90,E[0]+70,E[1]+70,"#F2F2F2");tx(g,470,300,"Orion brings all 4 home",{fill:"#F2F2F2","font-size":13,"text-anchor":"middle"});
+ $("landSteps").innerHTML=LAND[k].map(([t,d])=>`<li><b>${t}.</b> ${d}</li>`).join("")}
+document.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ld]").forEach(x=>x.setAttribute("aria-pressed",x===b));landFig(b.dataset.ld)});
+landFig("ss");
+
+/* ---------- south pole ---------- */
+(function(){const g=$("spFig");const c=220,R=190,SC=R/25;el("rect",{width:440,height:440,fill:"#0A1030"},g);
+ const d=el("defs",{},g);const rg=el("radialGradient",{id:"spg"},d);el("stop",{offset:0,"stop-color":"#8A8E9E"},rg);el("stop",{offset:1,"stop-color":"#5A5E6E"},rg);
+ el("circle",{cx:c,cy:c,r:R,fill:"url(#spg)"},g);
+ const D2=Math.PI/180,pos=(la,lo,rr)=>{const r=rr!==undefined?rr:(90+la)*SC,a=lo*D2;return[c+r*Math.sin(a),c+r*Math.cos(a)]};
+ [[-85,"85° S"],[-80,"80° S"],[-70,"70° S"]].forEach(([la,t])=>{const r=(90+la)*SC;el("circle",{cx:c,cy:c,r,fill:"none",stroke:"#C9D2F0","stroke-dasharray":"3 4",opacity:.6},g);tx(g,c-r*0.72-4,c-r*0.72,t,{fill:"#DDE3F5","font-size":11,"text-anchor":"end"})});
+ const CR=[[-89.67,129.8,"Shackleton",1],[-88.5,-87.1,"de Gerlache",0],[-88.1,44.9,"Shoemaker",0],[-87.4,-5,"Haworth",0],[-87.3,77,"Faustini",0]];
+ CR.forEach(([la,lo])=>{const p=pos(la,lo);el("circle",{cx:p[0],cy:p[1],r:6,fill:"#0B0C12",stroke:"#000"},g)});
+ CR.forEach(([la,lo,n,big],i)=>{const p=pos(la,lo),q=pos(0,lo,62+(i%2)*14);el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#C9D2F0","stroke-width":.8},g);tx(g,q[0]+(q[0]>=c?3:-3),q[1]+4,n,{fill:big?"#FFFFFF":"#C9D2F0","font-size":big?13:11,"font-weight":big?700:400,"text-anchor":q[0]>=c?"start":"end"})});
+ const cy3=pos(-69.37,32.32);el("path",{d:`M${cy3[0]},${cy3[1]-8} l8,8 l-8,8 l-8,-8 z`,fill:"#FF9933",stroke:"#000"},g);tx(g,cy3[0]-12,cy3[1]+4,"Chandrayaan-3 (2023)",{fill:"#FFB060","font-size":12,"font-weight":700,"text-anchor":"end"});
+ el("circle",{cx:c,cy:c,r:2.5,fill:"#7CFF9A"},g);tx(g,c-30,c+50,"South Pole ↗",{fill:"#7CFF9A","font-size":12,"font-weight":700,"text-anchor":"end"});
+ tx(g,c,c+R+18,"towards Earth ↓ (near side)",{fill:"#A6AECB","font-size":12,"text-anchor":"middle"});
+ tx(g,12,22,"Dark spots: craters in permanent shadow",{fill:"#DDE3F5","font-size":12});tx(g,12,38,"(drawn larger than real so you can see them)",{fill:"#A6AECB","font-size":11});
+})();
+
+/* ---------- photos ---------- */
+const PH=[["Artemis_I_Launch_%28NHQ202211160017%29.jpg","b/b9","Artemis I launch","The first SLS rocket lifting off at night, 16 November 2022.","NASA/Joel Kowsky"],
+["Artemis_I_Flight_Day_5-_Orion_Continues_Toward_The_Moon_%28art001e000255%29.jpg","4/42","Orion and the Moon","A camera on a solar wing shows Orion with the Moon behind it, Artemis I, 2022.","NASA"],
+["Artemis_II_launch_%28SLS_MAF_20260401_ArtemisIILaunch_02%29_crop.jpg","b/b1","Artemis II launch","Four astronauts lift off for the Moon, 1 April 2026.","NASA"],
+["Earth_From_the_Perspective_of_Artemis_II.jpg","6/63","Earth from Orion","Earth photographed from Orion's window after leaving for the Moon, Artemis II.","NASA/Reid Wiseman"],
+["A_Breathtaking_Earthset_from_Orion_%28art002e021278%29.jpg","c/c8","Earthset","Earth setting behind the Moon's edge, 6 April 2026.","NASA"],
+["Artemis_II_Total_Solar_Eclipse%2C_Partial_Frame_%28art002e009298%29.jpg","b/b8","Eclipse behind the Moon","The Sun hidden behind the Moon, seen only from Orion, 6 April 2026.","NASA"],
+["Orion_splashdown_image.jpg","e/e2","Splashdown","Orion under its three main parachutes just before splashdown (Artemis I).","NASA/Kim Shiflett"],
+["Blue_Moon_Mk_2_lander_full-size_prototype_May_2026.webp","8/83","Lander mock-up","A full-size practice model of a Moon lander's crew cabin, used for training (2026).","NASA"]];
+(function(){const g=$("photoGrid"),c=$("credits");PH.forEach(([f,h,t,cap,by])=>{const url=`https://upload.wikimedia.org/wikipedia/commons/thumb/${h}/${f}/500px-${f}`,page=`https://commons.wikimedia.org/wiki/File:${f}`;
+ g.insertAdjacentHTML("beforeend",`<figure><div class="ph"><img src="${url}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></div><figcaption>${cap} <a href="${page}" target="_blank" rel="noopener">${by}, public domain</a></figcaption></figure>`);
+ c.insertAdjacentHTML("beforeend",`<li>${t}: ${by}, public domain, via <a href="${page}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`)})})();
+})();
+
+</script>
+</body>
+</html>
