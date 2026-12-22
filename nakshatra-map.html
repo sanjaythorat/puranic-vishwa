@@ -64,6 +64,7 @@ th{font-weight:600;color:var(--muted);font-size:14px}
 tr:last-child td{border-bottom:none}
 td .en{display:block;color:var(--muted);font-size:14px}
 td.mr{font-weight:600}
+tr.split td{background:rgba(140,90,255,.13)}tr.split td.rs{font-weight:600}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .notes{font-size:14.5px;color:var(--muted);max-width:75ch;margin-top:26px}
@@ -124,6 +125,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="17" cy="7" r="2" fill="#7CF0D0"/><path d="M21 7H24M10 7H13M17 3V0.5M17 11V13.5M20 4L22 2M14 10L12 12M20 10L22 12M14 4L12 2" stroke="#7CF0D0" stroke-width="1.3"/></svg>Mint star-burst: a meteor shower radiant (उल्कावर्षाव), the point its meteors seem to fly from; tap it, or see <a href="meteor-showers.html">all ten showers</a></div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><line x1="17" y1="0" x2="17" y2="14" stroke="#FF9F43" stroke-width="3"/></svg>Orange: rashi names and boundaries, every 30°</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><line x1="17" y1="0" x2="17" y2="14" stroke="#4FD8E8" stroke-width="1.5" stroke-dasharray="3 3"/></svg>Cyan: nakshatra names and boundaries, every 13°20′</div>
+  <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#3E2A82" rx="3"/><line x1="17" y1="0" x2="17" y2="14" stroke="#FF9F43" stroke-width="3"/><text x="8" y="10.5" text-anchor="middle" font-size="8" fill="#D2B2FF">न</text></svg>Violet: the 9 nakshatras split between two rashis (a rashi boundary runs through them): Krittika, Mrigashira, Punarvasu, Uttara Phalguni, Chitra, Vishakha, Uttara Ashadha, Dhanishtha and Purva Bhadrapada</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><circle cx="12" cy="7" r="3" fill="#FFE9B0"/><circle cx="12" cy="7" r="5.5" fill="none" stroke="#4FD8E8" stroke-width="1.5"/><circle cx="26" cy="7" r="2" fill="#F4F6FF"/></svg>Cyan ring: each nakshatra’s main star (yogatara)</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><polyline points="3,11 14,4 24,8 31,3" fill="none" stroke="#F1DCA0" stroke-width="2"/></svg>Pale gold: the 12 zodiac constellations</div>
   <div><svg class="sw" viewBox="0 0 34 14"><rect width="34" height="14" fill="#0B1230" rx="3"/><polyline points="3,11 14,4 24,8 31,3" fill="none" stroke="#7FA2D6" stroke-width="1.4"/></svg>Blue: neighbouring constellations</div>
@@ -314,7 +316,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 <div class="tbl"><table><thead><tr><th>#</th><th>Rashi</th><th>Range</th><th>Sun’s declination</th><th>Nakshatras (padas)</th></tr></thead><tbody id="rt"></tbody></table></div>
 
 <h2 class="sec">२७ नक्षत्रे · The 27 nakshatras</h2>
-<p class="sub">Each nakshatra is 13°20′ with four padas of 3°20′. The main star (yogatara) marks where to look in the sky.</p>
+<p class="sub">Each nakshatra is 13°20′ with four padas of 3°20′. The main star (yogatara) marks where to look in the sky. A rashi holds 2¼ nakshatras, so every third nakshatra is cut by a rashi boundary: those nine are shaded violet here and on the map, with the pada split shown when you tap one.</p>
 <div class="tbl"><table><thead><tr><th>#</th><th>Nakshatra</th><th>Range</th><th>Sun’s declination</th><th>Rashi</th><th>Main star</th><th>Presiding deity</th></tr></thead><tbody id="nt"></tbody></table></div>
 
 <p class="notes">The map uses the sidereal zodiac with the Lahiri (Chitrapaksha) ayanamsa used by most Indian panchangs, which puts Chitra (Spica) at 180°. Constellation figures and rashis are not the same thing: a rashi is an exact 30° slice of the sky, while a constellation is an uneven star pattern, so a figure can spill into the next rashi (Virgo is the clearest case). Declination (क्रांती) is the angle north (+) or south (−) of the celestial equator. The δ values at each boundary give the declination of the ecliptic there for 2026, which is also the Sun’s declination when it crosses that boundary; the green dotted lines show declination across the whole map, labelled where they cross each rashi boundary. Abhijit (Vega), the old 28th nakshatra, lies far north at about 62° and is outside this band; it is on the northern map below. Star positions are from the Hipparcos catalogue, stick figures from the d3-celestial project, and deep-sky positions from standard Messier and NGC catalogues; yogatara identifications follow common modern usage, and a few (Bharani, Pushya, Revati, the Bhadrapadas) are debated.</p>
@@ -412,6 +414,14 @@ $("#zo").onclick=()=>{const l=currentLon();if(isV())vIdx=Math.max(0,vIdx-1);else
 $("#jumps").innerHTML=T.rashis.map((r,j)=>`<button data-jump="${j}">${r.sym}\ufe0e ${esc(r.mr)}</button>`).join("");
 $("#rt").innerHTML=T.rashis.map((r,j)=>`<tr data-k="r" data-i="${j}"><td>${j+1}</td><td class="mr rs">${r.sym}\ufe0e ${esc(r.mr)}<span class="en">${esc(r.tr)} · ${esc(r.en)}</span></td><td>${r.rng}</td><td>${r.dec}</td><td>${r.naks.map(([i,c])=>`<span class="nkt">${esc(T.naks[i].mr)}</span> ${c}`).join(", ")}</td></tr>`).join("");
 $("#nt").innerHTML=T.naks.map((n,i)=>`<tr data-k="n" data-i="${i}"><td>${i+1}</td><td class="mr nk">${esc(n.mr)}<span class="en">${esc(n.en)}</span></td><td>${n.rng}</td><td>${n.dec}</td><td class="rs">${padaSplit(i).map(o=>RS[o.r]).join(" / ")}</td><td>${esc(n.star)}</td><td>${esc(n.dmr)}<span class="en">${esc(n.den)}</span></td></tr>`).join("");
+// nakshatras that are split between two rashis: violet column and names (also in the table)
+{const SPLIT=new Set(T.naks.map((n,i)=>i).filter(i=>padaSplit(i).length>1));const NS="http://www.w3.org/2000/svg";
+ document.querySelectorAll("svg.map").forEach(svg=>{const clip=svg.querySelector(":scope > g[clip-path]");svg.querySelectorAll("g.hit[data-n]").forEach(g=>{if(!SPLIT.has(+g.dataset.n))return;const r=g.querySelector("rect");
+  if(clip){const b=document.createElementNS(NS,"rect");["x","y","width","height"].forEach(k=>b.setAttribute(k,r.getAttribute(k)));b.setAttribute("fill","#3E2A82");b.setAttribute("opacity",".62");svg.insertBefore(b,clip);}
+  const cr=svg.querySelector("clipPath rect");if(cr){const v=svg.classList.contains("v"),x=+r.getAttribute("x"),y=+r.getAttribute("y"),w=+r.getAttribute("width"),h=+r.getAttribute("height"),hb=document.createElementNS(NS,"rect");
+   hb.setAttribute("x",x);hb.setAttribute("y",y);hb.setAttribute("width",v?(+cr.getAttribute("x"))-x:w);hb.setAttribute("height",v?h:(+cr.getAttribute("y"))-y);hb.style.fill="rgba(110,70,210,.55)";r.after(hb);}
+  g.querySelectorAll("text.nmr").forEach(t=>t.style.fill="#D2B2FF");g.querySelectorAll("text.nen").forEach(t=>t.style.fill="#E4D4FF");});});
+ document.querySelectorAll('#nt tr[data-k="n"]').forEach(tr=>{if(SPLIT.has(+tr.dataset.i))tr.classList.add("split");});}
 setSize();window.addEventListener("resize",setSize);window.addEventListener("load",()=>scrollToLon(15,false));requestAnimationFrame(()=>scrollToLon(15,false));
 </script>
 <script src="lib/astronomy.min.js"></script>
