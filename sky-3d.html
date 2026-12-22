@@ -122,6 +122,13 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 <button data-hp="pause" aria-pressed="true">⏸ Pause</button><button data-hp="day" aria-pressed="false">▶ One day</button><button data-hp="year" aria-pressed="false">▶ One year at 9 pm</button><button id="h-sync">Same time as the sky above</button><label>Speed <select class="spd" id="h-speed" style="font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px"><option value="0.12">Very slow</option><option value="0.35">Slow</option><option value="1" selected>Medium</option><option value="2.5">Fast</option></select></label>
 </div>
 <div class="ctl">
+<span>When time moves</span><button data-ht="earth" aria-pressed="true">🌍 Earth turns</button><button data-ht="sky" aria-pressed="false">✨ Sky turns</button>
+<span id="h-turn-note" style="color:var(--muted);font-size:14px">The wheel stays still and Earth spins, carrying Pune's cyan “straight up” arrow round with it.</span>
+</div>
+<div class="ctl">
+<span>Change the time</span><button data-hs="-30">− 30 min</button><button data-hs="-15">− 15 min</button><button data-hs="15">+ 15 min</button><button data-hs="30">+ 30 min</button><button id="h-now">↺ Today, now</button>
+</div>
+<div class="ctl">
 <label>Date <input type="range" id="h-day" min="0" max="364" step="1"><output id="h-dayo"></output></label>
 <label>Time <input type="range" id="h-time" min="0" max="1435" step="5"><output id="h-timeo"></output></label>
 </div>
@@ -129,13 +136,6 @@ h2.sec span{display:block;font-size:.62em;font-weight:400;color:var(--muted)}
 <label>Place <select id="h-place" style="font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 8px"><option value="18.52,73.86">Pune</option><option value="19.08,72.88">Mumbai</option><option value="28.61,77.21">Delhi</option><option value="13.08,80.27">Chennai</option><option value="custom">Custom latitude and longitude</option></select></label>
 <label id="h-custom" hidden>Lat <input type="number" id="h-lat" value="18.52" step="0.1" min="-89" max="89" style="width:5.5em;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px"> Lon <input type="number" id="h-lon" value="73.86" step="0.1" min="-180" max="180" style="width:6em;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 6px"></label>
 <span style="color:var(--muted);font-size:14px">Times are Indian Standard Time.</span>
-</div>
-<div class="ctl">
-<span>Change the time</span><button data-hs="-30">− 30 min</button><button data-hs="-15">− 15 min</button><button data-hs="15">+ 15 min</button><button data-hs="30">+ 30 min</button><button id="h-now">↺ Today, now</button>
-</div>
-<div class="ctl">
-<span>When time moves</span><button data-ht="earth" aria-pressed="true">🌍 Earth turns</button><button data-ht="sky" aria-pressed="false">✨ Sky turns</button>
-<span id="h-turn-note" style="color:var(--muted);font-size:14px">The wheel stays still and Earth spins, carrying Pune's cyan “straight up” arrow round with it.</span>
 </div>
 </div><div id="hclock" class="hinfo" aria-live="off"></div></div>
 <div class="three" style="margin-top:14px">
