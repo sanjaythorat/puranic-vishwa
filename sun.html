@@ -135,7 +135,7 @@ select.btn{appearance:auto}
 <h1>सूर्य निरीक्षण <small>Observing the Sun: sunspots, eclipses and how to look safely</small></h1>
 <p class="lead">The Sun is the only star close enough to show us its surface. With a pinhole, a mirror, or your 70 mm telescope and the right filter, you can watch sunspots grow, shrink and turn with the Sun from day to day, and follow an eclipse from its first touch (स्पर्श) to its end (मोक्ष). This page explains what you are seeing and how to see it <b>safely</b>, with calculators and a live view of today's Sun from Pune.</p>
 <ul class="toc">
-<li><a href="#safety">⚠️ Safety first</a></li><li><a href="#sun">What the Sun is</a></li><li><a href="#spots">Sunspots</a></li><li><a href="#ways">Ways to observe</a></li><li><a href="#today">The Sun today</a></li><li><a href="#log">Sunspot log</a></li><li><a href="#eclipse">How eclipses work</a></li><li><a href="#eclist">Eclipses from Pune</a></li><li><a href="#ecwatch">Eclipse-day plan</a></li><li><a href="#transits">Transits</a></li><li><a href="#india">India and the Sun</a></li><li><a href="#photos">Photos</a></li>
+<li><a href="#safety">⚠️ Safety first</a></li><li><a href="#sun">What the Sun is</a></li><li><a href="#spots">Sunspots</a></li><li><a href="#ways">Ways to observe</a></li><li><a href="#today">The Sun today</a></li><li><a href="#log">Sunspot log</a></li><li><a href="#analemma">The analemma (same time every day)</a></li><li><a href="#eclipse">How eclipses work</a></li><li><a href="#eclist">Eclipses from Pune</a></li><li><a href="#ecwatch">Eclipse-day plan</a></li><li><a href="#transits">Transits</a></li><li><a href="#india">India and the Sun</a></li><li><a href="#photos">Photos</a></li>
 </ul>
 
 <h2 class="sec" id="safety">आधी सुरक्षा <span>Safety first: the rules that never change</span></h2>
@@ -353,6 +353,52 @@ select.btn{appearance:auto}
 </div>
 </div>
 
+<h2 class="sec" id="analemma">सूर्याची आठाकृती <span>The analemma: the Sun at the same clock time every day</span></h2>
+<p class="sub">Note where the Sun is at exactly the same clock time every day, say 12:00 noon, and you will find it does not stay in one place. Over the seasons it climbs and sinks, and it also drifts a little to the left and right. After a whole year its positions make a tall, thin figure 8 in the sky. This figure is called the <b>analemma</b> (ॲनालेमा, from an old Greek word used for sundials). <b>Never look at the Sun to find it:</b> use a stick's shadow, or a camera with a proper solar filter.</p>
+<div class="ctl" role="group" aria-label="Clock time"><span class="ctl-l">Clock time (IST):</span>
+<button class="btn sm" data-ant="08:00" aria-pressed="false">8:00</button><button class="btn sm" data-ant="10:00" aria-pressed="false">10:00</button><button class="btn sm" data-ant="12:00" aria-pressed="false">12:00</button><button class="btn sm" data-ant="12:35" aria-pressed="true">12:35 (Pune's average noon)</button><button class="btn sm" data-ant="14:00" aria-pressed="false">14:00</button><button class="btn sm" data-ant="16:00" aria-pressed="false">16:00</button>
+<label>or <input type="time" id="anTime" value="12:35" step="300"></label>
+</div>
+<div class="ctl" role="group" aria-label="View"><span class="ctl-l">View:</span>
+<button class="btn sm" data-anv="close" aria-pressed="true">Close-up, facing the figure</button><button class="btn sm" data-anv="dome" aria-pressed="false">Whole sky, looking up</button>
+<label>Year <select class="btn sm" id="anYear"></select></label>
+</div>
+<div class="ctl"><label style="flex:1;min-width:260px">Date <input type="range" id="anDay" min="0" max="364" step="1" style="flex:1;accent-color:var(--accent)"><output id="anDayO" style="min-width:4.5em"></output></label>
+<button class="btn sm" id="anPlay" aria-pressed="false">▶ Play the year</button><button class="btn sm" id="anToday">Today</button>
+</div>
+<div class="mm">
+<div><div class="fig" style="background:#0A1030"><svg id="anSky" viewBox="0 0 600 600" role="img" aria-label="The Sun's position at the chosen clock time on every day of the year, seen from Pune"></svg></div>
+<p class="figcap">One dot for every day of the year at the same clock time; the coloured dots mark the 1st of each month. The big dot is the chosen date. Solstices and equinoxes are labelled.</p></div>
+<div class="mm-side">
+<div class="card"><h3>On the chosen day <small id="anWhen"></small></h3><dl class="kv" id="anKv"></dl></div>
+<div class="card"><h3>Reading the figure</h3><p><b>Up and down</b> is the season: high in summer, low in winter. <b>Left and right</b> is the Sun running a little ahead of the clock or a little behind it. Press <b>Play the year</b> and watch the Sun trace the 8.</p></div>
+</div>
+</div>
+<div class="two" style="margin-top:14px">
+<div><div class="fig" style="background:#0A1030"><svg id="anGround" viewBox="0 0 600 600" role="img" aria-label="Where the tip of a 1 metre stick's shadow falls at the chosen clock time through the year"></svg></div>
+<p class="figcap"><b>On the ground.</b> The tip of the shadow of a 1 metre upright stick at the same clock time traces the same figure 8, turned around, because the shadow always points away from the Sun. Seen from above, north up.</p></div>
+<div><div class="fig" style="background:#0A1030"><svg id="anEot" viewBox="0 0 600 420" role="img" aria-label="Equation of time through the year and its two parts"></svg></div>
+<p class="figcap"><b>Sun ahead or behind the clock</b> (the equation of time). Above the line, a sundial is ahead of the clock; below it, behind. The white curve is the sum of the two coloured parts.</p></div>
+</div>
+<div class="grid" style="margin-top:6px">
+<div class="card"><h3>Why up and down? <small>Earth's tilt</small></h3><p>Earth's axis is tilted by 23.4° and always points the same way (towards Dhruva) as Earth goes round the Sun. So for half the year the north half of Earth leans towards the Sun and the Sun climbs high; for the other half it leans away and the Sun stays lower. From Pune, the noon Sun is about 48° high in late December, passes straight overhead in mid-May and again in late July, and in June it is a little to the <b>north</b> of overhead.</p></div>
+<div class="card"><h3>Why left and right? <small>Two small effects</small></h3><p><b>1. The orbit is an oval.</b> Earth is nearest the Sun in early January and moves fastest then, so each day it has to turn a little more than usual to face the Sun again. <b>2. The tilt again.</b> The Sun moves along the ecliptic, which is slanted to the equator, so near the equinoxes part of its motion is up or down rather than east, and near the solstices it moves east a little faster. Each effect alone would make the Sun drift ahead of and behind the clock; together they give the curve on the right.</p></div>
+<div class="card"><h3>Why one loop is bigger</h3><p>The two effects sometimes add up and sometimes cancel. In December and January they add, because Earth is near the Sun and moving fast, so the winter (lower) loop is wide. In June and July they partly cancel, so the summer (upper) loop is small. Clocks keep <b>average</b> Sun time, which is why a sundial can be up to about 16 minutes fast (early November) or 14 minutes slow (mid-February).</p></div>
+<div class="card"><h3>Why 12:35 in Pune?</h3><p>Indian Standard Time is set for 82.5° E, near Mirzapur. Pune is at 73.9° E, about 8.6° further west, and the Sun takes 4 minutes per degree, so on average the Sun is highest in Pune at about 12:35. Because of the left-and-right drift, the real moment of noon moves between about 12:18 and 12:49 through the year. At 12:35 the figure stands almost upright; in the morning it leans one way and in the afternoon the other.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Pune's sunrise and sunset through the year <small id="anRsYear"></small></h3>
+<p>Because of the same drift, the earliest sunset and the latest sunrise do not fall on the shortest day. Worked out for Pune for the chosen year:</p>
+<div class="tbl"><table><thead><tr><th></th><th>Date</th><th>Time (IST)</th></tr></thead><tbody id="anRs"><tr><td colspan="3" class="muted">Working it out…</td></tr></tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h3>Make your own analemma <small>a year-long project</small></h3>
+<ol class="steps">
+<li><b>Choose a spot</b> that gets sun all year and will not be disturbed: a terrace or a flat corner of a compound. Mark it so you can find it again.</li>
+<li><b>Fix a stick or rod upright</b>, about 1 metre tall. Hang a stone on a thread beside it to check it is vertical. A nail in the top gives a sharp shadow tip.</li>
+<li><b>Pick one clock time</b>, for example 12:00 or 12:35, and keep it for the whole year. India does not change its clocks, so this is easy here.</li>
+<li><b>Mark the shadow tip</b> with a dot of paint, a pebble or chalk, and write the date. Once a week is enough; every day makes a smoother figure.</li>
+<li><b>Watch the 8 grow.</b> After a few months you see a curve; after a year, a figure 8. At 12:35 in Pune the shadow even shrinks to nothing on the two zero-shadow days in May and July and points south in June.</li>
+</ol>
+<p class="muted">Photographers make the same picture with a camera fixed on a tripod, a solar filter over the lens, and one picture at the same time every week, combined at the end.</p></div>
+
 <h2 class="sec" id="eclipse">सूर्यग्रहण कसे होते <span>How solar eclipses work</span></h2>
 <div class="calc">
 <div><div class="fig"><svg id="shadowfig" viewBox="0 0 640 260" role="img" aria-label="The Moon's shadow cones during a solar eclipse"></svg></div>
@@ -447,7 +493,7 @@ select.btn{appearance:auto}
 <div class="grid photos" id="photoGrid"></div>
 
 <h2 class="sec" id="about">कसे काढले <span>How it is worked out</span></h2>
-<p class="notes">Positions of the Sun and Moon, eclipses (with Pune and city visibility) and transits are computed in your browser with Astronomy Engine (Don Cross, MIT licence). The Sun's orientation angles P, B0 and L0 follow Meeus, <i>Astronomical Algorithms</i>, chapter 29, and were checked against NASA's SDO/HMI and the Paris Observatory's BASS2000 ephemeris (P and B0 agree to 0.01°, L0 to about 0.3°). The Carrington rotation number is approximate near its change-over. The pinhole sharpness uses an optimum hole of about 1.9√(λ·distance) with λ = 550 nm. Solar cycle figures are from SILSO, Royal Observatory of Belgium; Aditya-L1 dates from ISRO. This page is for learning: always follow the safety rules at the top, and buy filters from known astronomy suppliers.</p>
+<p class="notes">The analemma, equation of time and Pune sunrise and sunset extremes are computed for every day of the chosen year (the split into "oval orbit" and "tilt" parts uses the low-precision formulas from Meeus, chapter 25). Positions of the Sun and Moon, eclipses (with Pune and city visibility) and transits are computed in your browser with Astronomy Engine (Don Cross, MIT licence). The Sun's orientation angles P, B0 and L0 follow Meeus, <i>Astronomical Algorithms</i>, chapter 29, and were checked against NASA's SDO/HMI and the Paris Observatory's BASS2000 ephemeris (P and B0 agree to 0.01°, L0 to about 0.3°). The Carrington rotation number is approximate near its change-over. The pinhole sharpness uses an optimum hole of about 1.9√(λ·distance) with λ = 550 nm. Solar cycle figures are from SILSO, Royal Observatory of Belgium; Aditya-L1 dates from ISRO. This page is for learning: always follow the safety rules at the top, and buy filters from known astronomy suppliers.</p>
 <ul class="credits" id="credits"></ul>
 </main>
 <div id="sheet" aria-hidden="true"></div>
@@ -877,6 +923,120 @@ const PH=[
  c.insertAdjacentHTML("beforeend",'<li>Butterfly diagram: Con-struct, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Sunspot_butterfly_diagram.svg" target="_blank" rel="noopener">Wikimedia Commons</a></li><li>Latest Sun picture: NASA/SDO and the HMI science team</li>')})();
 })();
 
+</script>
+<script>
+// Analemma section: the Sun at a fixed IST clock time on every day of a year, from Pune
+(function(){
+const A=window.Astronomy;if(!A)return;
+const $=q=>document.querySelector(q);
+const D2R=Math.PI/180,R2D=180/Math.PI,LAT=18.52,LON=73.86,IST=5.5*3600e3;
+const OBS=new A.Observer(LAT,LON,560);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MCOL=["#7FB8FF","#6FD3E8","#62E0B0","#8BE28B","#C9E36A","#FFE066","#FFC14D","#FF9A4D","#FF7A70","#F27AC0","#C88BFF","#9C9CFF"];
+const f1=v=>v.toFixed(1),pad=n=>String(n).padStart(2,"0");
+const DIRS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const dirName=az=>DIRS[Math.round(((az%360)+360)%360/22.5)%16];
+let year=new Date(Date.now()+IST).getUTCFullYear(),hhmm="12:35",view="close",day=0,play=null,pts=[],seasons=null;
+// all-days data for the chosen year and time
+function istDate(y,doy,hm){const [h,m]=hm.split(":").map(Number);return new Date(Date.UTC(y,0,1+doy,h,m)-IST);}
+function daysIn(y){return (Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/864e5;}
+function eot(date){// minutes, sundial minus clock (mean) time; from Astronomy Engine hour angle
+ const t=A.MakeTime(date),ha=A.HourAngle(A.Body.Sun,t,OBS);const last=(ha+12)*60,lmt=((date.getTime()/6e4)+LON*4)%1440;let e=last-lmt;e=((e+720)%1440+1440)%1440-720;return e;}
+function parts(date){// Meeus low-precision split: orbit (eccentricity) part and tilt (obliquity) part, minutes
+ const n=date.getTime()/864e5+2440587.5-2451545,M=(357.5291+0.98560028*n)*D2R,L0=280.4665+0.98564736*n;
+ const C=1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M),lam=(L0+C)*D2R,eps=(23.4393-3.563e-7*n)*D2R;
+ let a=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))*R2D,red=(L0+C)-a;red=((red+180)%360+360)%360-180;return{orb:-4*C,tilt:4*red};}
+function compute(){const N=daysIn(year);pts=[];
+ for(let d=0;d<N;d++){const dt=istDate(year,d,hhmm),t=A.MakeTime(dt),eq=A.Equator(A.Body.Sun,t,OBS,true,true),h=A.Horizon(t,OBS,eq.ra,eq.dec,"normal");
+  const md=new Date(dt.getTime()+IST);pts.push({d,date:dt,m:md.getUTCMonth(),dom:md.getUTCDate(),alt:h.altitude,az:h.azimuth,dec:eq.dec,e:eot(dt)});}
+ const s=A.Seasons(year);seasons=[[s.mar_equinox.date,"Equinox"],[s.jun_solstice.date,"Solstice"],[s.sep_equinox.date,"Equinox"],[s.dec_solstice.date,"Solstice"]].map(([dt,n])=>{const md=new Date(dt.getTime()+IST);return{d:Math.floor((Date.UTC(md.getUTCFullYear(),md.getUTCMonth(),md.getUTCDate())-Date.UTC(year,0,1))/864e5),label:`${md.getUTCDate()} ${MON[md.getUTCMonth()]}`,n};});
+ $("#anDay").max=N-1;if(day>N-1)day=N-1;}
+const enu=p=>{const ca=Math.cos(p.alt*D2R);return[ca*Math.sin(p.az*D2R),ca*Math.cos(p.az*D2R),Math.sin(p.alt*D2R)];};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const r=Math.hypot(...v);return v.map(x=>x/r);};
+const T=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${o.a||"middle"}" font-size="${o.s||14}" font-weight="${o.w||500}" fill="${o.c||"#D5DCF5"}" paint-order="stroke" stroke="#0A1030" stroke-width="4" stroke-linejoin="round">${t}</text>`;
+function skyProj(){// returns function ENU vector -> [x,y] on a 600x600 canvas, plus decorations
+ if(view==="dome"){const C=300,R=270;const P=v=>{const alt=Math.asin(Math.max(-1,Math.min(1,v[2])))*R2D,az=Math.atan2(v[0],v[1]);const r=(90-alt)/90*R;return[C-r*Math.sin(az),C-r*Math.cos(az)];};
+  let g=`<circle cx="${C}" cy="${C}" r="${R}" fill="#0E1A44" stroke="#4A5A9A"/>`;[30,60].forEach(a=>g+=`<circle cx="${C}" cy="${C}" r="${(90-a)/90*R}" fill="none" stroke="#2E3A78" stroke-dasharray="3 5"/>`+T(C+4,C-(90-a)/90*R-4,a+"°",{a:"start",s:12,c:"#7F8BC0"}));
+  g+=`<line x1="${C-R}" y1="${C}" x2="${C+R}" y2="${C}" stroke="#2E3A78"/><line x1="${C}" y1="${C-R}" x2="${C}" y2="${C+R}" stroke="#2E3A78"/>`;
+  g+=T(C,C-R+18,"उत्तर N",{w:700,c:"#FFE2A8"})+T(C,C+R-8,"दक्षिण S",{w:700,c:"#FFE2A8"})+T(C-R+30,C+5,"पूर्व E",{w:700,c:"#FFE2A8"})+T(C+R-34,C+5,"पश्चिम W",{w:700,c:"#FFE2A8"})+`<circle cx="${C}" cy="${C}" r="3" fill="#4FD8E8"/>`+T(C,C+18,"overhead",{s:12,c:"#4FD8E8"});
+  return{P,g,note:"Looking straight up with your head to the north, so east is on the left."};}
+ // close-up: stereographic projection about the centre of the figure, zenith up
+ const vis=pts.filter(p=>p.alt>-2);const use=vis.length?vis:pts;let c=[0,0,0];use.forEach(p=>{const v=enu(p);c[0]+=v[0];c[1]+=v[1];c[2]+=v[2];});c=unit(c);
+ let r=cross(c,[0,0,1]);if(Math.hypot(...r)<0.25)r=[-1,0,0];r=unit(r);const u=cross(r,c);
+ const pr=v=>{const k=2/(1+dot(v,c));return[k*dot(v,r)*R2D,k*dot(v,u)*R2D];};
+ const xy=use.map(p=>pr(enu(p)));let x0=Math.min(...xy.map(q=>q[0])),x1=Math.max(...xy.map(q=>q[0])),y0=Math.min(...xy.map(q=>q[1])),y1=Math.max(...xy.map(q=>q[1]));
+ const span=Math.max(x1-x0,y1-y0,20)*1.25,sc=520/span,cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const P=v=>{const q=pr(v);return[300+(q[0]-cx)*sc,300-(q[1]-cy)*sc];};
+ let g="";// altitude lines and horizon
+ for(let a=0;a<90;a+=10){let d="",on=false;for(let az=0;az<=360;az+=2){const v=enu({alt:a,az});if(dot(v,c)<0.2){on=false;continue;}const [x,y]=P(v);if(x<-200||x>800||y<-200||y>800){on=false;continue;}d+=(on?"L":"M")+f1(x)+" "+f1(y);on=true;}
+  g+=`<path d="${d}" fill="none" stroke="${a?"#2E3A78":"#8BE28B"}" stroke-width="${a?1:2}" ${a?'stroke-dasharray="3 5"':""}/>`;}
+ // altitude labels along the left edge
+ for(let a=0;a<90;a+=10){let best=null;for(let az=0;az<360;az+=1){const v=enu({alt:a,az});if(dot(v,c)<0.2)continue;const [x,y]=P(v);if(x>14&&x<60&&y>44&&y<570){best=[x,y];break;}}if(best)g+=T(best[0]+4,best[1]-3,a?a+"°":"horizon",{a:"start",s:12,c:a?"#7F8BC0":"#8BE28B"});}
+ [["N",0],["NE",45],["E",90],["SE",135],["S",180],["SW",225],["W",270],["NW",315]].forEach(([n,az])=>{const v=enu({alt:0,az});if(dot(v,c)<0.3)return;const [x,y]=P(v);if(x<10||x>590||y<10||y>590)return;g+=`<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x)}" y2="${f1(y-8)}" stroke="#8BE28B"/>`+T(x,y+18,n,{w:700,c:"#8BE28B"});});
+ const zen=P([0,0,1]);if(zen[0]>0&&zen[0]<600&&zen[1]>0&&zen[1]<600)g+=`<circle cx="${f1(zen[0])}" cy="${f1(zen[1])}" r="4" fill="#4FD8E8"/>`+T(zen[0],zen[1]-9,"overhead",{s:12,c:"#4FD8E8"});
+ const az=Math.atan2(c[0],c[1])*R2D,al=Math.asin(c[2])*R2D;
+ return{P,g,note:al>75?"Looking up, almost straight overhead (south at the bottom).":`Facing ${dirName(az)}, ${Math.round(al)}° up; grid lines every 10° of height.`};}
+function drawSky(){const {P,g,note}=skyProj();let s=g,line="";const mx=pts.reduce((a,p)=>a+P(enu(p))[0],0)/pts.length;
+ pts.forEach((p,i)=>{const [x,y]=P(enu(p));line+=(i?"L":"M")+f1(x)+" "+f1(y);});s+=`<path d="${line}Z" fill="none" stroke="#FFD166" stroke-opacity=".35" stroke-width="1.5"/>`;
+ pts.forEach(p=>{const [x,y]=P(enu(p));const first=p.dom===1;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${first?5:2.2}" fill="${first?MCOL[p.m]:"#FFE9B0"}" opacity="${p.alt<0?0.3:first?1:0.75}"/>`;
+  if(first)s+=T(x+(x<mx?-10:10),y+4,MON[p.m],{a:x<mx?"end":"start",s:13,w:600,c:MCOL[p.m]});});
+ seasons.forEach(q=>{const p=pts[q.d];if(!p)return;const [x,y]=P(enu(p));const lab=`${q.n} ${q.label}`,w=lab.length*6.6;let left=x<mx;if(left&&x-14-w<4)left=false;if(!left&&x+14+w>596)left=true;
+  s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>`+T(x+(left?-14:14),y+(q.n==="Solstice"?(y<300?-12:22):4),lab,{a:left?"end":"start",s:12,c:"#FFFFFF"});});
+ const p=pts[day],[x,y]=P(enu(p));s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="#FFD166" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(y)}" r="10" fill="#FFC845" stroke="#FFF3C4" stroke-width="2"/>`;
+ s+=T(300,590,note,{s:13,c:"#A9B4E0"})+T(12,24,`${hhmm} IST · Pune · ${year}`,{a:"start",s:14,w:700,c:"#FFD166"});
+ if(p.alt<0)s+=T(300,40,"The Sun is below the horizon at this time on some days (faint dots).",{s:13,c:"#FF9A80"});
+ $("#anSky").innerHTML=s;}
+function drawGround(){const H=1;const sh=pts.map(p=>p.alt>1?[-Math.sin(p.az*D2R)/Math.tan(p.alt*D2R)*H,-Math.cos(p.az*D2R)/Math.tan(p.alt*D2R)*H]:null);
+ const ok=sh.filter(Boolean);let s="";if(!ok.length){$("#anGround").innerHTML=T(300,300,"The Sun is down at this time.",{s:16});return;}
+ const xs=ok.map(q=>q[0]).concat([0]),ys=ok.map(q=>q[1]).concat([0]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const span=Math.max(x1-x0,y1-y0,0.4)*1.2,sc=500/span,cx=(x0+x1)/2,cy=(y0+y1)/2,P=q=>[300+(q[0]-cx)*sc,300-(q[1]-cy)*sc];
+ // grid every 10, 20, 50 cm or 1 m
+ const step=[0.1,0.2,0.5,1,2,5].find(v=>span/v<=8)||5;for(let v=Math.floor((cx-span)/step)*step;v<=cx+span;v+=step){const [x]=P([v,0]);if(x>0&&x<600)s+=`<line x1="${f1(x)}" y1="0" x2="${f1(x)}" y2="600" stroke="#1E2A5C"/>`;}
+ for(let v=Math.floor((cy-span)/step)*step;v<=cy+span;v+=step){const [,y]=P([0,v]);if(y>0&&y<600)s+=`<line x1="0" y1="${f1(y)}" x2="600" y2="${f1(y)}" stroke="#1E2A5C"/>`;}
+ const [bx,by]=P([0,0]);s+=`<circle cx="${f1(bx)}" cy="${f1(by)}" r="7" fill="#C8A36A" stroke="#fff"/>`+T(bx,by+24,"stick",{s:12,c:"#E8D2A8"});
+ let d="";sh.forEach((q,i)=>{if(!q)return;const [x,y]=P(q);d+=(d?"L":"M")+f1(x)+" "+f1(y);});s+=`<path d="${d}" fill="none" stroke="#FFD166" stroke-opacity=".35" stroke-width="1.5"/>`;
+ sh.forEach((q,i)=>{if(!q)return;const p=pts[i],first=p.dom===1,[x,y]=P(q);s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${first?5:2}" fill="${first?MCOL[p.m]:"#E8ECFF"}" opacity="${first?1:.7}"/>`;if(first)s+=T(x+(x<bx?-10:10),y+4,MON[p.m],{a:x<bx?"end":"start",s:13,w:600,c:MCOL[p.m]});});
+ const q=sh[day];if(q){const [x,y]=P(q);s+=`<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(x)}" y2="${f1(y)}" stroke="#FFC845" stroke-width="3"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="#FFC845" stroke="#FFF3C4" stroke-width="2"/>`;}
+ s+=T(560,40,"N ↑",{s:16,w:700,c:"#8BE28B"})+T(14,590,`grid: ${step<1?Math.round(step*100)+" cm":step+" m"} squares · stick 1 m tall`,{a:"start",s:13,c:"#A9B4E0"});
+ $("#anGround").innerHTML=s;}
+function drawEot(){const W=600,H=420,L=56,R=16,Tp=20,B=46,N=pts.length,ymin=-17,ymax=18;const X=d=>L+(W-L-R)*d/(N-1),Y=v=>Tp+(H-Tp-B)*(ymax-v)/(ymax-ymin);
+ let s="";for(let v=-15;v<=15;v+=5)s+=`<line x1="${L}" y1="${f1(Y(v))}" x2="${W-R}" y2="${f1(Y(v))}" stroke="${v?"#1E2A5C":"#5A6AA8"}"/>`+T(L-6,Y(v)+4,(v>0?"+":"")+v,{a:"end",s:12,c:"#A9B4E0"});
+ pts.forEach(p=>{if(p.dom===1){const x=X(p.d);s+=`<line x1="${f1(x)}" y1="${Tp}" x2="${f1(x)}" y2="${H-B}" stroke="#16204A"/>`+T(x+(W-L-R)/N*15,H-B+18,MON[p.m],{s:12,c:"#A9B4E0"});}});
+ const pr=pts.map(p=>parts(p.date));const line=(fn,col,w)=>{let d="";pts.forEach((p,i)=>{d+=(i?"L":"M")+f1(X(p.d))+" "+f1(Y(fn(i)));});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"/>`;};
+ s+=line(i=>pr[i].orb,"#FF9A4D",2)+line(i=>pr[i].tilt,"#6FD3E8",2)+line(i=>pts[i].e,"#FFFFFF",3);
+ const x=X(day);s+=`<line x1="${f1(x)}" y1="${Tp}" x2="${f1(x)}" y2="${H-B}" stroke="#FFC845" stroke-width="1.5"/><circle cx="${f1(x)}" cy="${f1(Y(pts[day].e))}" r="6" fill="#FFC845"/>`;
+ s+=T(L+8,Tp+14,"sundial ahead of the clock",{a:"start",s:12,c:"#C8D0F0"})+T(L+8,H-B-8,"sundial behind the clock",{a:"start",s:12,c:"#C8D0F0"});
+ s+=T(W-R-4,Tp+14,"— total",{a:"end",s:13,w:700,c:"#FFFFFF"})+T(W-R-4,Tp+31,"— oval orbit",{a:"end",s:13,w:600,c:"#FF9A4D"})+T(W-R-4,Tp+48,"— tilt",{a:"end",s:13,w:600,c:"#6FD3E8"});
+ s+=`<text x="14" y="${f1((Tp+H-B)/2)}" transform="rotate(-90 14 ${f1((Tp+H-B)/2)})" text-anchor="middle" font-size="12" fill="#A9B4E0">minutes</text>`;
+ $("#anEot").innerHTML=s;}
+function info(){const p=pts[day],md=new Date(p.date.getTime()+IST);$("#anDayO").textContent=`${p.dom} ${MON[p.m]}`;$("#anWhen").textContent=`${p.dom} ${MON[p.m]} ${year}, ${hhmm} IST`;
+ const noon=12*60+(82.5-LON)*4-p.e,nh=Math.floor(noon/60),nm=Math.round(noon-nh*60);
+ const shadow=p.alt>1?`${Math.round(100/Math.tan(p.alt*D2R))} cm towards ${dirName(p.az+180)}`:"none (Sun down or on the horizon)";
+ const rows=[["Sun's height",p.alt>=0?`${p.alt.toFixed(1)}° above the horizon`:`${(-p.alt).toFixed(1)}° below the horizon`],["Direction",`${dirName(p.az)} (${p.az.toFixed(0)}° from north)`],["Sun vs clock",`${Math.abs(p.e).toFixed(1)} min ${p.e>=0?"ahead of":"behind"} average Sun time`],["Noon in Pune",`${nh}:${pad(nm)} IST (Sun highest, due ${p.dec>LAT?"north":"south"})`],["Shadow of a 1 m stick",shadow]];
+ $("#anKv").innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("");}
+function redraw(){drawSky();drawGround();drawEot();info();}
+function riseSet(){const N=daysIn(year);let er=null,lr=null,es=null,ls=null,sd=null,ld=null;
+ for(let d=0;d<N;d++){const t0=A.MakeTime(new Date(Date.UTC(year,0,1+d)-IST)),r=A.SearchRiseSet(A.Body.Sun,OBS,+1,t0,1),s=A.SearchRiseSet(A.Body.Sun,OBS,-1,t0,1);if(!r||!s)continue;
+  const tod=x=>((x.date.getTime()+IST)%864e5)/6e4,R={d,t:tod(r)},S={d,t:tod(s)},len=(s.date-r.date)/6e4;
+  if(!er||R.t<er.t)er=R;if(!lr||R.t>lr.t)lr=R;if(!es||S.t<es.t)es=S;if(!ls||S.t>ls.t)ls=S;if(!sd||len<sd.t)sd={d,t:len};if(!ld||len>ld.t)ld={d,t:len};}
+ const dd=d=>{const x=new Date(Date.UTC(year,0,1+d));return `${x.getUTCDate()} ${MON[x.getUTCMonth()]}`;},tm=m=>`${Math.floor(m/60)}:${pad(Math.floor(m%60))}`,hm=m=>`${Math.floor(m/60)} h ${pad(Math.round(m%60))} min`;
+ $("#anRsYear").textContent=year;
+ $("#anRs").innerHTML=[["Shortest day",sd,hm],["Earliest sunset",es,tm],["Latest sunrise",lr,tm],["Longest day",ld,hm],["Earliest sunrise",er,tm],["Latest sunset",ls,tm]].map(([n,o,fm])=>`<tr><td><b>${n}</b></td><td>${dd(o.d)}</td><td>${fm(o.t)}${fm===hm?" of daylight":""}</td></tr>`).join("");}
+// controls
+const yNow=new Date(Date.now()+IST).getUTCFullYear();$("#anYear").innerHTML=[yNow,yNow+1].map(y=>`<option value="${y}">${y}</option>`).join("");
+function todayIdx(){const n=new Date(Date.now()+IST);return n.getUTCFullYear()===year?Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-Date.UTC(year,0,1))/864e5):0;}
+function setTime(t){hhmm=t;$("#anTime").value=t;document.querySelectorAll("[data-ant]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ant===t));compute();redraw();}
+document.querySelectorAll("[data-ant]").forEach(b=>b.onclick=()=>setTime(b.dataset.ant));
+$("#anTime").addEventListener("change",e=>{if(e.target.value)setTime(e.target.value.slice(0,5));});
+document.querySelectorAll("[data-anv]").forEach(b=>b.onclick=()=>{view=b.dataset.anv;document.querySelectorAll("[data-anv]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSky();});
+$("#anYear").addEventListener("change",e=>{year=+e.target.value;compute();day=Math.min(day,pts.length-1);$("#anDay").value=day;redraw();setTimeout(riseSet,30);});
+$("#anDay").addEventListener("input",e=>{day=+e.target.value;stop();redraw();});
+function stop(){if(play){clearInterval(play);play=null;$("#anPlay").textContent="▶ Play the year";$("#anPlay").setAttribute("aria-pressed","false");}}
+$("#anPlay").onclick=()=>{if(play){stop();return;}$("#anPlay").textContent="⏸ Pause";$("#anPlay").setAttribute("aria-pressed","true");play=setInterval(()=>{day=(day+2)%pts.length;$("#anDay").value=day;redraw();},70);};
+$("#anToday").onclick=()=>{stop();if(year!==yNow){year=yNow;$("#anYear").value=yNow;compute();setTimeout(riseSet,30);}day=todayIdx();$("#anDay").value=day;redraw();};
+compute();day=todayIdx();$("#anDay").value=day;redraw();
+const go=()=>riseSet();if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(go,30);}},{rootMargin:"400px"});io.observe($("#anRs"));}else setTimeout(go,500);
+})();
 </script>
 </body>
 </html>
