@@ -80,6 +80,11 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 .kitbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 20px));justify-content:space-between}
 .kitbar button{font:inherit;font-size:15px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 12px;cursor:pointer}
 .lx-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:15px}.lx-ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}.lx-ctl input[type=range]{width:180px;accent-color:var(--accent);vertical-align:middle}.lx-pre{display:flex;flex-wrap:wrap;gap:6px}.lx-pre button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:0 14px}
+.faq summary{cursor:pointer;font-weight:600;padding:11px 0;list-style:none;display:flex;gap:10px;align-items:baseline}.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--accent);font-weight:700;width:1em;flex:none}.faq details[open] summary::before{content:"−"}
+.faq details[open]{padding-bottom:12px}.faq p{margin:6px 0 0;font-size:15.5px;max-width:84ch}.faq table{margin-top:8px;font-size:14.5px;max-width:720px}
+.faq-ctl{display:flex;gap:8px;margin:0 0 4px}.faq-ctl button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
 .kitbar[hidden],.kitlist[hidden]{display:none}
 .rt{display:grid;gap:2px;font-size:13px;line-height:1.35;min-width:140px}.rr{display:flex;justify-content:space-between;gap:6px}.rl{color:var(--muted)}.rd{color:var(--accent);letter-spacing:1px;white-space:nowrap}.ro{opacity:.22}
 .rt.inline{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;min-width:0}.rt.inline .rr{gap:4px}
@@ -103,7 +108,7 @@ body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(-
 <p class="lead">Good astronomy gear lasts for years, and the wrong purchase is an expensive lesson. This page compares the common choices side by side, with approximate Indian prices, so you can decide with numbers rather than adverts. Start with <a href="#decide">what you want to do</a>, read the tables, then use the <a href="#calc">calculators</a> to check that the pieces fit together. Tick <b>+ Kit</b> on any row to add it to a running total at the bottom of the screen; the kit, and each setup card below, can be copied as a ready-to-send WhatsApp message.</p>
 <p class="pnote"><b>About the prices.</b> Prices are what Indian shops and dealers listed in late 2026, including 18% GST, rounded. A price marked <b>≈</b> is an estimate: no Indian listing was found, so it is worked out from overseas prices plus import costs. Camera prices change every few weeks with offers; astronomy gear in India is mostly imported, often carries no Indian warranty, and can be out of stock for months. Always check before you pay.</p>
 <ul class="toc">
-<li><a href="#decide">What do you want to do?</a></li><li><a href="#cameras">Cameras (DSLR and mirrorless)</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#mounts">Trackers and mounts</a></li><li><a href="#binos">Binoculars</a></li><li><a href="#scopes">Telescopes</a></li><li><a href="#smart">Smart telescopes</a></li><li><a href="#astrocams">Astro cameras and control</a></li><li><a href="#extras">Accessories</a></li><li><a href="#calc">Calculators</a></li><li><a href="#where">Where to buy</a></li></ul>
+<li><a href="#decide">What do you want to do?</a></li><li><a href="#cameras">Cameras (DSLR and mirrorless)</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#mounts">Trackers and mounts</a></li><li><a href="#binos">Binoculars</a></li><li><a href="#scopes">Telescopes</a></li><li><a href="#smart">Smart telescopes</a></li><li><a href="#astrocams">Astro cameras and control</a></li><li><a href="#extras">Accessories</a></li><li><a href="#calc">Calculators</a></li><li><a href="#faq">FAQ</a></li><li><a href="#where">Where to buy</a></li></ul>
 
 <h2 class="sec" id="decide">आधी उद्देश ठरवा<span>First decide what you want to do</span></h2>
 <p class="sub">There is no single best telescope or camera; each is best at one job. Pick the row that matches what you most want, and the gear follows.</p>
@@ -205,6 +210,78 @@ body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(-
 <div class="in"><label for="pl-m">Mount</label><select id="pl-m"></select><label for="pl-cap">Rated payload (kg)</label><input type="number" id="pl-cap" step="0.5" min="0.5"><label for="pl-o">Telescope or lens (kg)</label><input type="number" id="pl-o" value="0.9" step="0.1" min="0"><label for="pl-c">Camera body (kg)</label><input type="number" id="pl-c" value="0.5" step="0.1" min="0"><label for="pl-g">Guide scope, guide camera, controller (kg)</label><input type="number" id="pl-g" value="0" step="0.1" min="0"><label for="pl-x">Dew heater, cables, rings, other (kg)</label><input type="number" id="pl-x" value="0.3" step="0.1" min="0"></div>
 <div><dl class="res" id="pl-out"></dl><p class="verdict" id="pl-v"></p></div></div>
 <p class="figcap">Typical weights: Canon R8 body 0.46 kg; other full-frame bodies 0.6–0.7 kg; 14 mm lens 0.5–0.8 kg; 135 mm f/2 lens 0.8 kg; 72 mm ED refractor about 2 kg; NexStar 8SE tube 5.4 kg. For photography stay under about 50–60% of the rated payload; for looking, up to about 80–100%.</p></div>
+</div>
+
+<h2 class="sec" id="faq">प्रश्नोत्तरे<span>Frequently asked questions</span></h2>
+<p class="sub">Questions that come up when choosing a first astro camera and lenses. Tap a question to open the answer.</p>
+<div class="faq-ctl"><button type="button" id="faq-all">Open all</button><button type="button" id="faq-none">Close all</button></div>
+<div class="faq">
+
+<details><summary>Which camera should I choose for the Milky Way, constellations and deep sky?</summary>
+<p>A <b>full-frame mirrorless camera with a flip screen</b> covers all three best. The best value is the <b>Canon EOS R8</b>: about ₹1.05 lakh for the body, or about ₹1.22 lakh with the RF 24–50 mm kit lens. Add a <b>Samyang 14 mm f/2.8</b> (about ₹21,500) for the Milky Way, and later a <b>tracker</b> and a <b>135 mm f/2</b> for big nebulae and galaxies. The same camera then fits a telescope with a T-ring.</p>
+<table><thead><tr><th>Goal</th><th>What you need with the camera</th></tr></thead><tbody>
+<tr><td>Milky Way</td><td>a fast wide lens (14 mm full-frame, 12 mm APS-C) and a tripod</td></tr>
+<tr><td>Constellations</td><td>the kit zoom, or a 50 mm f/1.8</td></tr>
+<tr><td>Big nebulae, Andromeda</td><td>a star tracker and a 135 mm lens</td></tr>
+<tr><td>Close-ups of nebulae and galaxies</td><td>a small ED refractor on an equatorial mount</td></tr></tbody></table>
+<p><b>On a tighter budget:</b> a Canon R10 kit (about ₹88,000), a Samyang 12 mm f/2 and a Star Adventurer 2i, about ₹1.55–1.65 lakh in all. It is APS-C, so Milky Way pictures are a little noisier, but deep sky can start at once. <b>Avoid</b> bodies without a flip screen, new DSLRs (the line is ending), and expensive video-focused bodies that add nothing at night. Canon is the brand most widely supported by astro software and controllers. See <a href="#cameras">Cameras</a>.</p></details>
+
+<details><summary>I can photograph the Milky Way. Can I photograph constellations too?</summary>
+<p>Yes, and they are easier: their stars are bright, so they show even from a town, and exposures can be short. Use a longer focal length so the shape fills the frame, ISO 1600–3200, manual focus on a bright star using magnified live view, RAW files, and stack 10–20 frames in Siril or DeepSkyStacker.</p>
+<p><b>The trick that makes them stand out:</b> a soft or diffusion filter in front of the lens spreads the bright stars into glowing discs, so the main shape and the star colours show (orange Betelgeuse, blue-white Rigel, red Antares). Many people shoot half the frames with the filter and half without, and blend them.</p></details>
+
+<details><summary>Do constellations need a narrower view (longer focal length) than the Milky Way?</summary>
+<p>Mostly, yes. The Milky Way band crosses the whole sky, and even its bright core with a landscape needs 60–100°. Most constellations are 10–40° across; too wide a view makes them tiny among thousands of stars.</p>
+<table><thead><tr><th>Target</th><th>Size</th><th>Full-frame</th><th>APS-C</th></tr></thead><tbody>
+<tr><td>Milky Way arch with landscape</td><td>90–180°</td><td>14–20 mm</td><td>10–12 mm</td></tr>
+<tr><td>Scorpius, Sagittarius</td><td>about 40°</td><td>20–24 mm</td><td>14–16 mm</td></tr>
+<tr><td>Saptarishi, Leo</td><td>25–30°</td><td>35 mm</td><td>24 mm</td></tr>
+<tr><td>Orion</td><td>about 20° × 28°</td><td>35–50 mm (camera upright)</td><td>24–35 mm</td></tr>
+<tr><td>Cassiopeia, Taurus's head with the Pleiades</td><td>13–20°</td><td>50–85 mm</td><td>35–50 mm</td></tr></tbody></table>
+<p>Scorpius is the exception: it is big and lies in the Milky Way, so one 20–24 mm shot catches both. Check any framing with the <a href="#calc">field-of-view calculator</a>.</p></details>
+
+<details><summary>Is a 135 mm lens enough for everything, or do I need an 18–55 as well?</summary>
+<p>135 mm alone is not enough. It frames medium-sized objects beautifully (the Andromeda Galaxy, Orion's belt and sword, the Pleiades, the Rosette Nebula) but is far too narrow for the Milky Way or most constellations, and without a tracker stars trail after about 2 seconds. A sensible set is: <b>a fast wide lens</b> for the Milky Way (nothing else replaces it), <b>the kit zoom or a 50 mm f/1.8</b> for constellations, and <b>the 135 mm once you have a tracker</b>. If you can buy only one lens now, make it the wide one.</p></details>
+
+<details><summary>Does one 18–55 mm cover all those focal lengths? Does it come free with the camera?</summary>
+<p>It is a zoom, so it covers every focal length from 18 to 55 mm, but it is made for APS-C cameras, where it acts like about <b>27–85 mm</b> on full-frame. That handles constellations well. It is <b>not wide enough</b> for the Milky Way with a landscape, and it does not reach 135 mm.</p>
+<p>It is not free: kits cost more than the body alone. For the Canon R8 the kit with the RF 24–50 mm costs about ₹17,000 more. Full-frame kits come with other lenses (Canon 24–50 mm, Sony 28–70 mm), and APS-C kits with an 18–55 or 18–45 mm. If a kit lens comes with the camera, it is worth keeping, but don't buy one specially for astronomy. See <a href="#lenses">Lenses</a>.</p></details>
+
+<details><summary>On an 18–55, are the focal length and the opening (aperture) both adjustable?</summary>
+<p>Yes. The zoom ring changes the focal length, and you set the aperture in the camera (blades inside the lens open or close). You can always choose a smaller opening, but never wider than the lens's limit, and that limit changes as you zoom: "f/3.5–5.6" means f/3.5 at 18 mm and only f/5.6 at 55 mm. The hole actually grows, from 18 ÷ 3.5 = 5.1 mm to 55 ÷ 5.6 = 9.8 mm, but the focal length grows faster, so the picture gets darker. At night, always use the widest setting.</p></details>
+
+<details><summary>What do the "mm" and "f/" numbers on a lens mean?</summary>
+<p><b>Focal length (mm)</b> is the distance from the lens to the sensor where a star comes to a point: longer means things look bigger and the view is narrower. <b>f-number</b> is the focal length divided by the width of the opening: smaller means brighter, and each full step (1.4, 2, 2.8, 4, 5.6, 8) halves the light. Try the <a href="#lensx">interactive lens diagram</a>.</p></details>
+
+<details><summary>Why a 50 mm f/1.8 instead of the usual 18–55?</summary>
+<p>At 50 mm the kit zoom is about f/5.6 (a 9 mm hole); the 50 mm f/1.8 has a 28 mm hole and gathers about <b>9.7× more light</b>. Without a tracker stars trail after about 3–5 seconds at 50 mm, so in those few seconds the f/1.8 lens records far more faint stars, and constellations look full rather than sparse and noisy. It is usually sharper too, and it is each brand's cheapest lens (about ₹8,000–23,000). It cannot zoom, and wide open the corner stars can be slightly soft; at f/2.2–2.8 it is still 4–6× brighter than the kit lens.</p></details>
+
+<details><summary>What is the difference between full-frame and APS-C?</summary>
+<p>They are sensor sizes. Full-frame is 36 × 24 mm, the size of old 35 mm film; APS-C is about 23.5 × 15.6 mm (Canon 22.3 × 14.9), about 2.3–2.6× smaller in area. The lens projects a round picture; full-frame records a bigger rectangle of it, APS-C the middle part. So the same lens shows a narrower view on APS-C: multiply the focal length by 1.5 (Nikon, Sony) or 1.6 (Canon) to get the full-frame view. A 24 MP full-frame sensor has pixels about 5.9 µm wide; a 24 MP APS-C, about 3.7 µm. Full-frame cameras and lenses cost more and are bigger.</p></details>
+
+<details><summary>Does full-frame really collect more light, or does it just see more of the object?</summary>
+<p>With the <b>same lens at the same f-number</b>, each part of an object sends the same light to the same spot on either sensor; full-frame simply also records the area around it. Crop the full-frame picture to APS-C framing and the light from the object is the same. So through a telescope or a long lens, APS-C loses nothing for a small target.</p>
+<p>The "2.3× more light" holds when you <b>match the view</b>. APS-C then needs a 1.5× shorter lens, which at the same f-number has a narrower opening: 14 mm f/2.8 on full-frame opens 5 mm, while 9.3 mm f/2.8 on APS-C, for the same view, opens 3.3 mm. That is (5 ÷ 3.3)² ≈ 2.3× the area, so every star and every patch of the Milky Way sends 2.3× more light into the picture, which comes out cleaner. Full-frame wins for wide views; for small objects it has no light advantage.</p></details>
+
+<details><summary>Mirrorless or DSLR?</summary>
+<p>A DSLR has a mirror that bounces light to an optical viewfinder and flips up for the picture; a mirrorless camera has no mirror, and you see the sensor's live picture on the screen or an electronic viewfinder.</p>
+<table><thead><tr><th></th><th>DSLR</th><th>Mirrorless</th></tr></thead><tbody>
+<tr><td>Framing and focusing at night</td><td>viewfinder almost black; use the rear screen</td><td>can brighten the view to show stars</td></tr>
+<tr><td>Vibration</td><td>mirror flip (avoid with live view)</td><td>none</td></tr>
+<tr><td>Battery</td><td>lasts longer</td><td>shorter; use a USB-C power bank</td></tr>
+<tr><td>Lenses</td><td>cheap second-hand</td><td>all new lenses; DSLR lenses fit with an adapter</td></tr>
+<tr><td>Future</td><td>few or no new models</td><td>all new development</td></tr></tbody></table>
+<p>Picture quality at night is the same; mirrorless is easier to use. A second-hand DSLR such as a Canon 6D can still be a bargain.</p></details>
+
+<details><summary>What are "fast" and "slow" lenses?</summary>
+<p>A fast lens opens wide, with a small f-number (f/1.4–2.8); a slow one does not (f/4–6.3). Fast lenses let in more light, so at night they record far more stars in the few seconds before stars trail:</p>
+<table><thead><tr><th>f-number</th><th>1.4</th><th>2</th><th>2.8</th><th>4</th><th>5.6</th></tr></thead><tbody><tr><td>Light vs f/5.6</td><td>16×</td><td>8×</td><td>4×</td><td>2×</td><td>1×</td></tr></tbody></table>
+<p>They are bigger, heavier and costlier, and wide open the corner stars may look stretched; closing one step usually fixes it. Telescopes use the same words: "fast" f/4–6 suits deep-sky photos with shorter exposures and wider views; "slow" f/10–12 Maksutovs and Schmidt-Cassegrains give narrow, highly magnified views for planets and the Moon.</p></details>
+
+<details><summary>Does "faster" mean a wider aperture for the same focal length?</summary>
+<p>Yes. f-number = focal length ÷ aperture, so at the same focal length a faster lens or telescope has a wider opening: a 50 mm at f/5.6 opens 9 mm, at f/1.8 it opens 28 mm; a 1200 mm Dobsonian at f/8 is 150 mm wide, at f/5.9 it is 203 mm. At the same aperture, the faster one has the shorter focal length.</p>
+<p>But "fast" alone does not tell you the aperture: a 72 mm f/5.8 refractor is faster than an 8″ f/10 Schmidt-Cassegrain, yet the 8″ is almost three times wider. <b>Speed</b> sets how bright spread-out objects (nebulae, galaxies, the Milky Way) look on the sensor and so how long exposures must be. <b>Aperture</b> sets how much light you collect from each star, how faint you can go and how much detail you can see. For deep-sky photos speed decides how quickly you get a clean picture; for looking and for planets, aperture matters more.</p></details>
+
 </div>
 
 <h2 class="sec" id="where">कुठे घ्यावे<span>Where to buy, and what to check</span></h2>
@@ -355,6 +432,8 @@ document.querySelectorAll("[data-hl]").forEach(b=>b.addEventListener("click",()=
  document.querySelectorAll("[data-hl]").forEach(x=>x.setAttribute("aria-pressed",on&&x===b?"true":"false"));document.body.classList.toggle("hl-on",on);
  document.querySelectorAll("tr[data-ds]").forEach(tr=>tr.classList.toggle("hl",on&&tr.dataset.ds[+k]==="3"));}));
 
+/* FAQ open/close all; open a question linked by #hash */
+$("#faq-all").onclick=()=>document.querySelectorAll(".faq details").forEach(d=>d.open=true);$("#faq-none").onclick=()=>document.querySelectorAll(".faq details").forEach(d=>d.open=false);
 /* lens explainer */
 function lens(){const f=+$("#lx-f").value,N=+$("#lx-n").value,[sw,sh,px]=$("#lx-s").value.split(",").map(Number),D=f/N;$("#lx-fo").textContent=f+" mm";
  const K=Math.min(7,470/f,270/Math.max(D,sh)),X0=170,Y=200,xs=X0+f*K,R2D=180/Math.PI,aw=2*Math.atan(sw/2/f)*R2D,ah=2*Math.atan(sh/2/f)*R2D,light=(5.6/N)**2,npf=(35*N+30*px)/f;
