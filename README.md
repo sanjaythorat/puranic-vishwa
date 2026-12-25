@@ -26,6 +26,7 @@ Interactive pages, all plain static HTML:
 - `exotic.html` – white dwarfs, neutron stars and pulsars (with sound), black holes, quasars and stellar explosions, to scale against Pune, with what is visible from Pune
 - `exoplanets.html` – exoplanets: transit and wobble animations, kinds of worlds, habitable zone, famous planets, planet-host stars visible from Pune, India's discoveries
 - `astrophotography.html` – astrophotography basics: five gear levels, a first Milky Way photo step by step, NPF/500-rule exposure and field-of-view calculator, software, Pune notes
+- `gear-guide.html` – astronomy gear buying guide: what to buy for each goal, comparison tables of cameras (DSLR and mirrorless), lenses, star trackers and mounts, telescopes, smart telescopes, astro cameras and accessories with approximate Indian prices (Dec 2026), a kit cost builder, and field-of-view, untracked-exposure and payload calculators
 - `astro-syllabus.html` – Swayam's astronomy learning plan: four levels over 12 weeks (sky, telescope, planets and deep sky, explain) plus Level 5 (ray optics and building a 6-inch reflector together), printable objectives, week-by-week tasks, checklists saved in the browser, Dad tests and the final telescope test
 - `notebook-templates.html` – page templates for Swayam's astronomy notebook (19 layouts with example rows and tips, Sunday review with points, final test), printable one per A4 page; linked from the learning plan's logbook section
 - `astronomers.html` – short introductions to historical astronomers of India and the world, with a timeline
