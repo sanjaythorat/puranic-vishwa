@@ -79,6 +79,7 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 .calc select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
 .kitbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 20px));justify-content:space-between}
 .kitbar button{font:inherit;font-size:15px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 12px;cursor:pointer}
+.lx-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:15px}.lx-ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}.lx-ctl input[type=range]{width:180px;accent-color:var(--accent);vertical-align:middle}.lx-pre{display:flex;flex-wrap:wrap;gap:6px}.lx-pre button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
 .kitbar[hidden],.kitlist[hidden]{display:none}
 .rt{display:grid;gap:2px;font-size:13px;line-height:1.35;min-width:140px}.rr{display:flex;justify-content:space-between;gap:6px}.rl{color:var(--muted)}.rd{color:var(--accent);letter-spacing:1px;white-space:nowrap}.ro{opacity:.22}
 .rt.inline{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;min-width:0}.rt.inline .rr{gap:4px}
@@ -144,7 +145,19 @@ body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(-
 
 <h2 class="sec" id="lenses">लेन्स<span>Lenses for the night sky</span></h2>
 <p class="sub">For the sky, a lens should be <b>fast</b> (small f-number, so more light) and <b>sharp to the corners</b> wide open, so stars stay round. Manual-focus lenses are fine, since you focus once on a bright star. Check that the version you buy fits your camera's mount (Canon RF, Nikon Z, Sony E), or needs an adapter.</p>
-<div class="tbl" id="t-lenses"></div>
+<div class="card" id="lensx"><h3>What "mm" and "f/" mean on a lens</h3>
+<div class="two" style="gap:10px 20px">
+<p><b>Focal length (mm)</b> is the distance from the lens to the sensor where a distant star comes to a sharp point. A <b>longer</b> focal length spreads the same patch of sky over the whole sensor, so things look <b>bigger</b> and the view is <b>narrower</b>: 14 mm takes in a whole Milky Way arch, 135 mm frames just the Orion Nebula region.</p>
+<p><b>f-number (f/2, f/5.6…)</b> is the focal length divided by the width of the opening that lets light in. f/2 on a 50 mm lens means a 25 mm wide opening. A <b>smaller</b> f-number means a wider opening and a <b>brighter</b> picture. Each full step (f/1.4, 2, 2.8, 4, 5.6, 8) halves the light, so f/2 gathers 8× the light of f/5.6 in the same time.</p>
+</div>
+<div class="lx-ctl"><label>Focal length <input type="range" id="lx-f" min="10" max="300" step="1" value="50"> <output id="lx-fo"></output></label>
+<label>f-number <select id="lx-n"><option>1.4</option><option selected>1.8</option><option>2</option><option>2.8</option><option>4</option><option>5.6</option><option>8</option></select></label>
+<label>Sensor <select id="lx-s"><option value="36,24,5.9">Full-frame</option><option value="23.5,15.6,3.9">APS-C</option></select></label>
+<span class="lx-pre"><button type="button" data-lx="14,2.8,ff">14 mm f/2.8</button><button type="button" data-lx="18,3.5,aps">18–55 kit at 18</button><button type="button" data-lx="50,1.8,ff">50 mm f/1.8</button><button type="button" data-lx="55,5.6,aps">kit at 55</button><button type="button" data-lx="135,2,ff">135 mm f/2</button></span></div>
+<div class="fig" style="margin-top:8px"><svg id="lx-svg" viewBox="0 0 900 400" role="img" aria-label="Side view of a lens and sensor showing focal length, the width of the opening and the angle of view, with a front view of the opening"></svg></div>
+<dl class="res" id="lx-out" style="margin-top:8px"></dl>
+<p class="figcap">Side view to scale (the scale changes as you zoom; see the 10 mm bar): lens on the left, sensor on the right. Yellow: light from one star fills the opening and comes to a point on the sensor. Blue: the widest angle of sky the sensor can see. Right: the opening seen from the front, compared with the same lens at f/5.6. Note that a 14 mm f/2.8 lens has only a 5 mm opening, yet spreads its light over such a wide view that each part of the picture is as bright as with any other f/2.8 lens.</p></div>
+<div class="tbl" id="t-lenses" style="margin-top:12px"></div>
 
 <h2 class="sec" id="mounts">ट्रॅकर आणि माउंट<span>Star trackers and telescope mounts</span></h2>
 <p class="sub">The Earth turns, so stars drift across a fixed camera. A <b>tracker</b> or an <b>equatorial mount</b> turns at the same speed the other way, so you can expose for minutes instead of seconds. The mount is the part most people under-buy: for photography, keep the load below about half of the advertised payload. <b>GoTo</b> means the mount finds objects for you; <b>guiding</b> means a small extra camera keeps it on target.</p>
@@ -341,6 +354,36 @@ document.querySelectorAll(".card.path").forEach(c=>{const d=document.createEleme
 document.querySelectorAll("[data-hl]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.hl,on=b.getAttribute("aria-pressed")!=="true"&&k!=="";
  document.querySelectorAll("[data-hl]").forEach(x=>x.setAttribute("aria-pressed",on&&x===b?"true":"false"));document.body.classList.toggle("hl-on",on);
  document.querySelectorAll("tr[data-ds]").forEach(tr=>tr.classList.toggle("hl",on&&tr.dataset.ds[+k]==="3"));}));
+
+/* lens explainer */
+function lens(){const f=+$("#lx-f").value,N=+$("#lx-n").value,[sw,sh,px]=$("#lx-s").value.split(",").map(Number),D=f/N;$("#lx-fo").textContent=f+" mm";
+ const K=Math.min(7,470/f,270/Math.max(D,sh)),X0=170,Y=200,xs=X0+f*K,R2D=180/Math.PI,aw=2*Math.atan(sw/2/f)*R2D,ah=2*Math.atan(sh/2/f)*R2D,light=(5.6/N)**2,npf=(35*N+30*px)/f;
+ const dy=D*K/2,sy=sh*K/2,fx1=v=>v.toFixed(v<10?1:0);let g=`<rect width="900" height="400" fill="#0A1030"/>`;
+ g+=`<line x1="20" y1="${Y}" x2="${xs+40}" y2="${Y}" stroke="#2E3A78" stroke-dasharray="4 5"/>`;
+ // angle of view: lines from the sensor edges through the lens centre, out to the sky on the left
+ const ext=X0-20,tA=sy/(xs-X0),ye=Math.min(tA*ext,180);g+=`<path d="M${xs} ${Y-sy}L${X0-ye/tA} ${Y+ye}M${xs} ${Y+sy}L${X0-ye/tA} ${Y-ye}" stroke="#6FB7FF" stroke-width="1.6" opacity=".9"/>`;
+ // light from one star: parallel rays filling the opening, converging on the sensor
+ g+=`<path d="M${X0} ${Y-dy}L${xs} ${Y}L${X0} ${Y+dy}Z" fill="#FFD166" opacity=".18"/>`;
+ [-1,-0.5,0,0.5,1].forEach(t=>{g+=`<path d="M30 ${Y+t*dy}L${X0} ${Y+t*dy}L${xs} ${Y}" fill="none" stroke="#FFD166" stroke-width="${t===0?1:1.4}" opacity="${t===0?.5:.9}"/>`;});
+ g+=`<text x="30" y="${Y-dy-8}" font-size="13" fill="#FFD166">light from one star →</text>`;
+ // lens and its barrel
+ g+=`<ellipse cx="${X0}" cy="${Y}" rx="7" ry="${Math.max(dy,3)}" fill="#9ECFFF" opacity=".55" stroke="#CFE6FF"/><rect x="${X0-5}" y="${Y-dy-18}" width="10" height="18" fill="#4A5A9A"/><rect x="${X0-5}" y="${Y+dy}" width="10" height="18" fill="#4A5A9A"/>`;
+ g+=`<path d="M${X0+22} ${Y-dy}L${X0+22} ${Y+dy}M${X0+16} ${Y-dy}L${X0+28} ${Y-dy}M${X0+16} ${Y+dy}L${X0+28} ${Y+dy}" stroke="#FFFFFF"/><text x="${X0}" y="${Y-dy-24}" text-anchor="middle" font-size="13" fill="#FFFFFF">opening ${fx1(D)} mm</text>`;
+ // sensor
+ g+=`<rect x="${xs}" y="${Y-sy}" width="6" height="${2*sy}" fill="#8BE28B"/><text x="${xs+3}" y="${Y+sy+18}" text-anchor="${xs>600?"end":"middle"}" font-size="13" fill="#8BE28B">sensor, ${sh} mm tall</text>`;
+ // focal length and scale bar
+ g+=`<path d="M${X0} 362L${xs} 362M${X0} 356L${X0} 368M${xs} 356L${xs} 368" stroke="#FFFFFF"/><text x="${(X0+xs)/2}" y="386" text-anchor="middle" font-size="14" fill="#FFFFFF" font-weight="600">focal length ${f} mm</text>`;
+ g+=`<path d="M30 386L${30+10*K} 386" stroke="#C8D0F0" stroke-width="3"/><text x="${36+10*K}" y="390" font-size="12" fill="#C8D0F0">10 mm</text>`;
+ g+=`<text x="20" y="24" font-size="14" fill="#6FB7FF" font-weight="600">angle of view ${fx1(aw)}° across</text>`;
+ // front view: this opening vs f/5.6 on the same lens
+ const cx=790,cy=130,Rm=75,r=Rm*1.4/N,r56=Rm*1.4/5.6;
+ g+=`<text x="${cx}" y="30" text-anchor="middle" font-size="13" fill="#C8D0F0">the opening, seen from the front</text><circle cx="${cx}" cy="${cy}" r="${Rm+8}" fill="#151D45" stroke="#4A5A9A"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFD166" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="${r56}" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ g+=`<text x="${cx}" y="${cy+Rm+34}" text-anchor="middle" font-size="16" font-weight="700" fill="#FFD166">f/${N} = ${f} ÷ ${fx1(D)}</text><text x="${cx}" y="${cy+Rm+54}" text-anchor="middle" font-size="13" fill="#C8D0F0">dashed circle: the same lens at f/5.6</text><text x="${cx}" y="${cy+Rm+74}" text-anchor="middle" font-size="13" fill="#C8D0F0">${light>=1?light.toFixed(1)+"× the light":(1/light).toFixed(1)+"× less light"}</text>`;
+ $("#lx-svg").innerHTML=g;
+ $("#lx-out").innerHTML=`<dt>Opening</dt><dd>${f} ÷ ${N} = ${D.toFixed(1)} mm wide</dd><dt>View</dt><dd>${fx1(aw)}° × ${fx1(ah)}° (${(aw/0.52).toFixed(0)} full Moons across)</dd><dt>Light vs f/5.6</dt><dd>${light>=1?light.toFixed(1)+"× more":(1/light).toFixed(1)+"× less"}</dd><dt>Without a tracker</dt><dd>stars stay round for about ${npf.toFixed(npf<10?1:0)} s</dd>`;}
+["#lx-f","#lx-n","#lx-s"].forEach(q=>$(q).addEventListener("input",lens));
+document.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>{const [f,n,sz]=b.dataset.lx.split(",");$("#lx-f").value=f;$("#lx-s").selectedIndex=sz==="aps"?1:0;const sel=$("#lx-n");if(![...sel.options].some(o=>o.value===n))sel.add(new Option(n,n));sel.value=n;lens();});
+lens();
 
 /* 1. field of view */
 const SENS=[...CAT.cameras.items,...CAT.astrocams.items.filter(x=>x.sw),...CAT.smart.items.slice(0,0)];
