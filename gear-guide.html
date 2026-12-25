@@ -84,6 +84,7 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 .faq summary{cursor:pointer;font-weight:600;padding:11px 0;list-style:none;display:flex;gap:10px;align-items:baseline}.faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:"+";color:var(--accent);font-weight:700;width:1em;flex:none}.faq details[open] summary::before{content:"−"}
 .faq details[open]{padding-bottom:12px}.faq p{margin:6px 0 0;font-size:15.5px;max-width:84ch}.faq table{margin-top:8px;font-size:14.5px;max-width:720px}
+.faq-tw{overflow-x:auto}.faq-tw table{min-width:560px}
 .faq-ctl{display:flex;gap:8px;margin:0 0 4px}.faq-ctl button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
 .kitbar[hidden],.kitlist[hidden]{display:none}
 .rt{display:grid;gap:2px;font-size:13px;line-height:1.35;min-width:140px}.rr{display:flex;justify-content:space-between;gap:6px}.rl{color:var(--muted)}.rd{color:var(--accent);letter-spacing:1px;white-space:nowrap}.ro{opacity:.22}
@@ -213,7 +214,7 @@ body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(-
 </div>
 
 <h2 class="sec" id="faq">प्रश्नोत्तरे<span>Frequently asked questions</span></h2>
-<p class="sub">Questions that come up when choosing a first astro camera and lenses. Tap a question to open the answer.</p>
+<p class="sub">Questions that come up when choosing a first astro camera and lenses, and when shooting from a city. Tap a question to open the answer.</p>
 <div class="faq-ctl"><button type="button" id="faq-all">Open all</button><button type="button" id="faq-none">Close all</button></div>
 <div class="faq">
 
@@ -281,6 +282,45 @@ body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(-
 <details><summary>Does "faster" mean a wider aperture for the same focal length?</summary>
 <p>Yes. f-number = focal length ÷ aperture, so at the same focal length a faster lens or telescope has a wider opening: a 50 mm at f/5.6 opens 9 mm, at f/1.8 it opens 28 mm; a 1200 mm Dobsonian at f/8 is 150 mm wide, at f/5.9 it is 203 mm. At the same aperture, the faster one has the shorter focal length.</p>
 <p>But "fast" alone does not tell you the aperture: a 72 mm f/5.8 refractor is faster than an 8″ f/10 Schmidt-Cassegrain, yet the 8″ is almost three times wider. <b>Speed</b> sets how bright spread-out objects (nebulae, galaxies, the Milky Way) look on the sensor and so how long exposures must be. <b>Aperture</b> sets how much light you collect from each star, how faint you can go and how much detail you can see. For deep-sky photos speed decides how quickly you get a clean picture; for looking and for planets, aperture matters more.</p></details>
+
+<details><summary>Are any of these cameras "astro-modified"? What does that mean?</summary>
+<p>No. Every camera on this page is a normal model from the shop. A normal camera has a filter in front of the sensor that blocks much of the deep red <b>hydrogen-alpha (Hα, 656 nm)</b> light that emission nebulae glow in, so they come out weaker and pinker. Galaxies, star clusters, constellations and the Milky Way itself are hardly affected.</p>
+<p><b>Ways to get an astro version:</b> factory astro models (Canon's EOS Ra and Nikon's D810A, both discontinued; OM System's Micro Four Thirds OM-3 ASTRO, launched in 2026 at about $2,500 in the US); bodies converted by specialist shops abroad (including the Canon R8, R50 and R100), or by a local technician; or, later, a dedicated cooled astro camera, which records full Hα without any change.</p>
+<p><b>Downsides of converting:</b> it voids the warranty, can upset autofocus, and turns daytime photos pink unless you use a custom white balance or a clip-in filter. For the Milky Way, constellations and a first year of deep sky, a stock camera is fine; converting pays off once emission nebulae become your main interest.</p></details>
+
+<details><summary>Is the Orion Nebula an emission nebula?</summary>
+<p>Yes, the best-known one. M42 is a cloud of hydrogen about 1,350 light-years away where stars are forming. Four very hot young stars at its heart, the <b>Trapezium</b>, light it up with ultraviolet light, and the gas glows mainly in deep red Hα. It is really a mix: <b>emission</b> (the red and pink cloud and its neighbour M43), <b>reflection</b> (blue dust, as in the Running Man Nebula just north of it) and <b>dark</b> dust lanes. Near the Trapezium, oxygen glows teal-green, so photos show a greenish centre; to the eye through a telescope it looks greenish-grey, because our eyes are poor at faint red.</p>
+<p>M42 is so bright that an unmodified camera captures it well, even from a city. A converted camera mainly adds the faint red outer loops and Barnard's Loop, the giant faint arc around Orion. Its core is far brighter than its edges, so blend a few short frames with the long ones to keep the Trapezium visible.</p></details>
+
+<details><summary>Can I use a mirrorless camera with a star tracker from the city?</summary>
+<p>Yes. A tracker helps even more in town, because it lets you take many sharp frames and stack them, which is how faint objects are dug out of the sky glow.</p>
+<table><thead><tr><th>Works well from a city</th><th>Needs a dark site</th></tr></thead><tbody>
+<tr><td>Bright nebulae: Orion, Lagoon and Trifid, Eagle; Rosette and Heart with a dual-band filter</td><td>The Milky Way (not visible from the city)</td></tr>
+<tr><td>Star clusters: Pleiades, Beehive, Double Cluster, globulars such as M13, M22, Omega Centauri</td><td>Faint galaxies and faint dust clouds</td></tr>
+<tr><td>Moon, planet pairs, comets, constellations, the bright core of Andromeda</td><td>Andromeda's faint outer arms</td></tr></tbody></table>
+<p><b>Method:</b> 30–60 second frames at ISO 400–800 (until the sky looks grey, not nearly white); 1–3 hours of frames on one target; dark, flat and bias calibration frames; remove the glow afterwards with Siril's background extraction or GraXpert; a dual-band filter for emission nebulae.</p>
+<p><b>City points:</b> from Pune, Dhruva (Polaris) is only 18.5° up, so buildings may hide it: you need a clear northern view, or an app or controller with polar alignment that does not need Polaris. Shield the camera from nearby lights, use a steady terrace slab on calm nights, and a dew heater in humid winter. A good first project: the Orion Nebula with a 135 mm lens, 60 frames of 30 seconds at ISO 800.</p></details>
+
+<details><summary>And without a tracker, from the city?</summary>
+<p>Possible for bright objects only. On a fixed tripod, stars trail after about 10–20 s at 14 mm, 3–5 s at 50 mm and 2 s at 135 mm (full-frame), so the method becomes many very short frames: 300–500 frames of 2–4 seconds at ISO 1600–3200 with the interval timer, re-pointing every few minutes as the target drifts, then stacking. Siril and DeepSkyStacker line the frames up for you.</p>
+<p><b>Works:</b> the Orion Nebula and the Pleiades with a 50–135 mm lens, constellations, bright clusters, the Moon and planet pairs. <b>Hardly works:</b> faint nebulae and galaxies, which barely show above the city glow in such short frames; and a dual-band filter, which leaves too little light in a 2-second frame. A tracker is what turns city deep-sky photos from "possible" into "good".</p></details>
+
+<details><summary>What is a dual-band filter?</summary>
+<p>A filter that lets through only two narrow colours, each about 7–35 nm wide, and blocks almost everything else: <b>hydrogen-alpha</b> (656 nm, deep red) and <b>oxygen III</b> (501 nm, teal-green), the colours glowing gas clouds give out. Street lights, LEDs, sky glow and moonlight fall mostly outside those windows, so the nebula stands out from an orange city sky.</p>
+<table><thead><tr><th>Works very well</th><th>Does not help</th></tr></thead><tbody>
+<tr><td>Emission nebulae: Orion, Lagoon, Trifid, Eagle, Rosette, Heart, North America</td><td>Galaxies (they shine in all colours, like starlight)</td></tr>
+<tr><td>Planetary nebulae: Ring, Dumbbell, Helix</td><td>Star clusters, the Milky Way, natural star colours</td></tr>
+<tr><td>Nights with moonlight</td><td>Short untracked frames</td></tr></tbody></table>
+<p><b>Before buying:</b> it blocks about 90% of all light, so you need a tracker and frames of 1–3 minutes or more. Narrower bands give more contrast in heavy light pollution but are darker; with lenses faster than about f/2.8 the narrowest ones lose light at the edges. Mounts: clip-in (inside the camera body, works with any lens), 2-inch screw-in (on a telescope's flattener) or front-of-lens. On an unmodified camera the oxygen light passes well and the red partly, so it is still worth having. Price about ₹10,000–25,000 (Optolong L-eNhance and L-eXtreme, Antlia, ZWO Duo-Band). For looking through an eyepiece, the equivalents are UHC and OIII filters.</p></details>
+
+<details><summary>Is there a filter that blocks city glow?</summary>
+<p>Partly; none removes it for everything. It depends on the target:</p>
+<div class="faq-tw"><table><thead><tr><th>Filter</th><th>How it works</th><th>Good for</th><th>Limits</th></tr></thead><tbody>
+<tr><td>Dual-band / narrowband</td><td>passes only hydrogen and oxygen light</td><td>emission and planetary nebulae</td><td>useless for galaxies, clusters, star colours; needs a tracker</td></tr>
+<tr><td>Broadband light-pollution (CLS, L-Pro, IDAS LPS types)</td><td>cuts a few street-lamp colours</td><td>galaxies and clusters under old orange sodium lights</td><td>white LED lighting covers almost all colours, so the gain is small; colour cast</td></tr>
+<tr><td>"Night sky" / neodymium (Natural Night, Moon &amp; Skyglow types)</td><td>removes the orange-yellow sodium band</td><td>Milky Way and landscapes near towns: more natural colour</td><td>mostly a colour correction, little extra detail</td></tr>
+<tr><td>UHC / OIII (visual)</td><td>like dual-band, for the eye</td><td>looking at nebulae</td><td>galaxies get dimmer</td></tr></tbody></table></div>
+<p><b>For Pune:</b> a dual-band filter for nebulae is the one filter that truly beats city glow. For galaxies and clusters, stack many frames, remove the glow in software (Siril, GraXpert) and shoot targets when they are highest. For the Milky Way, nothing replaces a dark sky. Free habits help as much as any filter: shoot after midnight when many lights go off, point away from the brightest part of town, pick clear nights after rain, and avoid the days around full moon.</p></details>
 
 </div>
 
