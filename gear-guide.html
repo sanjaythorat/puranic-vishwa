@@ -80,6 +80,15 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 .kitbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25);width:min(560px,calc(100% - 20px));justify-content:space-between}
 .kitbar button{font:inherit;font-size:15px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:5px 12px;cursor:pointer}
 .kitbar[hidden],.kitlist[hidden]{display:none}
+.rt{display:grid;gap:1px;font-size:12.5px;line-height:1.3;min-width:150px}.rr{display:flex;justify-content:space-between;gap:6px}.rl{color:var(--muted)}.rd{color:var(--accent);letter-spacing:1px;white-space:nowrap}.ro{opacity:.22}
+.rt.inline{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;min-width:0}.rt.inline .rr{gap:4px}
+td.rtc{min-width:160px}
+.hlbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14.5px}.hlbar button,.sharebar button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.hlbar button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+body.hl-on tr[data-ds]:not(.hl){opacity:.38}body.hl-on tr.hl td{background:var(--chip)}body.hl-on tr.hl td.first{box-shadow:inset 4px 0 0 var(--ok)}
+.sharebar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sharebar .wa-open{background:#25D366;color:#06301A;border-color:#1DA851}
+.kf{display:grid;gap:2px;font-size:13.5px;color:var(--muted);margin:0 0 6px}.kf input{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.kitlist li small{display:block;color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-80px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:15px;z-index:40;transition:transform .25s}#toast.on{transform:translate(-50%,0)}
 .kitlist{flex-basis:100%;max-height:45vh;overflow:auto;font-size:14.5px}.kitlist ul{list-style:none;margin:0;padding:0}.kitlist li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.kitlist li button{padding:0 8px;font-size:13px}.kitlist p{margin:6px 0 0}
 
 </style>
@@ -88,21 +97,27 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 <nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html">स्टारशिप · Starship flights</a><a href="artemis.html">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="gear-guide.html" aria-current="page">खरेदी मार्गदर्शक · Buying guide</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
 <div class="wrap">
 <h1>खरेदीपूर्वी तुलना<small>Astronomy gear buying guide: telescopes, cameras, lenses, trackers, mounts and astro cameras compared, with Indian prices</small></h1>
-<p class="lead">Good astronomy gear lasts for years, and the wrong purchase is an expensive lesson. This page compares the common choices side by side, with approximate Indian prices, so you can decide with numbers rather than adverts. Start with <a href="#decide">what you want to do</a>, read the tables, then use the <a href="#calc">calculators</a> to check that the pieces fit together. Tick <b>+ Kit</b> on any row to add it to a running total at the bottom of the screen.</p>
+<p class="lead">Good astronomy gear lasts for years, and the wrong purchase is an expensive lesson. This page compares the common choices side by side, with approximate Indian prices, so you can decide with numbers rather than adverts. Start with <a href="#decide">what you want to do</a>, read the tables, then use the <a href="#calc">calculators</a> to check that the pieces fit together. Tick <b>+ Kit</b> on any row to add it to a running total at the bottom of the screen; the kit, and each setup card below, can be copied as a ready-to-send WhatsApp message.</p>
 <p class="pnote"><b>About the prices.</b> Prices are what Indian shops and dealers listed in late 2026, including 18% GST, rounded. A price marked <b>≈</b> is an estimate: no Indian listing was found, so it is worked out from overseas prices plus import costs. Camera prices change every few weeks with offers; astronomy gear in India is mostly imported, often carries no Indian warranty, and can be out of stock for months. Always check before you pay.</p>
 <ul class="toc">
-<li><a href="#decide">What do you want to do?</a></li><li><a href="#cameras">Cameras (DSLR and mirrorless)</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#mounts">Trackers and mounts</a></li><li><a href="#scopes">Telescopes</a></li><li><a href="#smart">Smart telescopes</a></li><li><a href="#astrocams">Astro cameras and control</a></li><li><a href="#extras">Accessories</a></li><li><a href="#calc">Calculators</a></li><li><a href="#where">Where to buy</a></li></ul>
+<li><a href="#decide">What do you want to do?</a></li><li><a href="#cameras">Cameras (DSLR and mirrorless)</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#mounts">Trackers and mounts</a></li><li><a href="#binos">Binoculars</a></li><li><a href="#scopes">Telescopes</a></li><li><a href="#smart">Smart telescopes</a></li><li><a href="#astrocams">Astro cameras and control</a></li><li><a href="#extras">Accessories</a></li><li><a href="#calc">Calculators</a></li><li><a href="#where">Where to buy</a></li></ul>
 
 <h2 class="sec" id="decide">आधी उद्देश ठरवा<span>First decide what you want to do</span></h2>
 <p class="sub">There is no single best telescope or camera; each is best at one job. Pick the row that matches what you most want, and the gear follows.</p>
 <div class="grid">
 <div class="card path"><h3>1. Look with your own eyes <small>visual observing</small></h3><p>Moon craters, Saturn's rings, Jupiter's moons, star clusters, bright nebulae and galaxies.</p><p><b>Get:</b> a 6″ or 8″ Dobsonian, one or two good eyepieces, a planisphere.</p><p class="tot">≈ ₹55,000 – 90,000</p><p class="muted">Most light for the money and nothing to charge. Cannot take long-exposure photos.</p></div>
 <div class="card path"><h3>2. Milky Way and star trails <small>nightscapes</small></h3><p>The Milky Way over a fort or a temple, star trails, meteors, conjunctions.</p><p><b>Get:</b> a camera with a flip screen, a fast wide lens (12–24 mm, f/2.8 or faster), a sturdy tripod.</p><p class="tot">≈ ₹80,000 – 1.7 lakh</p><p class="muted">The camera is useful in the daytime too. Needs a dark sky away from Pune's lights.</p></div>
-<div class="card path"><h3>3. Big nebulae and galaxies with a camera <small>wide deep-sky</small></h3><p>Orion Nebula, Andromeda Galaxy, the Pleiades, the Rho Ophiuchi clouds, the Milky Way core in detail.</p><p><b>Get:</b> path 2 plus a star tracker and a 135 mm lens.</p><p class="tot">≈ ₹1.9 – 3 lakh</p><p class="muted">The best step up for a photographer. Needs polar alignment and computer stacking.</p></div>
+<div class="card path"><h3>3. Big nebulae and galaxies with a camera <small>wide deep-sky</small></h3><p>Orion Nebula, Andromeda Galaxy, the Pleiades, the Rho Ophiuchi clouds, the Milky Way core in detail.</p><p><b>Get:</b> a camera with a flip screen, a fast wide lens, a 135 mm lens and a star tracker on a sturdy tripod.</p><p class="tot">≈ ₹1.9 – 3 lakh</p><p class="muted">The best step up for a photographer. Needs polar alignment and computer stacking.</p></div>
 <div class="card path"><h3>4. Pictures without the fuss <small>smart telescope</small></h3><p>Nebulae and galaxies on your phone in minutes, even from a city balcony.</p><p><b>Get:</b> a Dwarf 3 or Seestar.</p><p class="tot">≈ ₹60,000 – 90,000</p><p class="muted">Easiest by far, great for children and outreach. Small aperture, so planets look tiny and no eyepiece view.</p></div>
 <div class="card path"><h3>5. Detailed deep-sky photos <small>telescope imaging</small></h3><p>Close-ups of nebulae and galaxies that rival magazine pictures.</p><p><b>Get:</b> a small ED refractor, an equatorial GoTo mount, guiding, a controller and a camera.</p><p class="tot">≈ ₹4 – 6 lakh</p><p class="muted">The mount is the heart: spend most here. Steep learning curve; best after paths 2–3.</p></div>
 <div class="card path"><h3>6. Planets and the Moon up close <small>high power</small></h3><p>Jupiter's belts, Saturn's rings, Mars, lunar craters, in video that is stacked into sharp frames.</p><p><b>Get:</b> a long-focus telescope (Maksutov or Schmidt-Cassegrain, or an 8″ Dob for looking), a planetary camera.</p><p class="tot">≈ ₹1.3 – 3 lakh</p><p class="muted">Works from the city. Steady air matters more than the gear.</p></div>
 </div>
+
+<div class="card" id="legend"><h3>Reading the "Night sky" ratings</h3>
+<p>Every camera, lens, binocular and telescope is rated for five kinds of target: <b>Milky Way</b> (wide star clouds and dust lanes), <b>nebulae</b> (glowing gas clouds such as the Orion Nebula), <b>galaxies</b> (Andromeda and fainter ones), <b>globular clusters</b> (balls of stars such as M13 and Omega Centauri), and <b>planets and the Moon</b>.
+<span class="rt inline"><span class="rr"><span class="rd">●●●</span> excellent</span><span class="rr"><span class="rd">●●<span class="ro">●</span></span> good</span><span class="rr"><span class="rd">●<span class="ro">●●</span></span> possible, small or faint</span><span class="rr"><span class="rd"><span class="ro">●●●</span></span> not suited</span></span></p>
+<p class="muted">* Cameras and astro cameras are rated as they would be on a suitable lens or telescope and a tracker; a camera alone on a fixed tripod is good mainly for the Milky Way. Telescopes and binoculars are rated for looking unless the table says imaging. Milky Way and galaxies need a dark sky away from city lights.</p>
+<div class="hlbar" role="group" aria-label="Highlight gear"><span>Highlight what is excellent for:</span><button type="button" data-hl="0" aria-pressed="false">🌌 Milky Way</button><button type="button" data-hl="1" aria-pressed="false">🌫️ Nebulae</button><button type="button" data-hl="2" aria-pressed="false">🌀 Galaxies</button><button type="button" data-hl="3" aria-pressed="false">✨ Globular clusters</button><button type="button" data-hl="4" aria-pressed="false">🪐 Planets and Moon</button><button type="button" data-hl="" aria-pressed="false">Clear</button></div></div>
 
 <h2 class="sec" id="cameras">कॅमेरे<span>Cameras: DSLR and mirrorless, for someone buying one for astrophotography</span></h2>
 <p class="sub">Almost any modern interchangeable-lens camera can photograph the sky. What separates them at night is mostly sensor size, noise and a few handy features, not megapixels. If you are buying a camera mainly for astrophotography and have a good budget, read the advice first, then the table.</p>
@@ -133,6 +148,11 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 <p class="sub">The Earth turns, so stars drift across a fixed camera. A <b>tracker</b> or an <b>equatorial mount</b> turns at the same speed the other way, so you can expose for minutes instead of seconds. The mount is the part most people under-buy: for photography, keep the load below about half of the advertised payload. <b>GoTo</b> means the mount finds objects for you; <b>guiding</b> means a small extra camera keeps it on target.</p>
 <div class="tbl" id="t-mounts"></div>
 <p class="figcap">Payload is the maker's rating for imaging where given. A tripod for the Star Adventurer GTi is sold separately in some packs.</p>
+
+<h2 class="sec" id="binos">द्विनेत्री<span>Binoculars: the best first instrument, and a lifelong companion</span></h2>
+<p class="sub">Binoculars show the sky upright, with both eyes, over a wide field, so they are the easiest way to learn the star patterns and sweep the Milky Way. The numbers mean <b>magnification × lens width in mm</b>: 10×50 magnifies ten times through 50 mm lenses. Divide the second by the first for the <b>exit pupil</b>: 5–7 mm is bright for dark skies, and children's eyes use the larger figures best. Above about 12× most people need a tripod and an adapter (≈ ₹1,000–2,000) to hold them steady. Porro-prism binoculars, the wide "zig-zag" kind, give the most for the money for astronomy.</p>
+<div class="tbl" id="t-binos"></div>
+<p class="figcap">Field = how much sky you see (the full Moon is ½°). Weights and fields marked ≈ are typical values for that size.</p>
 
 <h2 class="sec" id="scopes">दुर्बिणी<span>Telescopes: for looking and for photographing</span></h2>
 <p class="sub"><b>Aperture</b> (the width of the main lens or mirror) decides how much you can see; <b>focal length</b> decides how big things look and how wide the view is. For looking, aperture wins, so Dobsonians are the best value. For photography, small, fast, sharp refractors are easiest, because they are light and forgiving on the mount. See the <a href="optics.html">optics</a> and <a href="telescope-making.html">telescope making</a> pages for how each design works.</p>
@@ -187,26 +207,26 @@ td.pick{color:var(--ok);font-weight:600}.kitc{text-align:center;white-space:nowr
 <script>
 // Data: price [min, max] in rupees incl. GST; est:true marks an estimate (≈) from overseas prices
 const CAT={
-cameras:{cols:["Camera","Type","Sensor","MP","Pixel","Flip screen","Price (approx.)","Good for","Notes"],keys:["name","type","sensor","mp","px","flip","price","best","note"],items:[
-{id:"r100",name:"Canon EOS R100 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.8,mp:24,px:3.7,flip:"No",p:[43000,47000],best:"Cheapest way in",note:"No flip or touch screen; fine on a tripod."},
-{id:"200d",name:"Canon EOS 200D II + 18–55",type:"DSLR",sensor:"APS-C",sw:22.3,sh:14.9,mp:24,px:3.7,flip:"Yes",p:[49000,69000],best:"Budget, cheap EF lenses",note:"DSLR line is ending; optical viewfinder is no use at night."},
-{id:"r50",name:"Canon EOS R50 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.9,mp:24,px:3.7,flip:"Yes",p:[66000,70000],best:"Light beginner kit",note:"Small battery; use a USB-C power bank."},
-{id:"r10",name:"Canon EOS R10 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.8,mp:24,px:3.7,flip:"Yes",p:[85000,90000],best:"APS-C all-rounder",note:"Better grip and controls than the R50."},
-{id:"r8",name:"Canon EOS R8 (body)",type:"Mirrorless",sensor:"Full-frame",sw:36,sh:24,mp:24,px:5.9,flip:"Yes",p:[105000,110000],best:"⭐ Best value full-frame",note:"Same sensor as the R6 Mark II; small battery."},
-{id:"z5ii",name:"Nikon Z5 II (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24.5,px:5.9,flip:"Yes",p:[154000,165000],best:"Full-frame, two card slots",note:"Nikon's lowest-priced current full-frame."},
-{id:"r6ii",name:"Canon EOS R6 Mark II (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24,px:5.9,flip:"Yes",p:[150000,165000],best:"⭐ All-rounder",note:"Bigger battery, weather sealing; frequent offers."},
-{id:"r8ii",name:"Canon EOS R8 Mark II (body)",type:"Mirrorless",sensor:"Full-frame",sw:36,sh:24,mp:25.6,px:5.9,flip:"Yes",p:[179000,179000],best:"New, light, with stabiliser",note:"Launched 2026; R8 is better value for the sky."},
-{id:"a7iv",name:"Sony a7 IV (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:33,px:5.1,flip:"Yes",p:[184000,189000],best:"⭐ All-rounder, more detail",note:"Huge choice of Sony E lenses."},
-{id:"z6iii",name:"Nikon Z6III (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24.5,px:5.9,flip:"Yes",p:[189000,195000],best:"⭐ All-rounder",note:"Very bright viewfinder; Nikon Z lenses."},
-{id:"r6iii",name:"Canon EOS R6 Mark III (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:32.5,px:5.1,flip:"Yes",p:[235000,244000],best:"High-end hybrid",note:"Mostly video gains; little extra for the sky."},
-{id:"a7v",name:"Sony a7 V (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:33,px:5.1,flip:"Yes",p:[240000,256000],best:"High-end hybrid",note:"Newest Sony; a7 IV gives similar night results."}]},
-lenses:{cols:["Lens","Focal length","Aperture","Format","Price (approx.)","Good for","Notes"],keys:["name","fl","ap","fmt","price","best","note"],items:[
-{id:"sy12",name:"Samyang 12mm f/2",fl:"12 mm",ap:"f/2",fmt:"APS-C",p:[20000,30000],best:"Milky Way on APS-C",note:"AF version for Canon; manual versions cheaper."},
-{id:"sy14",name:"Samyang 14mm f/2.8",fl:"14 mm",ap:"f/2.8",fmt:"Full-frame",p:[21500,31500],best:"⭐ Budget Milky Way",note:"Manual focus; some coma in the corners."},
-{id:"sg14",name:"Sigma 14mm f/1.8 Art",fl:"14 mm",ap:"f/1.8",fmt:"Full-frame",p:[98000,120000],best:"Best wide astro lens",note:"DSLR mount; needs an adapter on mirrorless; heavy."},
-{id:"sy135",name:"Samyang 135mm f/2 (T2.2 cine version)",fl:"135 mm",ap:"f/2",fmt:"Full-frame",p:[45000,50000],best:"⭐ Nebulae on a tracker",note:"A favourite astro lens; manual focus."},
-{id:"sy135af",name:"Samyang AF 135mm f/1.8",fl:"135 mm",ap:"f/1.8",fmt:"Full-frame",p:[55500,61500],best:"Tracker deep-sky, portraits",note:"Autofocus version, Sony E."},
-{id:"sg100",name:"Sigma 100–400mm f/5–6.3",fl:"100–400 mm",ap:"f/5–6.3",fmt:"Full-frame",p:[75700,86000],best:"Moon, eclipses, comets",note:"Also a daytime wildlife lens."}]},
+cameras:{cols:["Camera","Type","Sensor","MP","Pixel","Flip screen","Price (approx.)","Night sky*","Good for","Notes"],keys:["name","type","sensor","mp","px","flip","price","ds","best","note"],items:[
+{id:"r100",ds:[2,2,2,2,1],name:"Canon EOS R100 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.8,mp:24,px:3.7,flip:"No",p:[43000,47000],best:"Cheapest way in",note:"No flip or touch screen; fine on a tripod."},
+{id:"200d",ds:[2,2,2,2,1],name:"Canon EOS 200D II + 18–55",type:"DSLR",sensor:"APS-C",sw:22.3,sh:14.9,mp:24,px:3.7,flip:"Yes",p:[49000,69000],best:"Budget, cheap EF lenses",note:"DSLR line is ending; optical viewfinder is no use at night."},
+{id:"r50",ds:[2,2,2,2,1],name:"Canon EOS R50 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.9,mp:24,px:3.7,flip:"Yes",p:[66000,70000],best:"Light beginner kit",note:"Small battery; use a USB-C power bank."},
+{id:"r10",ds:[2,2,2,2,1],name:"Canon EOS R10 + 18–45",type:"Mirrorless",sensor:"APS-C",sw:22.3,sh:14.8,mp:24,px:3.7,flip:"Yes",p:[85000,90000],best:"APS-C all-rounder",note:"Better grip and controls than the R50."},
+{id:"r8",ds:[3,2,2,2,1],name:"Canon EOS R8 (body)",type:"Mirrorless",sensor:"Full-frame",sw:36,sh:24,mp:24,px:5.9,flip:"Yes",p:[105000,110000],best:"⭐ Best value full-frame",note:"Same sensor as the R6 Mark II; small battery."},
+{id:"z5ii",ds:[3,2,2,2,1],name:"Nikon Z5 II (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24.5,px:5.9,flip:"Yes",p:[154000,165000],best:"Full-frame, two card slots",note:"Nikon's lowest-priced current full-frame."},
+{id:"r6ii",ds:[3,2,2,2,1],name:"Canon EOS R6 Mark II (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24,px:5.9,flip:"Yes",p:[150000,165000],best:"⭐ All-rounder",note:"Bigger battery, weather sealing; frequent offers."},
+{id:"r8ii",ds:[3,2,2,2,1],name:"Canon EOS R8 Mark II (body)",type:"Mirrorless",sensor:"Full-frame",sw:36,sh:24,mp:25.6,px:5.9,flip:"Yes",p:[179000,179000],best:"New, light, with stabiliser",note:"Launched 2026; R8 is better value for the sky."},
+{id:"a7iv",ds:[3,2,2,2,1],name:"Sony a7 IV (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:33,px:5.1,flip:"Yes",p:[184000,189000],best:"⭐ All-rounder, more detail",note:"Huge choice of Sony E lenses."},
+{id:"z6iii",ds:[3,2,2,2,1],name:"Nikon Z6III (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:24.5,px:5.9,flip:"Yes",p:[189000,195000],best:"⭐ All-rounder",note:"Very bright viewfinder; Nikon Z lenses."},
+{id:"r6iii",ds:[3,2,2,2,1],name:"Canon EOS R6 Mark III (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:32.5,px:5.1,flip:"Yes",p:[235000,244000],best:"High-end hybrid",note:"Mostly video gains; little extra for the sky."},
+{id:"a7v",ds:[3,2,2,2,1],name:"Sony a7 V (body)",type:"Mirrorless",sensor:"Full-frame",sw:35.9,sh:23.9,mp:33,px:5.1,flip:"Yes",p:[240000,256000],best:"High-end hybrid",note:"Newest Sony; a7 IV gives similar night results."}]},
+lenses:{cols:["Lens","Focal length","Aperture","Format","Price (approx.)","Night sky*","Good for","Notes"],keys:["name","fl","ap","fmt","price","ds","best","note"],items:[
+{id:"sy12",ds:[3,1,0,0,0],name:"Samyang 12mm f/2",fl:"12 mm",ap:"f/2",fmt:"APS-C",p:[20000,30000],best:"Milky Way on APS-C",note:"AF version for Canon; manual versions cheaper."},
+{id:"sy14",ds:[3,1,0,0,0],name:"Samyang 14mm f/2.8",fl:"14 mm",ap:"f/2.8",fmt:"Full-frame",p:[21500,31500],best:"⭐ Budget Milky Way",note:"Manual focus; some coma in the corners."},
+{id:"sg14",ds:[3,1,0,0,0],name:"Sigma 14mm f/1.8 Art",fl:"14 mm",ap:"f/1.8",fmt:"Full-frame",p:[98000,120000],best:"Best wide astro lens",note:"DSLR mount; needs an adapter on mirrorless; heavy."},
+{id:"sy135",ds:[2,3,2,1,0],name:"Samyang 135mm f/2 (T2.2 cine version)",fl:"135 mm",ap:"f/2",fmt:"Full-frame",p:[45000,50000],best:"⭐ Nebulae on a tracker",note:"A favourite astro lens; manual focus."},
+{id:"sy135af",ds:[2,3,2,1,0],name:"Samyang AF 135mm f/1.8",fl:"135 mm",ap:"f/1.8",fmt:"Full-frame",p:[55500,61500],best:"Tracker deep-sky, portraits",note:"Autofocus version, Sony E."},
+{id:"sg100",ds:[0,1,1,1,2],name:"Sigma 100–400mm f/5–6.3",fl:"100–400 mm",ap:"f/5–6.3",fmt:"Full-frame",p:[75700,86000],best:"Moon, eclipses, comets",note:"Also a daytime wildlife lens."}]},
 mounts:{cols:["Mount","Kind","Payload","GoTo","Guiding","Price (approx.)","Good for","Notes"],keys:["name","kind","pay","goto","guide","price","best","note"],items:[
 {id:"sa2i",name:"Sky-Watcher Star Adventurer 2i (astro pack)",kind:"Star tracker",pay:"5 kg",cap:5,goto:"No",guide:"Yes",p:[46000,46500],best:"⭐ Camera + lens up to 135 mm",note:"Tracks only; you find targets yourself."},
 {id:"msm",name:"Move Shoot Move Nomad (pro kit)",kind:"Star tracker",pay:"light",cap:3,goto:"No",guide:"No",p:[48000,51000],best:"Travel, Milky Way",note:"Very small; for wide lenses."},
@@ -215,29 +235,39 @@ mounts:{cols:["Mount","Kind","Payload","GoTo","Guiding","Price (approx.)","Good 
 {id:"heq5",name:"Sky-Watcher HEQ5 Pro / HEQ5-R Pro",kind:"Equatorial mount",pay:"15 kg (R Pro)",cap:15,goto:"Yes",guide:"Yes",p:[150000,220000],est:true,best:"⭐ 72–100 mm refractors, 6″ Newtonians",note:"The classic first serious imaging mount."},
 {id:"am5",name:"ZWO AM5 (harmonic)",kind:"Strain-wave mount",pay:"13 kg (20 with weight)",cap:13,goto:"Yes",guide:"Yes",p:[250000,300000],est:true,best:"Portable serious imaging",note:"No counterweight needed; light to carry."},
 {id:"eq6r",name:"Sky-Watcher EQ6-R Pro",kind:"Equatorial mount",pay:"20 kg",cap:20,goto:"Yes",guide:"Yes",p:[203000,203000],best:"⭐ Heavier telescopes, a mount for life",note:"Heavy (about 17 kg head); best at home or in a car."}]},
-scopes:{cols:["Telescope","Type","Aperture / focal length","Mount","Price (approx.)","Good for","Notes"],keys:["name","type","apf","mnt","price","best","note"],items:[
-{id:"am70",name:"Celestron AstroMaster 70AZ",type:"Refractor",apf:"70 / 900 mm",fl:900,mnt:"Alt-az",p:[17000,17000],best:"First look at Moon and planets",note:"Simple; similar to a PowerSeeker 70."},
-{id:"ps127",name:"Celestron PowerSeeker 127EQ",type:"Newtonian",apf:"127 / 1000 mm",fl:1000,mnt:"Small EQ",p:[25800,25800],best:"Budget aperture",note:"Wobbly mount; a 6″ Dob is a better buy."},
-{id:"dob6",name:"Sky-Watcher 6″ Dobsonian",type:"Newtonian",apf:"150 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[52000,55000],best:"⭐ Best first serious telescope",note:"Easy to carry and set up."},
-{id:"gso8",name:"GSO 8″ Dobsonian",type:"Newtonian",apf:"203 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[48000,48000],best:"⭐ Most light for the money",note:"Prices vary widely by dealer."},
-{id:"sw8",name:"Sky-Watcher 8″ Dobsonian",type:"Newtonian",apf:"203 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[80000,80000],best:"Deep-sky and planets by eye",note:"About 20 kg in two parts."},
-{id:"sw10",name:"Sky-Watcher 10″ Dobsonian",type:"Newtonian",apf:"254 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[110000,110000],best:"Dark-site galaxies",note:"Big and heavy; needs a car."},
-{id:"mak127",name:"Sky-Watcher Skymax 127 on AZ-GTi",type:"Maksutov",apf:"127 / 1500 mm",fl:1500,mnt:"Alt-az GoTo",p:[90000,110000],est:true,best:"Planets and Moon, compact",note:"Narrow view; slow to cool."},
-{id:"ed72",name:"Sky-Watcher Evostar 72ED",type:"ED refractor",apf:"72 / 420 mm",fl:420,mnt:"Tube only",p:[76000,76000],best:"⭐ First imaging telescope",note:"Needs a flattener for flat stars."},
-{id:"ed80",name:"Sky-Watcher Evostar 80EDX",type:"ED refractor",apf:"80 / 600 mm",fl:600,mnt:"Tube only",p:[80000,100000],est:true,best:"Imaging and sharp views",note:"Slightly more reach than the 72ED."},
-{id:"n200",name:"Sky-Watcher Explorer 200P on EQ5",type:"Newtonian",apf:"200 / 1000 mm",fl:1000,mnt:"EQ5",p:[100000,120000],est:true,best:"Looking, some imaging",note:"Tube is large for the EQ5 when imaging."},
-{id:"8se",name:"Celestron NexStar 8SE",type:"Schmidt-Cassegrain",apf:"203 / 2032 mm",fl:2032,mnt:"Alt-az GoTo",p:[250000,250000],best:"Planets, GoTo for looking",note:"Alt-az fork: not for long deep-sky exposures."}]},
-smart:{cols:["Smart telescope","Aperture / focal length","Weight","Price (approx.)","Good for","Notes"],keys:["name","apf","wt","price","best","note"],items:[
-{id:"dw3",name:"DwarfLab Dwarf 3",apf:"35 / 150 mm + wide camera",wt:"1.35 kg",p:[59800,59800],best:"⭐ Most portable, wide fields",note:"Also for birds and landscapes."},
-{id:"s50",name:"ZWO Seestar S50",apf:"50 / 250 mm",wt:"2.5 kg",p:[59000,88000],best:"⭐ Best-known, more detail",note:"Price depends on seller and import."},
-{id:"s30p",name:"ZWO Seestar S30 Pro",apf:"30 / 160 mm + wide camera",wt:"1.65 kg",p:[80200,80200],best:"Wide nebulae, Milky Way",note:"Pre-booking at Indian dealers."},
-{id:"s50p",name:"ZWO Seestar S50 Pro",apf:"50 / 260 mm + wide camera",wt:"—",p:[100000,120000],est:true,best:"Newest all-rounder",note:"Launched abroad in 2026 at $899–999."}]},
-astrocams:{cols:["Camera or device","Kind","Sensor","Pixel","Price (approx.)","Good for","Notes"],keys:["name","kind","sensor","px","price","best","note"],items:[
-{id:"a662",name:"ZWO ASI662MC",kind:"Planetary",sensor:"1/2.8″, 2 MP",sw:5.6,sh:3.2,px:2.9,p:[25000,30000],est:true,best:"Planets on a budget",note:"Small sensor; needs a laptop."},
-{id:"a585",name:"ZWO ASI585MC",kind:"Planetary / live view",sensor:"1/1.2″, 8.3 MP",sw:11.2,sh:6.3,px:2.9,p:[43900,43900],best:"⭐ Planets, Moon, live stacking",note:"Also a guide camera."},
-{id:"a585p",name:"ZWO ASI585MC Pro",kind:"Cooled",sensor:"1/1.2″, 8.3 MP",sw:11.2,sh:6.3,px:2.9,p:[72600,90700],best:"Small galaxies and nebulae",note:"Needs 12 V power."},
-{id:"a533",name:"ZWO ASI533MC Pro",kind:"Cooled",sensor:"1″ square, 9 MP",sw:11.3,sh:11.3,px:3.76,p:[110000,140000],est:true,best:"⭐ First cooled camera",note:"No amp glow; square frame."},
-{id:"a2600",name:"ZWO ASI2600MC Pro",kind:"Cooled",sensor:"APS-C, 26 MP",sw:23.5,sh:15.7,px:3.76,p:[180000,240000],est:true,best:"Serious deep-sky",note:"Large files; needs a good mount and flattener."},
+binos:{cols:["Binoculars","Size","Exit pupil","Field","Weight","Hold","Price (approx.)","Night sky","Good for","Notes"],keys:["name","size","ep","fov","wt","hold","price","ds","best","note"],items:[
+{id:"oly1050",ds:[3,2,2,1,1],name:"Olympus 10x50 DPS I",size:"10×50",ep:"5 mm",fov:"≈6.5°",wt:"≈0.8 kg",hold:"Hand, or tripod",p:[5600,9300],best:"⭐ Cheapest good start",note:"Porro prism; not waterproof."},
+{id:"nik1050",ds:[3,2,2,1,1],name:"Nikon Aculon A211 10x50",size:"10×50",ep:"5 mm",fov:"6.5°",wt:"0.87 kg",hold:"Hand, or tripod",p:[6900,7000],best:"⭐ Classic first binocular",note:"Often out of stock; buy from an authorised seller."},
+{id:"nik750",ds:[3,2,1,1,1],name:"Nikon Aculon A211 7x50",size:"7×50",ep:"7 mm",fov:"≈6.4°",wt:"≈0.9 kg",hold:"Hand",p:[13290,13290],best:"Steadiest hand-held view",note:"Big exit pupil suits young eyes at dark sites."},
+{id:"nikex",ds:[3,2,2,1,1],name:"Nikon Action EX 10x50",size:"10×50",ep:"5 mm",fov:"6.5°",wt:"≈1.0 kg",hold:"Hand, or tripod",p:[15000,18000],est:true,best:"Rugged, waterproof",note:"Good in humid weather; sharper edges."},
+{id:"cs1260",ds:[2,2,2,2,1],name:"Celestron SkyMaster 12x60",size:"12×60",ep:"5 mm",fov:"≈5.5°",wt:"≈1.1 kg",hold:"Tripod helps",p:[10200,11200],best:"More detail, still hand-holdable",note:"Short sessions by hand."},
+{id:"cs1570",ds:[2,3,2,2,2],name:"Celestron SkyMaster 15x70",size:"15×70",ep:"4.7 mm",fov:"4.4°",wt:"≈1.4 kg",hold:"Tripod",p:[8400,14500],best:"⭐ Most sky for the money",note:"Needs a tripod adapter; check collimation on delivery."},
+{id:"cs2080",ds:[1,3,2,2,2],name:"Celestron SkyMaster 20x80",size:"20×80",ep:"4 mm",fov:"≈3.5°",wt:"≈2.1 kg",hold:"Tripod",p:[14000,21000],est:true,best:"Clusters and comets",note:"Tripod essential."},
+{id:"cs25100",ds:[1,3,3,3,2],name:"Celestron SkyMaster 25x100",size:"25×100",ep:"4 mm",fov:"3°",wt:"≈3.9 kg",hold:"Heavy tripod",p:[46000,46000],best:"Galaxies and globulars, two eyes",note:"Big and heavy; like a small telescope."},
+{id:"cs1570ed",ds:[2,3,2,2,2],name:"Celestron SkyMaster Pro ED 15x70",size:"15×70",ep:"4.7 mm",fov:"≈4.4°",wt:"≈1.6 kg",hold:"Tripod",p:[48000,48000],best:"Sharp, colour-free 15×70",note:"ED glass; waterproof."}]},
+scopes:{cols:["Telescope","Type","Aperture / focal length","Mount","Price (approx.)","Night sky","Good for","Notes"],keys:["name","type","apf","mnt","price","ds","best","note"],items:[
+{id:"am70",ds:[0,1,1,1,2],name:"Celestron AstroMaster 70AZ",type:"Refractor",apf:"70 / 900 mm",fl:900,mnt:"Alt-az",p:[17000,17000],best:"First look at Moon and planets",note:"Simple; similar to a PowerSeeker 70."},
+{id:"ps127",ds:[1,1,1,2,2],name:"Celestron PowerSeeker 127EQ",type:"Newtonian",apf:"127 / 1000 mm",fl:1000,mnt:"Small EQ",p:[25800,25800],best:"Budget aperture",note:"Wobbly mount; a 6″ Dob is a better buy."},
+{id:"dob6",ds:[1,2,2,2,3],name:"Sky-Watcher 6″ Dobsonian",type:"Newtonian",apf:"150 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[52000,55000],best:"⭐ Best first serious telescope",note:"Easy to carry and set up."},
+{id:"gso8",ds:[1,3,2,3,3],name:"GSO 8″ Dobsonian",type:"Newtonian",apf:"203 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[48000,48000],best:"⭐ Most light for the money",note:"Prices vary widely by dealer."},
+{id:"sw8",ds:[1,3,2,3,3],name:"Sky-Watcher 8″ Dobsonian",type:"Newtonian",apf:"203 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[80000,80000],best:"Deep-sky and planets by eye",note:"About 20 kg in two parts."},
+{id:"sw10",ds:[1,3,3,3,3],name:"Sky-Watcher 10″ Dobsonian",type:"Newtonian",apf:"254 / 1200 mm",fl:1200,mnt:"Dobsonian",p:[110000,110000],best:"Dark-site galaxies",note:"Big and heavy; needs a car."},
+{id:"mak127",ds:[0,1,1,2,3],name:"Sky-Watcher Skymax 127 on AZ-GTi",type:"Maksutov",apf:"127 / 1500 mm",fl:1500,mnt:"Alt-az GoTo",p:[90000,110000],est:true,best:"Planets and Moon, compact",note:"Narrow view; slow to cool."},
+{id:"ed72",ds:[1,3,2,1,1],name:"Sky-Watcher Evostar 72ED",type:"ED refractor",apf:"72 / 420 mm",fl:420,mnt:"Tube only",p:[76000,76000],best:"⭐ First imaging telescope",note:"Needs a flattener for flat stars."},
+{id:"ed80",ds:[1,3,2,2,2],name:"Sky-Watcher Evostar 80EDX",type:"ED refractor",apf:"80 / 600 mm",fl:600,mnt:"Tube only",p:[80000,100000],est:true,best:"Imaging and sharp views",note:"Slightly more reach than the 72ED."},
+{id:"n200",ds:[1,3,2,3,3],name:"Sky-Watcher Explorer 200P on EQ5",type:"Newtonian",apf:"200 / 1000 mm",fl:1000,mnt:"EQ5",p:[100000,120000],est:true,best:"Looking, some imaging",note:"Tube is large for the EQ5 when imaging."},
+{id:"8se",ds:[0,2,2,3,3],name:"Celestron NexStar 8SE",type:"Schmidt-Cassegrain",apf:"203 / 2032 mm",fl:2032,mnt:"Alt-az GoTo",p:[250000,250000],best:"Planets, GoTo for looking",note:"Alt-az fork: not for long deep-sky exposures."}]},
+smart:{cols:["Smart telescope","Aperture / focal length","Weight","Price (approx.)","Night sky","Good for","Notes"],keys:["name","apf","wt","price","ds","best","note"],items:[
+{id:"dw3",ds:[2,3,2,1,1],name:"DwarfLab Dwarf 3",apf:"35 / 150 mm + wide camera",wt:"1.35 kg",p:[59800,59800],best:"⭐ Most portable, wide fields",note:"Also for birds and landscapes."},
+{id:"s50",ds:[0,3,2,2,1],name:"ZWO Seestar S50",apf:"50 / 250 mm",wt:"2.5 kg",p:[59000,88000],best:"⭐ Best-known, more detail",note:"Price depends on seller and import."},
+{id:"s30p",ds:[2,3,1,1,1],name:"ZWO Seestar S30 Pro",apf:"30 / 160 mm + wide camera",wt:"1.65 kg",p:[80200,80200],best:"Wide nebulae, Milky Way",note:"Pre-booking at Indian dealers."},
+{id:"s50p",ds:[2,3,2,2,1],name:"ZWO Seestar S50 Pro",apf:"50 / 260 mm + wide camera",wt:"—",p:[100000,120000],est:true,best:"Newest all-rounder",note:"Launched abroad in 2026 at $899–999."}]},
+astrocams:{cols:["Camera or device","Kind","Sensor","Pixel","Price (approx.)","Night sky*","Good for","Notes"],keys:["name","kind","sensor","px","price","ds","best","note"],items:[
+{id:"a662",ds:[0,1,1,1,3],name:"ZWO ASI662MC",kind:"Planetary",sensor:"1/2.8″, 2 MP",sw:5.6,sh:3.2,px:2.9,p:[25000,30000],est:true,best:"Planets on a budget",note:"Small sensor; needs a laptop."},
+{id:"a585",ds:[0,2,2,2,3],name:"ZWO ASI585MC",kind:"Planetary / live view",sensor:"1/1.2″, 8.3 MP",sw:11.2,sh:6.3,px:2.9,p:[43900,43900],best:"⭐ Planets, Moon, live stacking",note:"Also a guide camera."},
+{id:"a585p",ds:[0,2,3,3,3],name:"ZWO ASI585MC Pro",kind:"Cooled",sensor:"1/1.2″, 8.3 MP",sw:11.2,sh:6.3,px:2.9,p:[72600,90700],best:"Small galaxies and nebulae",note:"Needs 12 V power."},
+{id:"a533",ds:[0,3,3,3,1],name:"ZWO ASI533MC Pro",kind:"Cooled",sensor:"1″ square, 9 MP",sw:11.3,sh:11.3,px:3.76,p:[110000,140000],est:true,best:"⭐ First cooled camera",note:"No amp glow; square frame."},
+{id:"a2600",ds:[1,3,3,3,1],name:"ZWO ASI2600MC Pro",kind:"Cooled",sensor:"APS-C, 26 MP",sw:23.5,sh:15.7,px:3.76,p:[180000,240000],est:true,best:"Serious deep-sky",note:"Large files; needs a good mount and flattener."},
 {id:"guide",name:"Guide scope 30 mm + ASI120MM Mini",kind:"Guiding",sensor:"—",px:3.75,p:[15000,25000],est:true,best:"Exposures over 1–2 minutes",note:"Works with PHD2 or ASIAIR."},
 {id:"air",name:"ZWO ASIAIR Plus (256 GB)",kind:"Controller",sensor:"—",px:"—",p:[50000,60000],est:true,best:"Run the rig from a phone",note:"Controls camera, mount, guiding, focuser."}]},
 extras:{cols:["Accessory","Price (approx.)","Why"],keys:["name","price","best"],items:[
@@ -252,14 +282,19 @@ extras:{cols:["Accessory","Price (approx.)","Why"],keys:["name","price","best"],
 {id:"flat",name:"Field flattener / reducer for a refractor",p:[15000,30000],est:true,best:"Round stars to the corners."}]}
 };
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DSL=["Milky Way","Nebulae","Galaxies","Globulars","Planets/Moon"],DSS=["🌌","🌫️","🌀","✨","🪐"];
+const rt=d=>d?`<span class="rt">${d.map((v,i)=>`<span class="rr"><span class="rl">${DSL[i]}</span><span class="rd" aria-label="${["not suited","possible","good","excellent"][v]}">${"●".repeat(v)}<span class="ro">${"●".repeat(3-v)}</span></span></span>`).join("")}</span>`:"—";
+const TYPE={cameras:"Camera",lenses:"Lens",mounts:"Tracker / mount",binos:"Binoculars",scopes:"Telescope",smart:"Smart telescope",astrocams:"Astro camera / control",extras:"Accessory"};
+const SITE="https://sanjaythorat.github.io/puranic-vishwa/gear-guide.html";
 const inr=n=>{if(n>=100000){const l=n/100000;return(Math.round(l*100)/100).toFixed(l>=10?1:2).replace(/\.?0+$/,"")+" lakh";}return n.toLocaleString("en-IN");};
 const range=p=>p[0]===p[1]?"₹"+inr(p[0]):(p[0]>=100000&&p[1]>=100000?"₹"+inr(p[0]).replace(" lakh","")+"–"+inr(p[1]):"₹"+inr(p[0])+"–"+inr(p[1]));
+let KT=(()=>{try{return JSON.parse(localStorage.getItem("gear-kit-text"))||null}catch(e){return null}})()||{title:"My astronomy setup",intro:"Here is the astronomy setup I am planning. What do you think?"};
 let KIT=(()=>{try{return JSON.parse(localStorage.getItem("gear-kit")||"[]")}catch(e){return[]}})();
 const ALL={};Object.entries(CAT).forEach(([k,c])=>c.items.forEach(it=>{it.cat=k;ALL[it.id]=it;}));
 KIT=KIT.filter(id=>ALL[id]);
 function render(){Object.entries(CAT).forEach(([k,c])=>{const host=$("#t-"+k);if(!host)return;
  let h=`<table><thead><tr>${c.cols.map((t,i)=>`<th${i===0?' class="first"':''}>${t}</th>`).join("")}<th class="kitc">Kit</th></tr></thead><tbody>`;
- c.items.forEach(it=>{h+="<tr>"+c.keys.map((key,i)=>{let v=key==="price"?`<span class="num">${it.est?"≈ ":""}${range(it.p)}</span>`:it[key]!==undefined?esc(it[key]):"";if(key==="name")return `<td class="first"><b>${v}</b></td>`;if(key==="best"&&String(it.best).startsWith("⭐"))return `<td class="pick">${v}</td>`;return `<td>${v}</td>`;}).join("")+
+ c.items.forEach(it=>{h+=`<tr${it.ds?` data-ds="${it.ds.join("")}"`:""}>`+c.keys.map((key,i)=>{let v=key==="ds"?rt(it.ds):key==="price"?`<span class="num">${it.est?"≈ ":""}${range(it.p)}</span>`:it[key]!==undefined?esc(it[key]):"";if(key==="name")return `<td class="first"><b>${v}</b></td>`;if(key==="ds")return `<td class="rtc">${v}</td>`;if(key==="best"&&String(it.best).startsWith("⭐"))return `<td class="pick">${v}</td>`;return `<td>${v}</td>`;}).join("")+
   `<td class="kitc"><label class="kitbtn"><input type="checkbox" data-kit="${it.id}" ${KIT.includes(it.id)?"checked":""}><span>+ Kit</span></label></td></tr>`;});
  host.innerHTML=h+"</tbody></table>";});
  document.querySelectorAll("[data-kit]").forEach(cb=>cb.addEventListener("change",()=>{const id=cb.dataset.kit;KIT=cb.checked?[...new Set([...KIT,id])]:KIT.filter(x=>x!==id);saveKit();}));kitUI();}
@@ -267,11 +302,34 @@ function saveKit(){try{localStorage.setItem("gear-kit",JSON.stringify(KIT))}catc
 function kitUI(){const bar=$("#kitbar");bar.hidden=!KIT.length;if(!KIT.length){$("#kitlist").hidden=true;return;}
  const lo=KIT.reduce((a,id)=>a+ALL[id].p[0],0),hi=KIT.reduce((a,id)=>a+ALL[id].p[1],0),est=KIT.some(id=>ALL[id].est);
  $("#kit-n").textContent=KIT.length;$("#kit-tot").textContent=(est?"≈ ":"")+range([lo,hi]);
- $("#kitlist").innerHTML=`<ul>${KIT.map(id=>`<li><span>${esc(ALL[id].name)}</span><span class="num">${ALL[id].est?"≈ ":""}${range(ALL[id].p)}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(ALL[id].name)}">✕</button></li>`).join("")}</ul><p>Total <b>${(est?"≈ ":"")+range([lo,hi])}</b>. Saved in this browser only.</p>`;
+ $("#kitlist").innerHTML=`<label class="kf">Title of the setup <input id="kit-title" value="${esc(KT.title)}" placeholder="My astronomy setup"></label><label class="kf">Opening line <input id="kit-intro" value="${esc(KT.intro)}"></label><ul>${KIT.map(id=>`<li><span><small>${TYPE[ALL[id].cat]}</small> ${esc(ALL[id].name)}</span><span class="num">${ALL[id].est?"≈ ":""}${range(ALL[id].p)}</span><button type="button" data-rm="${id}" aria-label="Remove ${esc(ALL[id].name)}">✕</button></li>`).join("")}</ul><p>Total <b>${(est?"≈ ":"")+range([lo,hi])}</b>. Saved in this browser only.</p><div class="sharebar"><button type="button" class="wa-copy" data-wa="kit">📋 Copy for WhatsApp</button><button type="button" class="wa-open" data-wa="kit">WhatsApp ↗</button></div>`;
+ ["#kit-title","#kit-intro"].forEach(q=>$(q).addEventListener("input",()=>{KT={title:$("#kit-title").value,intro:$("#kit-intro").value};try{localStorage.setItem("gear-kit-text",JSON.stringify(KT))}catch(e){}}));
  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{KIT=KIT.filter(x=>x!==b.dataset.rm);saveKit();});}
 $("#kit-open").onclick=()=>{const l=$("#kitlist");l.hidden=!l.hidden;$("#kit-open").setAttribute("aria-expanded",!l.hidden);};
 $("#kit-clear").onclick=()=>{KIT=[];saveKit();};
 render();
+
+/* sharing as WhatsApp text */
+const stars=v=>v?"⭐".repeat(v):"–";
+function kitText(){const lo=KIT.reduce((a,id)=>a+ALL[id].p[0],0),hi=KIT.reduce((a,id)=>a+ALL[id].p[1],0),est=KIT.some(id=>ALL[id].est);
+ const L=[`🔭 *${(KT.title||"My astronomy setup").trim()}*`];if((KT.intro||"").trim())L.push(KT.intro.trim());L.push("");
+ KIT.forEach((id,i)=>{const it=ALL[id];L.push(`${i+1}. *${TYPE[it.cat]}:* ${it.name} — ${it.est?"≈ ":""}${range(it.p)}`);});
+ L.push("",`*Total: ${est?"≈ ":""}${range([lo,hi])}*`);
+ const rated=KIT.map(id=>ALL[id]).filter(it=>it.ds);if(rated.length){const mx=DSL.map((_,k)=>Math.max(...rated.map(it=>it.ds[k])));L.push("","*Good for:*",...DSL.map((n,k)=>`${DSS[k]} ${n}: ${stars(mx[k])}`));}
+ L.push("","_Approximate Indian prices, Dec 2026, incl. GST; ≈ = estimate._",`Compare: ${SITE}`);return L.join("\n");}
+function cardText(card){const t=card.querySelector("h3"),ps=[...card.querySelectorAll("p")].filter(p=>!p.closest(".sharebar"));
+ const L=[`🔭 *Astronomy setup idea: ${t.firstChild.textContent.trim()}${t.querySelector("small")?" ("+t.querySelector("small").textContent.trim()+")":""}*`,""];
+ ps.forEach(p=>{const x=p.textContent.replace(/\s+/g," ").trim();if(!x)return;L.push(p.classList.contains("tot")?`*Approximate cost: ${x}*`:p.querySelector("b")&&x.startsWith("Get:")?`*Get:*${x.slice(4)}`:x);});
+ L.push("","_Approximate Indian prices, Dec 2026, incl. GST._",`Compare: ${SITE}#decide`);return L.join("\n");}
+function toast(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t);}t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+async function copyText(x){try{await navigator.clipboard.writeText(x);toast("Copied. Paste it into WhatsApp.");}catch(e){const ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?"Copied. Paste it into WhatsApp.":"Could not copy; select the text manually.");}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-wa]");if(!b)return;const x=b.dataset.wa==="kit"?kitText():cardText(b.closest(".card"));
+ if(b.classList.contains("wa-open"))window.open("https://wa.me/?text="+encodeURIComponent(x),"_blank","noopener");else copyText(x);});
+document.querySelectorAll(".card.path").forEach(c=>{const d=document.createElement("div");d.className="sharebar";d.innerHTML=`<button type="button" class="wa-copy" data-wa="card">📋 Copy for WhatsApp</button><button type="button" class="wa-open" data-wa="card">WhatsApp ↗</button>`;c.appendChild(d);});
+/* highlight gear that is excellent for one kind of object */
+document.querySelectorAll("[data-hl]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.hl,on=b.getAttribute("aria-pressed")!=="true"&&k!=="";
+ document.querySelectorAll("[data-hl]").forEach(x=>x.setAttribute("aria-pressed",on&&x===b?"true":"false"));document.body.classList.toggle("hl-on",on);
+ document.querySelectorAll("tr[data-ds]").forEach(tr=>tr.classList.toggle("hl",on&&tr.dataset.ds[+k]==="3"));}));
 
 /* 1. field of view */
 const SENS=[...CAT.cameras.items,...CAT.astrocams.items.filter(x=>x.sw),...CAT.smart.items.slice(0,0)];
