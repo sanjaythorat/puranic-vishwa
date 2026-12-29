@@ -84,6 +84,9 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 .calc .in{grid-template-columns:minmax(0,1fr) auto}.res{grid-template-columns:minmax(0,1fr) auto}.res dd{text-align:right}.calc input[type=date],.calc input[type=time]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .fig.wide{overflow-x:auto}.fig.wide svg{min-width:760px}
 .lx-ctl label{max-width:100%}.lx-ctl select{max-width:100%}#sm-s{width:min(34em,100%)}
+td.syl{font-size:16px;font-weight:700;white-space:nowrap;color:var(--accent)}
+.av table{min-width:640px;font-size:14px}.av td,.av th{text-align:center;padding:4px 6px}.av td b{display:block;font-size:17px}.av td small,.av td.ex small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.av td.ex{background:var(--chip)}.av td.ex span{display:inline-block;margin:0 3px}.av td.ex.none{color:var(--muted);background:none}.av td.abh{outline:2px dashed var(--accent);outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -93,7 +96,7 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 <p class="lead">For most of history, astronomy and astrology were one subject. The same people measured where the Sun, Moon and planets were and then asked what those positions meant. In Sanskrit the whole field is <b>ज्योतिष</b> (jyotisha, from jyotis, “light, heavenly body”). This page explains how astrology works: the real astronomy it stands on, the building blocks of a chart, the meanings tradition gives them, the ideas about how the sky could affect earthly life, and its long history from Babylon and Greece to Ujjain and today.</p>
 <p class="pnote"><b>How to read this page.</b> Everything in the <b>sky</b> columns is astronomy and can be checked tonight. Everything marked <b>traditional meaning</b> is what astrological texts say; it is part of India’s cultural heritage, but careful scientific tests have not found that charts predict personality or events (see <a href="#tests">what tests have found</a>). Both are set out side by side so you can understand the tradition and judge it for yourself. The same approach is used on the <a href="kundali.html">kundali page</a>.</p>
 <ul class="toc">
-<li><a href="#what">What jyotisha is</a></li><li><a href="#layers">Sky and meaning</a></li><li><a href="#blocks">Building blocks</a></li><li><a href="#houses">Houses</a></li><li><a href="#samples">Sample kundalis</a></li><li><a href="#meanings">Traditional meanings</a></li><li><a href="#panchang">Panchang maths</a></li><li><a href="#signs">Your sign two ways</a></li><li><a href="#how">How sky links to Earth</a></li><li><a href="#physics">What physics says</a></li><li><a href="#rain">Rain nakshatras</a></li><li><a href="#history">History</a></li><li><a href="#compare">Astronomy vs astrology</a></li><li><a href="#tests">What tests found</a></li><li><a href="#value">Why it still matters</a></li><li><a href="#try">Things to try</a></li>
+<li><a href="#what">What jyotisha is</a></li><li><a href="#layers">Sky and meaning</a></li><li><a href="#blocks">Building blocks</a></li><li><a href="#houses">Houses</a></li><li><a href="#samples">Sample kundalis</a></li><li><a href="#meanings">Traditional meanings</a></li><li><a href="#naks">Nakshatras and padas</a></li><li><a href="#panchang">Panchang maths</a></li><li><a href="#signs">Your sign two ways</a></li><li><a href="#how">How sky links to Earth</a></li><li><a href="#physics">What physics says</a></li><li><a href="#rain">Rain nakshatras</a></li><li><a href="#history">History</a></li><li><a href="#compare">Astronomy vs astrology</a></li><li><a href="#tests">What tests found</a></li><li><a href="#value">Why it still matters</a></li><li><a href="#try">Things to try</a></li>
 </ul>
 
 <h2 class="sec" id="what">ज्योतिष म्हणजे काय?<span>What jyotisha is: three branches</span></h2>
@@ -205,6 +208,36 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 <tr><td class="first">11 लाभ</td><td>High in the east</td><td>Gains, friends, wishes fulfilled</td></tr>
 <tr><td class="first">12 व्यय</td><td>Just risen: above the eastern horizon</td><td>Losses, expenses, liberation</td></tr>
 </tbody></table></div>
+
+<h2 class="sec" id="naks">सत्तावीस नक्षत्रे आणि पाद<span>The 27 nakshatras and their padas: traditional significance</span></h2>
+<p class="sub">Indian astrology leans on the nakshatras far more than Western astrology does: the Moon’s nakshatra at birth (janma nakshatra) starts the dasha sequence, decides the <b>gana</b> used in horoscope matching, suggests the first sound of a child’s name, and the nakshatra of the day is the first thing a muhurta is checked for. The table gives what the texts say about each. Where each one is in the sky, with its main star, is on the <a href="nakshatra-map.html">sky map</a>.</p>
+<div class="tbl"><table style="min-width:1180px"><thead><tr><th class="first">Nakshatra</th><th class="num">Range (sidereal)</th><th>Lord (dasha)</th><th>Deity</th><th>Symbol</th><th>Gana</th><th>Nature, and what muhurta uses it for</th><th>Traditional significance</th><th>Pada syllables</th></tr></thead><tbody id="nk-body"></tbody></table></div>
+<p class="figcap">Traditional meanings, as in common summaries of the classical texts; schools differ in details. The lords repeat in the Vimshottari order Ketu, Venus, Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, three times round. The 9 nakshatras of each gana and the seven “natures” are those of the muhurta texts.</p>
+
+<div class="two" style="margin-top:14px">
+<div class="card"><h3>What a pada is</h3>
+<ul class="plain">
+<li>Each nakshatra (13°20′) is cut into <b>4 padas</b> (“steps” or quarters) of 3°20′, so the zodiac holds <b>108 padas</b>. The Moon crosses one in about 6 hours.</li>
+<li>A rashi (30°) holds exactly <b>9 padas</b>, which is why one nakshatra in every three is split between two rashis (shown in violet on the <a href="nakshatra-map.html">sky map</a>).</li>
+<li>Each pada is also one <b>navamsha</b>: counting from Ashwini’s first pada as Mesha, the 108 padas run through the 12 rashis nine times. The navamsha (D9) chart is built from these.</li>
+<li>In practice the Moon’s pada at birth gives the naming syllable and a finer timing of the first dasha.</li>
+</ul></div>
+<div class="card"><h3>Look at one nakshatra’s padas</h3>
+<div class="lx-ctl"><label>Nakshatra <select id="nk-sel"></select></label></div>
+<div class="fig" style="margin-top:10px"><svg id="nk-svg" viewBox="0 0 480 350" role="img" aria-label="The four padas of the chosen nakshatra with their rashi, navamsha and syllable"></svg></div></div>
+</div>
+
+<h3 class="sub" id="syllables">How the naming syllables were worked out: the अवकहडा चक्र</h3>
+<p class="sub">The 108 syllables come from a table called the <b>Avakahada chakra</b> (अवकहडा चक्र), printed in almost every panchang. It is a naming convention rather than astronomy, and scholars have not traced where it was first written down. But its pattern is easy to see once the syllables are laid out as below:</p>
+<div class="card"><ol class="steps">
+<li><b>A fixed order of letters.</b> The chakra walks through 20 letter groups in a set order: च ल अ व क ह ड म ट प र त न य भ ज ख ग स द. The order is not alphabetical, and no reason for it is recorded.</li>
+<li><b>Five vowel forms for each letter.</b> Every letter is used with the vowels a, i, u, e, o in turn: चा ची चू चे चो, ला ली लू ले लो, and so on. Each syllable is given to the next pada, four padas to a nakshatra.</li>
+<li><b>Four letters borrow neighbours.</b> After the “u” form of क, प, भ and द, three related letters are slipped in (घ ङ छ, ष ण ठ, ध फ ढ, थ झ ञ). These are sounds that rarely begin a word, so they fill out the count without using up common letters.</li>
+<li><b>It closes into a ring.</b> Sixteen groups of 5 plus four groups of 8 make 112 syllables: 108 for the padas and 4 (जू जे जो खा) for <b>Abhijit</b>, the old 28th nakshatra slipped in between Uttara Ashadha and Shravana. Starting at Ashwini’s first pada with चू, the ring ends at Revati’s last pada with ची, just before चू again.</li>
+<li><b>The name.</b> The first five groups starting from Krittika, the first nakshatra of the old Vedic lists, are अ, व, क, ह, ड, which gives the chakra its name; it is also called the होडा चक्र.</li>
+</ol>
+<p class="muted">Some regions use slightly different syllables, especially for Shravana. Families often use the syllable for the rashi or the nearest common sound when the exact one (such as ङ or ञ) doesn’t start any name.</p></div>
+<div class="tbl av" style="margin-top:12px"><table><thead><tr><th>Letter</th><th>a</th><th>i</th><th>u</th><th>inserted</th><th>e</th><th>o</th></tr></thead><tbody id="av-body"></tbody></table></div>
 
 <h2 class="sec" id="panchang">पंचांगाचे गणित<span>The five limbs of the panchang are pure astronomy</span></h2>
 <p class="sub">The panchang (पंचांग, “five limbs”) is the part of jyotisha most people use: for festivals, fasts and muhurtas. Every limb is a simple calculation from the Sun’s and Moon’s positions. Here they are worked out live for this moment.</p>
@@ -436,6 +469,63 @@ function sample(){const S=SAMPLES.find(x=>x.id===$("#sm-s").value),ms=S.ms??Date
   c.gs.map(g=>`<tr><td class="first"><b>${g.sh}</b> ${GEN[g.k]}${g.vk?" (vakri)":""}</td><td>${RASHI[g.r][0]} ${RASHI[g.r][1]}</td><td class="num">${dms(g.l)}</td><td>${NAKS[Math.floor(g.l/NW)][1]}</td><td class="num">${g.h}</td></tr>`).join("");
  const when=new Date(ms+IST);$("#sm-when").textContent=S.ms?"":`(${fmt(ms)} IST)`;}
 
+/* ---------- nakshatras and padas ---------- */
+const NLORD=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];
+/* deity, symbol, gana(0 deva 1 manushya 2 rakshasa), nature key, significance */
+const ND=[
+["अश्विनीकुमार Ashvins (divine physicians)","Horse’s head",0,"k","Healing, speed, new beginnings"],
+["यम Yama","Yoni (womb)",1,"u","Restraint, birth and death, carrying burdens"],
+["अग्नी Agni","Razor, flame",2,"m","Cutting, purifying, sharpness"],
+["ब्रह्मा Prajapati","Ox-cart, chariot",1,"d","Growth, fertility, beauty"],
+["सोम Soma","Deer’s head",0,"s","Searching, curiosity, gentleness"],
+["रुद्र Rudra","Teardrop",1,"t","Storms, effort, change through struggle"],
+["अदिती Aditi","Bow and quiver",0,"c","Return, renewal, home"],
+["बृहस्पती Brihaspati","Cow’s udder, flower",0,"k","Nourishment and care; the most auspicious (गुरुपुष्य)"],
+["सर्प Nagas","Coiled serpent",2,"t","Entwining, cunning, hidden insight"],
+["पितर Ancestors","Royal throne",2,"u","Ancestry, authority, tradition"],
+["भग Bhaga","Front legs of a bed",1,"u","Pleasure, rest, creativity"],
+["अर्यमा Aryaman","Back legs of a bed",1,"d","Patronage, promises, friendship"],
+["सविता Savitr","Hand",0,"k","Skill of the hands, craft"],
+["त्वष्टा Tvashtr (Vishvakarma)","Bright jewel",2,"s","Brilliance, design, beauty"],
+["वायू Vayu","Shoot swaying in the wind",0,"c","Independence, trade, flexibility"],
+["इंद्राग्नी Indra and Agni","Decorated archway",2,"m","Determination, reaching a goal"],
+["मित्र Mitra","Lotus",0,"s","Friendship, devotion, cooperation"],
+["इंद्र Indra","Round amulet, umbrella",2,"t","Seniority, protection, power"],
+["निऋती Nirriti","Tied bunch of roots",2,"t","Roots, investigation, uprooting"],
+["आप Waters","Winnowing fan",1,"u","Invincibility, purification"],
+["विश्वेदेव All the gods","Elephant tusk",1,"d","Lasting victory"],
+["विष्णू Vishnu","Ear, three footprints",0,"c","Listening, learning, connection"],
+["अष्टवसू The eight Vasus","Drum",2,"c","Wealth, music, rhythm"],
+["वरुण Varuna","Empty circle",2,"c","Healing (“a hundred physicians”), secrecy"],
+["अजैकपाद Aja Ekapada","Front legs of a cot",1,"u","Intensity, penance, zeal"],
+["अहिर्बुध्न्य Ahirbudhnya","Back legs of a cot",1,"d","Depth, stability, wisdom"],
+["पूषा Pushan","Fish",0,"s","Nourishment, safe journeys, completion"]];
+const GANA=["देव Deva","मनुष्य Manushya","राक्षस Rakshasa"];
+const NAT={d:["ध्रुव Fixed","Foundations, house-building, planting, lasting work"],c:["चर Movable","Travel, vehicles, gardens"],u:["उग्र Fierce","Bold or harsh acts; avoided for happy events"],m:["मिश्र Mixed","Everyday work, tasks with fire"],k:["क्षिप्र Swift","Trade, medicine, learning, quick starts"],s:["मृदू Soft","Friendship, arts, music, new clothes, marriage"],t:["तीक्ष्ण Sharp","Separation, difficult tasks; avoided for happy events"]};
+/* Avakahada chakra rows: letter, syllables (a i u [extra] e o) */
+const AVR=[["च","चा ची चू चे चो"],["ल","ला ली लू ले लो"],["अ","अ ई उ ए ओ"],["व","वा वी वू वे वो"],["क","का की कु घ ङ छ के को"],["ह","हा ही हु हे हो"],["ड","डा डी डू डे डो"],["म","मा मी मू मे मो"],["ट","टा टी टू टे टो"],["प","पा पी पू ष ण ठ पे पो"],["र","रा री रू रे रो"],["त","ता ती तू ते तो"],["न","ना नी नू ने नो"],["य","या यी यू ये यो"],["भ","भा भी भू धा फा ढा भे भो"],["ज","जा जी जू जे जो"],["ख","खा खी खू खे खो"],["ग","गा गी गू गे गो"],["स","सा सी सू से सो"],["द","दा दी दू थ झ ञ दे दो"]].map(([l,s])=>[l,s.split(" ")]);
+/* ring order from Ashwini pada 1 (चू): skip the first two of च, wrap them to the end; Abhijit takes जू जे जो खा */
+const RING=(()=>{const all=[];AVR.forEach(([l,s],ri)=>s.forEach((x,ci)=>all.push({x,ri,ci})));const st=2;const r=all.slice(st).concat(all.slice(0,st));
+ let p=0;r.forEach(o=>{if(["जू","जे","जो","खा"].includes(o.x)){o.abh=true;}else{o.n=Math.floor(p/4);o.p=p%4+1;p++;}});return r;})();
+const SYL=Array.from({length:27},(_,n)=>RING.filter(o=>o.n===n).map(o=>o.x));
+const dmsR=v=>{const d=Math.floor(v+1e-9),m=Math.round((v-d)*60);return m===60?`${d+1}°00′`:`${d}°${String(m).padStart(2,"0")}′`;};
+function nakTable(){$("#nk-body").innerHTML=NAKS.map((nm,i)=>{const d=ND[i],a=i*NW;return `<tr data-i="${i}"><td class="first"><b>${i+1}. ${nm[0]}</b><br><span class="muted">${nm[1]}</span></td><td class="num">${dmsR(a)}–${dmsR(a+NW)}</td><td>${NLORD[i%9]}</td><td>${d[0]}</td><td>${d[1]}</td><td>${GANA[d[2]]}</td><td><b>${NAT[d[3]][0]}</b><br><span class="muted">${NAT[d[3]][1]}</span></td><td>${d[4]}</td><td class="syl">${SYL[i].join(" ")}</td></tr>`;}).join("");
+ $("#nk-sel").innerHTML=NAKS.map((nm,i)=>`<option value="${i}">${i+1}. ${nm[0]} ${nm[1]}</option>`).join("");}
+function nakPadas(){const i=+$("#nk-sel").value,a=i*NW;const r0=Math.floor(a/30+1e-9);let g=`<rect width="480" height="350" rx="12" fill="#0A1030"/>`;
+ g+=`<text x="20" y="30" font-size="17" font-weight="700" fill="#EEF0FA">${NAKS[i][0]} ${NAKS[i][1]}</text><text x="20" y="50" font-size="13" fill="#A6AECB">${dmsR(a)}–${dmsR(a+NW)} sidereal · lord ${NLORD[i%9]}</text>`;
+ for(let p=0;p<4;p++){const s=a+p*NW/4,r=Math.floor(s/30+1e-9),nav=(i*4+p)%12,x=20+(p%2)*225,y=64+Math.floor(p/2)*138,cut=r!==r0;
+  g+=`<rect x="${x}" y="${y}" width="215" height="128" rx="10" fill="${cut?"#3E2A82":"#1B2660"}" stroke="${cut?"#C9A6FF":"#5D6AA6"}"/>`;
+  g+=`<text x="${x+14}" y="${y+24}" font-size="14" font-weight="700" fill="#C8D0F0">pada ${p+1}</text><text x="${x+200}" y="${y+50}" text-anchor="end" font-size="40" font-weight="700" fill="#FFD166">${SYL[i][p]}</text>`;
+  g+=`<text x="${x+14}" y="${y+76}" font-size="13" fill="#EEF0FA">${dmsR(s%30)}–${dmsR(s%30+NW/4)} of ${RASHI[r][0]}</text><text x="${x+14}" y="${y+98}" font-size="13" fill="#7CF0D0">navamsha: ${RASHI[nav][0]} ${RASHI[nav][1]}</text><text x="${x+14}" y="${y+118}" font-size="12" fill="#A6AECB">Moon here for about 6 hours</text>`;}
+ if(Math.floor((a+NW-1e-6)/30)!==r0)g+=`<text x="20" y="344" font-size="12.5" fill="#C9A6FF">Violet padas lie in the next rashi: this nakshatra is split by a rashi boundary.</text>`;
+ $("#nk-svg").innerHTML=g;}
+function avGrid(){const abbr=n=>NAKS[n][1].replace("Purva ","P. ").replace("Uttara ","U. ");
+ const cell=o=>`<td class="${o.abh?"abh":""}"><b>${o.x}</b><small>${o.abh?"Abhijit":abbr(o.n)+" "+o.p}</small></td>`;
+ const byKey={};RING.forEach(o=>byKey[o.ri+":"+o.ci]=o);
+ $("#av-body").innerHTML=AVR.map(([l,s],ri)=>{const c=i=>byKey[ri+":"+i];const ex=s.length===8;
+  return `<tr><th>${l}</th>${cell(c(0))}${cell(c(1))}${cell(c(2))}${ex?`<td class="ex">${[3,4,5].map(i=>`<span><b>${c(i).x}</b><small>${abbr(c(i).n)} ${c(i).p}</small></span>`).join("")}</td>`:`<td class="ex none">—</td>`}${cell(c(ex?6:3))}${cell(c(ex?7:4))}</tr>`;}).join("");}
+
+try{nakTable();nakPadas();avGrid();$("#nk-sel").addEventListener("change",nakPadas);}catch(e){console.error(e);}
 if(typeof Astronomy==="undefined"){document.querySelectorAll("#pc-body,#rs-body,#rn-body,#sm-tab").forEach(e=>e.innerHTML=`<tr><td colspan="7">The astronomy library (lib/astronomy.min.js) could not load, so this table can’t be calculated. Open the page from the website or from the site folder.</td></tr>`);}
 else{const run=(f,sel)=>{try{f();}catch(e){console.error(e);const el=$(sel);if(el)el.innerHTML=`<tr><td colspan="7">Could not calculate this table (${String(e.message||e).slice(0,80)}).</td></tr>`;}};
  run(years,"#rs-body");run(pcNow,"#pc-body");run(signs,"#sg-out");
