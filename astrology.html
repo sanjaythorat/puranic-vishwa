@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ज्योतिष: खगोलशास्त्राच्या पायावर · Astrology Built on Astronomy</title>
+<meta name="description" content="An overview of astrology (jyotisha) and the astronomy it stands on: grahas, rashis, nakshatras, lagna and houses, the panchang worked out live, traditional meanings, how astrology links the sky to earthly life, rain nakshatras, history from Babylon and Greece to Ujjain, and what scientific tests have found. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+.pnote{max-width:84ch;margin:10px 0 0;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding:4px 12px;background:var(--panel);border-radius:0 10px 10px 0}
+.calc select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
+.lx-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:15px}.lx-ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}.lx-ctl input[type=range]{width:180px;accent-color:var(--accent);vertical-align:middle}.lx-pre{display:flex;flex-wrap:wrap;gap:6px}.lx-pre button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+.tbl td.first{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 0 var(--line);min-width:130px;z-index:1}.tbl th.first{position:sticky;left:0;z-index:2}
+.lvl4{border-left:4px solid #7A4FD0}.good-b{border-left:4px solid var(--ok)}.muted{color:var(--muted)}
+.fig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+.lx-ctl input[type=date],.lx-ctl input[type=time]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line);max-width:90ch}ol.tl li{position:relative;margin:0 0 16px;font-size:15.5px}ol.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}ol.tl .when{display:block;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.calc .in{grid-template-columns:minmax(0,1fr) auto}.res{grid-template-columns:minmax(0,1fr) auto}.res dd{text-align:right}.calc input[type=date],.calc input[type=time]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.fig.wide{overflow-x:auto}.fig.wide svg{min-width:760px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html">स्टारशिप · Starship flights</a><a href="artemis.html">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="astrology.html" aria-current="page">ज्योतिष · Astrology</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="phone-astro.html">मोबाईल छायाचित्रण · Phone photography</a><a href="gear-guide.html">खरेदी मार्गदर्शक · Buying guide</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>ज्योतिष: खगोलशास्त्राच्या पायावर<small>Astrology built on astronomy: how it reads the sky, what it links to life on Earth, where it came from, and what tests have found</small></h1>
+<p class="lead">For most of history, astronomy and astrology were one subject. The same people measured where the Sun, Moon and planets were and then asked what those positions meant. In Sanskrit the whole field is <b>ज्योतिष</b> (jyotisha, from jyotis, “light, heavenly body”). This page explains how astrology works: the real astronomy it stands on, the building blocks of a chart, the meanings tradition gives them, the ideas about how the sky could affect earthly life, and its long history from Babylon and Greece to Ujjain and today.</p>
+<p class="pnote"><b>How to read this page.</b> Everything in the <b>sky</b> columns is astronomy and can be checked tonight. Everything marked <b>traditional meaning</b> is what astrological texts say; it is part of India’s cultural heritage, but careful scientific tests have not found that charts predict personality or events (see <a href="#tests">what tests have found</a>). Both are set out side by side so you can understand the tradition and judge it for yourself. The same approach is used on the <a href="kundali.html">kundali page</a>.</p>
+<ul class="toc">
+<li><a href="#what">What jyotisha is</a></li><li><a href="#layers">Sky and meaning</a></li><li><a href="#blocks">Building blocks</a></li><li><a href="#houses">Houses</a></li><li><a href="#meanings">Traditional meanings</a></li><li><a href="#panchang">Panchang maths</a></li><li><a href="#signs">Your sign two ways</a></li><li><a href="#how">How sky links to Earth</a></li><li><a href="#physics">What physics says</a></li><li><a href="#rain">Rain nakshatras</a></li><li><a href="#history">History</a></li><li><a href="#compare">Astronomy vs astrology</a></li><li><a href="#tests">What tests found</a></li><li><a href="#value">Why it still matters</a></li><li><a href="#try">Things to try</a></li>
+</ul>
+
+<h2 class="sec" id="what">ज्योतिष म्हणजे काय?<span>What jyotisha is: three branches</span></h2>
+<p class="sub">Classical texts such as Varahamihira’s Brihat Samhita and the Brihat Parashara Hora Shastra divide jyotisha into three <b>skandhas</b> (branches). Only the first is astronomy in today’s sense; the other two are what we now call astrology.</p>
+<div class="fig wide"><svg viewBox="0 0 1000 330" role="img" aria-label="Jyotisha divides into Ganita (astronomy and mathematics), Samhita (omens, weather and public events) and Hora (personal horoscopes)">
+<rect width="1000" height="330" fill="#0A1030"/>
+<rect x="380" y="18" width="240" height="64" rx="12" fill="#1B2660" stroke="#FFD166" stroke-width="2"/>
+<text x="500" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#FFD166">ज्योतिष</text><text x="500" y="70" text-anchor="middle" font-size="14" fill="#C8D0F0">jyotisha: knowledge of the lights</text>
+<g stroke="#8F9AC4" stroke-width="2" fill="none"><path d="M500 82 V110 H170 V138"/><path d="M500 110 V138"/><path d="M500 110 H830 V138"/></g>
+<rect x="40" y="138" width="260" height="170" rx="12" fill="#13305A" stroke="#7FC8F8" stroke-width="2"/>
+<text x="170" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#BFE3FF">गणित · सिद्धांत</text><text x="170" y="188" text-anchor="middle" font-size="14" fill="#C8D0F0">Ganita / Siddhanta</text>
+<text x="170" y="216" text-anchor="middle" font-size="14" fill="#EEF0FA">Positions of Sun, Moon, planets;</text><text x="170" y="236" text-anchor="middle" font-size="14" fill="#EEF0FA">eclipses, calendars, trigonometry</text>
+<text x="170" y="266" text-anchor="middle" font-size="14" fill="#7FC8F8" font-weight="600">→ became astronomy</text><text x="170" y="288" text-anchor="middle" font-size="13" fill="#A6AECB">Aryabhata, Brahmagupta, Bhaskara</text>
+<rect x="370" y="138" width="260" height="170" rx="12" fill="#3A2A55" stroke="#C9A6FF" stroke-width="2"/>
+<text x="500" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#E2CCFF">संहिता</text><text x="500" y="188" text-anchor="middle" font-size="14" fill="#C8D0F0">Samhita (mundane astrology)</text>
+<text x="500" y="216" text-anchor="middle" font-size="14" fill="#EEF0FA">Omens for kings and countries,</text><text x="500" y="236" text-anchor="middle" font-size="14" fill="#EEF0FA">rain, harvests, comets, eclipses</text>
+<text x="500" y="266" text-anchor="middle" font-size="14" fill="#C9A6FF" font-weight="600">Western: mundane astrology</text><text x="500" y="288" text-anchor="middle" font-size="13" fill="#A6AECB">Varahamihira’s Brihat Samhita</text>
+<rect x="700" y="138" width="260" height="170" rx="12" fill="#4A2A1A" stroke="#FFB27A" stroke-width="2"/>
+<text x="830" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#FFD2B0">होरा</text><text x="830" y="188" text-anchor="middle" font-size="14" fill="#C8D0F0">Hora (personal astrology)</text>
+<text x="830" y="216" text-anchor="middle" font-size="14" fill="#EEF0FA">जातक birth charts, प्रश्न questions,</text><text x="830" y="236" text-anchor="middle" font-size="14" fill="#EEF0FA">मुहूर्त choosing auspicious times</text>
+<text x="830" y="266" text-anchor="middle" font-size="14" fill="#FFB27A" font-weight="600">Western: natal, horary, electional</text><text x="830" y="288" text-anchor="middle" font-size="13" fill="#A6AECB">Brihat Jataka, Parashara</text>
+</svg></div>
+<p class="figcap">The word होरा itself comes from the Greek <i>hōra</i>, “hour”, a clue to where Indian horoscopy came from (see <a href="#history">history</a>).</p>
+
+<h2 class="sec" id="layers">आकाश आणि अर्थ<span>Two layers: the sky, and the meaning given to it</span></h2>
+<div class="two">
+<div class="card good-b"><h3>Layer 1: the sky <small>astronomy, measurable</small></h3>
+<p>Where each graha is along the ecliptic at a given moment, which rashi and nakshatra that falls in, which part of the zodiac is rising in the east at that place, whether a planet is moving backwards or hidden in the Sun’s glare. These are real, can be calculated centuries ahead, and anyone can check them with a telescope or an app. Making them accurate is what drove Indian mathematical astronomy for 1,500 years.</p></div>
+<div class="card warn"><h3>Layer 2: the meaning <small>traditional, interpretive</small></h3>
+<p>Astrology then gives each piece a meaning: Mars stands for courage and conflict, the 7th house for marriage, a planet in its “exaltation” sign is strong, a particular dasha brings particular events. These meanings come from texts, symbolism and centuries of practice, not from measurement. Different schools (Indian sidereal, Western tropical, Chinese) give different meanings to the same sky.</p></div>
+</div>
+
+<h2 class="sec" id="blocks">पायाभूत घटक<span>The building blocks of a chart, and the astronomy behind each</span></h2>
+<div class="tbl"><table style="min-width:900px"><thead><tr><th class="first">Element</th><th>In the sky (astronomy)</th><th>In astrology (traditional use)</th><th>See on this site</th></tr></thead><tbody>
+<tr><td class="first"><b>ग्रह</b> graha (9)</td><td>Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn: the seven lights that move against the stars. Rahu and Ketu are not bodies but the two points where the Moon’s path crosses the ecliptic, where eclipses happen.</td><td>Graha means “seizer”: the nine influence a life. Uranus and Neptune (found with telescopes in 1781 and 1846) are not used in Indian astrology; Western astrology added them.</td><td><a href="solar-system.html">Solar system</a>, <a href="moon-eclipses.html">eclipses</a></td></tr>
+<tr><td class="first"><b>राशी</b> rashi (12)</td><td>The ecliptic, the Sun’s yearly path, cut into 12 equal parts of 30°, each named after a constellation near it.</td><td>Each rashi has an element, a quality, a ruling planet and a character. Indian astrology counts rashis from the stars (sidereal); Western from the March equinox (tropical). They are now about 24° apart because of precession.</td><td><a href="earth.html#ecliptic">The ecliptic</a>, <a href="sky-3d.html#helio">3D zodiac</a></td></tr>
+<tr><td class="first"><b>नक्षत्र</b> nakshatra (27)</td><td>The ecliptic cut into 27 parts of 13°20′, roughly one day of the Moon’s travel each, named after star groups. Each has 4 padas of 3°20′, so 108 padas in all.</td><td>The Moon’s nakshatra at birth is the janma nakshatra: it starts the dasha sequence and is used to match horoscopes for marriage and to suggest the first syllable of a child’s name.</td><td><a href="nakshatra-map.html">Sky map</a></td></tr>
+<tr><td class="first"><b>लग्न</b> lagna (ascendant)</td><td>The point of the ecliptic rising on the eastern horizon at that moment and place. Because Earth spins, a new rashi rises about every 2 hours.</td><td>The most personal point in a chart: it fixes the houses. This is why astrology asks for the exact birth time and place.</td><td><a href="kundali.html#parts">Kundali parts</a></td></tr>
+<tr><td class="first"><b>भाव</b> bhava (12 houses)</td><td>The sky divided relative to the local horizon: rising, overhead, setting, below (see the <a href="#houses">diagram</a>).</td><td>Each house governs an area of life: self, wealth, siblings, home, children and so on.</td><td><a href="#houses">Houses</a></td></tr>
+<tr><td class="first"><b>वक्री</b> vakri (retrograde)</td><td>A planet seems to move backwards for weeks when Earth overtakes it (or Mercury and Venus overtake Earth). Nothing actually reverses.</td><td>A retrograde planet is said to act unusually: stronger, delayed or turned inward, depending on the text.</td><td><a href="kundali.html#vakri">Why planets go backwards</a></td></tr>
+<tr><td class="first"><b>अस्त</b> asta (combust)</td><td>A planet close to the Sun in the sky is lost in its glare.</td><td>A combust planet is said to be weak. Venus or Jupiter being asta also rules out wedding dates in muhurta.</td><td><a href="kundali.html">Kundali</a></td></tr>
+<tr><td class="first"><b>दृष्टी</b> drishti (aspect)</td><td>The angle between two planets along the ecliptic, such as 180° apart (opposite).</td><td>Every graha “looks at” the 7th house from itself; Mars also the 4th and 8th, Jupiter the 5th and 9th, Saturn the 3rd and 10th.</td><td>—</td></tr>
+<tr><td class="first"><b>गोचर</b> gochar (transits)</td><td>Where the grahas are now, compared with where they were at birth. Saturn takes about 29½ years to go round, Jupiter about 12.</td><td>Transits over natal points are read as periods of change, such as Shani’s साडेसाती (7½ years round the natal Moon).</td><td><a href="kundali.html#cycles">Slow cycles</a></td></tr>
+<tr><td class="first"><b>दशा</b> dasha (periods)</td><td>No sky event: a fixed timetable started from the Moon’s nakshatra at birth.</td><td>The Vimshottari dasha gives a 120-year life sequence of planetary periods: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 years.</td><td>—</td></tr>
+<tr><td class="first"><b>वर्ग</b> varga (divisional charts)</td><td>Each rashi divided again: the navamsha (D9) splits each into 9 parts of 3°20′, exactly one nakshatra pada.</td><td>The navamsha is read alongside the main chart, especially for marriage.</td><td>—</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="houses">बारा भाव<span>The 12 houses: the sky cut up by your horizon</span></h2>
+<div class="two">
+<div class="fig"><svg viewBox="0 0 520 400" role="img" aria-label="Houses: house 1 rises in the east, house 10 is overhead, house 7 sets in the west, house 4 is below the horizon">
+<rect width="520" height="400" fill="#0A1030"/>
+<circle cx="260" cy="210" r="160" fill="#101A44" stroke="#5D6AA6"/>
+<rect x="0" y="210" width="520" height="190" fill="#14301F" opacity=".55"/>
+<line x1="60" y1="210" x2="460" y2="210" stroke="#7CF0D0" stroke-width="2"/>
+<g id="hs-lines" stroke="#5D6AA6" stroke-width="1"></g>
+<g id="hs-labels"></g>
+<circle cx="260" cy="210" r="6" fill="#FFD166"/><text x="260" y="232" text-anchor="middle" font-size="13" fill="#FFD166">you</text>
+<text x="38" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#7CF0D0">East</text><text x="482" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#7CF0D0">West</text>
+<text x="260" y="36" text-anchor="middle" font-size="14" fill="#C8D0F0">overhead (meridian)</text><text x="260" y="392" text-anchor="middle" font-size="14" fill="#C8D0F0">below your feet</text>
+</svg></div>
+<div class="card"><h3>How the houses come from the sky</h3>
+<p>Imagine the zodiac as a ring around you. The point rising in the east (the lagna) starts the <b>1st house</b>, which lies just below the eastern horizon, about to rise. Further round below come houses 2, 3 and 4 (the 4th begins directly under you), then 5 and 6 up to the western horizon, where the <b>7th house</b> begins at the setting point. Above the horizon come 8 and 9, the <b>10th</b> begins overhead, then 11 and 12, which have just risen in the east. As Earth turns, the whole ring slides through the houses once a day, so a planet visits every house daily.</p>
+<p class="muted">Drawn here as twelve equal 30° parts (as in the whole-sign and equal-house systems). Some schools divide the sky unequally, so the same moment can give different houses in different systems.</p></div>
+</div>
+
+<h2 class="sec" id="meanings">पारंपरिक अर्थ<span>Traditional meanings: grahas, rashis and houses as the texts give them</span></h2>
+<p class="sub">These tables summarise what standard texts say. They are included to explain the tradition, not as claims that are true of people.</p>
+<h3 class="sub">Grahas</h3>
+<div class="tbl"><table style="min-width:900px"><thead><tr><th class="first">Graha</th><th>Astronomy fact</th><th>Traditional meaning (karaka)</th><th>Nature</th><th>Rules</th><th>Exalted / debilitated</th><th>Day</th></tr></thead><tbody>
+<tr><td class="first"><b>सूर्य</b> Sun</td><td>The star at the centre; takes a year to go round the zodiac</td><td>Soul, father, authority, vitality</td><td>Mild malefic</td><td>Simha</td><td>Mesha 10° / Tula 10°</td><td>रविवार</td></tr>
+<tr><td class="first"><b>चंद्र</b> Moon</td><td>Goes round the zodiac in 27⅓ days; phases from its angle to the Sun</td><td>Mind, mother, emotions</td><td>Benefic when waxing</td><td>Karka</td><td>Vrishabha 3° / Vrishchika 3°</td><td>सोमवार</td></tr>
+<tr><td class="first"><b>मंगळ</b> Mars</td><td>Red planet; about 2 years round the zodiac, with loops</td><td>Energy, courage, siblings, land, conflict</td><td>Malefic</td><td>Mesha, Vrishchika</td><td>Makara 28° / Karka 28°</td><td>मंगळवार</td></tr>
+<tr><td class="first"><b>बुध</b> Mercury</td><td>Never more than 28° from the Sun</td><td>Intellect, speech, trade, learning</td><td>Benefic (varies)</td><td>Mithuna, Kanya</td><td>Kanya 15° / Meena 15°</td><td>बुधवार</td></tr>
+<tr><td class="first"><b>गुरू</b> Jupiter</td><td>Largest planet; about 12 years round, one rashi a year</td><td>Wisdom, teachers, children, fortune</td><td>Great benefic</td><td>Dhanu, Meena</td><td>Karka 5° / Makara 5°</td><td>गुरुवार</td></tr>
+<tr><td class="first"><b>शुक्र</b> Venus</td><td>Brightest planet; never more than 47° from the Sun</td><td>Love, marriage, arts, comfort</td><td>Benefic</td><td>Vrishabha, Tula</td><td>Meena 27° / Kanya 27°</td><td>शुक्रवार</td></tr>
+<tr><td class="first"><b>शनी</b> Saturn</td><td>Slowest naked-eye planet; 29½ years round</td><td>Discipline, delay, labour, longevity</td><td>Great malefic</td><td>Makara, Kumbha</td><td>Tula 20° / Mesha 20°</td><td>शनिवार</td></tr>
+<tr><td class="first"><b>राहू</b> Rahu</td><td>Moon’s ascending node; drifts backwards round the zodiac in 18.6 years</td><td>Desire, obsession, the foreign, sudden events</td><td>Malefic</td><td>—</td><td>varies by text</td><td>—</td></tr>
+<tr><td class="first"><b>केतू</b> Ketu</td><td>Moon’s descending node, always opposite Rahu</td><td>Detachment, spirituality, loss</td><td>Malefic</td><td>—</td><td>varies by text</td><td>—</td></tr>
+</tbody></table></div>
+<p class="figcap">The order of the weekdays itself comes from astronomy and Greek “planetary hours”: see <a href="kundali.html#weekdays">why the weekdays come in this order</a>.</p>
+
+<h3 class="sub">Rashis</h3>
+<div class="tbl"><table style="min-width:820px"><thead><tr><th class="first">Rashi</th><th>Western</th><th>Element (तत्त्व)</th><th>Quality</th><th>Lord</th><th id="rs-h">Sun enters (sidereal)</th><th>Western sign starts (tropical)</th></tr></thead><tbody id="rs-body"></tbody></table></div>
+<p class="figcap">Elements repeat fire–earth–air–water; qualities repeat movable (चर)–fixed (स्थिर)–dual (द्विस्वभाव). The two date columns are calculated for the year shown: they differ by about 24 days because the Indian zodiac is tied to the stars and the Western one to the seasons.</p>
+
+<h3 class="sub">Houses</h3>
+<div class="tbl"><table style="min-width:640px"><thead><tr><th class="first">House</th><th>Where in the sky</th><th>Traditional meaning</th></tr></thead><tbody>
+<tr><td class="first">1 तनु</td><td>About to rise in the east</td><td>Self, body, temperament</td></tr>
+<tr><td class="first">2 धन</td><td>Below the horizon, east</td><td>Wealth, family, speech</td></tr>
+<tr><td class="first">3 सहज</td><td>Below, nearly under you</td><td>Siblings, courage, short journeys</td></tr>
+<tr><td class="first">4 सुख</td><td>Directly below you</td><td>Mother, home, land, happiness</td></tr>
+<tr><td class="first">5 पुत्र</td><td>Below, west</td><td>Children, intelligence, merit from past lives</td></tr>
+<tr><td class="first">6 रिपु</td><td>Below the horizon, west</td><td>Enemies, illness, debts, service</td></tr>
+<tr><td class="first">7 जाया</td><td>Setting: just above the western horizon</td><td>Spouse, partnership</td></tr>
+<tr><td class="first">8 आयु</td><td>Above, west</td><td>Longevity, obstacles, the hidden</td></tr>
+<tr><td class="first">9 धर्म</td><td>High in the west</td><td>Dharma, father, fortune, long journeys</td></tr>
+<tr><td class="first">10 कर्म</td><td>Overhead, towards the east</td><td>Career, action, status</td></tr>
+<tr><td class="first">11 लाभ</td><td>High in the east</td><td>Gains, friends, wishes fulfilled</td></tr>
+<tr><td class="first">12 व्यय</td><td>Just risen: above the eastern horizon</td><td>Losses, expenses, liberation</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="panchang">पंचांगाचे गणित<span>The five limbs of the panchang are pure astronomy</span></h2>
+<p class="sub">The panchang (पंचांग, “five limbs”) is the part of jyotisha most people use: for festivals, fasts and muhurtas. Every limb is a simple calculation from the Sun’s and Moon’s positions. Here they are worked out live for this moment.</p>
+<div class="card"><div class="lx-ctl"><label>Date <input type="date" id="pc-d"></label><label>Time (IST) <input type="time" id="pc-t"></label><button type="button" id="pc-now" class="btn">Now</button></div>
+<div class="tbl" style="margin-top:10px"><table style="min-width:680px"><thead><tr><th class="first">Limb</th><th>Rule</th><th>Calculation now</th><th>Result</th></tr></thead><tbody id="pc-body"></tbody></table></div>
+<p class="figcap">Sun and Moon positions from <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, converted to the sidereal zodiac with the Lahiri ayanamsha, as on the kundali page. Printed panchangs give the limb running at sunrise, so near a boundary they may differ from this moment’s value.</p></div>
+
+<h2 class="sec" id="signs">तुमची रास, दोन प्रकारे<span>Your sign two ways: Western sun sign, Indian rashi and nakshatra</span></h2>
+<p class="sub">In a Western magazine, “your sign” is where the Sun was on the tropical zodiac. In India, “तुमची रास” usually means where the <b>Moon</b> was, on the sidereal zodiac. So the same person can be a Western “Leo” and an Indian “Karka” or anything else. Enter a date and time of birth (IST) to see all three.</p>
+<div class="card"><div class="calc"><div class="in">
+<label for="sg-d">Date of birth</label><input id="sg-d" type="date" value="2018-08-10" style="width:11em">
+<label for="sg-t">Time (IST)</label><input id="sg-t" type="time" value="12:00" style="width:8em">
+</div><div><dl class="res" id="sg-out"></dl><p class="verdict" id="sg-v"></p></div></div>
+<p class="muted">Nothing you type leaves this page. For the full chart with houses, use the <a href="kundali.html">kundali page</a>.</p></div>
+
+<h2 class="sec" id="how">आकाशाचा पृथ्वीशी संबंध<span>How astrology links the sky to life on Earth: five ideas</span></h2>
+<p class="sub">Across cultures, astrologers have explained the link between heavens and Earth in different ways. These are the main ideas, in roughly the order they appeared.</p>
+<div class="grid">
+<div class="card"><h3>1. Omens: the sky as a message</h3><p>In Babylon from the 2nd millennium BCE, eclipses, planets and haloes were read as signs from the gods about the king and the country, collected in the omen series Enūma Anu Enlil (about 7,000 omens on 70 tablets). India’s Samhita tradition similarly reads comets (धूमकेतू), eclipses and planetary meetings as portents for rulers, rain and harvests. The sky does not cause events here; it announces them.</p></div>
+<div class="card"><h3>2. Correspondence: as above, so below</h3><p>The universe and a person mirror each other: “यथा पिंडे तथा ब्रह्मांडे”, as in the body, so in the cosmos. Each planet corresponds to qualities, metals, colours, organs and days. Reading the sky is like reading one clock to know the time on another.</p></div>
+<div class="card"><h3>3. Influence: rays and forces</h3><p>Ptolemy’s Tetrabiblos (2nd century CE) argued that since the Sun clearly brings seasons and the Moon tides, the planets must also send out subtle influences that shape bodies and temperaments at birth. This is the most “physical” explanation, and the one science can test most directly (see <a href="#physics">what physics says</a>).</p></div>
+<div class="card"><h3>4. Karma: the chart as a record</h3><p>Indian texts often say the grahas do not cause anything; the birth chart shows the fruits of past karma and when they will ripen. Remedies (mantras, charity, fasting, gemstones) are prescribed to soften difficult periods. This view is a religious and philosophical one rather than a physical claim.</p></div>
+<div class="card"><h3>5. Timing: choosing the moment</h3><p>Muhurta picks auspicious times to begin a marriage, a journey, a house-warming or a business, by avoiding certain tithis, nakshatras, eclipses and combust planets. Much of everyday Indian astrology is of this kind, built on the panchang.</p></div>
+</div>
+
+<h2 class="sec" id="physics">भौतिकशास्त्र काय सांगते?<span>What physics says: the real links, and the pull of the planets on a newborn</span></h2>
+<div class="two">
+<div class="card good-b"><h3>Real effects of the sky on Earth</h3><ul class="plain">
+<li><b>Sun:</b> day and night, seasons (because of Earth’s tilt), climate, the monsoon, photosynthesis. Solar storms disturb satellites, radio and power grids and light up aurorae.</li>
+<li><b>Moon:</b> ocean tides, night-time light, and the timing of breeding for some sea creatures, such as mass coral spawning after particular full moons.</li>
+<li><b>Calendars:</b> the Sun’s and Moon’s cycles really do set seasons and months, which is why festivals, farming and rain sayings follow them (see <a href="#rain">rain nakshatras</a>).</li>
+<li><b>Planets and stars:</b> no measurable effect on people. Their light is faint and their gravity tiny, as the table shows.</li>
+</ul></div>
+<div class="card"><h3>Who pulls harder on a newborn baby?</h3>
+<div class="tbl" style="border:none"><table style="min-width:0"><thead><tr><th>Body</th><th class="num">Pull (m/s²)</th><th class="num">Stretch across the baby</th></tr></thead><tbody>
+<tr><td>Sun</td><td class="num">6 × 10⁻³</td><td class="num">4 × 10⁻¹⁴</td></tr>
+<tr><td>Moon</td><td class="num">3 × 10⁻⁵</td><td class="num">9 × 10⁻¹⁴</td></tr>
+<tr><td>Jupiter (closest)</td><td class="num">3 × 10⁻⁷</td><td class="num">5 × 10⁻¹⁹</td></tr>
+<tr><td>Venus (closest)</td><td class="num">2 × 10⁻⁷</td><td class="num">5 × 10⁻¹⁸</td></tr>
+<tr><td>Saturn (closest)</td><td class="num">3 × 10⁻⁸</td><td class="num">2 × 10⁻²⁰</td></tr>
+<tr><td>Mars (closest)</td><td class="num">1 × 10⁻⁸</td><td class="num">2.5 × 10⁻¹⁹</td></tr>
+<tr><td><b>A 70 kg doctor, 1 m away</b></td><td class="num"><b>5 × 10⁻⁹</b></td><td class="num"><b>5 × 10⁻⁹</b></td></tr>
+<tr><td><b>The hospital building (5,000 t, 20 m away)</b></td><td class="num"><b>8 × 10⁻⁷</b></td><td class="num"><b>4 × 10⁻⁸</b></td></tr>
+</tbody></table></div>
+<p>The Sun and Moon pull hard, but they pull the baby and the whole Earth together, so nothing is felt; only the <b>stretch</b> (the difference in pull from head to toe, which raises ocean tides over 12,700 km) could act on a body. Across a 50 cm baby, the doctor’s stretch is about 50,000 times the Moon’s and about 20 billion times Mars’s.</p></div>
+</div>
+
+<h2 class="sec" id="rain">पावसाची नक्षत्रे<span>Rain nakshatras: a real farmers’ calendar inside jyotisha</span></h2>
+<p class="sub">Maharashtra’s farmers plan the monsoon by the nakshatra the <b>Sun</b> is in: मृग brings the first rains, आर्द्रा and पुनर्वसू the steady ones, हस्त the heavy “elephant rain” (हत्तीचा पाऊस) of the returning monsoon, and a saying promises <i>पडतील स्वाती तर पिकतील मोती</i> (rain in Swati turns the grain to pearls). Because the Sun’s nakshatra is really a date in the solar year, this is a seasonal calendar: the stars don’t bring the rain, but they tell the time of year very reliably. The dates below are calculated for the year chosen.</p>
+<div class="card"><div class="lx-ctl"><label>Year <select id="yr"></select></label></div>
+<div class="tbl" style="margin-top:10px"><table style="min-width:560px"><thead><tr><th class="first">Nakshatra</th><th>Sun enters (IST)</th><th>Monsoon stage, as farmers expect</th></tr></thead><tbody id="rn-body"></tbody></table></div>
+<p class="figcap">Precession slowly moves these dates later, by about one day every 72 years, so a farmer of Varahamihira’s time had them about three weeks earlier in the season.</p></div>
+
+<h2 class="sec" id="history">इतिहास<span>History: from Babylon and Greece to Ujjain and today</span></h2>
+<ol class="tl">
+<li><span class="when">2nd millennium BCE</span><b>Babylonian sky omens.</b> Court scribes watch the sky for signs for the king; the omen series Enūma Anu Enlil is compiled. Their careful records later make mathematical astronomy possible.</li>
+<li><span class="when">Vedic period</span><b>Nakshatras and the calendar.</b> Vedic texts name the nakshatras and use the Moon’s passage through them to time rituals. The <b>Vedanga Jyotisha</b> (attributed to Lagadha) gives a five-year luni-solar calendar. It has no rashis and no birth charts: jyotisha begins as timekeeping. Its date is debated: the solstice it describes fits about 1400–1200 BCE, while the text as we have it is usually placed in the last centuries BCE.</li>
+<li><span class="when">5th century BCE</span><b>The zodiac and the first horoscopes.</b> Babylonian astronomers divide the ecliptic into 12 equal signs of 30°. The oldest known horoscope, a cuneiform tablet for a birth in 410 BCE, lists the planets’ positions.</li>
+<li><span class="when">Hellenistic era</span><b>Greek horoscopic astrology.</b> In Egypt and the Greek world, Babylonian signs, Egyptian decans and Greek philosophy combine into the system of houses, aspects and the ascendant. Ptolemy’s <i>Tetrabiblos</i> (2nd century CE) becomes its textbook.</li>
+<li><span class="when">2nd–4th century CE</span><b>Greek astrology reaches India.</b> The <b>Yavanajataka</b> (“horoscopy of the Greeks”) of Sphujidhvaja, from the Western Kshatrapa realm around Ujjain, puts Greek horoscopy into Sanskrit verse. David Pingree dated it to 269/270 CE, from a translation of 149/150 CE; recent work by Bill Mak questions those dates. Greek words survive in Sanskrit astrology: होरा (hōra, hour), केंद्र (kentron, centre), लिप्ता (leptē, minute of arc), द्रेष्काण (decan), जामित्र (diametron, the 7th house).</li>
+<li><span class="when">499 CE</span><b>Aryabhata.</b> The Aryabhatiya sets out mathematical astronomy: planetary models, eclipses and a spinning Earth. The Ganita branch races ahead.</li>
+<li><span class="when">6th century</span><b>Varahamihira of Ujjain.</b> His Panchasiddhantika summarises five astronomical systems (including the Greek-derived Romaka and Paulisha); the Brihat Samhita covers omens, rain, architecture, gems and much else; the Brihat Jataka becomes a classic of horoscopy and even lists Greek names for the signs, such as क्रिय (Krios, Aries) and जूक (Zygos, Libra).</li>
+<li><span class="when">after 600 CE</span><b>Parashara’s Hora Shastra.</b> The Brihat Parashara Hora Shastra, attributed to the sage Parashara, gathers houses, dashas and yogas; scholars date its composition to after 600 CE, with later additions. It is the main reference of Indian astrology today.</li>
+<li><span class="when">11th century</span><b>Al-Biruni.</b> The Persian scholar studies Sanskrit in India and describes Indian astronomy and astrology for the Islamic world.</li>
+<li><span class="when">16th–17th century</span><b>The great separation in Europe.</b> Tycho Brahe and Kepler still cast horoscopes, but the telescope, Kepler’s laws and Newton’s gravity explain planetary motion without meaning. Astronomy becomes a science; astrology loses its place in universities.</li>
+<li><span class="when">1955</span><b>Calendar Reform Committee.</b> Under Meghnad Saha, it reforms India’s national calendar and adopts N. C. Lahiri’s ayanamsha for the sidereal positions used by panchangs.</li>
+<li><span class="when">2001–2004</span><b>Jyotir Vigyan courses.</b> The UGC offers funds for university courses in “Vedic astrology”. Scientists challenge it; in P. M. Bhargava v. UGC (5 May 2004) the Supreme Court dismisses the appeal, leaving the matter to the UGC’s expert committee.</li>
+<li><span class="when">2008</span><b>A test in Pune.</b> Jayant Narlikar (IUCAA) and colleagues test whether astrologers can tell bright students’ charts from those of children with learning disabilities (see below).</li>
+</ol>
+
+<h2 class="sec" id="compare">खगोलशास्त्र आणि ज्योतिष<span>Astronomy and astrology side by side</span></h2>
+<div class="tbl"><table style="min-width:720px"><thead><tr><th class="first"></th><th>Astronomy (खगोलशास्त्र)</th><th>Astrology (फलज्योतिष)</th></tr></thead><tbody>
+<tr><td class="first"><b>Question</b></td><td>What is out there, how does it move, and why?</td><td>What do sky positions mean for people and events?</td></tr>
+<tr><td class="first"><b>Method</b></td><td>Measurement, physical laws, predictions that can fail</td><td>Rules from classical texts and the practitioner’s interpretation</td></tr>
+<tr><td class="first"><b>When new facts arrive</b></td><td>Theories change (Uranus, Neptune, exoplanets, the expanding universe)</td><td>Indian schools kept the nine grahas; Western schools added new planets</td></tr>
+<tr><td class="first"><b>Agreement</b></td><td>Every observatory gets the same position for Mars</td><td>Sidereal and tropical schools put the same Sun in different signs; schools differ on houses and meanings</td></tr>
+<tr><td class="first"><b>Checking</b></td><td>Eclipse times, spacecraft arrivals, planet positions confirmed to seconds and metres</td><td>Controlled tests have not found predictive power (see below)</td></tr>
+<tr><td class="first"><b>Shared ground</b></td><td colspan="2">The positions of the grahas, rashis, nakshatras, tithis and eclipses: jyotisha’s Ganita branch is astronomy.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="tests">चाचण्या काय सांगतात<span>What careful tests have found</span></h2>
+<p class="sub">A fair test of astrology writes the prediction down first, hides from the astrologer anything except the chart (so they can’t read clues from the person), and compares the hits with what guessing would score. Several such tests have been done, some designed together with astrologers.</p>
+<div class="grid">
+<div class="card"><h3>Carlson, Nature, 1985</h3><p>Twenty-eight astrologers recommended by an astrological research body agreed beforehand that the protocol was fair. Given a person’s chart and three personality profiles (one of them the person’s real one), they picked the right one no more often than chance.</p></div>
+<div class="card"><h3>Time twins, 2003</h3><p>Geoffrey Dean (a former astrologer) and Ivan Kelly studied about 2,100 people born in London in March 1958, most within five minutes of another. They had nearly identical charts, but across 110 measures, including IQ, personality and abilities, these “time twins” were no more alike than anyone else.</p></div>
+<div class="card"><h3>Pune, 2008</h3><p>Jayant Narlikar, statistician Sudhakar Kunte, Narendra Dabholkar and colleagues collected 200 charts: 100 of bright school students and 100 of children with learning disabilities. Fifty-one astrologers each tried to sort a set of 40. Overall they scored slightly below coin-tossing; an astrology institute given all 200 also failed. Published in <i>Current Science</i>, 2009.</p></div>
+<div class="card"><h3>Why readings feel right</h3><p>In 1949 psychologist Bertram Forer gave students “personal” profiles from their test answers; all got the same text, built from general statements, and rated it about 4.3 out of 5 for accuracy. This <b>Forer (Barnum) effect</b>, together with remembering hits and forgetting misses, makes almost any reading feel personal.</p></div>
+</div>
+<p class="pnote">Astrologers have answered that such tests are too narrow, that astrology describes tendencies rather than fixed outcomes, or that a chart must be read as a whole with the person present. Statisticians reply that a whole-chart reading can still be tested, as the Pune and Carlson studies did. Scientists today regard astrology as a pseudoscience, meaning it is presented in scientific language but does not pass scientific tests. Many people value it for comfort, ritual, family custom and cultural identity, which is a different thing from accurate prediction.</p>
+
+<h2 class="sec" id="value">मग ज्योतिषाचे महत्त्व काय?<span>Why astrology still matters to an astronomer</span></h2>
+<div class="grid">
+<div class="card"><h3>It paid for astronomy</h3><p>Kings wanted horoscopes and omens, so they funded the people who measured the sky. Indian sine tables, Babylonian eclipse cycles and Kepler’s planetary laws all grew partly out of the need for accurate charts.</p></div>
+<div class="card"><h3>It keeps the calendar</h3><p>Tithis, nakshatras and sankrantis still set Diwali, Gudi Padwa, Makar Sankranti and the Kumbh Mela. Every one of them is a real alignment you can watch for in the sky.</p></div>
+<div class="card"><h3>It lives in language and art</h3><p>“Disaster” is literally a bad star, and “influenza” comes from the influence of the stars; in Marathi we speak of ग्रहदशा and साडेसाती. Temple navagraha shrines, zodiac ceilings and names drawn from nakshatras all come from jyotisha.</p></div>
+<div class="card"><h3>It teaches how to test ideas</h3><p>Asking “how would we know if this is true?” about astrology is one of the best ways to learn what makes science different: clear predictions, fair tests and changing your mind when the evidence says so.</p></div>
+</div>
+
+<h2 class="sec" id="try">करून पाहा<span>Things to try with a young astronomer</span></h2>
+<div class="grid">
+<div class="card lvl1"><h3>Your sign two ways</h3><p>Use the <a href="#signs">sign finder</a> for everyone in the family. How many have a different Western sign and Indian Sun rashi? Explain why, using precession (<a href="earth.html">Earth page</a>).</p></div>
+<div class="card lvl1"><h3>Read the tithi from the sky</h3><p>On a clear evening, estimate the angle between the Moon and where the Sun set (a fist at arm’s length is about 10°). Divide by 12 and add one: that is the tithi. Check against the <a href="#panchang">panchang table</a>.</p></div>
+<div class="card lvl2"><h3>The Forer experiment</h3><p>Write one general “personality reading” (“You are friendly but sometimes need time alone…”). Give the same copy to several relatives, each told it is theirs, and ask them to rate it from 0 to 5. Then reveal the trick.</p></div>
+<div class="card lvl2"><h3>Doctor or Mars?</h3><p>Use Newton’s law, pull = G × mass ÷ distance², to check one row of the <a href="#physics">gravity table</a> yourself. G = 6.67 × 10⁻¹¹.</p></div>
+<div class="card lvl3"><h3>Design a fair test</h3><p>Pick one claim from a newspaper horoscope. Write down how you would test it: what counts as a hit, how to stop people guessing which reading is theirs, and what score chance alone would give.</p></div>
+<div class="card lvl3"><h3>Watch a graha go vakri</h3><p>Mark Mars or Saturn against nearby stars once a week for three months and see it stop and loop back, as the <a href="kundali.html#vakri">vakri animation</a> explains.</p></div>
+</div>
+
+<p class="notes"><b>Notes and sources.</b> Positions on this page are calculated in your browser with Astronomy Engine (Don Cross, MIT licence) and the Lahiri ayanamsha as a linear rate (23.853° in 2000 plus 50.29″ a year), the same as the <a href="kundali.html">kundali page</a>. Gravity: pull = GM ÷ r²; stretch across a 50 cm baby ≈ 2GM × 0.5 m ÷ r³ (for the doctor, the same formula at 1 m is a rough estimate). Planet distances are their closest approaches to Earth: Venus 0.27 AU, Mars 0.37 AU, Jupiter 4.2 AU, Saturn 8.0 AU. Traditional meanings follow common modern summaries of Brihat Parashara Hora Shastra and Varahamihira’s Brihat Jataka; schools and texts differ in details.<br>
+Sources: S. Carlson, “A double-blind test of astrology”, <i>Nature</i> 318, 419–425 (1985); G. Dean and I. W. Kelly, “Is astrology relevant to consciousness and psi?”, <i>Journal of Consciousness Studies</i> 10 (6–7), 175–198 (2003); J. V. Narlikar, S. Kunte, N. Dabholkar and P. Ghatpande, “A statistical test of astrology”, <i>Current Science</i> (March 2009); B. R. Forer, “The fallacy of personal validation”, <i>Journal of Abnormal and Social Psychology</i> (1949); D. Pingree, <i>The Yavanajātaka of Sphujidhvaja</i> (1978) and B. M. Mak, “The date and nature of Sphujidhvaja’s Yavanajātaka reconsidered”, <i>History of Science in South Asia</i> 1 (2013); F. Rochberg, <i>Babylonian Horoscopes</i> (1998); P. M. Bhargava v. University Grants Commission, Supreme Court of India, 5 May 2004.</p>
+</div>
+<script src="lib/astronomy.min.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+const fx=(v,d=0)=>Number(v).toFixed(d);
+const A=Astronomy,IST=19800000,AY0=23.853,NW=360/27;
+const norm=x=>((x%360)+360)%360;
+const ayan=ms=>AY0+(ms/86400000+2440587.5-2451545)/365.25*0.013969;
+const tropLon=(k,d)=>k==="Moon"?A.EclipticGeoMoon(d).lon:A.Ecliptic(A.GeoVector(A.Body[k],d,true)).elon;
+const sidLon=(k,ms)=>norm(tropLon(k,new Date(ms))-ayan(ms));
+const RASHI=[["मेष","Mesha"],["वृषभ","Vrishabha"],["मिथुन","Mithuna"],["कर्क","Karka"],["सिंह","Simha"],["कन्या","Kanya"],["तूळ","Tula"],["वृश्चिक","Vrishchika"],["धनु","Dhanu"],["मकर","Makara"],["कुंभ","Kumbha"],["मीन","Meena"]];
+const WEST=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const ELEM=["Fire (अग्नी)","Earth (पृथ्वी)","Air (वायू)","Water (जल)"],QUAL=["Movable (चर)","Fixed (स्थिर)","Dual (द्विस्वभाव)"];
+const LORD=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const NAKS=[["अश्विनी","Ashwini"],["भरणी","Bharani"],["कृत्तिका","Krittika"],["रोहिणी","Rohini"],["मृग","Mrigashira"],["आर्द्रा","Ardra"],["पुनर्वसू","Punarvasu"],["पुष्य","Pushya"],["आश्लेषा","Ashlesha"],["मघा","Magha"],["पूर्वा फाल्गुनी","Purva Phalguni"],["उत्तरा फाल्गुनी","Uttara Phalguni"],["हस्त","Hasta"],["चित्रा","Chitra"],["स्वाती","Swati"],["विशाखा","Vishakha"],["अनुराधा","Anuradha"],["ज्येष्ठा","Jyeshtha"],["मूळ","Mula"],["पूर्वाषाढा","Purva Ashadha"],["उत्तराषाढा","Uttara Ashadha"],["श्रवण","Shravana"],["धनिष्ठा","Dhanishta"],["शततारका","Shatabhisha"],["पूर्वा भाद्रपदा","Purva Bhadrapada"],["उत्तरा भाद्रपदा","Uttara Bhadrapada"],["रेवती","Revati"]];
+const TITHI=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const YOGA="विष्कंभ प्रीती आयुष्मान सौभाग्य शोभन अतिगंड सुकर्मा धृती शूल गंड वृद्धी ध्रुव व्याघात हर्षण वज्र सिद्धी व्यतीपात वरीयान परिघ शिव सिद्ध साध्य शुभ शुक्ल ब्रह्म इंद्र वैधृती".split(" ");
+const KMOV=["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टी (भद्रा)"];
+const VARA=["रविवार","सोमवार","मंगळवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],VEN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=ms=>{const d=new Date(ms+IST);return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}, ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`;};
+const istMs=(ds,ts)=>{const [y,m,d]=ds.split("-").map(Number),[h,mi]=(ts||"12:00").split(":").map(Number);return Date.UTC(y,m-1,d,h,mi)-IST;};
+
+/* houses diagram */
+(function(){const cx=260,cy=210,r=160;let L="",T="";
+ for(let k=0;k<12;k++){const th=k*30*Math.PI/180;L+=`<line x1="${cx}" y1="${cy}" x2="${fx(cx-r*Math.cos(th),1)}" y2="${fx(cy+r*Math.sin(th),1)}"/>`;
+  const tm=(k*30+15)*Math.PI/180,rr=r*0.74;const up=k>=6;
+  T+=`<text x="${fx(cx-rr*Math.cos(tm),1)}" y="${fx(cy+rr*Math.sin(tm)+6,1)}" text-anchor="middle" font-size="19" font-weight="700" fill="${k===0?"#FFD166":k===9?"#FFB27A":up?"#EEF0FA":"#A6C8B0"}">${k+1}</text>`;}
+ T+=`<text x="${cx-r-6}" y="${cy+26}" text-anchor="end" font-size="13" fill="#FFD166">lagna</text>`;
+ $("#hs-lines").innerHTML=L;$("#hs-labels").innerHTML=T;})();
+
+/* sun ingress search */
+function ingress(fn,step,startMs,endMs){const out=[];let t=startMs,v=fn(t);
+ while(t<endMs){const t2=t+86400000,v2=fn(t2);const i1=Math.floor(v/step),i2=Math.floor(v2/step);
+  if(i1!==i2){let a=t,b=t2;for(let j=0;j<32;j++){const m=(a+b)/2;if(Math.floor(fn(m)/step)===i1)a=m;else b=m;}out.push([b,i2%Math.round(360/step)]);}
+  t=t2;v=v2;}return out;}
+const sunSid=ms=>sidLon("Sun",ms),sunTrop=ms=>norm(tropLon("Sun",new Date(ms)));
+const yrSel=$("#yr");const now=new Date(Date.now()+IST);let Y0=now.getUTCFullYear()+(now.getUTCMonth()===11?1:0);
+for(let y=Y0-2;y<=Y0+3;y++)yrSel.innerHTML+=`<option${y===Y0?" selected":""}>${y}</option>`;
+const RAIN={3:"Pre-monsoon heat; fields prepared, first sowing in some areas",4:"Monsoon onset: the first rains, sowing begins",5:"Main monsoon rains settle in",6:"Steady rains",7:"Heavy, continuous rain",8:"Heavy rain, rivers rise",9:"Rain continues; can break",10:"Rains ease in places",11:"Late monsoon rains",12:"Heavy “elephant rain” (हत्तीचा पाऊस) of the retreating monsoon",13:"Monsoon withdraws; October heat",14:"Last showers; good for rabi sowing"};
+function years(){const Y=+yrSel.value,s=Date.UTC(Y,0,1)-IST,e=Date.UTC(Y+1,0,1)-IST;
+ const sid=ingress(sunSid,30,s,e),tr=ingress(sunTrop,30,s,e);
+ const pick=(arr,i)=>arr.find(x=>x[1]===i);
+ let h="";for(let i=0;i<12;i++){const a=pick(sid,i),b=pick(tr,i);
+  h+=`<tr><td class="first"><b>${RASHI[i][0]}</b> ${RASHI[i][1]}</td><td>${WEST[i]}</td><td>${ELEM[i%4]}</td><td>${QUAL[i%3]}</td><td>${LORD[i]}</td><td class="num">${a?fmt(a[0]):"—"}</td><td class="num">${b?fmt(b[0]):"—"}</td></tr>`;}
+ $("#rs-body").innerHTML=h;$("#rs-h").textContent=`Sun enters (sidereal, ${Y})`;
+ const nk=ingress(sunSid,NW,s,e);let r="";for(let i=3;i<=14;i++){const x=nk.find(q=>q[1]===i);r+=`<tr><td class="first"><b>${NAKS[i][0]}</b> ${NAKS[i][1]}</td><td class="num">${x?fmt(x[0]):"—"}</td><td>${RAIN[i]}</td></tr>`;}
+ $("#rn-body").innerHTML=r;}
+yrSel.addEventListener("change",years);
+
+/* panchang */
+function panchang(ms){const sS=sidLon("Sun",ms),mS=sidLon("Moon",ms),df=norm(mS-sS);
+ const t=Math.floor(df/12),pk=t<15?"शुक्ल पक्ष (waxing)":"कृष्ण पक्ष (waning)",tn=t===14?"पौर्णिमा":t===29?"अमावास्या":TITHI[t%15];
+ const ni=Math.floor(mS/NW),pada=Math.floor((mS%NW)/(NW/4))+1;
+ const ys=norm(sS+mS),yi=Math.floor(ys/NW);
+ const k=Math.floor(df/6),kn=k===0?"किंस्तुघ्न":k>=57?["शकुनी","चतुष्पाद","नाग"][k-57]:KMOV[(k-1)%7];
+ const wd=new Date(ms+IST).getUTCDay();
+ return [
+ ["Sun and Moon","Sidereal longitudes along the ecliptic",`Sun ${fx(sS,2)}° (${RASHI[Math.floor(sS/30)][0]}), Moon ${fx(mS,2)}° (${RASHI[Math.floor(mS/30)][0]})`,"—"],
+ ["तिथी tithi","Every 12° the Moon gains on the Sun",`(${fx(mS,1)} − ${fx(sS,1)}) mod 360 = ${fx(df,1)}° ÷ 12 = ${fx(df/12,2)}`,`<b>${tn}</b>, ${pk} (tithi ${t+1} of 30)`],
+ ["वार vara","Day of the week (traditionally from sunrise)",`IST date`,`<b>${VARA[wd]}</b> (${VEN[wd]})`],
+ ["नक्षत्र nakshatra","Moon’s position ÷ 13°20′",`${fx(mS,2)}° ÷ 13.333 = ${fx(mS/NW,2)}`,`<b>${NAKS[ni][0]}</b> (${NAKS[ni][1]}), pada ${pada}`],
+ ["योग yoga","(Sun + Moon) ÷ 13°20′",`(${fx(sS,1)} + ${fx(mS,1)}) mod 360 = ${fx(ys,1)}° ÷ 13.333 = ${fx(ys/NW,2)}`,`<b>${YOGA[yi]}</b>`],
+ ["करण karana","Half a tithi: every 6°",`${fx(df,1)}° ÷ 6 = ${fx(df/6,2)}`,`<b>${kn}</b>`]];}
+function pcRun(){const ms=istMs($("#pc-d").value,$("#pc-t").value);if(!isFinite(ms))return;
+ $("#pc-body").innerHTML=panchang(ms).map(r=>`<tr><td class="first"><b>${r[0]}</b></td><td>${r[1]}</td><td class="num" style="white-space:normal">${r[2]}</td><td>${r[3]}</td></tr>`).join("");}
+function pcNow(){const d=new Date(Date.now()+IST);$("#pc-d").value=d.toISOString().slice(0,10);$("#pc-t").value=d.toISOString().slice(11,16);pcRun();}
+$("#pc-now").addEventListener("click",pcNow);["#pc-d","#pc-t"].forEach(q=>$(q).addEventListener("input",pcRun));
+
+/* sign finder */
+function signs(){const ms=istMs($("#sg-d").value,$("#sg-t").value);if(!isFinite(ms))return;
+ const st=sunTrop(ms),ss=sidLon("Sun",ms),mm=sidLon("Moon",ms);const wi=Math.floor(st/30),si=Math.floor(ss/30),mi=Math.floor(mm/30),mn=Math.floor(mm/NW),mp=Math.floor((mm%NW)/(NW/4))+1,sn=Math.floor(ss/NW);
+ $("#sg-out").innerHTML=`<dt>Western sun sign (tropical)</dt><dd>${WEST[wi]}</dd><dt>Sun’s rashi (sidereal)</dt><dd>${RASHI[si][0]} ${RASHI[si][1]}</dd><dt>Sun’s nakshatra</dt><dd>${NAKS[sn][1]}</dd><dt>Moon’s rashi: “तुमची रास”</dt><dd>${RASHI[mi][0]} ${RASHI[mi][1]}</dd><dt>Moon’s nakshatra (janma nakshatra)</dt><dd>${NAKS[mn][0]} ${NAKS[mn][1]}, pada ${mp}</dd>`;
+ let v=[];if(WEST[wi]!==WEST[si])v.push(`The Western sign and the Indian Sun rashi differ by one sign here: the two zodiacs are now about ${fx(ayan(ms),1)}° apart, almost a whole sign.`);else v.push(`Here the Western sign and the Sun’s rashi happen to have the same name; for most birthdays they differ by one.`);
+ const edge=Math.min(mm%30,30-mm%30);if(edge<1.5)v.push(`The Moon was within ${fx(edge,1)}° of a rashi boundary: it moves about 13° a day, so a birth time off by ${fx(edge/13.2*24*60,0)} minutes would change the rashi.`);
+ $("#sg-v").innerHTML=v.join(" ");}
+["#sg-d","#sg-t"].forEach(q=>$(q).addEventListener("input",signs));
+
+if(typeof Astronomy==="undefined"){document.querySelectorAll("#pc-body,#rs-body,#rn-body").forEach(e=>e.innerHTML=`<tr><td colspan="7">The astronomy library could not load.</td></tr>`);}
+else{years();pcNow();signs();}
+</script>
+</body>
+</html>
