@@ -83,6 +83,7 @@ ol.steps li{margin-bottom:4px}
 ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line);max-width:90ch}ol.tl li{position:relative;margin:0 0 16px;font-size:15.5px}ol.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}ol.tl .when{display:block;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.02em}
 .calc .in{grid-template-columns:minmax(0,1fr) auto}.res{grid-template-columns:minmax(0,1fr) auto}.res dd{text-align:right}.calc input[type=date],.calc input[type=time]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .fig.wide{overflow-x:auto}.fig.wide svg{min-width:760px}
+.lx-ctl label{max-width:100%}.lx-ctl select{max-width:100%}#sm-s{width:min(34em,100%)}
 </style>
 </head>
 <body>
@@ -92,7 +93,7 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 <p class="lead">For most of history, astronomy and astrology were one subject. The same people measured where the Sun, Moon and planets were and then asked what those positions meant. In Sanskrit the whole field is <b>ज्योतिष</b> (jyotisha, from jyotis, “light, heavenly body”). This page explains how astrology works: the real astronomy it stands on, the building blocks of a chart, the meanings tradition gives them, the ideas about how the sky could affect earthly life, and its long history from Babylon and Greece to Ujjain and today.</p>
 <p class="pnote"><b>How to read this page.</b> Everything in the <b>sky</b> columns is astronomy and can be checked tonight. Everything marked <b>traditional meaning</b> is what astrological texts say; it is part of India’s cultural heritage, but careful scientific tests have not found that charts predict personality or events (see <a href="#tests">what tests have found</a>). Both are set out side by side so you can understand the tradition and judge it for yourself. The same approach is used on the <a href="kundali.html">kundali page</a>.</p>
 <ul class="toc">
-<li><a href="#what">What jyotisha is</a></li><li><a href="#layers">Sky and meaning</a></li><li><a href="#blocks">Building blocks</a></li><li><a href="#houses">Houses</a></li><li><a href="#meanings">Traditional meanings</a></li><li><a href="#panchang">Panchang maths</a></li><li><a href="#signs">Your sign two ways</a></li><li><a href="#how">How sky links to Earth</a></li><li><a href="#physics">What physics says</a></li><li><a href="#rain">Rain nakshatras</a></li><li><a href="#history">History</a></li><li><a href="#compare">Astronomy vs astrology</a></li><li><a href="#tests">What tests found</a></li><li><a href="#value">Why it still matters</a></li><li><a href="#try">Things to try</a></li>
+<li><a href="#what">What jyotisha is</a></li><li><a href="#layers">Sky and meaning</a></li><li><a href="#blocks">Building blocks</a></li><li><a href="#houses">Houses</a></li><li><a href="#samples">Sample kundalis</a></li><li><a href="#meanings">Traditional meanings</a></li><li><a href="#panchang">Panchang maths</a></li><li><a href="#signs">Your sign two ways</a></li><li><a href="#how">How sky links to Earth</a></li><li><a href="#physics">What physics says</a></li><li><a href="#rain">Rain nakshatras</a></li><li><a href="#history">History</a></li><li><a href="#compare">Astronomy vs astrology</a></li><li><a href="#tests">What tests found</a></li><li><a href="#value">Why it still matters</a></li><li><a href="#try">Things to try</a></li>
 </ul>
 
 <h2 class="sec" id="what">ज्योतिष म्हणजे काय?<span>What jyotisha is: three branches</span></h2>
@@ -157,6 +158,17 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 <p>Imagine the zodiac as a ring around you. The point rising in the east (the lagna) starts the <b>1st house</b>, which lies just below the eastern horizon, about to rise. Further round below come houses 2, 3 and 4 (the 4th begins directly under you), then 5 and 6 up to the western horizon, where the <b>7th house</b> begins at the setting point. Above the horizon come 8 and 9, the <b>10th</b> begins overhead, then 11 and 12, which have just risen in the east. As Earth turns, the whole ring slides through the houses once a day, so a planet visits every house daily.</p>
 <p class="muted">Drawn here as twelve equal 30° parts (as in the whole-sign and equal-house systems). Some schools divide the sky unequally, so the same moment can give different houses in different systems.</p></div>
 </div>
+
+<h2 class="sec" id="samples">नमुना कुंडल्या<span>Sample kundalis: the same chart in North and South Indian styles</span></h2>
+<p class="sub">A kundali is a map of one moment’s sky. North Indian charts keep the <b>houses</b> fixed (house 1 is always the top diamond, and the numbers show which rashi falls in each house); South Indian charts keep the <b>rashis</b> fixed (Mesha is always second from the left in the top row) and mark the lagna with a slanted line. Pick a moment to see both, calculated in your browser.</p>
+<div class="card"><div class="lx-ctl"><label>Moment <select id="sm-s"></select></label><button type="button" id="sm-go" class="btn">Pune, now</button><span id="sm-when" class="muted"></span></div>
+<div class="two" style="margin-top:12px">
+<figure style="margin:0"><div class="fig" style="background:#FFF8E7;padding:10px"><svg id="sm-n" viewBox="0 0 400 400" role="img" aria-label="North Indian style kundali"></svg></div><figcaption class="figcap">North Indian style: houses fixed, rashi numbers move (1 = Mesha … 12 = Meena).</figcaption></figure>
+<figure style="margin:0"><div class="fig" style="background:#FFF8E7;padding:10px"><svg id="sm-s2" viewBox="0 0 400 400" role="img" aria-label="South Indian style kundali"></svg></div><figcaption class="figcap">South Indian style: rashis fixed, the lagna is marked.</figcaption></figure>
+</div>
+<p class="verdict" id="sm-note"></p>
+<div class="tbl" style="margin-top:10px"><table style="min-width:560px"><thead><tr><th class="first">Graha</th><th>Rashi</th><th class="num">Degree in rashi</th><th>Nakshatra</th><th class="num">House</th></tr></thead><tbody id="sm-tab"></tbody></table></div>
+<p class="figcap">सू Sun, चं Moon, मं Mars, बु Mercury, गु Jupiter, शु Venus, श Saturn, रा Rahu, के Ketu; a small व marks a vakri (retrograde) graha. Houses are whole-sign (the lagna’s rashi is house 1), Rahu and Ketu are the mean nodes, and positions use the Lahiri ayanamsha. For any other moment and place, and the same chart drawn as a picture of the sky, use the <a href="kundali.html">kundali page</a>.</p></div>
 
 <h2 class="sec" id="meanings">पारंपरिक अर्थ<span>Traditional meanings: grahas, rashis and houses as the texts give them</span></h2>
 <p class="sub">These tables summarise what standard texts say. They are included to explain the tradition, not as claims that are true of people.</p>
@@ -305,10 +317,11 @@ ol.tl{list-style:none;margin:10px 0 0;padding:0 0 0 22px;border-left:3px solid v
 Sources: S. Carlson, “A double-blind test of astrology”, <i>Nature</i> 318, 419–425 (1985); G. Dean and I. W. Kelly, “Is astrology relevant to consciousness and psi?”, <i>Journal of Consciousness Studies</i> 10 (6–7), 175–198 (2003); J. V. Narlikar, S. Kunte, N. Dabholkar and P. Ghatpande, “A statistical test of astrology”, <i>Current Science</i> (March 2009); B. R. Forer, “The fallacy of personal validation”, <i>Journal of Abnormal and Social Psychology</i> (1949); D. Pingree, <i>The Yavanajātaka of Sphujidhvaja</i> (1978) and B. M. Mak, “The date and nature of Sphujidhvaja’s Yavanajātaka reconsidered”, <i>History of Science in South Asia</i> 1 (2013); F. Rochberg, <i>Babylonian Horoscopes</i> (1998); P. M. Bhargava v. University Grants Commission, Supreme Court of India, 5 May 2004.</p>
 </div>
 <script src="lib/astronomy.min.js"></script>
+<script>window.Astronomy||document.write('<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"><\/script>')</script>
 <script>
 const $=q=>document.querySelector(q);
 const fx=(v,d=0)=>Number(v).toFixed(d);
-const A=Astronomy,IST=19800000,AY0=23.853,NW=360/27;
+const A=window.Astronomy,IST=19800000,AY0=23.853,NW=360/27;
 const norm=x=>((x%360)+360)%360;
 const ayan=ms=>AY0+(ms/86400000+2440587.5-2451545)/365.25*0.013969;
 const tropLon=(k,d)=>k==="Moon"?A.EclipticGeoMoon(d).lon:A.Ecliptic(A.GeoVector(A.Body[k],d,true)).elon;
@@ -381,8 +394,52 @@ function signs(){const ms=istMs($("#sg-d").value,$("#sg-t").value);if(!isFinite(
  $("#sg-v").innerHTML=v.join(" ");}
 ["#sg-d","#sg-t"].forEach(q=>$(q).addEventListener("input",signs));
 
-if(typeof Astronomy==="undefined"){document.querySelectorAll("#pc-body,#rs-body,#rn-body").forEach(e=>e.innerHTML=`<tr><td colspan="7">The astronomy library could not load.</td></tr>`);}
-else{years();pcNow();signs();}
+/* ---------- sample kundalis ---------- */
+const GR=[["Sun","सू"],["Moon","चं"],["Mars","मं"],["Mercury","बु"],["Jupiter","गु"],["Venus","शु"],["Saturn","श"],["Rahu","रा"],["Ketu","के"]];
+const GEN={Sun:"Sun",Moon:"Moon",Mars:"Mars",Mercury:"Mercury",Jupiter:"Jupiter",Venus:"Venus",Saturn:"Saturn",Rahu:"Rahu",Ketu:"Ketu"};
+const nodeTrop=ms=>{const t=(ms/86400000+2440587.5-2451545)/36525;return norm(125.0445479-1934.1362891*t+0.0020754*t*t);};
+function gLon(k,ms){const a=ayan(ms);if(k==="Rahu")return norm(nodeTrop(ms)-a);if(k==="Ketu")return norm(nodeTrop(ms)+180-a);return sidLon(k,ms);}
+function lagna(ms,lat,lon){const d=new Date(ms),ramc=norm(A.SiderealTime(d)*15+lon)*Math.PI/180,e=23.4393*Math.PI/180,ph=lat*Math.PI/180;
+ return norm(norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(e)+Math.tan(ph)*Math.sin(e)))*180/Math.PI)-ayan(ms));}
+function chart(ms,lat,lon){const L=lagna(ms,lat,lon),lr=Math.floor(L/30);
+ const gs=GR.map(([k,sh])=>{const l=gLon(k,ms),r=Math.floor(l/30);let vk=false;if(k!=="Sun"&&k!=="Moon"&&k!=="Rahu"&&k!=="Ketu"){vk=norm(gLon(k,ms+86400000)-l+180)-180<0;}
+  return {k,sh,l,r,h:(r-lr+12)%12+1,vk};});return {L,lr,gs};}
+const SAMPLES=[
+ {id:"india",n:"India’s independence · 15 Aug 1947, 00:00 IST, New Delhi",ms:Date.UTC(1947,7,15,0,0)-IST,lat:28.61,lon:77.21,
+  note:"The best-known chart in Indian astrology, cast for the midnight when India became independent. Astronomy to notice: five grahas (Sun, Moon, Mercury, Venus, Saturn) were bunched together in Karka; the Sun, at midnight, lies below your feet, in the lower half of the chart; and Rahu and Ketu sit exactly opposite each other, as always."},
+ {id:"cy3",n:"Chandrayaan-3 launch · 14 Jul 2023, 14:35 IST, Sriharikota",ms:Date.UTC(2023,6,14,14,35)-IST,lat:13.72,lon:80.23,
+  note:"The moment LVM3 lifted off for the Moon. Astronomy to notice: at 2:35 in the afternoon the Sun has crossed the meridian, so it sits in the upper half of the chart on the western side (houses 7–9); the Moon was a thin crescent a few days before new moon, so it is one rashi away from the Sun."},
+ {id:"ecl",n:"Solar eclipse · 2 Aug 2027, 16:43 IST, Pune",ms:Date.UTC(2027,7,2,16,43)-IST,lat:18.52,lon:73.86,
+  note:"Maximum of the partial solar eclipse seen from Pune (about 32%). Astronomy to notice: an eclipse needs the Sun and Moon together (new moon) close to one of the nodes, so here Sun, Moon and Rahu or Ketu all crowd into the same rashi. This is the real astronomy behind the story of Rahu swallowing the Sun."},
+ {id:"now",n:"This moment over Pune",ms:null,lat:18.52,lon:73.86,
+  note:"The sky right now from Pune. Press the button again later and watch the lagna change: a new rashi rises about every two hours, while the Moon moves one rashi in about 2¼ days and the slow grahas hardly move at all."}];
+const NP={1:[200,98],2:[100,36],3:[36,100],4:[98,200],5:[36,300],6:[100,366],7:[200,304],8:[300,366],9:[364,300],10:[302,200],11:[364,100],12:[300,36]};
+const NN={1:[200,182],2:[100,88],3:[84,105],4:[180,205],5:[84,305],6:[100,322],7:[200,228],8:[300,322],9:[316,305],10:[220,205],11:[316,105],12:[300,88]};
+const SCELL=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]]; /* rashi 0 (Mesha)… 11 (Meena) */
+const lab=g=>g.sh+(g.vk?"<tspan font-size=\"10\" dy=\"-5\">व</tspan><tspan dy=\"5\"></tspan>":"");
+function rows(items,per){const r=[];for(let i=0;i<items.length;i+=per)r.push(items.slice(i,i+per));return r;}
+function north(c){let s=`<rect width="400" height="400" fill="#FFF8E7" stroke="#8A5A1E" stroke-width="2.5"/><g stroke="#8A5A1E" stroke-width="2" fill="none"><line x1="0" y1="0" x2="400" y2="400"/><line x1="400" y1="0" x2="0" y2="400"/><polygon points="200,0 400,200 200,400 0,200"/></g><polygon points="200,0 300,100 200,200 100,100" fill="#FFE9B8" opacity=".7"/>`;
+ for(let h=1;h<=12;h++){const r=(c.lr+h-1)%12;s+=`<text x="${NN[h][0]}" y="${NN[h][1]}" text-anchor="middle" font-size="12" font-weight="700" fill="#B5650E">${r+1}</text>`;
+  const it=c.gs.filter(g=>g.h===h);const side=[3,5,9,11].includes(h);const rr=rows(it,side?2:(h===2||h===6||h===8||h===12)?3:2);
+  rr.forEach((row,i)=>{const y=NP[h][1]+(i-(rr.length-1)/2)*17+5;s+=`<text x="${NP[h][0]}" y="${fx(y,1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2242">${row.map(lab).join(" ")}</text>`;});}
+ s+=`<text x="200" y="140" text-anchor="middle" font-size="10.5" fill="#8A5A1E">लग्न · house 1</text>`;return s;}
+function south(c){let s=`<rect width="400" height="400" fill="#FFF8E7"/>`;
+ for(let r=0;r<12;r++){const [cx,cy]=SCELL[r],x=cx*100,y=cy*100;s+=`<rect x="${x}" y="${y}" width="100" height="100" fill="${r===c.lr?"#FFE9B8":"#FFF8E7"}" stroke="#8A5A1E" stroke-width="2"/>`;
+  s+=`<text x="${x+6}" y="${y+93}" font-size="11" fill="#B5650E">${RASHI[r][0]}</text>`;
+  if(r===c.lr)s+=`<line x1="${x}" y1="${y+28}" x2="${x+28}" y2="${y}" stroke="#C0392B" stroke-width="2"/><text x="${x+92}" y="${y+16}" text-anchor="end" font-size="12" font-weight="700" fill="#C0392B">लग्न</text>`;
+  const it=c.gs.filter(g=>g.r===r);rows(it,3).forEach((row,i,arr)=>{s+=`<text x="${x+50}" y="${y+56+(i-(arr.length-1)/2)*19}" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2242">${row.map(lab).join(" ")}</text>`;});}
+ s+=`<rect x="100" y="100" width="200" height="200" fill="#FFFDF7" stroke="#8A5A1E" stroke-width="2"/><text x="200" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#8A5A1E">राशी कुंडली</text><text x="200" y="216" text-anchor="middle" font-size="11.5" fill="#8A5A1E">rashis stay fixed;</text><text x="200" y="231" text-anchor="middle" font-size="11.5" fill="#8A5A1E">Mesha is second from left, top</text>`;return s;}
+function sample(){const S=SAMPLES.find(x=>x.id===$("#sm-s").value),ms=S.ms??Date.now();const c=chart(ms,S.lat,S.lon);
+ $("#sm-n").innerHTML=north(c);$("#sm-s2").innerHTML=south(c);$("#sm-note").textContent=S.note;
+ const dms=l=>{const d=l%30;return `${Math.floor(d)}°${String(Math.floor((d%1)*60)).padStart(2,"0")}′`;};
+ $("#sm-tab").innerHTML=`<tr><td class="first"><b>लग्न</b> Lagna</td><td>${RASHI[c.lr][0]} ${RASHI[c.lr][1]}</td><td class="num">${dms(c.L)}</td><td>${NAKS[Math.floor(c.L/NW)][1]}</td><td class="num">1</td></tr>`+
+  c.gs.map(g=>`<tr><td class="first"><b>${g.sh}</b> ${GEN[g.k]}${g.vk?" (vakri)":""}</td><td>${RASHI[g.r][0]} ${RASHI[g.r][1]}</td><td class="num">${dms(g.l)}</td><td>${NAKS[Math.floor(g.l/NW)][1]}</td><td class="num">${g.h}</td></tr>`).join("");
+ const when=new Date(ms+IST);$("#sm-when").textContent=S.ms?"":`(${fmt(ms)} IST)`;}
+
+if(typeof Astronomy==="undefined"){document.querySelectorAll("#pc-body,#rs-body,#rn-body,#sm-tab").forEach(e=>e.innerHTML=`<tr><td colspan="7">The astronomy library (lib/astronomy.min.js) could not load, so this table can’t be calculated. Open the page from the website or from the site folder.</td></tr>`);}
+else{const run=(f,sel)=>{try{f();}catch(e){console.error(e);const el=$(sel);if(el)el.innerHTML=`<tr><td colspan="7">Could not calculate this table (${String(e.message||e).slice(0,80)}).</td></tr>`;}};
+ run(years,"#rs-body");run(pcNow,"#pc-body");run(signs,"#sg-out");
+ $("#sm-s").innerHTML=SAMPLES.map(x=>`<option value="${x.id}">${x.n}</option>`).join("");$("#sm-s").addEventListener("change",()=>run(sample,"#sm-tab"));$("#sm-go").addEventListener("click",()=>{$("#sm-s").value="now";run(sample,"#sm-tab");});run(sample,"#sm-tab");}
 </script>
 </body>
 </html>
