@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मोबाईलने आकाशाचे फोटो · Night-Sky Photography with a Phone</title>
+<meta name="description" content="Photograph the night sky with a phone: settings for constellations, the Moon, star trails, the ISS and the Milky Way on a tripod; photos through a telescope eyepiece; frame, star-trail and eyepiece-preview tools; stacking and editing; a ladder of projects. Worked out for Pune. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+.pnote{max-width:84ch;margin:10px 0 0;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding:4px 12px;background:var(--panel);border-radius:0 10px 10px 0}
+.calc select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
+.lx-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:15px}.lx-ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}.lx-ctl input[type=range]{width:180px;accent-color:var(--accent);vertical-align:middle}.lx-pre{display:flex;flex-wrap:wrap;gap:6px}.lx-pre button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+.tbl td.first{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 0 var(--line);min-width:150px;z-index:1}.tbl th.first{position:sticky;left:0;z-index:2}
+.lvl4{border-left:4px solid #7A4FD0}.good-b{border-left:4px solid var(--ok)}.muted{color:var(--muted)}
+ul.tryl{list-style:none;margin:6px 0 0;padding:0}ul.tryl li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}ul.tryl li:last-child{border-bottom:none}ul.tryl label{display:flex;gap:8px;align-items:baseline;cursor:pointer}ul.tryl input{accent-color:var(--accent);transform:translateY(2px)}ul.tryl span{display:block;color:var(--muted);font-size:14px;margin:2px 0 0 26px}ul.tryl li:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--ok)}
+.fig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+.calc .in{grid-template-columns:minmax(0,1fr) auto}.calc .in select{max-width:min(13em,52vw)}.res{grid-template-columns:minmax(0,1fr) auto}.res dd{text-align:right}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html">स्टारशिप · Starship flights</a><a href="artemis.html">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="phone-astro.html" aria-current="page">मोबाईल छायाचित्रण · Phone photography</a><a href="gear-guide.html">खरेदी मार्गदर्शक · Buying guide</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>मोबाईलने आकाशाचे फोटो<small>Night-sky photography with a phone: on a tripod and through a telescope</small></h1>
+<p class="lead">The phone in your pocket is a real night-sky camera. On a tripod it records constellations, the Moon over the skyline, star trails and passing satellites, and from a dark site even the Milky Way. Held at a telescope’s eyepiece it photographs Moon craters, Jupiter’s moons and Saturn’s rings. This page is a practical guide: the settings for each target, two tools to plan the shot, how to stack and edit, a ladder of things to try, and where to go when the phone runs out. The numbers are worked out for Pune and for a typical phone; your own phone may differ a little, so treat them as starting points.</p>
+<ul class="toc">
+<li><a href="#first">Our first night</a></li><li><a href="#can">What a phone can do</a></li><li><a href="#kit">What you need</a></li><li><a href="#tripod">On a tripod</a></li><li><a href="#frame">What fits in the frame</a></li><li><a href="#trail">Before stars trail</a></li><li><a href="#scope">Through the telescope</a></li><li><a href="#video">Video, timelapse, trails</a></li><li><a href="#edit">Stacking and editing</a></li><li><a href="#fix">What went wrong?</a></li><li><a href="#try">Things to try</a></li><li><a href="#next">Path forward</a></li>
+</ul>
+
+<h2 class="sec" id="first">आमची पहिली रात्र<span>Our first night with a phone (December 2026)</span></h2>
+<div class="two">
+<div class="card good-b"><h3>What we used <small>OnePlus Nord CE 3, Pro mode</small></h3>
+<dl class="kv"><dt>Exposure</dt><dd>10 s</dd><dt>ISO</dt><dd>800</dd><dt>Focus</dt><dd>manual, just short of infinity</dd><dt>White balance</dt><dd>3800 K</dd><dt>Lens</dt><dd>1× (main camera)</dd><dt>Support</dt><dd>tripod (selfie stick type) with its Bluetooth shutter button</dd></dl>
+<p><b>Captured on the tripod:</b> Orion’s Belt, Betelgeuse (आर्द्रा), Aldebaran (रोहिणी) and Sirius (व्याध), with some clouds; then Saptarishi (the Big Dipper) and the whole Winter Hexagon with the Pleiades (कृत्तिका).</p>
+<p><b>Through the telescope:</b> the Moon, phone held by hand at a 20 mm eyepiece on the Celestron PowerSeeker 70EQ (35×). Swayam also made a timelapse of the Moon with clouds drifting past.</p></div>
+<div class="card"><h3>Why those settings worked</h3>
+<ul class="plain">
+<li><b>10 s</b> collects enough light for stars down to the limit of Pune’s sky, but is short enough that stars near the celestial equator move only about 2 pixels on a 12 MP photo (see the <a href="#trail">trail calculator</a>).</li>
+<li><b>ISO 800</b> keeps the city glow grey rather than white. From a dark site you could go to ISO 1600–3200.</li>
+<li><b>Manual focus</b> is essential: autofocus can’t lock onto stars. Phones usually focus sharpest just short of the ∞ end of the slider.</li>
+<li><b>3800 K</b> cancels much of the orange street-light glow and keeps the stars’ colours.</li>
+<li><b>1×</b> uses the main camera, which has the biggest sensor and the best lens on the phone. Digital zoom only crops, and the ultra-wide sensor is smaller and noisier.</li>
+<li><b>A Bluetooth button</b> means your finger never touches the phone, so the picture doesn’t shake.</li>
+</ul>
+<p class="muted">Next steps from here: take 15–20 frames of the same view and <a href="#edit">stack</a> them, try RAW if Pro mode offers it, and add a cheap phone adapter for the telescope.</p></div>
+</div>
+
+<h2 class="sec" id="can">फोन काय करू शकतो?<span>What a phone can and can’t do</span></h2>
+<p class="sub">A phone sensor is tiny (roughly the size of a fingernail, against a postage stamp for a camera), so each photo gathers little light and is noisy. Phones make up for it with software that takes many frames and stacks them. You get the most by choosing the right mode and, when you can, stacking more frames yourself.</p>
+<div class="grid">
+<div class="card"><h3>Night mode <small>automatic</small></h3><p>The phone takes a burst of short frames and merges them. Good handheld for the Moon over a lit skyline and for bright planets as points. On a tripod some phones extend it for many seconds. It decides everything itself, may smooth faint stars away and sometimes “improves” the Moon.</p></div>
+<div class="card"><h3>Pro (manual) mode <small>what we used</small></h3><p>You set exposure, ISO, focus and white balance. This is the mode for constellations, star trails and the Moon through a telescope. Many phones offer RAW (DNG) here, which keeps far more detail for editing. If yours doesn’t, a free camera app such as Open Camera may.</p></div>
+<div class="card"><h3>Astro or long night modes <small>some phones</small></h3><p>Some phones (for example Google Pixel’s Astrophotography mode and Samsung’s Expert RAW) take several minutes of frames on a tripod and stack them automatically. Worth trying if your phone has one; otherwise you can do the same by stacking Pro-mode frames on a computer.</p></div>
+</div>
+<div class="tbl" style="margin-top:12px"><table style="min-width:620px"><thead><tr><th>Target</th><th>From the city (Pune terrace)</th><th>From a dark site</th></tr></thead><tbody>
+<tr><td><b>Constellations, bright stars, planets as points</b></td><td class="good">Very good</td><td class="good">Excellent</td></tr>
+<tr><td><b>Moon over a skyline, Earthshine, Moon–planet pairs</b></td><td class="good">Very good</td><td class="good">Very good</td></tr>
+<tr><td><b>ISS, satellites, star trails</b></td><td class="good">Good</td><td class="good">Excellent</td></tr>
+<tr><td><b>Moon craters, Jupiter’s moons, Saturn’s rings</b> (through a telescope)</td><td class="good">Very good</td><td class="good">Very good</td></tr>
+<tr><td><b>Milky Way, meteors</b></td><td class="bad">Not visible</td><td class="good">Good, with stacking</td></tr>
+<tr><td><b>Orion Nebula, Pleiades as a cluster</b></td><td>Small and faint</td><td>Recognisable at 2× with stacking</td></tr>
+<tr><td><b>Galaxies, faint nebulae</b></td><td class="bad">No</td><td class="bad">Barely; needs a camera and tracker</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="kit">लागणारे साहित्य<span>What you need</span></h2>
+<div class="tbl"><table style="min-width:640px"><thead><tr><th>Item</th><th>Why</th><th class="num">Approx. price</th></tr></thead><tbody>
+<tr><td><b>Tripod with a phone clamp</b> ✓ have</td><td>Anything longer than about ¼ s needs one. Keep the legs short and the selfie-stick section closed on windy nights.</td><td class="num">₹800 – 2,000</td></tr>
+<tr><td><b>Bluetooth shutter button</b> ✓ have</td><td>Takes the picture without touching the phone. Wired earphones’ volume button or the 2 s timer work too.</td><td class="num">₹200 – 500</td></tr>
+<tr><td><b>Phone-to-eyepiece adapter</b></td><td>Holds the phone’s lens centred over the eyepiece, so you can use long exposures and video through the telescope. The single most useful buy for this page.</td><td class="num">₹1,000 – 1,500 (universal clamp); ₹14,635 (Celestron NexYZ, very stable)</td></tr>
+<tr><td><b>Power bank</b></td><td>Long exposures, timelapses and star trails drain the battery quickly, more so in cold air.</td><td class="num">₹800 – 1,500</td></tr>
+<tr><td><b>Red torch</b></td><td>Keeps your eyes dark-adapted while you adjust things.</td><td class="num">₹200 – 500</td></tr>
+<tr><td><b>Lens cloth</b></td><td>A greasy fingerprint on the phone lens turns every star into a flare.</td><td class="num">₹100</td></tr>
+<tr><td><b>Free software</b></td><td>Snapseed or Lightroom on the phone; Sequator, Siril, StarStaX, PIPP, AutoStakkert! and RegiStax on a PC (see <a href="#edit">stacking</a>). Stellarium to plan.</td><td class="num">₹0</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="tripod">ट्रायपॉडवर फोन<span>Phone on a tripod: how to set up, and settings for each target</span></h2>
+<div class="two">
+<div class="card"><h3>Set up, step by step</h3>
+<ol class="steps">
+<li>Put the tripod on concrete (a terrace slab, not a wooden floor or a car roof). Legs short, centre column down.</li>
+<li>Turn on aeroplane mode, so a notification can’t vibrate the phone in the middle of a shot. Turn screen brightness right down.</li>
+<li>Open Pro mode. Turn off flash, AI scene enhancement and beauty filters. Choose RAW + JPEG if offered.</li>
+<li>Choose 1× (or 0.6× for very wide views).</li>
+<li><b>Focus:</b> switch to MF, slide to the ∞ (mountain) end, then back off a hair. Take a 5 s shot of a bright star and zoom in on it. Adjust until the star is smallest. Note the slider position; it will be the same every night.</li>
+<li>White balance 3800–4200 K. Shutter 8–10 s, ISO 800 in the city or 1600–3200 at a dark site.</li>
+<li>Take a test shot. The sky background should be dark grey: black means raise ISO, orange-grey or washed out means lower it.</li>
+<li>Shoot with the Bluetooth button. Take 15–20 frames of the same view if you plan to stack them.</li>
+</ol></div>
+<div class="card"><h3>Where to point from Pune <small>evening sky, by season</small></h3>
+<ul class="plain">
+<li><b>December–March:</b> Orion (मृग), Taurus with the Pleiades and Aldebaran, Sirius, Gemini, the Winter Hexagon.</li>
+<li><b>March–June:</b> Saptarishi high in the north, Leo (सिंह), Arcturus, the Moon in spring twilight.</li>
+<li><b>May–September:</b> Scorpius (वृश्चिक) and Sagittarius in the south; the Milky Way core from a dark site (monsoon clouds permitting).</li>
+<li><b>September–December:</b> the Great Square of Pegasus, Cassiopeia (शर्मिष्ठा) low in the north, the Andromeda Galaxy as a smudge from a dark site.</li>
+</ul>
+<p class="muted">Dhruva (Polaris) is only about 18.5° above Pune’s northern horizon, so pointing north needs a clear view over buildings. See the <a href="sky-today.html">sky today</a> and the <a href="nakshatra-map.html">sky map</a> for tonight.</p></div>
+</div>
+<h3 class="sub">Starting settings for each target</h3>
+<div class="tbl"><table style="min-width:860px"><thead><tr><th class="first">Target</th><th>Lens</th><th>Shutter</th><th>ISO</th><th>When and where</th><th>Tip</th></tr></thead><tbody>
+<tr><td class="first"><b>Constellations</b> (city)</td><td>1×</td><td class="num">8–10 s</td><td class="num">800–1600</td><td>Any clear night, terrace</td><td>Shoot when the constellation is high, away from the glow near the horizon.</td></tr>
+<tr><td class="first"><b>Big patterns</b> (Winter Hexagon, Scorpius)</td><td>1× portrait or 0.6×</td><td class="num">10 s (1×), 15 s (0.6×)</td><td class="num">800–1600</td><td>Hexagon Jan–Mar evenings; Scorpius May–Aug</td><td>Check with the <a href="#frame">frame tool</a> which lens fits it.</td></tr>
+<tr><td class="first"><b>Pleiades and Hyades</b></td><td>2×</td><td class="num">4–5 s</td><td class="num">1600</td><td>Nov–Mar evenings</td><td>2× is usually a crop of the main camera, so you can also shoot at 1× and crop later.</td></tr>
+<tr><td class="first"><b>Moon over the skyline</b></td><td>1× or 2×</td><td class="num">1/100–1/250 s</td><td class="num">50–100</td><td>In twilight, 2–4 days after new moon, or at moonrise near full moon</td><td>Twilight lets the buildings and the Moon both show in one shot.</td></tr>
+<tr><td class="first"><b>Earthshine on a crescent</b></td><td>1× or 2×</td><td class="num">½–2 s</td><td class="num">200–400</td><td>Crescent in the west after sunset, or in the east before dawn</td><td>The bright crescent will burn out; that is fine, the faint “dark” part is the target.</td></tr>
+<tr><td class="first"><b>Planet pairs, Moon–planet meetings</b></td><td>1× or 2×</td><td class="num">1–2 s</td><td class="num">200–400</td><td>Dates in the <a href="astronomy-calendar.html">sky calendar</a></td><td>Shoot in twilight with a foreground.</td></tr>
+<tr><td class="first"><b>ISS pass</b></td><td>0.6× or 1×</td><td class="num">10–30 s, repeated</td><td class="num">100–400</td><td><a href="moon-eclipses.html#iss">ISS passes over Pune</a></td><td>Start before it enters the frame; keep shooting until it leaves. Stack for one long streak.</td></tr>
+<tr><td class="first"><b>Star trails</b></td><td>0.6× or 1×</td><td class="num">10 s, non-stop for 30–90 min</td><td class="num">400–800</td><td>North for circles round Dhruva; east or west for slanted lines</td><td>Use the phone’s interval or burst setting, power bank attached; stack in StarStaX or Sequator.</td></tr>
+<tr><td class="first"><b>Meteors</b></td><td>0.6×</td><td class="num">10–15 s, non-stop</td><td class="num">1600–3200</td><td>Dark site, shower peak (<a href="meteor-showers.html">meteor calendar</a>)</td><td>Most frames will be empty. Point 30–40° away from the radiant.</td></tr>
+<tr><td class="first"><b>Milky Way</b></td><td>0.6× or 1×</td><td class="num">15–20 s (0.6×), 10 s (1×)</td><td class="num">1600–3200</td><td>Dark site, near new moon; core pre-dawn Mar–May, evening Aug–Oct (<a href="dark-sky.html">dark skies</a>)</td><td>Stack 15–30 frames. Not visible from Pune city.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="frame">चौकटीत काय मावेल?<span>What fits in the frame: the phone’s 0.6×, 1× and 2× views drawn on the real sky</span></h2>
+<p class="sub">The star patterns are drawn to their true size as the camera sees them, north up. The dashed boxes show a typical phone’s ultra-wide (0.6×, about 15 mm equivalent), main (1×, 24 mm) and 2× (48 mm) views. Pick a target and turn the phone to portrait to see what changes.</p>
+<div class="card">
+<div class="lx-ctl"><label>Target <select id="fr-t"></select></label><label><input type="checkbox" id="fr-p"> Phone in portrait</label></div>
+<div class="fig" style="margin-top:10px"><svg id="fr-svg" viewBox="0 0 1000 720" role="img" aria-label="Phone camera frames drawn on the chosen star pattern"></svg></div>
+<p class="verdict" id="fr-v"></p>
+</div>
+
+<h2 class="sec" id="trail">तारे रेघ होण्याआधी<span>How long can you expose before stars trail?</span></h2>
+<p class="sub">The sky turns about 15″ (a quarter of an arcminute) every second. This tool works out how many pixels a star moves during your exposure, from the lens’s view and the photo’s size. Stars near the celestial equator (Orion, Aldebaran) move fastest; stars near Dhruva hardly move.</p>
+<div class="card"><div class="calc">
+<div class="in">
+<label for="tr-l">Lens</label><select id="tr-l"><option value="15">0.6× ultra-wide (≈ 15 mm eq.)</option><option value="24" selected>1× main (≈ 24 mm eq.)</option><option value="48">2× (≈ 48 mm eq.)</option><option value="70">3× telephoto (≈ 70 mm eq.)</option></select>
+<label for="tr-mp">Photo size</label><select id="tr-mp"><option value="12" selected>12 MP (usual)</option><option value="50">50 MP (full resolution)</option></select>
+<label for="tr-t">Exposure (s)</label><input id="tr-t" type="number" min="0.5" max="60" step="0.5" value="10">
+<label for="tr-d">Target</label><select id="tr-d"><option value="0" selected>Orion, Aldebaran, Procyon (Dec ≈ 0°)</option><option value="-17">Sirius (Dec −17°)</option><option value="-30">Scorpius (Dec −30°)</option><option value="24">Pleiades (Dec +24°)</option><option value="56">Saptarishi (Dec +56°)</option><option value="80">Near Dhruva (Dec +80°)</option></select>
+</div>
+<div><dl class="res" id="tr-out"></dl><p class="verdict" id="tr-v"></p></div>
+</div></div>
+
+<h2 class="sec" id="scope">दुर्बिणीतून फोटो<span>Through the telescope: the phone at the eyepiece</span></h2>
+<p class="sub">This is called <b>afocal</b> photography: the telescope and eyepiece make an image for an eye, and the phone’s camera takes the eye’s place. The trick is to put the phone’s lens exactly where your eye’s pupil would be, at the bright spot just behind the eyepiece.</p>
+<div class="fig"><svg viewBox="0 0 1000 300" role="img" aria-label="Light from the telescope passes through the eyepiece and narrows to a small spot, the exit pupil, where the phone lens goes">
+<rect width="1000" height="300" fill="#0A1030"/>
+<rect x="40" y="95" width="560" height="110" rx="8" fill="#1B2660" stroke="#8F9AC4"/>
+<ellipse cx="70" cy="150" rx="12" ry="55" fill="#7FC8F8" opacity=".55" stroke="#BFE3FF"/>
+<text x="70" y="82" fill="#C8D0F0" font-size="15" text-anchor="middle">objective lens</text>
+<g stroke="#FFD166" stroke-width="1.6" opacity=".9"><line x1="0" y1="105" x2="70" y2="105"/><line x1="0" y1="195" x2="70" y2="195"/><line x1="70" y1="105" x2="600" y2="150"/><line x1="70" y1="195" x2="600" y2="150"/></g>
+<text x="600" y="180" fill="#C8D0F0" font-size="15" text-anchor="middle">focus</text>
+<rect x="640" y="115" width="70" height="70" rx="6" fill="#2C3566" stroke="#8F9AC4"/>
+<ellipse cx="690" cy="150" rx="8" ry="30" fill="#7FC8F8" opacity=".55" stroke="#BFE3FF"/>
+<text x="675" y="102" fill="#C8D0F0" font-size="15" text-anchor="middle">eyepiece</text>
+<g stroke="#FFD166" stroke-width="1.6" opacity=".9"><line x1="600" y1="150" x2="690" y2="128"/><line x1="600" y1="150" x2="690" y2="172"/><line x1="690" y1="128" x2="760" y2="146"/><line x1="690" y1="172" x2="760" y2="154"/><line x1="760" y1="146" x2="800" y2="157"/><line x1="760" y1="154" x2="800" y2="143"/></g>
+<circle cx="760" cy="150" r="5" fill="#FFD166"/>
+<text x="752" y="216" fill="#FFD166" font-size="15" text-anchor="end">exit pupil</text>
+<text x="752" y="234" fill="#C8D0F0" font-size="13" text-anchor="end">(where your eye goes)</text>
+<line x1="710" y1="262" x2="760" y2="262" stroke="#C8D0F0"/><line x1="710" y1="256" x2="710" y2="268" stroke="#C8D0F0"/><line x1="760" y1="256" x2="760" y2="268" stroke="#C8D0F0"/><text x="735" y="285" fill="#C8D0F0" font-size="13" text-anchor="middle">eye relief</text>
+<rect x="772" y="40" width="34" height="220" rx="10" fill="#2A2F45" stroke="#FFD166" stroke-width="2"/>
+<circle cx="772" cy="150" r="8" fill="#0A1030" stroke="#FFD166" stroke-width="2"/>
+<text x="820" y="135" fill="#EEF0FA" font-size="16" font-weight="600">phone</text>
+<text x="820" y="156" fill="#C8D0F0" font-size="14">its lens sits at</text>
+<text x="820" y="174" fill="#C8D0F0" font-size="14">the exit pupil,</text>
+<text x="820" y="192" fill="#C8D0F0" font-size="14">camera at 1×</text>
+</svg></div>
+<p class="figcap">Not to scale. The phone’s lens must be centred on the eyepiece and at the eye-relief distance. Too far back and you see a small circle in a black frame; off-centre and the view is cut on one side.</p>
+
+<div class="two" style="margin-top:6px">
+<div class="card"><h3>Step by step</h3>
+<ol class="steps">
+<li>Find and focus the target with your eye first, using a low-power eyepiece (20 or 25 mm).</li>
+<li>Set the phone to 1× in Pro mode, or in normal mode tap the Moon and slide the exposure down.</li>
+<li>Bring the phone’s main lens up to the eyepiece, centred, almost touching. Move it slowly until the circle of light fills the screen evenly.</li>
+<li>With an adapter, clamp it there, then fine-tune focus with the telescope’s knob while watching the screen.</li>
+<li>Use the Bluetooth button or a timer; touching the phone shakes the telescope.</li>
+<li>Take many shots, or a 20–60 s video, and keep the sharpest.</li>
+</ol></div>
+<div class="card"><h3>Eyepieces for the PowerSeeker 70EQ <small>700 mm focal length, 70 mm aperture</small></h3>
+<div class="tbl" style="border:none"><table style="min-width:0"><thead><tr><th>Eyepiece</th><th class="num">Power</th><th>Good for</th></tr></thead><tbody>
+<tr><td>25 mm</td><td class="num">28×</td><td>Whole Moon, easy alignment</td></tr>
+<tr><td>20 mm</td><td class="num">35×</td><td>Whole Moon with room around it (what we used)</td></tr>
+<tr><td>10 mm</td><td class="num">70×</td><td>Craters along the terminator; Jupiter’s moons</td></tr>
+<tr><td>20 mm + 3× Barlow</td><td class="num">105×</td><td>Saturn’s rings, Jupiter’s belts (small)</td></tr>
+<tr><td>4 mm</td><td class="num">175×</td><td>Above the useful limit of 70 mm (about 140×); tiny eye relief, very hard with a phone</td></tr>
+</tbody></table></div>
+<p class="muted">Eyepieces with longer eye relief are much easier for phones. Use the preview below to try your own combination.</p></div>
+</div>
+
+<h3 class="sub">Preview: what the phone will see</h3>
+<div class="card"><div class="calc">
+<div class="in">
+<label for="af-F">Telescope focal length (mm)</label><input id="af-F" type="number" min="200" max="4000" step="10" value="700">
+<label for="af-D">Aperture (mm)</label><input id="af-D" type="number" min="40" max="400" step="1" value="70">
+<label for="af-e">Eyepiece (mm)</label><select id="af-e"><option>32</option><option>25</option><option selected>20</option><option>15</option><option>12.5</option><option>10</option><option>9</option><option>6</option><option>4</option></select>
+<label for="af-b">Barlow</label><select id="af-b"><option value="1" selected>none</option><option value="2">2×</option><option value="3">3×</option></select>
+<label for="af-a">Eyepiece apparent field</label><select id="af-a"><option value="40">40° (simple kit eyepiece)</option><option value="50" selected>50° (Plössl)</option><option value="60">60°</option><option value="68">68° (wide)</option></select>
+<label for="af-z">Phone zoom</label><select id="af-z"><option value="1" selected>1×</option><option value="2">2×</option></select>
+<label for="af-o">Target</label><select id="af-o"><option value="moon" selected>Moon</option><option value="jup">Jupiter</option><option value="sat">Saturn</option></select>
+</div>
+<div><dl class="res" id="af-out"></dl><p class="verdict" id="af-v"></p></div>
+</div>
+<div class="fig" style="margin-top:12px;max-width:640px"><svg id="af-svg" viewBox="0 0 640 480" role="img" aria-label="Phone screen preview through the eyepiece"></svg></div>
+<p class="figcap">The phone’s screen in landscape. The lighter circle is the eyepiece’s field; outside it is dark. For Jupiter and Saturn an inset shows the planet enlarged, as you would see it after cropping. Planets are drawn at their size near opposition.</p>
+</div>
+
+<h3 class="sub">Starting settings through the telescope</h3>
+<div class="tbl"><table style="min-width:700px"><thead><tr><th class="first">Target</th><th>Eyepiece (70EQ)</th><th>Shutter</th><th>ISO</th><th>Tip</th></tr></thead><tbody>
+<tr><td class="first"><b>Full Moon</b></td><td>20–25 mm</td><td class="num">1/500–1/1000 s</td><td class="num">50</td><td>Flat and very bright; craters show little. Good for the seas (<a href="moon-map.html">Moon map</a>).</td></tr>
+<tr><td class="first"><b>Half Moon (quarter)</b></td><td>10–20 mm</td><td class="num">1/250–1/500 s</td><td class="num">50–100</td><td>The best time: shadows make the craters along the terminator stand out.</td></tr>
+<tr><td class="first"><b>Crescent</b></td><td>20 mm</td><td class="num">1/100–1/250 s</td><td class="num">100</td><td>Low in twilight; shoot before it sinks into the haze.</td></tr>
+<tr><td class="first"><b>Earthshine</b></td><td>20–25 mm</td><td class="num">¼–1 s</td><td class="num">400–800</td><td>Needs an adapter; the crescent will burn out.</td></tr>
+<tr><td class="first"><b>Jupiter</b></td><td>10 mm or 20 mm + Barlow</td><td class="num">video, lowest exposure that shows the disc</td><td class="num">100–400</td><td>A short shot shows the four Galilean moons as dots; video stacking brings out the belts.</td></tr>
+<tr><td class="first"><b>Saturn</b></td><td>20 mm + 3× Barlow</td><td class="num">video, a little longer than Jupiter</td><td class="num">200–800</td><td>The rings show even at 70×; stack the video.</td></tr>
+<tr><td class="first"><b>Sun</b></td><td colspan="4" class="bad">Only with a certified white-light solar filter covering the front of the telescope. Never through an unfiltered telescope: it can blind instantly and burns phone sensors. See <a href="sun.html">observing the Sun</a>.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="video">व्हिडिओ, टाइमलॅप्स आणि स्टार-ट्रेल्स<span>Video, timelapse and star trails</span></h2>
+<div class="grid">
+<div class="card"><h3>Planet and Moon video stacking</h3>
+<ol class="steps">
+<li>Record 30–60 s of 4K video at the eyepiece, with exposure turned down so the planet is not a white blob.</li>
+<li><b>PIPP</b> crops and centres the planet in every frame.</li>
+<li><b>AutoStakkert!</b> picks the sharpest 10–25% of frames and stacks them.</li>
+<li><b>RegiStax</b> wavelets sharpen the stacked image. Go gently.</li>
+</ol>
+<p>The air shimmers all the time; stacking keeps the moments when it was steady. The same method gives a sharper Moon.</p></div>
+<div class="card"><h3>Timelapse</h3><p>Use the phone’s time-lapse mode on the tripod. Good subjects: the Moon rising over buildings, clouds crossing the Moon (as Swayam did), Orion setting in the west, the sky darkening after sunset. In Pro or manual timelapse apps, fix the exposure so it doesn’t flicker. Two hours of shooting makes about 20 seconds of video.</p></div>
+<div class="card"><h3>Star trails</h3><p>Shoot non-stop 10 s frames for 30–90 minutes with a power bank attached. <b>StarStaX</b> or <b>Sequator</b> combines them into trails, keeping the brightest pixel from each frame. Point north for circles round Dhruva (from Pune it is low, so you get arcs above the horizon), east for slanted lines rising, south for curves bending the other way. Gaps between frames show as dotted trails; most stacking software can fill them.</p></div>
+</div>
+
+<h2 class="sec" id="edit">स्टॅकिंग आणि संपादन<span>Stacking and editing</span></h2>
+<p class="sub">Stacking is the big upgrade for a phone. Noise is random from frame to frame but the stars stay put, so averaging 16 frames cuts the noise to a quarter and brings out fainter stars. The software lines up the stars first, so the sky’s turning between frames doesn’t matter.</p>
+<div class="tbl"><table style="min-width:700px"><thead><tr><th class="first">Program</th><th>Runs on</th><th>Use it for</th></tr></thead><tbody>
+<tr><td class="first"><b>Sequator</b></td><td>Windows, free</td><td>The easiest stacker for tripod shots: aligns the stars, can freeze the foreground, reduces light pollution, and makes star trails.</td></tr>
+<tr><td class="first"><b>Siril</b></td><td>Windows, Mac, Linux, free</td><td>Stacking plus background removal and colour calibration; more to learn.</td></tr>
+<tr><td class="first"><b>DeepSkyStacker</b></td><td>Windows, free</td><td>Classic stacker for frames of the sky only.</td></tr>
+<tr><td class="first"><b>StarStaX</b></td><td>Windows, Mac, Linux, free</td><td>Star trails, with gap filling.</td></tr>
+<tr><td class="first"><b>PIPP, AutoStakkert!, RegiStax</b></td><td>Windows, free</td><td>Planet and Moon video stacking, in that order.</td></tr>
+<tr><td class="first"><b>Snapseed, Lightroom (mobile)</b></td><td>Phone, free</td><td>Final touches: white balance, curves, a little noise reduction.</td></tr>
+<tr><td class="first"><b>Stellarium</b></td><td>Phone and PC, free</td><td>Planning: what is where tonight, and naming the stars in your photo.</td></tr>
+</tbody></table></div>
+<div class="card" style="margin-top:12px"><h3>Editing a night-sky photo, in order</h3>
+<ol class="steps">
+<li>Start from RAW (DNG) if you have it.</li>
+<li>Set white balance so the sky background is neutral grey, not orange.</li>
+<li>Lower the black point until the background is dark, but stop before the faint stars disappear.</li>
+<li>A gentle S-curve to lift the stars.</li>
+<li>Light noise reduction. Strong noise reduction smears faint stars away.</li>
+<li>Little or no sharpening: it makes star halos and noise worse.</li>
+</ol></div>
+
+<h2 class="sec" id="fix">काय चुकलं?<span>What went wrong? Common problems and fixes</span></h2>
+<div class="tbl"><table style="min-width:700px"><thead><tr><th class="first">You see</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td class="first">Stars are fuzzy blobs</td><td>Out of focus</td><td>Manual focus just short of ∞; check by zooming into a test shot of a bright star.</td></tr>
+<tr><td class="first">Stars are short dashes, all in the same direction</td><td>Exposure too long for the lens</td><td>Shorten it (see the <a href="#trail">trail tool</a>) or use 0.6×.</td></tr>
+<tr><td class="first">Stars are doubled or wiggly</td><td>The phone shook</td><td>Bluetooth button or timer; aeroplane mode; firmer tripod, out of the wind.</td></tr>
+<tr><td class="first">Orange or brown sky</td><td>City glow, auto white balance</td><td>3800–4200 K; fix the rest when editing.</td></tr>
+<tr><td class="first">Very grainy</td><td>ISO high, sensor small</td><td>Lower ISO a little and stack 15–20 frames.</td></tr>
+<tr><td class="first">Looks painted or fake</td><td>AI enhancement or heavy noise reduction</td><td>Pro mode, RAW, enhancements off.</td></tr>
+<tr><td class="first">Moon is a white disc</td><td>Overexposed</td><td>ISO 50–100 and a fast shutter, or tap the Moon and slide the exposure down.</td></tr>
+<tr><td class="first">Through the eyepiece: small circle in black, or a half-moon of light</td><td>Phone lens too far back, or off-centre</td><td>Bring it closer and centre it; an adapter solves this for good.</td></tr>
+<tr><td class="first">Rainbow streaks or flare round bright stars</td><td>Smudged lens or scratched case glass</td><td>Clean the lens; remove the case if it covers the camera.</td></tr>
+<tr><td class="first">Lens fogs up</td><td>Dew on humid winter nights</td><td>Keep the phone in a pocket between sessions; a band warmer helps.</td></tr>
+<tr><td class="first">Phone stops or warns about heat</td><td>Long sessions, battery</td><td>Power bank; let it rest between timelapses.</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="try">करून पाहा<span>Things to try: a ladder from easy to hard</span></h2>
+<p class="sub">Tick each one off as you do it; the ticks are saved in this browser. Level 1 and 2 work from a Pune terrace; level 3 needs the telescope; level 4 needs a trip to a dark site.</p>
+<p class="verdict" id="try-p"></p>
+<div class="grid" id="try-list"></div>
+
+<h2 class="sec" id="next">पुढचा टप्पा<span>Path forward: when the phone runs out</span></h2>
+<p class="sub">A phone takes you a long way, and every skill learnt here carries over: finding targets, focusing, exposure, stacking and editing. When you hit its limits, the next step depends on what you want most.</p>
+<div class="tbl"><table style="min-width:760px"><thead><tr><th class="first">If you want…</th><th>Next step</th><th class="num">Approx. cost</th><th>More</th></tr></thead><tbody>
+<tr><td class="first">Steady Moon and planet shots</td><td>A phone-to-eyepiece adapter</td><td class="num">₹1,000 – 14,635</td><td><a href="#kit">kit list</a></td></tr>
+<tr><td class="first">Bigger, brighter Moon and planets</td><td>A larger visual telescope (130–150 mm, or a 6–8″ Dobsonian); the phone still goes at the eyepiece</td><td class="num">₹33,000 – 70,000</td><td><a href="gear-guide.html#scopes">telescopes compared</a></td></tr>
+<tr><td class="first">Planets that stay centred for video</td><td>A tracking or GoTo mount</td><td class="num">₹46,000 +</td><td><a href="gear-guide.html#mounts">mounts compared</a></td></tr>
+<tr><td class="first">Nebulae and galaxies from Pune, quickly</td><td>A smart telescope, controlled from the same phone</td><td class="num">₹59,000 – 1.2 lakh</td><td><a href="gear-guide.html#smart">smart telescopes</a></td></tr>
+<tr><td class="first">The Milky Way, nightscapes and deep sky with lenses</td><td>A mirrorless camera with a fast wide lens, later a star tracker</td><td class="num">₹1 – 1.5 lakh</td><td><a href="gear-guide.html#cameras">cameras</a>, <a href="astrophotography.html">astrophotography</a></td></tr>
+<tr><td class="first">Longer exposures with the phone itself</td><td>Phone on a star tracker: a small gain only; worth it if a camera will go on the tracker later</td><td class="num">₹46,000 +</td><td><a href="astrophotography.html">setup grid</a></td></tr>
+</tbody></table></div>
+
+<p class="notes"><b>How the numbers are worked out.</b> Phone views use the 35 mm-equivalent focal length on a 4:3 frame of 34.6 × 26.0 mm, so the angle across is 2·atan(17.3 ÷ f) and the angle up is 2·atan(13.0 ÷ f); 1× (24 mm) gives about 72° × 57°. The frame tool draws stars by gnomonic (straight-line lens) projection about the centre of the target. Star trail length = 15.04″ × cos(declination) × exposure, divided by the angle each pixel covers (angle across ÷ pixels across; 12 MP at 4:3 is 4000 pixels across). Telescope magnification = telescope focal length × Barlow ÷ eyepiece focal length; true field = apparent field ÷ magnification; exit pupil = aperture ÷ magnification; the useful maximum is about 2× the aperture in mm. In the preview, sizes on the screen use the tangent of half the apparent angle against the phone’s angle up. Moon 0.52°, Jupiter 45″ and Saturn 19″ (rings 43″) near opposition. Phone lens figures are typical values, not a particular model. Prices are approximate Indian prices from late 2026, matching the <a href="gear-guide.html">buying guide</a>.</p>
+</div>
+<script>
+const $=q=>document.querySelector(q);
+const fx=(v,d=0)=>Number(v).toFixed(d);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const R=Math.PI/180;
+
+/* ---------- 1. what fits in the frame ---------- */
+/* id: [RA hours, Dec deg, mag, label] */
+const ST={
+bet:[5.919,7.407,0.5,"Betelgeuse (आर्द्रा)","l"],rig:[5.242,-8.202,0.1,"Rigel"],bel:[5.419,6.350,1.6,"Bellatrix"],sai:[5.796,-9.670,2.1,"Saiph"],
+alk1:[5.679,-1.943,1.8,""],alm:[5.604,-1.202,1.7,"Belt"],mnt:[5.533,-0.299,2.2,""],mei:[5.585,9.934,3.4,""],m42:[5.588,-5.390,4.0,"M42","l"],
+ald:[4.599,16.509,0.9,"Aldebaran (रोहिणी)","b"],eln:[5.438,28.608,1.7,"Elnath"],alc:[3.791,24.105,2.9,"Pleiades (कृत्तिका)"],gtau:[4.330,15.628,3.6,""],dtau:[4.382,17.543,3.8,""],etau:[4.477,19.180,3.5,"Hyades"],ztau:[5.627,21.143,3.0,""],
+sir:[6.752,-16.716,-1.46,"Sirius (व्याध)"],mir:[6.378,-17.956,2.0,""],adh:[6.977,-28.972,1.5,""],wez:[7.140,-26.393,1.8,""],alu:[7.401,-29.303,2.4,""],
+pro:[7.655,5.225,0.4,"Procyon","b"],gom:[7.453,8.289,2.9,""],
+pol:[7.755,28.026,1.1,"Pollux (पुनर्वसू)","l"],cas:[7.577,31.888,1.6,"Castor","l"],alh:[6.629,16.399,1.9,""],wsat:[7.335,21.982,3.5,""],meb:[6.732,25.131,3.0,""],tej:[6.383,22.514,2.9,""],
+cap:[5.278,45.998,0.1,"Capella (ब्रह्महृदय)"],men:[5.992,44.947,1.9,""],thau:[5.995,37.213,2.6,""],iaur:[4.950,33.166,2.7,""],
+dub:[11.062,61.751,1.8,"क्रतु"],mer:[11.031,56.382,2.4,"पुलह","b"],phe:[11.897,53.695,2.4,"पुलस्त्य","b"],meg:[12.257,57.033,3.3,"अत्रि"],ali:[12.900,55.960,1.8,"अंगिरस"],miz:[13.399,54.925,2.2,"वसिष्ठ"],alkd:[13.792,49.313,1.9,"मरीची"],
+plr:[2.530,89.264,2.0,"Dhruva (Polaris)"],
+acr:[16.091,-19.806,2.6,""],dsc:[16.006,-22.622,2.3,"Anuradha"],pisc:[15.981,-26.114,2.9,""],sisc:[16.353,-25.593,2.9,""],ant:[16.490,-26.432,1.0,"Antares (ज्येष्ठा)"],tsc:[16.598,-28.216,2.8,""],esc:[16.836,-34.293,2.3,""],musc:[16.864,-38.047,3.0,""],zsc:[16.910,-42.362,3.6,""],etsc:[17.202,-43.239,3.3,""],sar:[17.622,-42.998,1.9,""],iosc:[17.793,-40.127,3.0,""],ksc:[17.708,-39.030,2.4,""],sha:[17.560,-37.104,1.6,"Shaula (मूळ)"],les:[17.513,-37.296,2.7,""],
+alnsl:[18.097,-30.424,3.0,""],kmed:[18.350,-29.828,2.7,""],kaus:[18.403,-34.384,1.8,"Kaus Australis"],kbor:[18.466,-25.421,2.8,""],phis:[18.761,-26.991,3.2,""],nun:[18.921,-26.297,2.0,"Nunki"],tsg:[19.116,-27.671,3.3,""],asc:[19.043,-29.880,2.6,"Teapot"]
+};
+const LN=[
+["bet","mei"],["mei","bel"],["bet","alk1"],["bel","mnt"],["alk1","alm"],["alm","mnt"],["alk1","sai"],["mnt","rig"],
+["ald","gtau"],["gtau","dtau"],["dtau","etau"],["etau","eln"],["ald","ztau"],
+["sir","mir"],["sir","wez"],["wez","adh"],["wez","alu"],["pro","gom"],
+["cas","meb"],["meb","tej"],["pol","wsat"],["wsat","alh"],["cas","pol"],
+["cap","men"],["men","thau"],["thau","eln"],["eln","iaur"],["iaur","cap"],
+["dub","mer"],["mer","phe"],["phe","meg"],["meg","dub"],["meg","ali"],["ali","miz"],["miz","alkd"],
+["acr","dsc"],["dsc","pisc"],["dsc","sisc"],["sisc","ant"],["ant","tsc"],["tsc","esc"],["esc","musc"],["musc","zsc"],["zsc","etsc"],["etsc","sar"],["sar","iosc"],["iosc","ksc"],["ksc","sha"],["sha","les"],
+["alnsl","kmed"],["kmed","kbor"],["kbor","phis"],["alnsl","kaus"],["kaus","asc"],["asc","phis"],["phis","kmed"],["phis","nun"],["nun","tsg"],["tsg","asc"]
+];
+const DASH=[["cap","ald"],["ald","rig"],["rig","sir"],["sir","pro"],["pro","pol"],["pol","cap"]];
+const PTR=[["mer","dub","plr"]];
+const TG=[
+{id:"orion",n:"Orion (मृग)",c:[5.6,0.5],k:["bet","rig","bel","sai","alk1","mnt","mei"]},
+{id:"belt",n:"Orion’s Belt and Sword",c:[5.6,-3],k:["alk1","mnt","m42"]},
+{id:"hex",n:"Winter Hexagon",c:[6.25,12],k:["cap","ald","rig","sir","pro","pol"],hex:1},
+{id:"tau",n:"Pleiades, Hyades and Aldebaran",c:[4.15,20],k:["alc","ald","etau","gtau"]},
+{id:"sapt",n:"Saptarishi (Big Dipper)",c:[12.4,56],k:["dub","mer","phe","meg","ali","miz","alkd"]},
+{id:"saptd",n:"Saptarishi pointing to Dhruva",c:[11.0,71],k:["dub","mer","phe","meg","ali","miz","alkd","plr"],ptr:1},
+{id:"sco",n:"Scorpius (वृश्चिक)",c:[16.85,-31],k:["acr","dsc","pisc","ant","esc","musc","sar","sha"]},
+{id:"scosg",n:"Scorpius and the Teapot",c:[17.55,-32],k:["acr","ant","sar","sha","kaus","nun","asc","kbor"]},
+{id:"moon",n:"The full Moon (½°)",c:[5.6,0.5],k:[],moon:1}
+];
+const LENS=[{n:"0.6×",f:15,col:"#8FB0F0"},{n:"1×",f:24,col:"#FFD166"},{n:"2×",f:48,col:"#FF8FA3"}];
+$("#fr-t").innerHTML=TG.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("");
+function gno(ra,dec,c){const a=(ra-c[0])*15*R,d=dec*R,d0=c[1]*R;const cc=Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a);if(cc<0.25)return null;
+ return [Math.cos(d)*Math.sin(a)/cc,(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a))/cc];}
+function igno(x,y,c){const r=Math.hypot(x,y);if(r<1e-9)return c.slice();const cc=Math.atan(r),d0=c[1]*R;
+ const dec=Math.asin(Math.cos(cc)*Math.sin(d0)+y*Math.sin(cc)*Math.cos(d0)/r),ra=c[0]+Math.atan2(x*Math.sin(cc),r*Math.cos(d0)*Math.cos(cc)-y*Math.sin(d0)*Math.sin(cc))/R/15;return [ra,dec/R];}
+function centre(t){let c=t.c.slice();if(!t.k.length)return c;for(let it=0;it<3;it++){const p=t.k.map(k=>gno(ST[k][0],ST[k][1],c)).filter(Boolean);const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);c=igno((Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,c);}return c;}
+function frame(){const t0=TG.find(x=>x.id===$("#fr-t").value),t={...t0,c:centre(t0)},por=$("#fr-p").checked;
+ const dims=LENS.map(L=>{let hw=17.3/L.f,hh=12.98/L.f;if(por)[hw,hh]=[hh,hw];return {L,hw,hh};});
+ const S=Math.min(470/dims[0].hw,340/dims[0].hh),cx=500,cy=360;
+ const P={};for(const k in ST){const p=gno(ST[k][0],ST[k][1],t.c);if(p)P[k]=[cx-p[0]*S,cy-p[1]*S];}
+ const inb=p=>p&&p[0]>-50&&p[0]<1050&&p[1]>-50&&p[1]<770;
+ let g=`<rect width="1000" height="720" fill="#0A1030"/>`;
+ if(t.hex)for(const [a,b] of DASH)if(P[a]&&P[b])g+=`<line x1="${fx(P[a][0])}" y1="${fx(P[a][1])}" x2="${fx(P[b][0])}" y2="${fx(P[b][1])}" stroke="#7CF0D0" stroke-width="1.6" stroke-dasharray="6 6" opacity=".8"/>`;
+ if(t.ptr)for(const [a,b,c] of PTR)if(P[a]&&P[c])g+=`<line x1="${fx(P[a][0])}" y1="${fx(P[a][1])}" x2="${fx(P[c][0])}" y2="${fx(P[c][1])}" stroke="#7CF0D0" stroke-width="1.6" stroke-dasharray="6 6" opacity=".8"/>`;
+ for(const [a,b] of LN)if(P[a]&&P[b]&&(inb(P[a])||inb(P[b])))g+=`<line x1="${fx(P[a][0])}" y1="${fx(P[a][1])}" x2="${fx(P[b][0])}" y2="${fx(P[b][1])}" stroke="#5D6AA6" stroke-width="1.4"/>`;
+ if(t.moon){const r=Math.tan(0.26*R)*S;g+=`<circle cx="${cx}" cy="${cy}" r="${fx(Math.max(r,1.5),1)}" fill="#E9E4D0"/><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="14" fill="#C8D0F0">Moon, to scale, in Orion</text>`;}
+ for(const k in P){if(!inb(P[k]))continue;const s=ST[k];
+  if(k==="m42"){g+=`<ellipse cx="${fx(P[k][0])}" cy="${fx(P[k][1])}" rx="5" ry="4" fill="#FF8FB8" opacity=".75"/>`;}
+  else if(k==="alc"){for(let i=0;i<6;i++)g+=`<circle cx="${fx(P[k][0]+Math.cos(i*1.1)*4*(i%3+1)*S/600)}" cy="${fx(P[k][1]+Math.sin(i*1.1)*3*(i%3+1)*S/600)}" r="1.6" fill="#CFE0FF"/>`;}
+  else g+=`<circle cx="${fx(P[k][0])}" cy="${fx(P[k][1])}" r="${fx(Math.max(1.4,4.6-s[2]*1.05),1)}" fill="#F2F4FF"/>`;
+  if(s[3]){const sd=s[4]||"r";g+=`<text x="${fx(P[k][0]+(sd==="l"?-8:sd==="b"?0:8))}" y="${fx(P[k][1]+(sd==="b"?19:-7))}" text-anchor="${sd==="l"?"end":sd==="b"?"middle":"start"}" font-size="14" fill="#C8D0F0">${esc(s[3])}</text>`;}}
+ dims.forEach(({L,hw,hh},i)=>{const w=hw*S,h=hh*S;g+=`<rect x="${fx(cx-w)}" y="${fx(cy-h)}" width="${fx(2*w)}" height="${fx(2*h)}" fill="none" stroke="${L.col}" stroke-width="2" stroke-dasharray="9 6"/><text x="${fx(cx-w+8)}" y="${fx(cy-h+19)}" font-size="15" font-weight="700" fill="${L.col}">${L.n} (${L.f} mm eq.) · ${fx(2*Math.atan(hw)/R)}° × ${fx(2*Math.atan(hh)/R)}°</text>`;});
+ g+=`<text x="16" y="704" font-size="13" fill="#8F9AC4">north up, east left · as the camera sees it</text>`;
+ $("#fr-svg").innerHTML=g;
+ /* verdict */
+ if(t.moon){const m=LENS.map(L=>`${L.n}: ${fx(0.52/(2*Math.atan(12.98/L.f)/R)*100,1)}% of the frame’s height`).join(" · ");
+  $("#fr-v").innerHTML=`The Moon is tiny on the phone’s own lens: ${m}. That is why Moon close-ups need a telescope or binoculars in front of the phone (see <a href="#scope">through the telescope</a>).`;return;}
+ const pts=t.k.map(k=>gno(ST[k][0],ST[k][1],t.c)).filter(Boolean);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys);
+ const span=`${fx(2*Math.atan(bw/2)/R)}° wide × ${fx(2*Math.atan(bh/2)/R)}° tall`;
+ const res=LENS.map(L=>{const W=2*17.3/L.f*0.94,H=2*12.98/L.f*0.94;const land=bw<=W&&bh<=H,port=bw<=H&&bh<=W;return {L,land,port};});
+ const txt=res.map(r=>`<b>${r.L.n}</b>: ${r.land&&r.port?`<span class="good">fits either way</span>`:r.land?`<span class="good">fits in landscape</span>`:r.port?`<span class="good">fits in portrait</span>`:`<span class="bad">too narrow</span>`}`).join(" · ");
+ const best=[...res].reverse().find(r=>r.land||r.port);
+ $("#fr-v").innerHTML=`The pattern spans about ${span}. ${txt}.`+(best?` The closest view that still holds all of it is <b>${best.L.n}</b>${best.land?"":" in portrait"}; the stars will look bigger and brighter than at a wider setting.`:` Even the ultra-wide can’t hold it all: take two or three overlapping shots and join them as a panorama.`);}
+$("#fr-t").addEventListener("change",frame);$("#fr-p").addEventListener("change",frame);frame();
+
+/* ---------- 2. star trails ---------- */
+function trail(){const f=+$("#tr-l").value,mp=+$("#tr-mp").value,t=+$("#tr-t").value,d=+$("#tr-d").value;if(!(t>0))return;
+ const wpx=Math.sqrt(mp*1e6*4/3),hf=2*Math.atan(17.3/f)/R,asp=hf*3600/wpx,rate=15.041*Math.cos(d*R),mv=rate*t,px=mv/asp;
+ const t2=2*asp/rate,t4=4*asp/rate,cap=v=>v>60?"over 60 s":`${fx(v,v<10?1:0)} s`;
+ $("#tr-out").innerHTML=`<dt>View across</dt><dd>${fx(hf)}°</dd><dt>Each pixel covers</dt><dd>${fx(asp)}″</dd><dt>A star moves</dt><dd>${fx(mv/60,1)}′ = ${fx(px,1)} pixels</dd><dt>Longest for pin-points (≤ 2 px)</dt><dd>${cap(t2)}</dd><dt>Longest that looks fine on a phone screen (≤ 4 px)</dt><dd>${cap(t4)}</dd>`;
+ $("#tr-v").innerHTML=px<=2?`<b class="good">Stars stay points</b>, even zoomed in. Phone lenses blur stars over 2–3 pixels anyway.`:px<=4?`<b class="good">Fine.</b> On the phone screen stars look round; zoomed right in they are slightly oval.`:px<=8?`<b>Short dashes when zoomed in.</b> Acceptable for sharing on a phone; shorten the exposure for a print.`:`<b class="bad">Visible trails.</b> Shorten the exposure, use a wider lens, or turn it into a deliberate star-trail picture.`;}
+["#tr-l","#tr-mp","#tr-t","#tr-d"].forEach(q=>$(q).addEventListener("input",trail));trail();
+
+/* ---------- 3. afocal preview ---------- */
+function planet(o,cx,cy,k){const M=AFM.M,sc=AFM.sc,app=AFM.app;let g="";
+ if(o==="jup"){const r=Math.max(1.5,sc(app(22.5/3600))*k);[[-4.5],[7],[-12],[20]].forEach(m=>g+=`<circle cx="${fx(cx+m[0]*r)}" cy="${fx(cy)}" r="${fx(Math.max(1.2,r*.06),1)}" fill="#F2EAD8"/>`);
+  g+=`<ellipse cx="${fx(cx)}" cy="${fx(cy)}" rx="${fx(r,1)}" ry="${fx(r*.935,1)}" fill="#E8D3B0"/>`;
+  if(r>6)g+=`<rect x="${fx(cx-r)}" y="${fx(cy-r*.28)}" width="${fx(2*r)}" height="${fx(r*.16)}" fill="#B98E62" opacity=".8"/><rect x="${fx(cx-r)}" y="${fx(cy+r*.12)}" width="${fx(2*r)}" height="${fx(r*.16)}" fill="#B98E62" opacity=".8"/>`;}
+ else{const rg=Math.max(1,sc(app(9.5/3600))*k),rr=Math.max(2.5,sc(app(21.5/3600))*k);
+  g+=`<ellipse cx="${fx(cx)}" cy="${fx(cy)}" rx="${fx(rr,1)}" ry="${fx(rr*.14,1)}" fill="none" stroke="#E0D2A8" stroke-width="${fx(Math.max(1,rr*.07),1)}"/><ellipse cx="${fx(cx)}" cy="${fx(cy)}" rx="${fx(rg,1)}" ry="${fx(rg*.9,1)}" fill="#E6D3A0"/><circle cx="${fx(cx+rr*4.5)}" cy="${fx(cy-rr*.3)}" r="1.3" fill="#F2EAD8"/>`;}
+ return g;}
+const AFM={};
+function afocal(){const F=+$("#af-F").value,D=+$("#af-D").value,e=+$("#af-e").value,B=+$("#af-b").value,A=+$("#af-a").value,z=+$("#af-z").value,o=$("#af-o").value;if(!(F>0&&D>0&&e>0))return;
+ const M=F*B/e,TF=A/M,EP=D/M,mx=2*D,vf=2*Math.atan(12.98/(24*z))/R,tv=Math.tan(vf/2*R);
+ const sc=a=>240*Math.tan(a*R)/tv; /* apparent half-angle (deg) to px */
+ const rc=sc(A/2),cx=320,cy=240;
+ const app=th=>Math.atan(M*Math.tan(th*R))/R; /* true half-angle -> apparent half-angle */
+ AFM.M=M;AFM.sc=sc;AFM.app=app;
+ let g=`<defs><clipPath id="afc"><circle cx="${cx}" cy="${cy}" r="${fx(rc,1)}"/></clipPath><radialGradient id="afm" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#F4F0E2"/><stop offset="1" stop-color="#BDB6A0"/></radialGradient></defs><rect width="640" height="480" fill="#000"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="${fx(rc,1)}" fill="#0B1236"/><g clip-path="url(#afc)">`;
+ if(o==="moon"){const r=sc(app(0.26));g+=`<circle cx="${cx}" cy="${cy}" r="${fx(r,1)}" fill="url(#afm)"/>`;
+  [[-.25,-.3,.28,.2],[.18,-.32,.2,.15],[.3,.05,.17,.22],[-.05,.1,.22,.16],[-.4,.15,.15,.25],[.05,.42,.12,.09]].forEach(m=>g+=`<ellipse cx="${fx(cx+m[0]*r)}" cy="${fx(cy+m[1]*r)}" rx="${fx(m[2]*r)}" ry="${fx(m[3]*r)}" fill="#8C8774" opacity=".55"/>`);
+  g+=`<circle cx="${fx(cx-.05*r)}" cy="${fx(cy+.72*r)}" r="${fx(.05*r,1)}" fill="#FFFFF4" opacity=".8"/>`;}
+ else g+=planet(o,cx,cy,1);
+ g+=`</g>`;
+ if(o!=="moon"){const ix=478,iy=12,iw=150,ih=112;g+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#05081A" stroke="#8F9AC4"/><clipPath id="afi"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}"/></clipPath><g clip-path="url(#afi)">${planet(o,ix+iw/2,iy+ih/2-6,6)}</g><text x="${ix+iw/2}" y="${iy+ih-6}" text-anchor="middle" font-size="12" fill="#C8D0F0">enlarged 6× (cropped)</text>`;}
+
+ g+=`<text x="12" y="22" font-size="14" fill="#8F9AC4">phone ${z}× · ${fx(M)}×</text>`;
+ $("#af-svg").innerHTML=g;
+ const moonPct=0.52/TF*100;
+ $("#af-out").innerHTML=`<dt>Magnification</dt><dd>${fx(M)}×</dd><dt>True field</dt><dd>${fx(TF,2)}° (${fx(TF/0.52,1)} Moon widths)</dd><dt>Exit pupil</dt><dd>${fx(EP,1)} mm</dd><dt>Useful maximum</dt><dd>about ${fx(mx)}×</dd><dt>Like a camera lens of</dt><dd>≈ ${fx(M*24*z)} mm (35 mm equiv.)</dd>`;
+ let v=[];
+ if(M>mx*1.05)v.push(`<b class="bad">Above the useful limit</b> for a ${fx(D)} mm telescope: the image gets dimmer and softer, not more detailed.`);
+ else if(EP<0.5)v.push(`<b>Dim image</b> (exit pupil under 0.5 mm): fine for the Moon, hard for planets.`);
+ if(o==="moon")v.push(moonPct>100?`The Moon is <b>bigger than the field</b>: you’ll photograph part of it, good for crater close-ups or a mosaic.`:`The Moon fills <b>${fx(moonPct)}%</b> of the eyepiece circle’s width.`);
+ if(o==="jup"){const r=sc(app(22.5/3600));v.push(M<90?`Jupiter is a small dot with its moons in a line: a lovely photo. For the belts use 100× or more and stack a video.`:r<10?`Jupiter’s disc is still small on the screen; switch the phone to 2×, record a video and <a href="#video">stack it</a> to bring out the two main belts.`:`Jupiter’s disc is big enough for the two main belts with <a href="#video">video stacking</a>.`);}
+ if(o==="sat"){const r=sc(app(21.5/3600));v.push(M<90?`Saturn is small at this power: the rings may show only as “ears”. Use 100× or more.`:r<10?`The rings show as a small thin oval; switch the phone to 2× and stack a video. In 2026–2028 they are tilted only a few degrees towards us, so they look thin.`:`The rings show clearly; in 2026–2028 they are tilted only a few degrees towards us, so they look thin.`);}
+ if(rc<200&&z===1)v.push(`The eyepiece circle is smaller than the screen; try the phone’s 2× to fill it.`);
+ if(rc>330)v.push(`At this zoom the screen shows only the middle of the eyepiece view.`);
+ if(e<=6)v.push(`Eyepieces this short have little eye relief, so lining up a phone is fiddly.`);
+ $("#af-v").innerHTML=v.join(" ");}
+["#af-F","#af-D","#af-e","#af-b","#af-a","#af-z","#af-o"].forEach(q=>$(q).addEventListener("input",afocal));afocal();
+
+/* ---------- 4. ladder ---------- */
+const TRY=[
+[1,"The Moon over the skyline at dusk","1× or 2×, ISO 50–100, 1/100–1/250 s, in twilight. Try a crescent 2–4 days after new moon."],
+[1,"Orion and its belt","1×, 10 s, ISO 800. Name every bright star you caught using the <a href=\"nakshatra-map.html#orion\">Orion map</a>."],
+[1,"Saptarishi, then the pointers to Dhruva","Feb–Jun evenings. Can you fit Dhruva in the same frame? Check with the frame tool."],
+[1,"A planet pair, or the Moon beside a planet","Dates in the <a href=\"astronomy-calendar.html\">sky calendar</a>. Shoot in twilight with a tree or building."],
+[1,"The Winter Hexagon in one frame","Jan–Mar evenings, 1× portrait or 0.6×."],
+[1,"A timelapse of the Moon and clouds","Phone time-lapse mode on the tripod, 20–40 minutes."],
+[2,"Stack 20 frames of Orion","Sequator or Siril. Put a single frame and the stack side by side: count the extra stars."],
+[2,"An ISS streak","Times on the <a href=\"moon-eclipses.html#iss\">ISS page</a>. Keep shooting 10–30 s frames through the whole pass."],
+[2,"Earthshine on a thin crescent","Tripod, ½–2 s. Find the dark part of the Moon lit by sunlight bouncing off Earth."],
+[2,"Star-trail arcs round Dhruva","Point north over a clear horizon, 10 s frames for 45 minutes, stack in StarStaX."],
+[2,"The Pleiades with 2×","4–5 s, ISO 1600, 15 frames stacked. How many sisters can you count?"],
+[3,"Craters on the terminator, through the telescope","Half Moon, 10 or 20 mm eyepiece. Use the <a href=\"moon-map.html\">Moon map</a> to name three craters."],
+[3,"Jupiter and its four moons on three nights","Short shots at 35–70×. The moons change places every night: draw their dance."],
+[3,"Saturn’s rings","20 mm + Barlow; record a 60 s video and stack it with PIPP and AutoStakkert!"],
+[3,"A two- or three-frame Moon mosaic","At 70×, overlapping shots joined with a free panorama tool such as Hugin."],
+[3,"Sunspots, safely","Only with a certified solar filter on the front of the telescope; see <a href=\"sun.html\">observing the Sun</a>."],
+[4,"The Milky Way from a dark site","Near new moon, 0.6× at 15–20 s, ISO 1600–3200, 20 frames stacked. See <a href=\"dark-sky.html\">dark skies</a>."],
+[4,"A meteor during a shower peak","0.6×, non-stop 10–15 s frames for an hour; see the <a href=\"meteor-showers.html\">meteor calendar</a>."],
+[4,"Star trails over a fort or temple","An hour of frames with a lit foreground in early twilight."],
+[4,"A timelapse of the Milky Way rising","Phone time-lapse or Pro-mode frames joined into a video."]
+];
+const LV=["","Level 1 · terrace, easy","Level 2 · terrace, more skill","Level 3 · with the telescope","Level 4 · dark-site trip"],LC=["","lvl1","lvl2","lvl3","lvl4"];
+let done={};try{done=JSON.parse(localStorage.getItem("phone-astro-try")||"{}")||{};}catch(e){done={};}
+function save(){try{localStorage.setItem("phone-astro-try",JSON.stringify(done));}catch(e){}}
+function ladder(){let h="";for(let l=1;l<=4;l++){h+=`<div class="card ${LC[l]}"><h3>${LV[l]}</h3><ul class="tryl">`+TRY.map((t,i)=>t[0]!==l?"":`<li><label><input type="checkbox" data-i="${i}"${done[i]?" checked":""}> <b>${esc(t[1])}</b></label><span>${t[2]}</span></li>`).join("")+`</ul></div>`;}
+ $("#try-list").innerHTML=h;const n=Object.keys(done).filter(k=>done[k]).length;$("#try-p").innerHTML=`<b>${n} of ${TRY.length}</b> done.`;}
+$("#try-list").addEventListener("change",ev=>{const i=ev.target.dataset.i;if(i===undefined)return;if(ev.target.checked)done[i]=1;else delete done[i];save();ladder();});
+ladder();
+</script>
+</body>
+</html>
