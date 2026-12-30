@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>विज्ञानाचा संक्षिप्त इतिहास · A Brief History of Astronomy, Cosmology and Physics</title>
+<meta name="description" content="How we worked out the universe, for young readers: ancient sky-watchers, Greek and Indian astronomy, the Islamic golden age, Copernicus, Galileo, Newton, light and spectra, Einstein and quantum physics, atoms, galaxies, the Big Bang and today's frontier, with a filterable timeline, predictions that came true, India's contributions and experiments to try. Marathi and English.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1E8;--panel:#FFFDF7;--ink:#1B2242;--muted:#5D6482;--line:#D8CFB5;--accent:#B5650E;--chip:#ECE4CF;--link:#0E7FA0;--space:#0A1030;--ok:#2F8F4E;--warnc:#D9480F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1430;--panel:#171E42;--ink:#EEF0FA;--muted:#A6AECB;--line:#2C3566;--accent:#F2C14E;--chip:#222B5A;--link:#4FD8E8;--ok:#6BD48A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.sitenav{font:500 15px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(127,140,180,.35);max-width:1100px;margin:0 auto}
+.sitenav a{color:inherit;text-decoration:none;opacity:.8;padding:2px 0}
+.sitenav a:hover,.sitenav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sitenav .home{font-weight:700;opacity:1;margin-right:auto}
+.sitenav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;margin:0}
+h1 small{display:block;font-weight:400;font-size:.52em;color:var(--muted);margin-top:6px}
+.lead{max-width:74ch;margin:12px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;font-size:15px}
+.toc a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;line-height:1.2;margin:46px 0 6px}
+h2.sec span{display:block;font-size:.6em;font-weight:400;color:var(--muted)}
+h3.sub{font-size:1.2rem;margin:26px 0 6px}
+.sub{margin:0 0 12px;max-width:76ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.card h3{margin:0 0 4px;font-size:1.15rem;line-height:1.3}
+.card h3 small{font-weight:400;color:var(--muted);font-size:.85em}
+.card p{margin:6px 0 0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ph{margin:0 0 8px;border-radius:10px;overflow:hidden;background:#0A1030;aspect-ratio:4/3;position:relative}
+.ph.tall{aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.contain img{object-fit:contain}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;font-size:12px;padding:3px 8px;background:rgba(10,16,48,.72);color:#E8ECFF}
+.fig{background:var(--space);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{font-size:14px;color:var(--muted);margin:6px 0 0}
+dl.kv{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dl.kv dt{font-weight:600;color:var(--accent)}
+dl.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:13px;background:var(--chip);border-radius:999px;padding:1px 10px}
+.lvl1{border-left:4px solid var(--ok)}.lvl2{border-left:4px solid #E0A31A}.lvl3{border-left:4px solid var(--warnc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px;background:var(--chip)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+ol.steps{margin:6px 0 0;padding-left:22px;font-size:15.5px}
+ol.steps li{margin-bottom:4px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.calc .in{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;font-size:15.5px}
+.calc input{font:inherit;font-size:16px;width:7em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;margin:0}
+.res dt{color:var(--muted)}.res dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin:10px 0 0;font-size:15.5px}
+.verdict b{color:var(--accent)}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--warnc);font-weight:600}
+.warn{border-left:4px solid var(--warnc)}
+.notes{font-size:14.5px;color:var(--muted);max-width:84ch;margin-top:26px}
+.credits{font-size:14px;color:var(--muted);columns:2 320px;column-gap:28px;padding-left:18px}
+.credits li{margin:0 0 4px;break-inside:avoid}
+.pnote{max-width:84ch;margin:10px 0 0;font-size:15px;color:var(--muted);border-left:4px solid var(--accent);padding:4px 12px;background:var(--panel);border-radius:0 10px 10px 0}
+.calc select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%}
+.lx-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:15px}.lx-ctl select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px}.lx-ctl input[type=range]{width:180px;accent-color:var(--accent);vertical-align:middle}.lx-pre{display:flex;flex-wrap:wrap;gap:6px}.lx-pre button{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+.tbl td.first{position:sticky;left:0;background:var(--panel);box-shadow:1px 0 0 var(--line);min-width:120px;z-index:1}.tbl th.first{position:sticky;left:0;z-index:2}
+.lvl4{border-left:4px solid #7A4FD0}.muted{color:var(--muted)}.fig svg text{font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}.fig.wide{overflow-x:auto}.fig.wide svg{min-width:760px}
+figure.ph{margin:0}figure.ph img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#05081A}figure.ph figcaption{font-size:13px;color:var(--muted);margin:6px 2px 12px;line-height:1.45}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}.chap-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}.chap-h .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}.chap-h .ic{font-size:30px}.chap-h h3{margin:0;font-size:22px}.chap-h h3 span{display:block;font-size:15px;font-weight:600;color:var(--muted)}.chap-h .when{font-size:14px;font-weight:700;color:var(--accent);margin-top:2px}
+.chap-b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.chap-b.noimg{grid-template-columns:1fr}.chap-b p{margin:0 0 10px;font-size:16px;line-height:1.6}.imagine{background:var(--chip);border-radius:10px;padding:8px 12px}.how{border-left:3px solid var(--ok);padding-left:10px}@media(max-width:760px){.chap-b{grid-template-columns:1fr}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.mo{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg)}.mn{font-size:13px;font-weight:700;color:var(--muted)}.bar{position:relative;height:34px;border-top:2px solid var(--line);margin-top:14px}.dot{position:absolute;top:-14px;transform:translateX(-50%);font-size:18px;line-height:1;background:none;border:0;padding:2px;cursor:pointer;border-radius:6px}.dot.on{background:var(--accent);outline:2px solid var(--accent)}#cal-body tr{cursor:pointer}
+.mo.wide{grid-column:1/-1}.bar{height:58px}.dot.r1{top:6px}.dot.r2{top:26px}.tk{position:absolute;bottom:-2px;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}.tk:first-child{transform:none}.mo.wide .bar{margin-left:10px;margin-right:24px}
+.pics figure.tall img{max-height:430px;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}.chips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><a class="home" href="index.html">← पुराण आणि आकाश</a><a href="nakshatra-map.html">राशी-नक्षत्रे · Sky map</a><a href="sky-today.html">आजचे आकाश · Sky today</a><a href="milky-way.html">आकाशगंगा · Milky Way</a><a href="universe-history.html">विश्वाचा इतिहास · History of the universe</a><a href="human-history.html">मानवाचा इतिहास · History of humans</a><a href="science-history.html" aria-current="page">विज्ञानाचा इतिहास · History of science</a><a href="star-tables.html">तारे-सारणी · Star tables</a><a href="exotic.html">विलक्षण वस्तू · Exotic objects</a><a href="exoplanets.html">परग्रह · Exoplanets</a><a href="solar-system.html">सूर्यमाला · Solar system</a><a href="optics.html">प्रकाशशास्त्र · Optics</a><a href="optics-bench.html">प्रकाश प्रयोगशाळा · Optics bench</a><a href="telescope-making.html">दुर्बीण बनवणे · Telescope making</a><a href="telescopes.html">दुर्बिणींचा इतिहास · Telescope history</a><a href="sky-3d.html">फिरते आकाश · 3D sky</a><a href="moon-eclipses.html">चंद्र-ग्रहणे · Moon &amp; eclipses</a><a href="moon-map.html">चंद्राचा नकाशा · Moon map</a><a href="astronomy-calendar.html">खगोल दिनदर्शिका · Sky calendar</a><a href="sun.html">सूर्य निरीक्षण · Observing the Sun</a><a href="earth.html">पृथ्वी आणि निर्देशांक · Earth and coordinates</a><a href="starship.html">स्टारशिप · Starship flights</a><a href="artemis.html">आर्टेमिस · Artemis missions</a><a href="months.html">मराठी महिने · Hindu months</a><a href="kundali.html">कुंडली आणि आकाश · Kundali &amp; sky</a><a href="astrology.html">ज्योतिष · Astrology</a><a href="meteor-showers.html">उल्कावर्षाव · Meteor showers</a><a href="dark-sky.html">अंधारे आकाश · Dark skies</a><a href="astrophotography.html">खगोल छायाचित्रण · Astrophotography</a><a href="phone-astro.html">मोबाईल छायाचित्रण · Phone photography</a><a href="gear-guide.html">खरेदी मार्गदर्शक · Buying guide</a><a href="astro-syllabus.html">खगोल अभ्यासक्रम · Learning plan</a><a href="notebook-templates.html">खगोल वही · Notebook templates</a><a href="astronomers.html">खगोलशास्त्रज्ञ · Astronomers</a><a href="vamshavali.html">देव-ऋषी-राजवंश · Family tree</a></nav>
+<div class="wrap">
+<h1>विज्ञानाचा संक्षिप्त इतिहास<small>A brief history of astronomy, cosmology and physics: how we worked out the universe</small></h1>
+<p class="lead">For most of history people could only guess what the Sun, stars and planets were, why things fall, or how old the world is. Bit by bit, by watching carefully, measuring and testing ideas, people across the world worked out the answers. This page tells that story: from ancient sky-watchers in Babylon, Greece and India, through Galileo, Newton and Einstein, to black-hole pictures and today’s mysteries. The <a href="astronomers.html">astronomers page</a> has more about the people, and the <a href="telescopes.html">telescope history page</a> about the instruments; this page follows the <b>ideas</b>.</p>
+<ul class="toc">
+<li><a href="#timeline">Timeline</a></li><li><a href="#questions">Big questions</a></li><li><a href="#story">The story in 12 chapters</a></li><li><a href="#method">How science works</a></li><li><a href="#predicted">Predicted, then found</a></li><li><a href="#india">India’s part</a></li><li><a href="#open">Still unsolved</a></li><li><a href="#try">Things to try</a></li><li><a href="#credits">Picture credits</a></li>
+</ul>
+
+<h2 class="sec" id="timeline">कालरेषा<span>Timeline of discoveries</span></h2>
+<p class="sub">Pick a subject to see just its milestones. Each dot on the strip is a discovery; notice how they crowd together in the last 400 years, once telescopes, careful experiments and printing let scientists build on each other’s work quickly.</p>
+<div class="card">
+<div class="chips" id="tl-f"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="A">🔭 Astronomy</button><button type="button" data-f="C">🌌 Cosmology</button><button type="button" data-f="P">⚛️ Physics</button><button type="button" data-f="I">🇮🇳 India</button></div>
+<div class="fig wide" style="margin-top:10px"><svg id="tl-svg" viewBox="0 0 1000 150" role="img" aria-label="Strip of discoveries from 1600 BCE to today"></svg></div>
+<div class="tbl" style="margin-top:10px"><table style="min-width:640px"><thead><tr><th class="first">When</th><th>Who and where</th><th>What was discovered</th></tr></thead><tbody id="tl-body"></tbody></table></div>
+</div>
+
+<h2 class="sec" id="questions">मोठे प्रश्न<span>Big questions, and how the answers changed</span></h2>
+<div class="tbl"><table style="min-width:880px"><thead><tr><th class="first">Question</th><th>Long ago</th><th>Then</th><th>Now</th></tr></thead><tbody>
+<tr><td class="first"><b>What shape is Earth?</b></td><td>Many cultures pictured a flat Earth</td><td>A sphere: Greek thinkers around 500–350 BCE; Eratosthenes measured its size about 240 BCE; Aryabhata (499) said it spins</td><td>A slightly squashed sphere, 12,742 km across, measured to centimetres by satellites</td></tr>
+<tr><td class="first"><b>What is at the centre?</b></td><td>Earth, with everything circling it (Ptolemy, about 150 CE)</td><td>The Sun (Aristarchus’s idea, then Copernicus in 1543, proved by Galileo and Kepler)</td><td>There is no centre: the Sun is one of hundreds of billions of stars in one of hundreds of billions of galaxies</td></tr>
+<tr><td class="first"><b>What are the stars?</b></td><td>Lights fixed on a crystal sphere</td><td>Distant suns (measured by Bessel in 1838: the first star distance)</td><td>Balls of gas shining by nuclear fusion (Eddington 1920, Bethe 1939)</td></tr>
+<tr><td class="first"><b>How big is the universe?</b></td><td>A small sphere just beyond Saturn</td><td>The Milky Way is the whole universe (until 1920)</td><td>Andromeda is another galaxy (Hubble, 1924); the observable universe is about 93 billion light-years across</td></tr>
+<tr><td class="first"><b>How old is it?</b></td><td>Myths of endless cycles, or a few thousand years</td><td>Lord Kelvin (1860s): Earth is 20–400 million years old, from how fast it cools</td><td>Earth 4.54 billion years (radioactive dating, 1956); the universe 13.8 billion years</td></tr>
+<tr><td class="first"><b>What is matter made of?</b></td><td>Five elements (पंचमहाभूते) or four (Greek)</td><td>Atoms (Kanada and Democritus as an idea; Dalton’s chemistry, 1808)</td><td>Quarks and electrons, given mass by the Higgs field (found 2012), plus mysterious dark matter</td></tr>
+<tr><td class="first"><b>What is light?</b></td><td>Rays from the eye, or from objects</td><td>Waves of electricity and magnetism (Maxwell, 1865)</td><td>Both wave and particle: photons (Einstein, 1905, and quantum physics)</td></tr>
+<tr><td class="first"><b>Why do things fall?</b></td><td>Things seek their natural place (Aristotle)</td><td>A force of gravity, the same for an apple and the Moon (Newton, 1687)</td><td>Mass curves space and time (Einstein, 1915); its ripples were detected in 2015</td></tr>
+</tbody></table></div>
+
+<h2 class="sec" id="story">विज्ञानाची गोष्ट<span>The story in 12 chapters</span></h2>
+<div id="chapters"></div>
+
+<h2 class="sec" id="method">विज्ञान कसे काम करते?<span>How science works</span></h2>
+<div class="two">
+<div class="card"><ol class="steps">
+<li><b>Observe.</b> Look carefully and measure: Tycho Brahe spent 20 years recording planet positions.</li>
+<li><b>Ask.</b> Why does Mars sometimes go backwards? Why is the night sky dark?</li>
+<li><b>Guess an explanation</b> (a hypothesis): maybe planets go round the Sun.</li>
+<li><b>Predict.</b> If the idea is right, what else must be true? Venus should show phases like the Moon.</li>
+<li><b>Test.</b> Look and see. Galileo saw Venus’s phases in 1610.</li>
+<li><b>Share and check.</b> Others repeat the test. If the prediction fails, the idea must change, however famous its author.</li>
+</ol></div>
+<div class="card"><h3>Ideas science had to drop</h3>
+<ul class="plain">
+<li><b>Earth at the centre</b>, believed for 1,500 years, fell to better observations.</li>
+<li><b>The “ether”</b>, a substance thought to carry light, was not found in an 1887 experiment; Einstein’s relativity did without it.</li>
+<li><b>A “steady state” universe</b> with no beginning lost out when the Big Bang’s afterglow was found in 1965.</li>
+<li><b>A slowing expansion</b> was the expectation until 1998, when the expansion turned out to be speeding up.</li>
+</ul>
+<p class="muted">Being willing to be wrong is what makes science work. A scientist earns the most fame by showing that a big idea is wrong, or by finding something it predicted.</p></div>
+</div>
+
+<h2 class="sec" id="predicted">आधी भाकीत, मग शोध<span>Predicted, then found</span></h2>
+<p class="sub">The strongest test of an idea is a prediction of something nobody has seen yet. These all came true.</p>
+<div class="tbl"><table style="min-width:640px"><thead><tr><th class="first">Prediction</th><th>Predicted by</th><th class="num">Predicted</th><th class="num">Found</th></tr></thead><tbody id="pred-body"></tbody></table></div>
+
+<h2 class="sec" id="india">भारताचे योगदान<span>India’s part in the story</span></h2>
+<div class="two">
+<div class="tbl"><table style="min-width:0"><thead><tr><th>When</th><th>Who</th><th>Contribution</th></tr></thead><tbody>
+<tr><td>Vedic period</td><td>Lagadha</td><td>Vedanga Jyotisha: a calendar from the Sun and Moon</td></tr>
+<tr><td>499</td><td>Aryabhata</td><td>Earth spins; eclipses are shadows; π ≈ 3.1416</td></tr>
+<tr><td>628</td><td>Brahmagupta</td><td>Rules for zero and negative numbers</td></tr>
+<tr><td>1150</td><td>Bhaskaracharya II</td><td>Siddhanta Shiromani: planets, early ideas of calculus</td></tr>
+<tr><td>~1400</td><td>Madhava (Kerala school)</td><td>Infinite series for π and sine, about 250 years before Europe</td></tr>
+<tr><td>1724–1734</td><td>Sawai Jai Singh II</td><td>Giant stone observatories (Jantar Mantar) in Delhi, Jaipur and other cities</td></tr>
+<tr><td>1868</td><td>Eclipse at Guntur</td><td>Helium first seen, in the Sun’s spectrum (Janssen, then Lockyer)</td></tr>
+<tr><td>1895</td><td>Jagadish Chandra Bose</td><td>Microwave radio experiments in Kolkata</td></tr>
+<tr><td>1920</td><td>Meghnad Saha</td><td>Saha equation: reading stars’ temperatures from their spectra</td></tr>
+<tr><td>1924</td><td>Satyendra Nath Bose</td><td>Bose statistics; particles called “bosons” are named after him</td></tr>
+<tr><td>1928</td><td>C. V. Raman</td><td>Raman effect; Nobel Prize 1930. 28 February is National Science Day</td></tr>
+<tr><td>1930</td><td>S. Chandrasekhar</td><td>The Chandrasekhar limit for dying stars; Nobel Prize 1983</td></tr>
+<tr><td>1969 onwards</td><td>Vikram Sarabhai, ISRO</td><td>India’s space programme: Aryabhata satellite 1975, Chandrayaan, Mangalyaan, Aditya-L1</td></tr>
+<tr><td>1988</td><td>Jayant Narlikar</td><td>Founded IUCAA, Pune, a centre for astronomy and astrophysics</td></tr>
+<tr><td>1990s</td><td>Govind Swarup, NCRA (TIFR)</td><td>GMRT near Pune: 30 radio dishes of 45 m, one of the world’s largest radio telescopes at metre wavelengths</td></tr>
+<tr><td>2026 →</td><td>LIGO-India</td><td>Gravitational-wave observatory, Aundha (Hingoli), Maharashtra; ground broken April 2026, first observations targeted for 2030</td></tr>
+</tbody></table></div>
+<figure class="ph"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Giant_Metrewave_Radio_Telescope%2C_Pune%2C_Maharashtra%2C_India.jpg" alt="A large mesh radio dish of the GMRT among fields"><figcaption>One of the 30 dishes of the Giant Metrewave Radio Telescope, about 80 km north of Pune. Svenlafe (CC BY-SA 3.0).</figcaption></figure>
+</div>
+
+<h2 class="sec" id="open">अजून न सुटलेले<span>Still unsolved: today’s big mysteries</span></h2>
+<div class="grid">
+<div class="card"><h3>🌑 Dark matter</h3><p>Galaxies spin too fast for the matter we can see; about five times more invisible matter seems to hold them together. Nobody knows what it is.</p></div>
+<div class="card"><h3>🚀 Dark energy</h3><p>Something is speeding up the expansion of the universe. Recent surveys hint that it may be changing over time.</p></div>
+<div class="card"><h3>⚖️ The Hubble tension</h3><p>Two good ways of measuring how fast the universe expands give slightly different answers (about 67 and 73 km/s per megaparsec).</p></div>
+<div class="card"><h3>🧩 Gravity meets quantum</h3><p>Relativity explains the very big and quantum physics the very small, but they don’t fit together yet, for example inside black holes or at the Big Bang.</p></div>
+<div class="card"><h3>🪐 Life elsewhere?</h3><p>Over 6,000 planets around other stars are now known. Is there life on any of them, or on moons like Europa and Enceladus?</p></div>
+<div class="card"><h3>💥 Before the Big Bang?</h3><p>What, if anything, came before, and was there a burst of “inflation” at the very start? Future observations may tell.</p></div>
+</div>
+
+<h2 class="sec" id="try">करून पाहा<span>Repeat famous experiments</span></h2>
+<div class="grid">
+<div class="card lvl1"><h3>Galileo’s falling balls</h3><p>Drop a heavy ball and a light ball (not a feather or paper) together from the same height onto a cushion. Do they land together? Aristotle said the heavy one would win.</p></div>
+<div class="card lvl1"><h3>Galileo’s pendulum</h3><p>Tie a weight on a string and time 10 swings. Change the weight, then the length. Which one changes the time? Galileo noticed this watching a lamp swing in a cathedral.</p></div>
+<div class="card lvl2"><h3>Jupiter’s moons</h3><p>With your 10×50 binoculars held steady (or on a tripod), look at Jupiter and spot up to four tiny dots in a line. Draw them on three nights, as Galileo did in 1610. Check the <a href="astronomy-calendar.html">sky calendar</a> for when Jupiter is up.</p></div>
+<div class="card lvl2"><h3>Split light like Newton</h3><p>Tilt an old CD or DVD under a lamp or tube light to see a spectrum. Compare an LED, a tube light and a yellow street light. Never look at the Sun.</p></div>
+<div class="card lvl3"><h3>Measure Earth like Eratosthenes</h3><p>On Pune’s zero-shadow day in May, a vertical stick casts no shadow at noon. A friend far to the north measures the shadow angle at the same moment; the angle and the distance between you give Earth’s size. See the <a href="sun.html">Sun page</a>.</p></div>
+<div class="card lvl3"><h3>Visit real observatories</h3><p>IUCAA in Pune holds public sky-watching sessions, and the GMRT usually opens to visitors around National Science Day (28 February). Check their websites for dates.</p></div>
+</div>
+
+<p class="notes" id="credits"><b>Picture credits</b> (all from Wikimedia Commons, used under their licences): Nebra sky disc, Frank Vincentz (public domain); Antikythera mechanism, Logg Tandy (CC BY 4.0); Samrat Yantra, Jantar Mantar Jaipur, Jakub Hałun (CC BY-SA 4.0); Andromeda from al-Sufi’s Book of Fixed Stars (CC BY 4.0); Galileo’s drawings of the Moon (public domain); title page of Newton’s Principia (public domain); Fraunhofer’s solar spectrum (CC BY-SA 4.0); 1919 eclipse plate, Dyson, Eddington and Davidson (public domain); LHC tunnel, Maximilien Brice/CERN (CC BY-SA 3.0); Hooker telescope, Andrew Dunn (CC BY-SA 2.0); Holmdel horn antenna, NASA (public domain); M87 black hole, Event Horizon Telescope (CC BY 4.0); LIGO Hanford, LIGO Laboratory (public domain); GMRT dish, Svenlafe (CC BY-SA 3.0). Pictures are loaded from Wikimedia Commons.<br>
+<b>Recent figures:</b> NASA’s count of confirmed exoplanets passed 6,000 in September 2025; LIGO-India broke ground at Aundha, Hingoli district, on 23 April 2026, with first observations targeted for 2030 (LIGO Laboratory release). Ancient dates are approximate.</p>
+</div>
+<script>
+const $=q=>document.querySelector(q);
+const fx=(v,d=0)=>Number(v).toFixed(d);
+const U="https://upload.wikimedia.org/wikipedia/commons/";
+const im=(p,w)=>w?`${U}thumb/${p}/${w}px-${p.split("/").pop()}`:U+p;
+
+/* ---------- chapters ---------- */
+const CH=[
+{ic:"👀",mr:"प्राचीन आकाश-निरीक्षक",en:"The first sky-watchers",when:"Before about 600 BCE",
+ t:"Long before telescopes, people watched the Sun, Moon and stars to keep time: when to plant, when to hold festivals, when the monsoon or the Nile flood would come. Babylonian scribes wrote down the positions of planets night after night for centuries, and found that eclipses repeat every 18 years (the Saros). In India, the Vedanga Jyotisha set out a calendar from the Sun and Moon, and the nakshatras marked the Moon’s path.",
+ im:"With no clocks or calendars on the wall, the sky was the clock.",
+ how:"Clay tablets from Babylon, ancient texts, and objects like the Nebra sky disc from Germany, about 3,600 years old, which shows the Sun or Moon, a crescent and the Pleiades in gold.",
+ pics:[["e/e9/Nebra_disc_1.jpg",960,"A round bronze disc with gold Sun, crescent Moon and stars","The Nebra sky disc, Germany, about 3,600 years old. Frank Vincentz (public domain)."]]},
+{ic:"📐",mr:"ग्रीक विचारवंत",en:"Greek thinkers measure the sky",when:"About 600 BCE to 150 CE",
+ t:"Greek thinkers tried to explain the sky with geometry. They showed Earth is round: its shadow on the Moon during an eclipse is always curved. Around 240 BCE Eratosthenes measured Earth’s size from the angle of shadows in two Egyptian cities, getting close to the real 40,000 km. Aristarchus suggested the Sun was at the centre. Hipparchus made a star catalogue and discovered the slow wobble of Earth’s axis (precession). Ptolemy’s Almagest (about 150 CE) put Earth at the centre and was used for 1,400 years.",
+ im:"Eratosthenes measured the whole Earth with a stick, a shadow and some clever geometry.",
+ how:"Their books, copied and translated through the centuries, and the Antikythera mechanism, a bronze gear-box from about 100 BCE that predicted eclipses and the planets’ movements.",
+ pics:[["c/c8/Antikythera_Fragment_A_%28Front%29.webp",960,"A corroded bronze fragment with gear wheels","The Antikythera mechanism, an ancient Greek astronomical calculator. Logg Tandy (CC BY 4.0)."]]},
+{ic:"🇮🇳",mr:"भारतीय गणिती खगोलशास्त्र",en:"India’s mathematical astronomy",when:"499 CE to about 1700",
+ t:"Aryabhata (499 CE) wrote that Earth spins on its axis, explained eclipses as the shadows of Earth and Moon (not Rahu swallowing the Sun), and gave π as 3.1416. Brahmagupta (628) set out rules for zero and negative numbers. Bhaskaracharya II (1150) wrote the Siddhanta Shiromani. In Kerala, Madhava and his followers found infinite series for π and sine around 1400, about 250 years before European mathematicians. In the 1720s–30s, Sawai Jai Singh II built giant stone observatories, the Jantar Mantars.",
+ im:"The Samrat Yantra in Jaipur is a sundial 27 m tall; its shadow moves about 6 cm a minute, so you can watch time pass.",
+ how:"Sanskrit texts and their commentaries, which are still read, and the Jantar Mantar instruments, now a UNESCO World Heritage Site in Jaipur.",
+ pics:[["e/e2/Brihat_Samrat_Yantra%2C_Jantar_Mantar%2C_Jaipur%2C20191218_0918_9009.jpg",960,"A huge triangular stone sundial with steps","The Samrat Yantra, the giant sundial of Jantar Mantar, Jaipur. Jakub Hałun (CC BY-SA 4.0).","tall"]],link:["astronomers.html","astronomers page"]},
+{ic:"🌙",mr:"इस्लामी सुवर्णयुग",en:"The Islamic golden age",when:"About 800 to 1450",
+ t:"In Baghdad, Cairo, Córdoba and Samarkand, astronomers translated Greek and Indian books into Arabic and improved them. Al-Sufi’s Book of Fixed Stars (964) contains the first written record of the Andromeda Galaxy, as a “little cloud”. Ibn al-Haytham’s Book of Optics (around 1015) showed that we see because light enters the eye, and insisted on testing ideas with experiments. Ulugh Beg’s observatory in Samarkand made a precise star catalogue in the 1420s. Indian numerals passed through this world to Europe.",
+ im:"Many star names, like Aldebaran, Betelgeuse and Rigel, are Arabic, and so is the word “algebra”.",
+ how:"Surviving manuscripts, instruments like astrolabes, and observatory ruins.",
+ pics:[["9/9f/Book_of_the_Fixed_Stars_Auv0175_andromeda.jpg",0,"An old manuscript drawing of the constellation Andromeda as a woman, with a fish","Andromeda in al-Sufi’s Book of Fixed Stars (CC BY 4.0).","tall"]]},
+{ic:"☀️",mr:"सूर्य मध्यभागी",en:"The Sun moves to the centre",when:"1543 to 1633",
+ t:"In 1543 Copernicus published his book putting the Sun at the centre. Tycho Brahe measured planet positions more precisely than anyone before, and Johannes Kepler used his data to find that planets move in ellipses, faster when nearer the Sun (1609–1619). In 1609–10 Galileo turned a small telescope to the sky and saw mountains on the Moon, four moons circling Jupiter, the phases of Venus and countless stars in the Milky Way. In 1633 he was put on trial for supporting the Sun-centred view.",
+ im:"Jupiter’s moons showed that not everything goes round Earth. You can see them yourself with binoculars.",
+ how:"Galileo’s drawings and his book Sidereus Nuncius (1610); Kepler’s calculations, which predicted planet positions far better than Ptolemy’s.",
+ pics:[["7/7a/Galileo_moon_phases.jpg",0,"Ink-wash drawings of the Moon at different phases","Galileo’s drawings of the Moon through his telescope, 1609 (public domain).","tall"]]},
+{ic:"🍎",mr:"न्यूटनचे नियम",en:"Newton: one law for Earth and sky",when:"1687",
+ t:"Isaac Newton showed that the force pulling an apple down is the same force keeping the Moon in its orbit, and wrote three simple laws of motion. With them he explained Kepler’s ellipses, the tides and the precession of Earth’s axis. He also split sunlight into a rainbow with a prism and built a new kind of telescope with a mirror. Using his laws, Edmond Halley predicted that a comet would return in 1758; it did, and it is now called Halley’s Comet.",
+ im:"The same rule works for a falling apple, a cricket ball, the Moon, and spacecraft going to Mars.",
+ how:"His book Principia (1687) made predictions that kept coming true: comets, the shape of Earth (slightly flattened, measured in the 1730s), and later the planet Neptune.",
+ pics:[["3/3e/Newton%27s_Principia_title_page.png",500,"The Latin title page of Newton’s Principia","Title page of Newton’s Principia, 1687 (public domain).","tall"]]},
+{ic:"🌈",mr:"प्रकाश आणि ऊर्जा",en:"Light, electricity and the chemistry of stars",when:"1700 to 1900",
+ t:"Ole Rømer measured that light takes time to travel (1676). William Herschel found the planet Uranus (1781) and invisible infrared light (1800). Fraunhofer saw dark lines in sunlight (1814), and Kirchhoff and Bunsen showed each chemical element leaves its own pattern of lines (1859), so we can tell what stars are made of without going there. Helium was first found in the Sun, during an eclipse seen from Guntur in 1868. Faraday and Maxwell showed that electricity, magnetism and light are all one thing (1865). Neptune was found in 1846 exactly where maths said it should be.",
+ im:"A rainbow of starlight is like a barcode: it tells you what the star is made of.",
+ how:"Spectroscopes, which spread light into its colours, and careful laboratory experiments.",
+ pics:[["e/e8/Fraunhofer_Spektrum_Medium.jpg",960,"A hand-coloured band of the Sun’s spectrum with dark lines marked","Fraunhofer’s own drawing of the Sun’s spectrum and its dark lines, 1814 (CC BY-SA 4.0)."]]},
+{ic:"🕰️",mr:"आइन्स्टाइन आणि नवे भौतिकशास्त्र",en:"Einstein and the new physics",when:"1900 to 1935",
+ t:"Max Planck (1900) found that energy comes in tiny packets, “quanta”. In 1905 Albert Einstein showed that light is made of such packets (photons), that time and space depend on how you move, and that E = mc². In 1915 his general relativity explained gravity as the bending of space and time. Quantum physics, built by Bohr, Heisenberg, Schrödinger and others in the 1920s, explained atoms. Indian scientists were part of it: Meghnad Saha, Satyendra Nath Bose, C. V. Raman and S. Chandrasekhar.",
+ im:"Near a massive star, space is like a stretched trampoline with a heavy ball on it: light passing nearby curves around.",
+ how:"During the total solar eclipse of 29 May 1919, stars near the Sun appeared shifted by the amount Einstein predicted, making him world-famous.",
+ pics:[["3/37/1919_eclipse_positive.jpg",0,"Old photograph of the totally eclipsed Sun with faint stars marked","The 1919 eclipse photograph that tested Einstein’s theory (public domain).","tall"]]},
+{ic:"⚛️",mr:"अणूच्या आत",en:"Inside the atom",when:"1896 to today",
+ t:"Radioactivity was found in 1896, the electron in 1897, the atomic nucleus by Ernest Rutherford in 1911, and the neutron in 1932. In 1939 Hans Bethe showed how stars shine: by fusing hydrogen into helium in their cores. Later, protons and neutrons turned out to be made of quarks. In 2012 the Large Hadron Collider at CERN found the Higgs boson, the last missing piece of the “Standard Model” of particles.",
+ im:"If an atom were the size of a cricket stadium, its nucleus would be a small marble in the middle.",
+ how:"Firing particles at each other and watching what comes out, from Rutherford’s tabletop experiments to the 27 km ring of the LHC.",
+ pics:[["4/46/Views_of_the_LHC_tunnel_sector_3-4%2C_tirage_2.jpg",960,"A long curving tunnel with a blue pipe of magnets","Inside the Large Hadron Collider tunnel at CERN. Maximilien Brice, CERN (CC BY-SA 3.0)."]]},
+{ic:"🌌",mr:"आकाशगंगा आणि प्रसरण",en:"Galaxies and the expanding universe",when:"1912 to 1933",
+ t:"Henrietta Leavitt (1912) found that certain pulsing stars, Cepheids, reveal their true brightness by how fast they pulse, giving a measuring tape for space. Using the new 2.5 m Hooker telescope, Edwin Hubble found Cepheids in Andromeda in 1924: it was far outside the Milky Way, a galaxy of its own. Georges Lemaître (1927) and Hubble (1929) then showed that galaxies are moving apart: the universe is expanding. In 1933 Fritz Zwicky noticed galaxies moving too fast, the first clue to dark matter.",
+ im:"In just a few years the universe went from one galaxy to billions.",
+ how:"Photographic plates from big telescopes, measuring how the light of galaxies is stretched to redder colours.",
+ pics:[["a/ac/100inchHooker.jpg",0,"A large old telescope with a lattice tube inside a dome","The 2.5 m Hooker telescope at Mount Wilson, which Hubble used. Andrew Dunn (CC BY-SA 2.0).","tall"]],link:["universe-history.html","history of the universe"]},
+{ic:"📡",mr:"महास्फोट आणि अवकाशयुग",en:"The Big Bang and the space age",when:"1948 to 2000",
+ t:"In 1948 Ralph Alpher and Robert Herman predicted that the Big Bang should have left a faint glow. In 1965 Arno Penzias and Robert Wilson found it by accident with a horn-shaped radio antenna: a hiss coming from every direction. The space age began with Sputnik (1957); people reached the Moon in 1969, the year ISRO was founded. Jocelyn Bell Burnell discovered pulsars (1967), Vera Rubin showed galaxies are full of dark matter (1970s), and in 1998 the expansion of the universe turned out to be speeding up.",
+ im:"Some of the “snow” on old analogue TVs between channels came from the Big Bang’s afterglow.",
+ how:"Radio telescopes, satellites such as COBE (1989), and the Hubble Space Telescope (1990).",
+ pics:[["f/f7/Horn_Antenna-in_Holmdel%2C_New_Jersey.jpeg",960,"A large horn-shaped radio antenna on a turntable","The Holmdel horn antenna that found the Big Bang’s afterglow in 1965. NASA (public domain)."]]},
+{ic:"🕳️",mr:"आजची सीमा",en:"Today’s frontier",when:"1995 to today",
+ t:"In 1995 the first planet around a Sun-like star was found; by September 2025 NASA’s count of confirmed exoplanets passed 6,000. In 2015 LIGO detected gravitational waves from two black holes merging, a century after Einstein predicted them. In 2019 the Event Horizon Telescope showed the first picture of a black hole, in the galaxy M87, and in 2022 the one at the centre of our Milky Way. The James Webb Space Telescope (2021) sees the first galaxies, India landed Chandrayaan-3 near the Moon’s south pole (2023) and parked Aditya-L1 at a point 1.5 million km away to watch the Sun (2024). LIGO-India is being built in Maharashtra.",
+ im:"A gravitational wave from a black-hole merger stretched the 4 km LIGO arms by less than a thousandth of the width of a proton.",
+ how:"Global networks of telescopes, giant laser detectors and spacecraft, with thousands of scientists sharing data.",
+ pics:[["4/4f/Black_hole_-_Messier_87_crop_max_res.jpg",960,"A glowing orange ring around a dark centre","The first image of a black hole, at the heart of galaxy M87 (2019). Event Horizon Telescope (CC BY 4.0)."],["a/a6/LIGO_Hanford_aerial_05.jpg",960,"An L-shaped observatory with two long arms in a desert","LIGO Hanford, one of the detectors that first heard gravitational waves. LIGO Laboratory (public domain)."]]}];
+const pic=p=>`<figure class="ph${p[4]?" "+p[4]:""}"><img loading="lazy" src="${im(p[0],p[1])}" alt="${p[2]}"><figcaption>${p[3]}</figcaption></figure>`;
+$("#chapters").innerHTML=CH.map((c,i)=>`<article class="chap"><div class="chap-h"><span class="num">${i+1}</span><span class="ic" aria-hidden="true">${c.ic}</span><div><h3>${c.mr}<span>${c.en}</span></h3><div class="when">${c.when}</div></div></div>
+<div class="chap-b"><div><p>${c.t}</p><p class="imagine"><b>Imagine:</b> ${c.im}</p><p class="how"><b>How do we know?</b> ${c.how}${c.link?` See also the <a href="${c.link[0]}">${c.link[1]}</a>.`:""}</p></div><div class="pics">${c.pics.map(pic).join("")}</div></div></article>`).join("");
+
+/* ---------- timeline ---------- */
+const TL=[[-1600,"Nebra, Germany","The Nebra sky disc: one of the oldest pictures of the sky","A"],[-700,"Babylon","Centuries of planet records; eclipses repeat every 18 years (Saros)","A"],[-500,"Lagadha, India (date debated)","Vedanga Jyotisha: a calendar from Sun and Moon","AI"],[-500,"Pythagoreans, Greece","Earth is a sphere","A"],[-400,"Democritus, Greece; Kanada, India","Matter is made of tiny indivisible atoms (as an idea)","PI"],[-270,"Aristarchus, Greece","The Sun, not Earth, may be at the centre","AC"],[-240,"Eratosthenes, Egypt","Measured the size of Earth","A"],[-250,"Archimedes, Sicily","Levers and floating (buoyancy)","P"],[-130,"Hipparchus, Greece","Star catalogue; discovered precession","A"],[-100,"Antikythera, Greece","A bronze gear computer for eclipses and planets","A"],[150,"Ptolemy, Egypt","The Almagest: Earth-centred model used for 1,400 years","AC"],[499,"Aryabhata, India","Earth spins; eclipses are shadows; π ≈ 3.1416","AI"],[628,"Brahmagupta, India","Rules for zero and negative numbers","I"],[964,"Al-Sufi, Persia","First record of the Andromeda Galaxy","A"],[1015,"Ibn al-Haytham, Egypt","Book of Optics: light enters the eye; test ideas by experiment","P"],[1054,"Chinese astronomers","Recorded a “guest star”: the supernova that made the Crab Nebula","A"],[1150,"Bhaskaracharya II, India","Siddhanta Shiromani","AI"],[1400,"Madhava, Kerala","Infinite series for π and sine","I"],[1425,"Ulugh Beg, Samarkand","Great observatory and star catalogue","A"],[1543,"Copernicus, Poland","The Sun at the centre","AC"],[1572,"Tycho Brahe, Denmark","A “new star” (supernova): the heavens do change","A"],[1609,"Kepler, Germany","Planets move in ellipses","A"],[1610,"Galileo, Italy","Telescope: Jupiter’s moons, Venus’s phases, Moon mountains","A"],[1638,"Galileo","Laws of falling bodies","P"],[1676,"Rømer, Denmark","Light has a finite speed","P"],[1687,"Newton, England","Laws of motion and universal gravity","PC"],[1705,"Halley, England","Predicted the comet’s return in 1758","A"],[1734,"Sawai Jai Singh II, India","Jantar Mantar observatories (Delhi 1724, Jaipur 1734)","AI"],[1781,"William Herschel, England","Discovered Uranus","A"],[1800,"William Herschel","Infrared light","P"],[1814,"Fraunhofer, Germany","Dark lines in the Sun’s spectrum","PA"],[1831,"Faraday, England","Electromagnetic induction: the basis of generators","P"],[1838,"Bessel, Germany","First distance to a star (61 Cygni)","A"],[1846,"Le Verrier, Galle, Adams","Neptune found where maths predicted","A"],[1859,"Kirchhoff and Bunsen, Germany","Each element has its own spectral lines","P"],[1865,"Maxwell, Scotland","Light is an electromagnetic wave","P"],[1868,"Janssen at Guntur; Lockyer","Helium discovered in the Sun","AI"],[1895,"J. C. Bose, Kolkata","Microwave radio experiments","PI"],[1896,"Becquerel, France","Radioactivity","P"],[1897,"J. J. Thomson, England","The electron","P"],[1900,"Planck, Germany","Energy comes in quanta","P"],[1905,"Einstein, Switzerland","Special relativity, photons, E = mc²","P"],[1911,"Rutherford, England","The atomic nucleus","P"],[1912,"Henrietta Leavitt, USA","Cepheid stars as distance markers","AC"],[1915,"Einstein","General relativity: gravity is curved space-time","PC"],[1919,"Eddington, Dyson","Eclipse confirms light bending","P"],[1920,"Meghnad Saha, India","Saha equation for star temperatures","AI"],[1924,"S. N. Bose, India","Bose statistics (bosons)","PI"],[1924,"Edwin Hubble, USA","Andromeda is a separate galaxy","C"],[1927,"Lemaître, Belgium","The universe is expanding (Hubble’s data, 1929)","C"],[1928,"C. V. Raman, India","Raman effect (Nobel 1930)","PI"],[1930,"S. Chandrasekhar, India","The Chandrasekhar limit for dying stars","AI"],[1932,"Chadwick, England","The neutron","P"],[1933,"Zwicky, Switzerland/USA","First clue to dark matter","C"],[1939,"Hans Bethe, USA","Stars shine by nuclear fusion","AP"],[1948,"Alpher and Herman, USA","Predicted the Big Bang’s afterglow","C"],[1957,"USSR","Sputnik: the space age begins","A"],[1964,"Higgs, Englert, Brout and others","Predicted the Higgs field","P"],[1965,"Penzias and Wilson, USA","Found the cosmic microwave background","C"],[1967,"Jocelyn Bell Burnell, UK","Discovered pulsars","A"],[1969,"NASA; ISRO founded","People on the Moon; India’s space agency begins","AI"],[1975,"ISRO","Aryabhata, India’s first satellite","AI"],[1978,"Vera Rubin, USA","Galaxy rotation shows dark matter","C"],[1990,"NASA and ESA","Hubble Space Telescope","A"],[1992,"COBE team","Ripples in the Big Bang’s afterglow","C"],[1995,"Mayor and Queloz, Switzerland","First planet around a Sun-like star (51 Pegasi b)","A"],[1998,"Two supernova teams","The expansion is speeding up: dark energy","C"],[2012,"CERN","Higgs boson found","P"],[2015,"LIGO","Gravitational waves detected","PC"],[2019,"Event Horizon Telescope","First image of a black hole","A"],[2021,"NASA, ESA, CSA","James Webb Space Telescope launched","AC"],[2023,"ISRO","Chandrayaan-3 lands near the Moon’s south pole","AI"],[2024,"ISRO","Aditya-L1 reaches L1 to study the Sun","AI"],[2025,"NASA Exoplanet Archive","Over 6,000 confirmed exoplanets","A"],[2026,"LIGO-India","Ground broken for India’s gravitational-wave observatory","PI"]];
+const yr=y=>y<0?`c. ${-y} BCE`:y===150?"c. 150 CE":y===1015||y===1400?`c. ${y}`:y===1425?"1420s":y<1000?`${y} CE`:`${y}`;
+let F="all";
+TL.sort((a,b)=>a[0]-b[0]);
+function tl(){const L=TL.filter(e=>F==="all"||e[3].includes(F));
+ $("#tl-body").innerHTML=L.map(e=>`<tr><td class="first num">${yr(e[0])}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join("");
+ /* strip: piecewise scale, ancient compressed */
+ const X=y=>y<1500?40+(y+1700)/(3200)*360:400+(y-1500)/(2030-1500)*560;
+ let g=`<rect width="1000" height="150" fill="#0A1030"/><rect x="40" y="70" width="360" height="10" rx="5" fill="#2C3566"/><rect x="400" y="70" width="560" height="10" rx="5" fill="#3E4A8A"/>`;
+ [[-1500,"1500 BCE"],[-500,"500 BCE"],[500,"500 CE"],[1500,"1500"],[1700,"1700"],[1900,"1900"],[2026,"now"]].forEach(([y,l])=>g+=`<line x1="${fx(X(y),1)}" y1="84" x2="${fx(X(y),1)}" y2="92" stroke="#8F9AC4"/><text x="${fx(X(y),1)}" y="108" text-anchor="middle" font-size="12" fill="#A6AECB">${l}</text>`);
+ const col={A:"#7FC8F8",C:"#C9A6FF",P:"#7CF0D0",I:"#FFB27A"};
+ L.forEach((e,i)=>{const c=F!=="all"?col[F]:col[e[3][0]];g+=`<circle cx="${fx(X(e[0]),1)}" cy="${75-(i%3)*12-8}" r="4" fill="${c}"><title>${yr(e[0])}: ${e[2]}</title></circle>`;});
+ g+=`<text x="40" y="136" font-size="12" fill="#8F9AC4">← 3,000 years squeezed here</text><text x="960" y="136" text-anchor="end" font-size="12" fill="#8F9AC4">the last 500 years, stretched →</text>`;
+ g+=`<g font-size="12"><circle cx="560" cy="20" r="4" fill="#7FC8F8"/><text x="568" y="24" fill="#C8D0F0">astronomy</text><circle cx="660" cy="20" r="4" fill="#C9A6FF"/><text x="668" y="24" fill="#C8D0F0">cosmology</text><circle cx="760" cy="20" r="4" fill="#7CF0D0"/><text x="768" y="24" fill="#C8D0F0">physics</text><circle cx="840" cy="20" r="4" fill="#FFB27A"/><text x="848" y="24" fill="#C8D0F0">India</text></g>`;
+ $("#tl-svg").innerHTML=g;}
+$("#tl-f").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;F=b.dataset.f;document.querySelectorAll("#tl-f button").forEach(x=>x.classList.toggle("on",x===b));tl();});
+tl();
+
+/* ---------- predicted then found ---------- */
+const PR=[["Halley’s Comet would return","Edmond Halley","1705","1758"],["An unseen planet beyond Uranus (Neptune)","Le Verrier and Adams","1846","1846"],["Light bends around the Sun","Albert Einstein","1915","1919"],["Gravitational waves","Albert Einstein","1916","2015"],["Black holes","Karl Schwarzschild (from Einstein’s equations)","1916","1971 (Cygnus X-1); pictured 2019"],["Antimatter (the positron)","Paul Dirac","1928","1932"],["The neutrino","Wolfgang Pauli","1930","1956"],["Neutron stars","Baade and Zwicky","1934","1967 (pulsars)"],["The Big Bang’s afterglow","Alpher and Herman","1948","1965"],["The Higgs boson","Higgs, Englert, Brout and others","1964","2012"]];
+$("#pred-body").innerHTML=PR.map(p=>`<tr><td class="first">${p[0]}</td><td>${p[1]}</td><td class="num">${p[2]}</td><td class="num">${p[3]}</td></tr>`).join("");
+</script>
+</body>
+</html>
